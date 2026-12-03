@@ -32,6 +32,12 @@ New-NetFirewallRule -DisplayName "CCAR-F Study 3090" -Direction Inbound -Protoco
 
 Para remover: `Remove-NetFirewallRule -DisplayName "CCAR-F Study 3090"`. O app não tem login: não o exponha em redes públicas.
 
+## Tela inicial
+
+Dois blocos: **Conteúdos** e **Simulados e Provas**.
+
+**Conteúdos** é o guia de estudo em português (termos e código em inglês, como na prova): abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/`; após editar, rode `docker compose up -d --build`.
+
 ## Modos
 
 | Modo | Como funciona |

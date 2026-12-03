@@ -1,0 +1,43 @@
+import type { DomainContent } from './types';
+
+const content: DomainContent = {
+  domain: 4,
+  intro: 'Prompts precisos, saídas que respeitam um esquema, validação, processamento em lote e revisão em várias passadas.',
+  mantra: 'Esquema garante a forma; só validação garante o sentido.',
+  topics: [
+    { id: '4.1', title: 'Critérios explícitos e falsos positivos', priority: 'low', summary: 'Diga exatamente o que reportar e o que ignorar.', blocks: [
+      { versus: { bad: ['"Seja conservador"', '"Só reporte se tiver alta confiança"', '"Verifique se os comentários estão corretos"'], good: ['"Reporte bugs e segurança; ignore estilo"', 'Severidade definida com exemplo de código', '"Sinalize só quando o comentário contradiz o código"'] } },
+      { p: 'Uma categoria cheia de falsos positivos derruba a confiança em **todas**. Desative-a temporariamente enquanto melhora o critério.' },
+      { tip: 'Prompt claro: diga o que fazer, o motivo e como reconhecer um caso.' },
+    ] },
+    { id: '4.2', title: 'Few-shot', priority: 'medium', summary: 'Poucos exemplos bem escolhidos ensinam formato e julgamento.', blocks: [
+      { list: ['É a técnica mais eficaz quando instruções detalhadas ainda dão resultado inconsistente.', 'Foque nos casos **ambíguos** e explique por que uma ação venceu a outra.', 'Varie os exemplos: estruturas de documento diferentes, campo ausente.', 'Mostre também o que **não** é problema.'] },
+      { code: '<examples>\n  <example>\n    <input>"O fone chegou quebrado e quero outro"</input>\n    <reasoning>Defeito na chegada, com política clara.</reasoning>\n    <action>start_replacement</action>\n  </example>\n  <example>\n    <input>"Parou de funcionar depois de 8 meses"</input>\n    <reasoning>Não é devolução: passou o prazo, é garantia.</reasoning>\n    <action>open_warranty_claim</action>\n  </example>\n</examples>', title: 'Exemplos delimitados em XML' },
+      { note: 'O guia fala em 2–4 exemplos; a documentação atual sugere 3–5. O essencial: poucos, relevantes e diversos.' },
+    ] },
+    { id: '4.3', title: 'Saída estruturada com esquemas', priority: 'high', summary: 'Use tool use com JSON Schema (ou structured outputs) para garantir a forma.', blocks: [
+      { code: '{\n  "name": "record_invoice",\n  "strict": true,\n  "input_schema": {\n    "type": "object",\n    "additionalProperties": false,\n    "properties": {\n      "invoice_number": {"type": "string"},\n      "due_date": {"type": ["string", "null"]},\n      "category": {"type": "string",\n                   "enum": ["goods", "services", "other", "unclear"]},\n      "category_detail": {"type": ["string", "null"]}\n    },\n    "required": ["invoice_number", "due_date", "category", "category_detail"]\n  }\n}', title: 'Ferramenta de extração' },
+      { table: [['Garante', 'NÃO garante'], ['JSON válido e tipos corretos', 'Que a soma dos itens bata com o total'], ['Campos obrigatórios presentes', 'Que o valor esteja no campo certo'], ['Valores dentro do enum', 'Que o dado exista de fato no documento']] },
+      { list: ['Campo que pode não existir: **nullable/opcional**, para o modelo não inventar.', '`"other"` + campo de detalhe para categorias novas; `"unclear"` para casos ambíguos.', 'Recusa ou `max_tokens` ainda podem quebrar o formato.', 'Alternativa atual sem ferramenta: `output_config.format` com `json_schema`.'] },
+      { key: 'Erro de sintaxe o esquema elimina. Erro semântico exige validação sua.' },
+    ] },
+    { id: '4.4', title: 'Validação, retry e feedback', priority: 'medium', summary: 'Repita com o erro específico, e saiba quando repetir não adianta.', blocks: [
+      { flow: ['Extrair', 'Validar (esquema + regras)', 'Falhou? reenviar documento + saída + erro', 'Passou: seguir'], loop: 'poucas tentativas', title: 'Loop de validação' },
+      { tree: [['Erro de formato ou estrutura', 'Retry com a mensagem de erro'], ['Informação não está no documento', 'Não repetir: marcar ausente ou revisão humana'], ['Fonte contraditória', 'Sinalizar `conflict_detected`']], title: 'Vale a pena tentar de novo?' },
+      { list: ['`calculated_total` ao lado de `stated_total` revela inconsistências.', '`detected_pattern` em cada achado permite medir o que gera falsos positivos.'] },
+    ] },
+    { id: '4.5', title: 'Processamento em lote (Message Batches)', priority: 'high', summary: 'Metade do preço em troca de resposta assíncrona.', blocks: [
+      { table: [['Característica', 'Valor'], ['Desconto', '50%'], ['Janela', 'até 24 h, sem garantia de latência'], ['Correlação', '`custom_id` (a ordem não é garantida)'], ['Resultados', '`succeeded`, `errored`, `canceled`, `expired`'], ['Limitação', 'Sem loop de ferramenta do cliente dentro de uma requisição']] },
+      { code: 'batch = client.messages.batches.create(requests=[\n    {"custom_id": f"doc-{d.id}",\n     "params": {"model": MODEL, "max_tokens": 1024,\n                "messages": [{"role": "user", "content": d.text}]}}\n    for d in documents])', title: 'Criar um lote' },
+      { versus: { bad: ['Checagem que bloqueia o merge', 'Cliente esperando na tela'], good: ['Relatório noturno', 'Auditoria semanal', 'Geração de testes de madrugada'] } },
+      { layers: [['Espera até o envio', 'no máximo 6 h (use 4 h para ter folga)'], ['Processamento', 'até 24 h'], ['Prazo prometido', '30 h']], title: 'Conta de SLA: espera + 24 h ≤ prazo' },
+      { tip: 'Teste o prompt numa amostra antes do volume total e reenvie **apenas** os que falharam.' },
+    ] },
+    { id: '4.6', title: 'Revisão multi-instância e multi-passada', priority: 'medium', summary: 'Olhos novos e foco por partes.', blocks: [
+      { hub: { center: 'PR com 14 arquivos', spokes: [['Passada A', 'arquivo 1'], ['Passada B', 'arquivo 2'], ['Passada …', 'demais arquivos'], ['Integração', 'fluxo entre arquivos']] }, title: 'Revisão em várias passadas' },
+      { list: ['Janela maior **não** resolve diluição de atenção.', 'Autorrevisão é fraca: o modelo carrega o raciocínio que usou para gerar.', 'Instância independente, sem esse raciocínio, acha mais problemas.', 'Confiança por achado pode direcionar revisão, **se calibrada**.'] },
+      { trap: 'Rodar três revisões e só reportar o que aparecer em duas **esconde** bugs reais detectados de forma intermitente.' },
+    ] },
+  ],
+};
+export default content;

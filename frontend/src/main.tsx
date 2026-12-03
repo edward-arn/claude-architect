@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import Content from './Content';
 
 type Group = { correct: number; total: number };
 type Solution = { correct: string[]; explanation_correct: string; explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string; references: string[] };
@@ -11,7 +12,7 @@ type Attempt = { id: number; mode: Mode; finished: boolean; result: Result | nul
 type Meta = { domains: { id: number; name: string; weight: number }[]; scenarios: { id: string; name: string; context: string }[]; exam: { questions: number; minutes: number; passingScore: number }; questions: { id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean }[] };
 type Overview = { domains: Record<string, Group>; wrong: number; open: { id: number; mode: Mode; size: number; answered: number }[]; history: { id: number; mode: Mode; startedAt: string; finishedAt: string | null; size: number; answered: number; correct: number; byDomain: Record<string, Group>; score: number | null; passed: boolean | null }[] };
 type Study = { flashcards: { domain: number; front: string; back: string }[]; cheatsheets: { domain: number; sections: { title: string; points: string[] }[] }[] };
-type Page = { name: 'home' } | { name: 'attempt'; attempt: Attempt } | { name: 'flashcards' } | { name: 'cheatsheet' };
+type Page = { name: 'home' } | { name: 'practice' } | { name: 'content' } | { name: 'attempt'; attempt: Attempt } | { name: 'flashcards' } | { name: 'cheatsheet' };
 
 const MODE_LABEL: Record<Mode, string> = { exam: 'Prova', simulado: 'Simulado', study: 'Estudo', review: 'Revisão de erros' };
 
@@ -151,7 +152,7 @@ function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; ho
   </>;
 }
 
-function Home({ meta, overview, start, resume, remove, go }: { meta: Meta; overview: Overview; start: (body: object) => void; resume: (id: number) => void; remove: (id: number) => void; go: (page: Page) => void }) {
+function Practice({ meta, overview, start, resume, remove }: { meta: Meta; overview: Overview; start: (body: object) => void; resume: (id: number) => void; remove: (id: number) => void }) {
   const [filters, setFilters] = useState({ domain: '', scenario: '', difficulty: '', highYield: false });
   const [size, setSize] = useState(20);
   const matches = meta.questions.filter(q => (!filters.domain || q.domain === Number(filters.domain)) && (!filters.scenario || q.scenario === filters.scenario) && (!filters.difficulty || q.difficulty === filters.difficulty) && (!filters.highYield || q.high_yield)).length;
@@ -163,7 +164,7 @@ function Home({ meta, overview, start, resume, remove, go }: { meta: Meta; overv
     <label className="field">{label}<select value={filters[key]} onChange={e => setFilters({ ...filters, [key]: e.target.value })}><option value="">Todos</option>{options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>;
   const rate = (h: Overview['history'][number]) => percent({ correct: h.correct, total: h.mode === 'exam' ? h.size : h.answered }) ?? 0;
   return <>
-    <section className="dashboard-hero"><p className="eyebrow">MEU PROGRESSO</p><h1>Continue sua preparação</h1><p>{meta.questions.length} questões originais em inglês · material não oficial</p></section>
+    <section className="dashboard-hero"><p className="eyebrow">SIMULADOS E PROVAS</p><h1>Continue sua preparação</h1><p>{meta.questions.length} questões originais em inglês · material não oficial</p></section>
     <section className="metrics" aria-label="Resumo do desempenho">{[['Respostas', totals.total], ['Acertos', totals.correct], ['Aproveitamento', percent(totals) === null ? '—' : percent(totals) + '%'], ['Para revisar', overview.wrong], ['Provas feitas', exams.length], ['Melhor nota', exams.length ? Math.max(...exams.map(e => e.score!)) : '—']].map(([label, value]) => <div className="metric" key={label}><span>{label}</span><strong>{value}</strong></div>)}</section>
     {overview.open.length > 0 && <section><h2>Em andamento</h2>{overview.open.slice(0, 4).map(a => <article className="day-card" key={a.id}><div className="day-icon">▶</div><div className="day-copy"><p>{MODE_LABEL[a.mode]} #{a.id}</p><h3>{a.answered} de {a.size} respondidas</h3></div><button onClick={() => remove(a.id)} aria-label={'Descartar sessão ' + a.id}>Descartar</button><button onClick={() => resume(a.id)}>Continuar →</button></article>)}</section>}
     <section><h2>Modos</h2>
@@ -177,10 +178,25 @@ function Home({ meta, overview, start, resume, remove, go }: { meta: Meta; overv
       {select('difficulty', 'Dificuldade', [['easy', 'easy'], ['medium', 'medium'], ['hard', 'hard']])}
     </div><label className="check"><input type="checkbox" checked={filters.highYield} onChange={e => setFilters({ ...filters, highYield: e.target.checked })} /> Só high-yield</label>
       <div className="question-actions"><button className="primary" disabled={!matches} onClick={() => start({ mode: 'study', filters })}>Estudar {matches} questões →</button></div></section>
-    <section className="card"><h2>Material de revisão</h2><div className="question-actions"><button onClick={() => go({ name: 'flashcards' })}>Flashcards</button><button onClick={() => go({ name: 'cheatsheet' })}>Cheat sheets</button></div></section>
     <section className="card"><h2>Acerto por domínio</h2><Bars rows={meta.domains.map(d => ({ label: `${d.name} (${d.weight}%)`, group: overview.domains[d.id] }))} /></section>
     <section className="card"><h2>Evolução entre tentativas</h2>{!done.length ? <p>Nenhuma tentativa ainda.</p> : <div className="table-wrap"><table><thead><tr><th>#</th><th>Data</th><th>Modo</th><th>Respondidas</th><th>Acerto</th>{meta.domains.map(d => <th key={d.id} title={d.name}>D{d.id}</th>)}<th>Nota</th></tr></thead>
       <tbody>{[...done].reverse().slice(0, 30).map(h => <tr key={h.id}><td>{h.id}</td><td>{new Date(h.startedAt).toLocaleDateString('pt-BR')}</td><td>{MODE_LABEL[h.mode]}</td><td>{h.answered}/{h.size}</td><td>{rate(h)}%</td>{meta.domains.map(d => <td key={d.id}>{percent(h.byDomain[d.id]) === null ? '—' : percent(h.byDomain[d.id]) + '%'}</td>)}<td>{h.score !== null ? `${h.score} ${h.passed ? '✓' : '✕'}` : '—'}</td></tr>)}</tbody></table></div>}</section>
+  </>;
+}
+
+function Landing({ questions, go }: { questions: number; go: (page: Page) => void }) {
+  return <>
+    <p className="eyebrow">BEM-VINDO</p><h1>O que você quer fazer agora?</h1>
+    <div className="landing">
+      <button onClick={() => go({ name: 'content' })}>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true"><path d="M24 12C20 9 13 8 6 9v28c7-1 14 0 18 3 4-3 11-4 18-3V9c-7-1-14 0-18 3zM24 12v28M11 17h8M11 24h8M29 17h8M29 24h8" /></svg>
+        <strong>Conteúdos</strong><span>Os 5 domínios explicados com diagramas, exemplos, tabelas e pegadinhas. Cenários, glossário, flashcards e cheat sheets.</span><em>Estudar a teoria →</em>
+      </button>
+      <button onClick={() => go({ name: 'practice' })}>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="16" /><path d="M24 17v10l7 5M19 5h10M24 5v6" /></svg>
+        <strong>Simulados e Provas</strong><span>{questions} questões: modo Prova cronometrado, Simulado, Estudo com filtros, revisão de erros e seu histórico.</span><em>Praticar →</em>
+      </button>
+    </div>
   </>;
 }
 
@@ -218,13 +234,16 @@ function App() {
     setBusy(true);
     try { go({ name: 'attempt', attempt: await action() }); } catch (error: any) { fail(error); } finally { setBusy(false); }
   };
-  const home = () => { go({ name: 'home' }); refresh(); };
+  const home = () => go({ name: 'home' });
+  const practice = () => { go({ name: 'practice' }); refresh(); };
   return <div className="app-shell">
-    <header className="site-header"><div className="brand"><span className="brand-mark">C</span><span>CCAR-F Study<small>Projeto independente, não oficial</small></span></div>{page.name !== 'home' && <button className="text-button" onClick={home}>← Dashboard</button>}</header>
+    <header className="site-header"><div className="brand"><span className="brand-mark">C</span><span>CCAR-F Study<small>Projeto independente, não oficial</small></span></div>{page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>Início</button><button className="text-button" onClick={() => go({ name: 'content' })}>Conteúdos</button><button className="text-button" onClick={practice}>Simulados e Provas</button></nav>}</header>
     <main>
       {!meta || !overview ? <p>Carregando…</p>
-        : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={home} />
-        : page.name === 'home' ? <Home meta={meta} overview={overview} go={go} start={body => open(() => request('attempts', body))} resume={id => open(() => request('attempts/' + id))}
+        : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={practice} />
+        : page.name === 'home' ? <Landing questions={meta.questions.length} go={next => next.name === 'practice' ? practice() : go(next)} />
+        : page.name === 'content' ? <Content openMaterial={kind => go({ name: kind })} practice={practice} />
+        : page.name === 'practice' ? <Practice meta={meta} overview={overview} start={body => open(() => request('attempts', body))} resume={id => open(() => request('attempts/' + id))}
             remove={id => { if (window.confirm('Descartar esta sessão e suas respostas?')) request('attempts/' + id, undefined, 'DELETE').then(refresh).catch(fail); }} />
         : study && <Material key={page.name} kind={page.name} meta={meta} data={study} />}
       {notice && <div className="toast" role="alert">{notice}</div>}

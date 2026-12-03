@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test tests/exam.test.ts",
+    "test": "node --test tests/exam.test.ts tests/content.test.ts",
     "topics": "node scripts/high-yield.mjs",
     "start": "docker compose up -d --build"
   }
