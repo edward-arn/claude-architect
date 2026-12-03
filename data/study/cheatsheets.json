@@ -1,0 +1,141 @@
+[
+  {
+    "domain": 1,
+    "sections": [
+      {
+        "title": "Agentic loop",
+        "points": [
+          "Continue on `tool_use`, finish on `end_turn`.",
+          "All parallel `tool_result` blocks go in one user message, before any text.",
+          "`max_tokens` means truncated; never run a partial tool call.",
+          "Iteration and budget caps are safety nets, not the normal exit."
+        ]
+      },
+      {
+        "title": "Orchestration",
+        "points": [
+          "Hub-and-spoke: the coordinator routes everything and handles errors.",
+          "Select subagents by query complexity; partition scope to avoid duplication.",
+          "Brief with objective, output format, sources, boundaries.",
+          "Pass context explicitly and keep claim and source together."
+        ]
+      },
+      {
+        "title": "Control",
+        "points": [
+          "Guarantees come from hooks and gates, not prompts.",
+          "Handoff to humans: ID, root cause, amounts, actions taken, recommendation.",
+          "Fork to compare approaches; fresh session when results are stale."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 2,
+    "sections": [
+      {
+        "title": "Tool design",
+        "points": [
+          "Describe purpose, inputs, examples, edge cases and boundaries.",
+          "Namespace and rename to remove overlap; consolidate steps that always go together; split tools with divergent contracts.",
+          "Few tools per agent; add a narrow cross-role tool for frequent simple needs."
+        ]
+      },
+      {
+        "title": "Errors",
+        "points": [
+          "Return category, retryable flag and a readable message.",
+          "Retry transient; fix input for validation; explain business rules; escalate permission."
+        ]
+      },
+      {
+        "title": "MCP and built-ins",
+        "points": [
+          "Project scope `.mcp.json`; user scope `~/.claude.json`; `${VAR:-default}` expansion.",
+          "Resources for catalogs, tools for actions.",
+          "Grep for content, Glob for paths, Read/Write whole files, Edit unique text."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 3,
+    "sections": [
+      {
+        "title": "Memory",
+        "points": [
+          "User, project and directory levels; ancestors load at start, subdirectories on demand.",
+          "`@import` organizes but does not save context.",
+          "Rules with `paths` load only when matching files are touched."
+        ]
+      },
+      {
+        "title": "Commands, skills, plan mode",
+        "points": [
+          "Repo `.claude/` is shared; `~/.claude/` is personal.",
+          "Skills include custom commands; `argument-hint`, `context: fork`, `allowed-tools`.",
+          "Plan for design uncertainty; execute directly for clear small changes.",
+          "Iterate with examples, failing tests or the interview pattern."
+        ]
+      },
+      {
+        "title": "CI/CD",
+        "points": [
+          "`claude -p` with `--output-format json --json-schema`.",
+          "Independent review instance; pass prior findings; document test standards in `CLAUDE.md`."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 4,
+    "sections": [
+      {
+        "title": "Prompting",
+        "points": [
+          "State what to report and what to skip; define severity with examples.",
+          "Few-shot on ambiguous cases, showing why.",
+          "Long inputs: documents first, question last."
+        ]
+      },
+      {
+        "title": "Structured output",
+        "points": [
+          "Strict tool use or `output_config.format` for schema conformance.",
+          "Nullable fields, `other` + detail, `unclear`.",
+          "Validate meaning in code; retry with the specific error; do not retry for absent data."
+        ]
+      },
+      {
+        "title": "Batch and review",
+        "points": [
+          "50% discount, 24 h window, `custom_id`, no client tool loop mid-request.",
+          "Submission wait + 24 h must fit the SLA.",
+          "Per-file plus integration passes; independent verifier; calibrated confidence."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 5,
+    "sections": [
+      {
+        "title": "Context",
+        "points": [
+          "Case facts outside summaries; trim tool output.",
+          "Important content at the start; headers.",
+          "Scratchpads, subagents, compaction, manifests."
+        ]
+      },
+      {
+        "title": "Reliability",
+        "points": [
+          "Escalate on request, policy gap, no progress. Clarify multiple matches.",
+          "Never hide failures as empty success; never kill everything for one failure.",
+          "Segment accuracy; stratified sampling.",
+          "Claim-source mappings, dates, conflicts annotated."
+        ]
+      }
+    ]
+  }
+]

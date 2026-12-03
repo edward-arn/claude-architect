@@ -1,0 +1,824 @@
+[
+  {
+    "id": "ccar-d4-001",
+    "domain": 4,
+    "topic": "4.1",
+    "scenario": "ci",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An automated reviewer reports too many trivial issues. Which instruction is most likely to improve precision?",
+    "options": {
+      "A": "\"Be conservative.\"",
+      "B": "\"Be careful and only report findings you are highly confident about, leaving out anything you consider doubtful or unimportant.\"",
+      "C": "\"Be a world-class reviewer.\"",
+      "D": "Define which categories to report (bugs, security) and which to skip (style, local conventions), with examples."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Precision comes from categorical criteria the model can apply, not from adjectives.",
+    "explanation_wrong": {
+      "A": "It does not say what to leave out.",
+      "B": "Confidence filtering does not define relevance, and self-confidence is poorly calibrated.",
+      "C": "A role statement adds no decision criteria."
+    },
+    "key_concept": "Explicit criteria beat vague caution.",
+    "memory_tip": "Name what counts.",
+    "common_trap": "Using \"be careful\" as a filter.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-002",
+    "domain": 4,
+    "topic": "4.1",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "One category of findings (naming suggestions) has a very high false positive rate, and developers now ignore the whole bot, including security findings. What is the best immediate action?",
+    "options": {
+      "A": "Temporarily disable the noisy category while improving its criteria.",
+      "B": "Add a disclaimer saying some findings may be wrong.",
+      "C": "Lower the severity of all findings.",
+      "D": "Keep all categories enabled so that no issue is lost, and ask developers to read each comment carefully before deciding whether to dismiss it."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "False positives in one category poison trust in the others. Remove the noise first, then reintroduce it when it is accurate.",
+    "explanation_wrong": {
+      "B": "It accelerates distrust and changes no output.",
+      "C": "Security findings would lose urgency.",
+      "D": "Alert fatigue is the problem; asking harder does not solve it."
+    },
+    "key_concept": "False positive rate drives developer trust.",
+    "memory_tip": "Silence the broken alarm before people ignore all alarms.",
+    "common_trap": "Improving gradually while the noise keeps eroding trust.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-003",
+    "domain": 4,
+    "topic": "4.1",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A comment checker flags many harmless comments. Which criterion is the best replacement for \"check that comments are accurate\"?",
+    "options": {
+      "A": "\"Check very carefully that comments are accurate.\"",
+      "B": "\"Flag a comment only when the behavior it claims contradicts what the code actually does.\"",
+      "C": "\"Flag any comment that could be improved in accuracy, clarity or completeness, explaining how you would rewrite it.\"",
+      "D": "\"Flag comments at your discretion.\""
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A testable condition tells the model exactly when to speak.",
+    "explanation_wrong": {
+      "A": "Same vague test with more emphasis.",
+      "C": "It widens the net and creates more noise.",
+      "D": "It leaves the standard undefined."
+    },
+    "key_concept": "State the condition that triggers a finding.",
+    "memory_tip": "If you cannot test it, it is not a criterion.",
+    "common_trap": "Quality words without a decision rule.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ]
+  },
+  {
+    "id": "ccar-d4-004",
+    "domain": 4,
+    "topic": "4.1",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Severity labels vary between runs for similar issues. What helps most?",
+    "options": {
+      "A": "Run the review twice and average the severity.",
+      "B": "Ask for severity as a number from 1 to 100.",
+      "C": "Define each severity level with explicit criteria and a concrete code example.",
+      "D": "Remove severity entirely from the output."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Anchors make a scale: examples show where each boundary lies.",
+    "explanation_wrong": {
+      "A": "Averaging inconsistent judgments does not define the levels.",
+      "B": "Finer scale, same undefined meaning.",
+      "D": "It loses information the team needs."
+    },
+    "key_concept": "Severity criteria with examples.",
+    "memory_tip": "A ruler needs marks.",
+    "common_trap": "Assuming labels like \"high\" are self-explanatory.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ]
+  },
+  {
+    "id": "ccar-d4-005",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Detailed instructions about reply format still produce inconsistent results. What is the most effective addition?",
+    "options": {
+      "A": "A stronger penalty sentence.",
+      "B": "A longer list of adjectives describing good replies.",
+      "C": "A few diverse, well-chosen examples of the desired input and output, clearly delimited.",
+      "D": "Thirty nearly identical examples."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Examples are the most direct way to show format and judgment. Documentation recommends a handful, wrapped in tags.",
+    "explanation_wrong": {
+      "A": "It does not show the format.",
+      "B": "Descriptions are what already failed.",
+      "D": "Redundant examples cost tokens and invite rigid copying."
+    },
+    "key_concept": "Few-shot for consistency.",
+    "memory_tip": "A picture of the dish beats a paragraph about it.",
+    "common_trap": "Quantity over variety.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-006",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Your agent handles clear cases well but is inconsistent when a request could be a return or a warranty claim. What kind of examples should you add?",
+    "options": {
+      "A": "A few ambiguous cases showing the chosen action and why it beat the plausible alternative.",
+      "B": "A keyword table mapping words to actions.",
+      "C": "Many examples that each show only the final action, so the model learns the right outcome without being biased by a rationale.",
+      "D": "Many clear-cut return examples."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Showing the reasoning on borderline cases teaches judgment that transfers to new ones.",
+    "explanation_wrong": {
+      "B": "Rigid mapping fails when the words are ambiguous.",
+      "C": "They give little to generalize from in borderline cases.",
+      "D": "They reinforce what already works."
+    },
+    "key_concept": "Target few-shot at ambiguity and explain the choice.",
+    "memory_tip": "Teach with the hard cases.",
+    "common_trap": "Examples only of easy cases.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ]
+  },
+  {
+    "id": "ccar-d4-007",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Extraction returns `null` for the methodology field in papers that embed it inside other sections instead of having a \"Methods\" heading. What should you add?",
+    "options": {
+      "A": "A rule that the field may never be null.",
+      "B": "A retry until a value appears.",
+      "C": "A requirement that documents be reformatted by their authors.",
+      "D": "Examples showing correct extraction from documents with different structures."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Few-shot examples over varied layouts show where the information can hide.",
+    "explanation_wrong": {
+      "A": "It pressures the model to invent content.",
+      "B": "Retrying without new guidance encourages fabrication.",
+      "C": "Real inputs are outside your control."
+    },
+    "key_concept": "Examples for structural variety.",
+    "memory_tip": "Show the same fact wearing different clothes.",
+    "common_trap": "Making fields required to force extraction.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ]
+  },
+  {
+    "id": "ccar-d4-008",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Which few-shot design best reduces false positives in code review while still generalizing?",
+    "options": {
+      "A": "Examples of excellent code from other languages.",
+      "B": "Pairs contrasting an acceptable local pattern with a genuine defect that looks similar, with a short reason for each.",
+      "C": "A single perfect review copied in full.",
+      "D": "A large collection made only of real defects, as many as possible, so that the model has seen every kind of problem it is expected to report."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The boundary between fine and faulty is what must be learned, so show both sides of it.",
+    "explanation_wrong": {
+      "A": "They do not teach the boundary in your codebase.",
+      "C": "One example invites imitation of its specifics.",
+      "D": "Without negative examples the model learns to flag anything similar."
+    },
+    "key_concept": "Contrastive examples reduce false positives.",
+    "memory_tip": "Show what not to flag.",
+    "common_trap": "Providing only positive findings.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ]
+  },
+  {
+    "id": "ccar-d4-009",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "devprod",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Downstream code occasionally fails to parse JSON requested through plain prompt instructions. What is the most reliable fix?",
+    "options": {
+      "A": "Add \"return valid JSON only\" in capitals.",
+      "B": "Enforce the shape with a JSON schema, via strict tool use or structured outputs.",
+      "C": "Strip everything before the first brace with a script.",
+      "D": "Ask the model to double-check its JSON."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Schema-constrained generation removes syntax errors at the source. Refusals and `max_tokens` truncation can still break conformance.",
+    "explanation_wrong": {
+      "A": "Still a request, not a constraint.",
+      "C": "It patches some cases and misses malformed content.",
+      "D": "Self-checking does not guarantee syntax."
+    },
+    "key_concept": "Schemas guarantee structure.",
+    "memory_tip": "Constrain, do not plead.",
+    "common_trap": "Post-processing instead of constraining.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ]
+  },
+  {
+    "id": "ccar-d4-010",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Invoices pass schema validation, but sometimes the line items do not add up to the total. What is true?",
+    "options": {
+      "A": "Schemas guarantee structure, not meaning; add semantic validation such as recomputing the total.",
+      "B": "The output limit is too low: with a larger `max_tokens` the model has room to verify the arithmetic and the schema will then ensure the totals match.",
+      "C": "Making all fields required fixes the sums.",
+      "D": "The schema is broken; strict mode would make sums correct."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A form filled in the right boxes can still contain wrong numbers. Check the meaning in code.",
+    "explanation_wrong": {
+      "B": "Length is unrelated to semantic correctness.",
+      "C": "Required fields say nothing about their values being consistent.",
+      "D": "Strict mode constrains types and shape, not arithmetic."
+    },
+    "key_concept": "Syntax errors versus semantic errors.",
+    "memory_tip": "Valid is not the same as true.",
+    "common_trap": "Trusting schema validity as correctness.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-011",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Some contracts have no termination date, yet the output always contains a plausible one. What schema change addresses this?",
+    "options": {
+      "A": "Add more date examples.",
+      "B": "Keep it required and add a stricter date format.",
+      "C": "Remove validation of that field, so that the pipeline stops rejecting documents and whatever the model returns is passed downstream for later checking.",
+      "D": "Make the field nullable (or optional) and instruct the model to use null when the document does not state it."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Required fields pressure the model to fill them. Give \"not present\" a legal representation.",
+    "explanation_wrong": {
+      "A": "They do not give permission to leave it empty.",
+      "B": "A required field still demands a value, now well formatted and invented.",
+      "C": "The fabricated value would still be produced."
+    },
+    "key_concept": "Nullable fields prevent fabrication.",
+    "memory_tip": "Allow \"I do not know\" a place in the form.",
+    "common_trap": "Requiring data the source may not have.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-012",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A `category` enum cannot list every document type, and unusual ones are forced into the wrong value. What is the best schema design?",
+    "options": {
+      "A": "Add hundreds of enum values.",
+      "B": "Replace the enum with an unconstrained string, so the model can describe any document type in whatever words it considers most accurate.",
+      "C": "Add an `\"other\"` value with a free-text detail field, and an `\"unclear\"` value for ambiguous cases.",
+      "D": "Reject any document that does not match."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Keep a controlled vocabulary but give it an escape hatch that preserves information.",
+    "explanation_wrong": {
+      "A": "Unmaintainable and still incomplete.",
+      "B": "Downstream systems lose consistent categories.",
+      "D": "It discards valid input."
+    },
+    "key_concept": "Extensible enums with \"other\" + detail.",
+    "memory_tip": "Closed list, open comment box.",
+    "common_trap": "Forcing every case into a closed set.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ]
+  },
+  {
+    "id": "ccar-d4-013",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "needs_review",
+    "question": "On a model that rejects forced `tool_choice`, you still need a response that conforms to your JSON schema. What should you use?",
+    "options": {
+      "A": "A higher temperature.",
+      "B": "An assistant prefill containing an opening brace.",
+      "C": "Structured outputs with `output_config.format` of type `json_schema`.",
+      "D": "`tool_choice: {\"type\": \"none\"}`."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "JSON outputs constrain the direct response without needing a forced tool. This evolved after the exam guide, which emphasizes `tool_use`.",
+    "explanation_wrong": {
+      "A": "Sampling randomness does not enforce a schema.",
+      "B": "Prefilling the last assistant turn is not supported on recent models.",
+      "D": "It disables tool use and imposes no schema."
+    },
+    "key_concept": "Structured outputs as the alternative to forced tools.",
+    "memory_tip": "No forcing? Format the answer itself.",
+    "common_trap": "Relying on legacy prefill tricks.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    ]
+  },
+  {
+    "id": "ccar-d4-014",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A record fails validation because a date is in the wrong format. Besides the original document, which TWO items should the retry request include? (Choose two.)",
+    "options": {
+      "A": "The failed extraction.",
+      "B": "Only a generic \"try again\" message.",
+      "C": "An instruction to drop the date field if unsure.",
+      "D": "An unrelated document to reset the context.",
+      "E": "The specific validation error."
+    },
+    "correct": [
+      "A",
+      "E"
+    ],
+    "explanation_correct": "Feedback turns a blind retry into a correction.",
+    "explanation_wrong": {
+      "B": "It gives no information about what to change.",
+      "C": "The information exists; dropping it loses data instead of correcting the format.",
+      "D": "The model would extract something else."
+    },
+    "key_concept": "Retry with error feedback.",
+    "memory_tip": "Say what was wrong and show the source.",
+    "common_trap": "Blind resubmission.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-015",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After three retries a required reference number is still missing. The document says \"see attached annex\", and the annex was not provided. What should the system do?",
+    "options": {
+      "A": "Keep retrying with stronger wording.",
+      "B": "Stop retrying, mark the field as unavailable and route to obtain the annex or human review.",
+      "C": "Accept the model's best inference for the reference number, based on the other identifiers present in the document, and continue processing.",
+      "D": "Make the schema stricter."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Retries fix format and structure mistakes. They cannot fix absent information.",
+    "explanation_wrong": {
+      "A": "No wording can extract information that is not there.",
+      "C": "A guessed identifier corrupts downstream data.",
+      "D": "Strictness cannot create missing content."
+    },
+    "key_concept": "Know when retry is futile.",
+    "memory_tip": "You cannot reread a page you never received.",
+    "common_trap": "Treating every failure as retryable.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ]
+  },
+  {
+    "id": "ccar-d4-016",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Developers often dismiss certain review findings, but you cannot tell which code patterns cause them. What should you add to the structured output?",
+    "options": {
+      "A": "The model's name and version only.",
+      "B": "A random identifier per finding.",
+      "C": "A longer free-text justification only.",
+      "D": "A `detected_pattern` field on each finding, analyzed against dismissals."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A consistent label makes dismissals measurable, so you can fix the worst trigger first.",
+    "explanation_wrong": {
+      "A": "It does not say which construct triggered the finding.",
+      "B": "Unique ids do not group similar causes.",
+      "C": "Hard to aggregate."
+    },
+    "key_concept": "Feedback loops need structured signals.",
+    "memory_tip": "Tag it to count it.",
+    "common_trap": "Improving prompts from anecdotes.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-017",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Source invoices sometimes contain arithmetic mistakes of their own. Which TWO schema fields help surface them? (Choose two.)",
+    "options": {
+      "A": "A single `total` that the model silently corrects.",
+      "B": "A `looks_fine` field that is always true.",
+      "C": "`calculated_total` computed from the line items, next to `stated_total` copied from the document.",
+      "D": "Removal of line items to keep records short.",
+      "E": "A boolean `conflict_detected` for inconsistent source data."
+    },
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation_correct": "Keep both what the document says and what the data implies, and flag disagreement.",
+    "explanation_wrong": {
+      "A": "Correction hides the discrepancy and loses the original.",
+      "B": "It carries no information.",
+      "D": "The sum could no longer be checked."
+    },
+    "key_concept": "Self-correction fields expose inconsistencies.",
+    "memory_tip": "Record the claim and the arithmetic.",
+    "common_trap": "Letting the model fix source data silently.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-018",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "You must process 50,000 archived documents; results are needed within a few days and cost matters. Which API fits?",
+    "options": {
+      "A": "One request containing all 50,000 documents.",
+      "B": "The Message Batches API.",
+      "C": "Streaming requests.",
+      "D": "Synchronous Messages requests in a loop at standard price."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Batches cost 50% less in exchange for asynchronous processing that may take up to 24 hours.",
+    "explanation_wrong": {
+      "A": "It far exceeds any context window.",
+      "C": "Streaming changes delivery, not price.",
+      "D": "It pays full price for latency you do not need."
+    },
+    "key_concept": "Batch for latency-tolerant volume.",
+    "memory_tip": "Not urgent and a lot: batch.",
+    "common_trap": "Paying for real time that nobody uses.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ]
+  },
+  {
+    "id": "ccar-d4-019",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A developer is waiting for a pre-merge check, and a manager proposes the batch API for savings because \"it usually finishes within an hour\". How do you respond?",
+    "options": {
+      "A": "Switch, because results are guaranteed within an hour.",
+      "B": "Switch, and poll every few seconds.",
+      "C": "Switch both workflows and cancel the batch to fall back to a synchronous call whenever it has not finished within a few minutes.",
+      "D": "Keep the blocking check synchronous; batch processing has no latency guarantee that suits it."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "\"Usually fast\" is not an SLA. Match the API to whether someone is blocked.",
+    "explanation_wrong": {
+      "A": "There is no such guarantee; processing may take up to 24 hours.",
+      "B": "Polling does not make the batch finish sooner.",
+      "C": "It adds complexity and still leaves developers waiting."
+    },
+    "key_concept": "Blocking workflows need synchronous calls.",
+    "memory_tip": "If a human is waiting, do not queue.",
+    "common_trap": "Optimizing price on a latency-critical path.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-020",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A batch returns results in an order different from the submitted requests. How do you match them?",
+    "options": {
+      "A": "By the `custom_id` set on each request.",
+      "B": "By asking Claude to sort them.",
+      "C": "By comparing output lengths.",
+      "D": "By position in the results file."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "`custom_id` is the correlation key. Also use it to resubmit only the failures.",
+    "explanation_wrong": {
+      "B": "Unnecessary and unreliable.",
+      "C": "Length does not identify a request.",
+      "D": "Order is not guaranteed."
+    },
+    "key_concept": "`custom_id` correlates batch requests and results.",
+    "memory_tip": "Match by ticket number, not by place in line.",
+    "common_trap": "Assuming order.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ]
+  },
+  {
+    "id": "ccar-d4-021",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Documents arrive continuously and each must be processed within 30 hours of arrival. Batches can take up to 24 hours. Which submission schedule is safe?",
+    "options": {
+      "A": "Submit one batch per day.",
+      "B": "Accumulate documents until there are 10,000 of them and then submit one large batch, because larger batches make the best use of the 24-hour window.",
+      "C": "Submit every 12 hours.",
+      "D": "Submit a batch every 4 hours, leaving margin within the 30-hour limit."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Worst case = waiting time for submission + processing time. With 24 hours of processing, waiting must stay under 6 hours; 4 gives margin. Expired requests still need a fallback.",
+    "explanation_wrong": {
+      "A": "A document may wait 24 hours and then take 24 more: 48 hours.",
+      "B": "Arrival volume, not the deadline, would control latency.",
+      "C": "Worst case 12 + 24 = 36 hours, above the limit."
+    },
+    "key_concept": "Compute batch windows from the SLA.",
+    "memory_tip": "Wait + 24 must fit in the promise.",
+    "common_trap": "Forgetting the time spent waiting to be submitted.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-022",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which workflow is a poor fit for a single batch request?",
+    "options": {
+      "A": "One where Claude must call your client-side tool, wait for the result and continue reasoning.",
+      "B": "Classifying a backlog of tickets.",
+      "C": "Summarizing thousands of independent articles overnight.",
+      "D": "A weekly audit of stored documents."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A batch entry is one asynchronous request: your code is not in the loop to execute client tools mid-request. Tool definitions and server tools are supported, but a multi-turn loop requires new requests.",
+    "explanation_wrong": {
+      "B": "Latency tolerant and independent.",
+      "C": "Independent single requests are ideal.",
+      "D": "Scheduled and non-blocking."
+    },
+    "key_concept": "No mid-request client tool loop in batches.",
+    "memory_tip": "You cannot have a conversation by mail drop.",
+    "common_trap": "Thinking batches reject tools altogether.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-023",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A single review of a 20-file change gives deep comments on some files and misses obvious bugs in others. What is the best restructuring?",
+    "options": {
+      "A": "Review only the largest files.",
+      "B": "Use a model with a larger context window and keep one pass.",
+      "C": "Review each file in its own pass, then run a separate cross-file integration pass.",
+      "D": "Ask the single pass to \"treat all files equally\"."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Focused passes give each file full attention; the integration pass looks for what only appears across files.",
+    "explanation_wrong": {
+      "A": "Bugs hide in small files too.",
+      "B": "Fitting more text does not ensure even attention.",
+      "D": "The same overload remains."
+    },
+    "key_concept": "Multi-pass review against attention dilution.",
+    "memory_tip": "One magnifying glass per page, then read the story.",
+    "common_trap": "Solving attention with capacity.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ]
+  },
+  {
+    "id": "ccar-d4-024",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You want to route only doubtful automated decisions to a second check. Which design is reasonable?",
+    "options": {
+      "A": "Trust the first pass whenever it states that it is certain, and send to a second check only the decisions where it explicitly says it has doubts.",
+      "B": "A verification pass that reports confidence per finding, with thresholds calibrated against labeled examples.",
+      "C": "Sending every decision to three identical runs and accepting any answer.",
+      "D": "Using response length as the confidence measure."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Confidence is useful for routing only after you measure how it relates to real accuracy.",
+    "explanation_wrong": {
+      "A": "Uncalibrated self-assessment is unreliable.",
+      "C": "No routing and no criterion.",
+      "D": "Length is unrelated to correctness."
+    },
+    "key_concept": "Calibrated confidence for review routing.",
+    "memory_tip": "A thermometer needs calibration before you trust the reading.",
+    "common_trap": "Using raw confidence as truth.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d4-025",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Why use a second, independent Claude instance to review generated code?",
+    "options": {
+      "A": "It lacks the generator's reasoning context, so it is more likely to question its assumptions.",
+      "B": "It guarantees that no bugs remain.",
+      "C": "It shares the generator's memory, so it can judge each line against the intentions that led to it being written.",
+      "D": "It runs the code faster."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Independence is the point: judge the artifact, not the intentions behind it.",
+    "explanation_wrong": {
+      "B": "Review improves detection but guarantees nothing.",
+      "C": "Independence means it does not share that context.",
+      "D": "Review independence is not about execution speed."
+    },
+    "key_concept": "Independent review instances.",
+    "memory_tip": "The reviewer should not have heard the excuses.",
+    "common_trap": "Expecting the author to challenge itself.",
+    "references": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  }
+]

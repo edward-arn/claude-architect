@@ -1,0 +1,202 @@
+[
+  {
+    "domain": 1,
+    "front": "Which `stop_reason` keeps the agentic loop going?",
+    "back": "`tool_use`: run the tools, append `tool_result` blocks, call again. `end_turn` finishes."
+  },
+  {
+    "domain": 1,
+    "front": "Do subagents inherit the coordinator history?",
+    "back": "No. Pass everything they need in the delegation prompt."
+  },
+  {
+    "domain": 1,
+    "front": "Name of the subagent-spawning tool?",
+    "back": "`Agent` in current docs, `Task` in the exam guide and older versions."
+  },
+  {
+    "domain": 1,
+    "front": "Hook or prompt for a mandatory business rule?",
+    "back": "Hook or programmatic gate. Prompts are probabilistic."
+  },
+  {
+    "domain": 1,
+    "front": "`PreToolUse` vs `PostToolUse`?",
+    "back": "Pre: block or modify the call. Post: transform or annotate the result."
+  },
+  {
+    "domain": 1,
+    "front": "How to run subagents in parallel?",
+    "back": "Emit several subagent calls in one coordinator response."
+  },
+  {
+    "domain": 1,
+    "front": "Prompt chaining vs dynamic decomposition?",
+    "back": "Chain for predictable steps; adapt for open-ended investigation."
+  },
+  {
+    "domain": 1,
+    "front": "Resume or start fresh?",
+    "back": "Resume if the context is still valid; fresh with a summary if tool results are stale."
+  },
+  {
+    "domain": 2,
+    "front": "What drives tool selection most?",
+    "back": "The tool description: what, when, when not, parameters, limits."
+  },
+  {
+    "domain": 2,
+    "front": "`tool_choice` values?",
+    "back": "`auto` may reply in text, `any` must call a tool, `tool` forces one, `none` forbids."
+  },
+  {
+    "domain": 2,
+    "front": "Empty result vs access failure?",
+    "back": "Empty is a successful answer; a failure needs `isError` and context."
+  },
+  {
+    "domain": 2,
+    "front": "MCP protocol error vs tool execution error?",
+    "back": "Protocol: JSON-RPC error. Execution: result with `isError: true` the model can act on."
+  },
+  {
+    "domain": 2,
+    "front": "Shared MCP server config?",
+    "back": "`.mcp.json` at the project root, with `${VAR}` for secrets. Personal: `~/.claude.json`."
+  },
+  {
+    "domain": 2,
+    "front": "MCP resources vs tools?",
+    "back": "Resources expose content/catalogs; tools perform actions."
+  },
+  {
+    "domain": 2,
+    "front": "Grep vs Glob?",
+    "back": "Grep searches contents; Glob matches paths."
+  },
+  {
+    "domain": 2,
+    "front": "`Edit` fails on non-unique text. Then?",
+    "back": "Add context to make it unique, or Read + Write."
+  },
+  {
+    "domain": 3,
+    "front": "Team instructions go where?",
+    "back": "Project `CLAUDE.md` or `.claude/CLAUDE.md`, committed. `~/.claude/CLAUDE.md` is personal."
+  },
+  {
+    "domain": 3,
+    "front": "Conventions by file type across folders?",
+    "back": "`.claude/rules/` with `paths` globs."
+  },
+  {
+    "domain": 3,
+    "front": "What does `context: fork` do?",
+    "back": "Runs the skill in a subagent that does not see the conversation."
+  },
+  {
+    "domain": 3,
+    "front": "Does `allowed-tools` restrict a skill?",
+    "back": "Current docs: no, it pre-approves; `disallowed-tools` removes. The exam guide describes it as restricting."
+  },
+  {
+    "domain": 3,
+    "front": "When plan mode?",
+    "back": "Many files, architectural decisions, several valid approaches."
+  },
+  {
+    "domain": 3,
+    "front": "Flags for CI?",
+    "back": "`-p`, `--output-format json`, `--json-schema`, `--allowedTools`."
+  },
+  {
+    "domain": 3,
+    "front": "Which command shows loaded memory files?",
+    "back": "`/memory`"
+  },
+  {
+    "domain": 3,
+    "front": "Who should review generated code?",
+    "back": "An independent instance without the generation context."
+  },
+  {
+    "domain": 4,
+    "front": "Fix for vague review precision?",
+    "back": "Explicit categorical criteria, not \"be conservative\"."
+  },
+  {
+    "domain": 4,
+    "front": "Most effective fix for inconsistent format?",
+    "back": "A few diverse few-shot examples."
+  },
+  {
+    "domain": 4,
+    "front": "What do schemas not guarantee?",
+    "back": "Semantic correctness (sums, right field)."
+  },
+  {
+    "domain": 4,
+    "front": "How to prevent invented values?",
+    "back": "Nullable or optional fields and permission to say it is absent."
+  },
+  {
+    "domain": 4,
+    "front": "When is retry useless?",
+    "back": "When the information is not in the source."
+  },
+  {
+    "domain": 4,
+    "front": "Message Batches key facts?",
+    "back": "50% cheaper, up to 24 h, unordered results matched by `custom_id`."
+  },
+  {
+    "domain": 4,
+    "front": "Batch for a pre-merge check?",
+    "back": "No: someone is blocked and there is no latency guarantee."
+  },
+  {
+    "domain": 4,
+    "front": "Large review strategy?",
+    "back": "Per-file passes plus a cross-file integration pass."
+  },
+  {
+    "domain": 5,
+    "front": "Protect numbers from summarization?",
+    "back": "A persistent case-facts block outside the summary."
+  },
+  {
+    "domain": 5,
+    "front": "\"Lost in the middle\" fix?",
+    "back": "Key findings first, clear section headers."
+  },
+  {
+    "domain": 5,
+    "front": "Valid escalation triggers?",
+    "back": "Explicit request for a human, policy gap or exception, no progress."
+  },
+  {
+    "domain": 5,
+    "front": "Unreliable escalation proxies?",
+    "back": "Sentiment and self-reported confidence."
+  },
+  {
+    "domain": 5,
+    "front": "Subagent failure report contains?",
+    "back": "Failure type, what was attempted, partial results, alternatives."
+  },
+  {
+    "domain": 5,
+    "front": "Counter context degradation?",
+    "back": "Scratchpad files, subagents, `/compact`, state manifests."
+  },
+  {
+    "domain": 5,
+    "front": "97% accuracy: safe to automate?",
+    "back": "Check by document type and field; keep stratified sampling."
+  },
+  {
+    "domain": 5,
+    "front": "Two sources disagree?",
+    "back": "Report both with attribution and dates; do not pick silently."
+  }
+]

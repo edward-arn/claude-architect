@@ -1,0 +1,592 @@
+[
+  {
+    "id": "ccar-d5-001",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After a long chat is summarized, the agent forgets the exact refund amount and the promised date. Which TWO measures address this? (Choose two.)",
+    "options": {
+      "A": "Keep a structured \"case facts\" block with amounts, dates, order numbers and statuses.",
+      "B": "Rely on the model remembering turns it no longer receives.",
+      "C": "Include that block in every request, outside the summarized history.",
+      "D": "Ask the customer to repeat the details each time.",
+      "E": "Summarize more aggressively to save room."
+    },
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation_correct": "Summaries blur precise values. Keep hard facts in a structured ledger that is never compressed.",
+    "explanation_wrong": {
+      "B": "The API only knows what is sent.",
+      "D": "It degrades the experience and invites inconsistencies.",
+      "E": "Even more detail would be lost."
+    },
+    "key_concept": "Separate transactional facts from summarizable chat.",
+    "memory_tip": "Chat can be paraphrased; the receipt cannot.",
+    "common_trap": "Letting summarization handle numbers.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-002",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "`lookup_order` returns 45 fields, and after a few lookups the context is mostly irrelevant data. What should you do?",
+    "options": {
+      "A": "Raise the context window and keep all fields.",
+      "B": "Ask the model to ignore irrelevant fields.",
+      "C": "Call the tool less often by guessing order details.",
+      "D": "Trim each tool result to the fields relevant to the task before it enters context."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Context is a budget. Filter at the source, in the tool or a post-processing hook.",
+    "explanation_wrong": {
+      "A": "Noise still dilutes attention and costs tokens.",
+      "B": "They still occupy context.",
+      "C": "Guessing introduces errors."
+    },
+    "key_concept": "Trim verbose tool outputs.",
+    "memory_tip": "Keep the five you need, drop the forty you do not.",
+    "common_trap": "Assuming unused data is free.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    ]
+  },
+  {
+    "id": "ccar-d5-003",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A synthesis agent receives a very long concatenation of findings and consistently misses points from the middle. What helps most?",
+    "options": {
+      "A": "Remove all section headers and separators to save tokens, so that the findings in the middle take up a smaller share of the window.",
+      "B": "Put a summary of key findings at the start and organize the details under explicit section headers.",
+      "C": "Send the findings twice in a row.",
+      "D": "Move the most important findings to the middle."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Models handle the beginning and end of long inputs more reliably. Arrange important content accordingly and give landmarks. For long documents, also place the question after them.",
+    "explanation_wrong": {
+      "A": "Structure helps the model locate information.",
+      "C": "It doubles length and worsens the problem.",
+      "D": "That is where omissions are most likely."
+    },
+    "key_concept": "Position-aware ordering counters lost-in-the-middle.",
+    "memory_tip": "Headlines first, signposts throughout.",
+    "common_trap": "Assuming all positions get equal attention.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-004",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Your chat application sends only the latest user message to the API to save tokens, and the assistant loses the thread. What is the correct approach?",
+    "options": {
+      "A": "Keep sending only the latest message, but begin it with \"as discussed earlier\" so that the model retrieves the relevant part of the conversation.",
+      "B": "Rely on the API to store the conversation automatically in a stateless Messages call.",
+      "C": "Send the conversation history needed for coherence, managing its size with compaction, clearing or structured notes.",
+      "D": "Lower `max_tokens` to make room for memory."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Continuity comes from the messages you send. Reduce history deliberately rather than dropping it.",
+    "explanation_wrong": {
+      "A": "The model never received the discussion.",
+      "B": "The Messages API is stateless.",
+      "D": "Output limits do not give the model memory."
+    },
+    "key_concept": "Pass conversation history; compact when needed.",
+    "memory_tip": "Stateless API: bring your own memory.",
+    "common_trap": "Cutting history to cut cost.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-005",
+    "domain": 5,
+    "topic": "5.2",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A customer writes: \"I do not want a bot. Transfer me to a person now.\" What should the agent do?",
+    "options": {
+      "A": "Escalate immediately, with a summary of what is known.",
+      "B": "Run sentiment analysis before deciding.",
+      "C": "Ask the customer to explain why they prefer a human.",
+      "D": "Try to solve the issue first and offer a human only if it fails."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "An explicit demand for a human is a trigger on its own.",
+    "explanation_wrong": {
+      "B": "No inference is needed; the customer said it.",
+      "C": "It adds friction to a clear request.",
+      "D": "It ignores an explicit request."
+    },
+    "key_concept": "Honor explicit escalation requests.",
+    "memory_tip": "When asked for a human, deliver a human.",
+    "common_trap": "Over-optimizing first-contact resolution.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-006",
+    "domain": 5,
+    "topic": "5.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A customer asks for compensation for a delayed delivery. Policy covers damaged items and wrong items but says nothing about delays. What should the agent do?",
+    "options": {
+      "A": "Apply the damaged-item compensation by analogy, since a delayed delivery also harms the customer and the policy shows the company intends to make up for harm.",
+      "B": "Escalate, because this is a policy gap the agent should not decide on its own.",
+      "C": "Refuse, since anything not listed is forbidden.",
+      "D": "Offer a small credit to keep the customer happy."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Escalate on gaps and exceptions, not only on difficulty.",
+    "explanation_wrong": {
+      "A": "It invents policy with financial consequences.",
+      "C": "Silence in policy is not a decision.",
+      "D": "The agent has no authority for it."
+    },
+    "key_concept": "Policy silence is an escalation trigger.",
+    "memory_tip": "No rule, no improvising with money.",
+    "common_trap": "Stretching an adjacent policy.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-007",
+    "domain": 5,
+    "topic": "5.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "`get_customer` returns three accounts matching the name given. What should the agent do?",
+    "options": {
+      "A": "Pick the first result.",
+      "B": "Apply the request to all three accounts.",
+      "C": "Pick the most recently active account.",
+      "D": "Ask for another identifier, such as email or order number, before acting."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Ambiguous identity must be resolved by the customer, not by probability.",
+    "explanation_wrong": {
+      "A": "Order of results is not identity.",
+      "B": "It affects accounts that are not the customer's.",
+      "C": "A heuristic guess may expose or modify another person's data."
+    },
+    "key_concept": "Ask for clarification on multiple matches.",
+    "memory_tip": "Three Johns, one question.",
+    "common_trap": "Heuristic selection.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-008",
+    "domain": 5,
+    "topic": "5.2",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Which TWO signals are reliable escalation triggers for an autonomous agent? (Choose two.)",
+    "options": {
+      "A": "It cannot make meaningful progress after trying the available approaches.",
+      "B": "The conversation has more than three turns.",
+      "C": "The user's message has negative sentiment.",
+      "D": "The model rates its own confidence below 7 out of 10.",
+      "E": "The request needs an exception or falls outside what documented policy covers."
+    },
+    "correct": [
+      "A",
+      "E"
+    ],
+    "explanation_correct": "Triggers should reflect real limits: authority and ability.",
+    "explanation_wrong": {
+      "B": "Length is not complexity.",
+      "C": "Frustration does not indicate that the case is beyond the agent.",
+      "D": "Self-reported confidence is poorly calibrated."
+    },
+    "key_concept": "Escalation criteria must be concrete.",
+    "memory_tip": "Escalate on limits, not on moods.",
+    "common_trap": "Using proxies for complexity.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-009",
+    "domain": 5,
+    "topic": "5.3",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A subagent hits a timeout and returns an empty list marked as success. Why is this harmful?",
+    "options": {
+      "A": "It forces the coordinator to restart everything.",
+      "B": "It makes the report longer.",
+      "C": "It increases token cost on every later call.",
+      "D": "The coordinator concludes there is nothing to find and cannot attempt recovery."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A silent failure is the worst failure: it looks like a fact.",
+    "explanation_wrong": {
+      "A": "The coordinator does not even know something failed.",
+      "B": "The effect is missing information, not length.",
+      "C": "The main damage is silent wrong conclusions."
+    },
+    "key_concept": "Never disguise failures as empty success.",
+    "memory_tip": "\"Nothing found\" and \"could not look\" are different news.",
+    "common_trap": "Suppressing errors to keep the pipeline green.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-010",
+    "domain": 5,
+    "topic": "5.3",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A document analysis subagent can read only 7 of 10 sources because one repository is unreachable even after local retries. What should it return?",
+    "options": {
+      "A": "Only the findings from the 7 readable sources, presented as a normal complete result so that the report generation is not disrupted.",
+      "B": "The findings from the 7, plus what failed, what was attempted and possible alternatives.",
+      "C": "Only a generic \"analysis failed\" status.",
+      "D": "An exception that terminates the whole workflow."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Recover locally from transient problems; escalate what remains with enough context for a decision.",
+    "explanation_wrong": {
+      "A": "It hides a gap from the report.",
+      "C": "Useful partial work and the cause are lost.",
+      "D": "One unavailable source does not justify discarding everything."
+    },
+    "key_concept": "Structured error context with partial results.",
+    "memory_tip": "Report what you got, what you missed and what you tried.",
+    "common_trap": "Choosing between total success and total failure.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-011",
+    "domain": 5,
+    "topic": "5.3",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The coordinator proceeds although one research area had unavailable sources. What should the final report do?",
+    "options": {
+      "A": "Fill the gap from the model's general knowledge without saying so.",
+      "B": "Cancel the report.",
+      "C": "Annotate coverage, stating which areas are well supported and which have gaps and why.",
+      "D": "Omit the weak area without mentioning it."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Readers need to know the limits of the evidence.",
+    "explanation_wrong": {
+      "A": "Unsourced claims would pass as research.",
+      "B": "Partial, honestly labeled results are still useful.",
+      "D": "Readers would assume the topic was fully covered."
+    },
+    "key_concept": "Coverage annotations.",
+    "memory_tip": "Mark the blank spots on the map.",
+    "common_trap": "Presenting partial coverage as complete.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ]
+  },
+  {
+    "id": "ccar-d5-012",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Late in a long exploration session, the agent describes \"typical patterns\" instead of the specific classes it found earlier. What helps most?",
+    "options": {
+      "A": "Continue in the same session without notes, since the earlier findings remain somewhere in the history and the model can retrieve them when asked.",
+      "B": "Ask the agent to try harder to remember.",
+      "C": "Re-read the entire repository into context every few turns.",
+      "D": "Record key findings in a scratchpad file, consult it, and delegate focused investigations to subagents."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "External notes survive context limits and compaction; subagents keep noisy exploration out of the main thread. `/compact` also helps.",
+    "explanation_wrong": {
+      "A": "Degradation continues as context grows.",
+      "B": "Instructions cannot restore diluted context.",
+      "C": "It fills context and accelerates the problem."
+    },
+    "key_concept": "Scratchpads and delegation fight context degradation.",
+    "memory_tip": "Write it down before it fades.",
+    "common_trap": "Treating the context window as permanent memory.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://code.claude.com/docs/en/context-window",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-013",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A multi-agent code analysis that runs for hours may crash. How do you make it resumable?",
+    "options": {
+      "A": "Rely on the agents' in-memory context surviving the restart.",
+      "B": "Restart the whole analysis from the beginning after any crash, which guarantees that every agent works from a clean and consistent state without leftovers.",
+      "C": "Have each agent export structured state to known files, and let the coordinator load a manifest on restart and inject it into prompts.",
+      "D": "Save only the final report."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Checkpoint progress in a form a new process can read.",
+    "explanation_wrong": {
+      "A": "Process memory is gone after a crash.",
+      "B": "It wastes completed work.",
+      "D": "There is none if the run crashes midway."
+    },
+    "key_concept": "Manifests enable crash recovery.",
+    "memory_tip": "Leave a trail a successor can follow.",
+    "common_trap": "Keeping state only in context.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-014",
+    "domain": 5,
+    "topic": "5.5",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The extraction system shows 97% overall accuracy and the team wants to remove human review. What should be checked first?",
+    "options": {
+      "A": "Accuracy broken down by document type and field, to find weak segments hidden by the average.",
+      "B": "Whether the model reports high confidence on most extractions, which would show that the 97% figure holds going forward.",
+      "C": "Nothing; 97% is high enough.",
+      "D": "The average response length."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A class with a 97 average can still contain one student who failed every exam.",
+    "explanation_wrong": {
+      "B": "Confidence is not measured accuracy.",
+      "C": "An average can hide a segment that fails badly.",
+      "D": "It says nothing about correctness."
+    },
+    "key_concept": "Segment accuracy before automating.",
+    "memory_tip": "Averages hide; segments reveal.",
+    "common_trap": "Trusting aggregate metrics.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-015",
+    "domain": 5,
+    "topic": "5.5",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "High-confidence extractions are now auto-approved. How do you keep detecting errors, including new kinds, among them?",
+    "options": {
+      "A": "Raise the confidence threshold and assume the rest is correct.",
+      "B": "Review a stratified random sample of high-confidence items on an ongoing basis.",
+      "C": "Review the first 100 documents once and stop.",
+      "D": "Review only low-confidence items."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Sampling each segment gives a continuing, representative error estimate.",
+    "explanation_wrong": {
+      "A": "It still never measures the approved set.",
+      "C": "New document formats appear later.",
+      "D": "Errors made with high confidence would never be seen."
+    },
+    "key_concept": "Stratified sampling of auto-approved outputs.",
+    "memory_tip": "Taste from every pot, not only the suspicious one.",
+    "common_trap": "Never auditing what was trusted.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-016",
+    "domain": 5,
+    "topic": "5.6",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Two credible sources report different market sizes for the same year. What should the synthesis do?",
+    "options": {
+      "A": "Average the two figures and cite both sources next to the result, which gives readers a single balanced estimate that reflects each of them.",
+      "B": "Drop the topic.",
+      "C": "Report both values with their sources and flag the conflict, noting methodological differences if known.",
+      "D": "Keep the higher one."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Preserve disagreement; let the reader see it and why.",
+    "explanation_wrong": {
+      "A": "The result is a figure no source reported.",
+      "B": "It removes useful information.",
+      "D": "Arbitrary selection hides uncertainty."
+    },
+    "key_concept": "Annotate conflicting values with attribution.",
+    "memory_tip": "Two witnesses, record both statements.",
+    "common_trap": "Silently picking a winner.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-017",
+    "domain": 5,
+    "topic": "5.6",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A report claims a contradiction between two adoption figures that were actually collected three years apart. What should subagents have provided?",
+    "options": {
+      "A": "Only the most recent source.",
+      "B": "Publication or data collection dates alongside each finding.",
+      "C": "Longer verbatim quotations around each figure, so that the synthesis agent can infer from the wording how the numbers relate.",
+      "D": "A single merged figure."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Without dates, change over time looks like disagreement.",
+    "explanation_wrong": {
+      "A": "It loses the trend and requires dates to know which is recent.",
+      "C": "More text does not place it in time.",
+      "D": "It destroys the information needed to interpret the change."
+    },
+    "key_concept": "Temporal metadata prevents false contradictions.",
+    "memory_tip": "Every number needs a \"when\".",
+    "common_trap": "Comparing figures without their dates.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d5-018",
+    "domain": 5,
+    "topic": "5.6",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Citations disappear after findings are summarized twice along the pipeline. Which change preserves them?",
+    "options": {
+      "A": "Add a bibliography at the end of the report listing every URL consulted at any stage, so that readers can trace all of the material used.",
+      "B": "Ask the final agent to reconstruct citations from memory.",
+      "C": "Shorten the pipeline output.",
+      "D": "Require structured claim-to-source mappings that every stage carries and merges."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Keep claim and source as one record through every transformation.",
+    "explanation_wrong": {
+      "A": "It does not say which source supports which claim.",
+      "B": "Reconstruction invents attributions.",
+      "C": "Brevity does not restore lost links."
+    },
+    "key_concept": "Provenance must survive summarization.",
+    "memory_tip": "Never separate a fact from its receipt.",
+    "common_trap": "Treating a source list as attribution.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  }
+]

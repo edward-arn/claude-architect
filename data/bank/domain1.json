@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "ccar-d1-001",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your support agent is built directly on the Messages API. Which TWO rules should drive its loop? (Choose two.)",
+    "options": {
+      "A": "Stop as soon as the text says the task is complete.",
+      "B": "Run exactly five iterations on every request.",
+      "C": "While `stop_reason` is `tool_use`, execute the tools, append the results and call the model again.",
+      "D": "When `stop_reason` is `end_turn`, deliver the reply to the customer.",
+      "E": "Treat any response containing a text block as the final answer."
+    },
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation_correct": "`stop_reason` is the structured signal the API gives for this exact decision. `tool_use` means \"I need you to run something and report back\"; `end_turn` means the model finished its turn.",
+    "explanation_wrong": {
+      "A": "Wording is not a contract; the model can phrase intent in many ways.",
+      "B": "A fixed count cuts some tasks short and wastes calls on others.",
+      "E": "A response can contain text and a `tool_use` block together."
+    },
+    "key_concept": "The agentic loop is driven by `stop_reason`, not by natural language.",
+    "memory_tip": "Read the traffic light (`stop_reason`), not the driver's face (the text).",
+    "common_trap": "Treating the presence of text as \"the model is done\".",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+    ]
+  },
+  {
+    "id": "ccar-d1-002",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An agent that investigates build failures executes the requested tool, then calls the API again with only the original user message plus a note saying \"the tool ran\". The agent keeps requesting the same file. What is the fix?",
+    "options": {
+      "A": "Add a system prompt rule forbidding the agent from reading the same file twice.",
+      "B": "Append the assistant message containing the `tool_use` block and then a `user` message with the matching `tool_result` to the conversation history.",
+      "C": "Lower the maximum number of turns so repeated requests are cut off sooner.",
+      "D": "Load the content of the files most likely to be needed into the system prompt before the first turn of every investigation, so the agent does not have to request them."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The API is stateless. The model only knows what is in the messages you send, so each iteration must carry its own tool request and the result that answers it, linked by the tool use id.",
+    "explanation_wrong": {
+      "A": "The agent repeats the request because it has no result. Forbidding it leaves the task impossible.",
+      "C": "That hides the symptom. The model still never sees the file content.",
+      "D": "You cannot know in advance which files are needed, and this bloats context while still breaking the tool protocol."
+    },
+    "key_concept": "Tool results must be added to history for the model to reason about the next action.",
+    "memory_tip": "No memory between calls: if it is not in `messages`, it did not happen.",
+    "common_trap": "Assuming the model remembers a tool call it made in a previous request.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+    ]
+  },
+  {
+    "id": "ccar-d1-003",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your custom code-modification loop receives a response with `stop_reason` equal to `max_tokens`, and the last content block is a `tool_use` for writing a file whose input is cut off. What should the loop do?",
+    "options": {
+      "A": "Treat the call as incomplete: do not execute it, and retry the request with a higher `max_tokens`.",
+      "B": "Send a `tool_result` with `is_error: false` saying the write succeeded, so the conversation stays consistent and the model can move on to verify the file later.",
+      "C": "Execute the tool with the partial input, since Claude can fix the file on the next iteration.",
+      "D": "Treat it like `end_turn` and report that the task finished."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "`max_tokens` means the output was truncated, not completed. An incomplete `tool_use` block cannot be run safely, and the documented remedy is to retry with a larger limit.",
+    "explanation_wrong": {
+      "B": "Reporting success for work that never happened corrupts the model's picture of the system.",
+      "C": "Writing a truncated file can destroy working code. A partial input is not a valid request.",
+      "D": "The turn did not finish naturally; it was cut by the output limit."
+    },
+    "key_concept": "Each `stop_reason` needs its own handling; only `tool_use` means \"run the tool\".",
+    "memory_tip": "Half an order is not an order: ask again with more room.",
+    "common_trap": "Handling only two stop reasons and letting the others fall into one of them.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    ]
+  },
+  {
+    "id": "ccar-d1-004",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A pipeline built on the Agent SDK sets `max_turns` to protect against runaway loops. Some jobs end with the result subtype `error_max_turns`. How should the pipeline treat them?",
+    "options": {
+      "A": "As successful runs, because reaching the turn limit means the agent had enough iterations to gather what it needed and produce something usable downstream.",
+      "B": "Make `max_turns` very small and rely on it as the normal way the agent stops.",
+      "C": "As incomplete runs: detect the subtype, avoid consuming output as final, and resume, retry or route them for review.",
+      "D": "Remove `max_turns` entirely so the subtype can never occur."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A turn limit is a circuit breaker. When it trips, the honest status is \"not finished\", and downstream systems must not treat it as a completed extraction.",
+    "explanation_wrong": {
+      "A": "Only the `success` subtype carries a final result. A capped run stopped before completing.",
+      "B": "The cap is a guardrail, not the intended termination path. Normal completion is the model finishing without more tool calls.",
+      "D": "The cap is a useful safety net. Removing it trades a visible failure for unbounded cost."
+    },
+    "key_concept": "Iteration caps are safety nets; always check the result subtype.",
+    "memory_tip": "A blown fuse is not a finished load of laundry.",
+    "common_trap": "Using the cap as the primary stopping mechanism.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+    ]
+  },
+  {
+    "id": "ccar-d1-005",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Claude returns three `tool_use` blocks in one turn. Your loop executes them concurrently, and one fails. How should the results be returned?",
+    "options": {
+      "A": "In three separate `user` messages, one per result, each preceded by a short text block that explains to the model what happened in that particular call.",
+      "B": "In a single `user` message with one `tool_result` per `tool_use`, setting `is_error: true` on the failed one.",
+      "C": "Abort the turn and restart the conversation from the first message.",
+      "D": "Send only the two successful results and silently drop the failed call."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The API pairs each request with a result. Returning all of them together, flagging the failure, gives the model complete information to decide whether to retry or proceed.",
+    "explanation_wrong": {
+      "A": "Results for one turn belong together in the next user message, with `tool_result` blocks before any text.",
+      "C": "One failed call is recoverable. Telling the model what failed lets it adapt.",
+      "D": "Every `tool_use` needs a matching `tool_result`; omitting one is a protocol error and hides the failure."
+    },
+    "key_concept": "All parallel tool results go in one user message; failures are reported, not omitted.",
+    "memory_tip": "Every question gets an answer, even if the answer is \"it failed\".",
+    "common_trap": "Dropping failed calls.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+    ]
+  },
+  {
+    "id": "ccar-d1-006",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your coordinator always runs search, document analysis, synthesis and report generation, even for questions such as \"In what year was the standard published?\". Cost and latency are high. What is the best change?",
+    "options": {
+      "A": "Have the coordinator assess query complexity and invoke only the subagents the question needs, with explicit effort-scaling guidance.",
+      "B": "Replace the coordinator with a fixed script that sends all queries to the search subagent only.",
+      "C": "Keep the full pipeline but give every subagent a smaller `max_tokens`.",
+      "D": "Let the subagents call each other directly, so that each one can decide from what it has just seen whether the next stage of the pipeline is worth running at all."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The value of an orchestrator is deciding what work is worth doing. Written effort rules (simple fact: one agent, few calls; broad research: several in parallel) keep spend proportional.",
+    "explanation_wrong": {
+      "B": "Complex questions still need analysis and synthesis; one fixed route is as rigid as the current one.",
+      "C": "Each stage still runs. Truncating output harms hard questions without removing unnecessary work.",
+      "D": "That removes central observability and control without teaching anyone to skip stages."
+    },
+    "key_concept": "Coordinators select subagents dynamically instead of always routing through the full pipeline.",
+    "memory_tip": "A good manager does not call a meeting of five for a yes/no question.",
+    "common_trap": "Believing more agents always means better answers.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ]
+  },
+  {
+    "id": "ccar-d1-007",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Reports on broad topics often repeat the same sources: the three search subagents receive the identical instruction \"Research the topic\". What should the coordinator do?",
+    "options": {
+      "A": "Run the three subagents sequentially, each with the full transcript of the previous one.",
+      "B": "Launch more subagents with the same instruction so that random variation widens coverage.",
+      "C": "Keep the delegation as it is and instruct the synthesis agent to deduplicate sources afterwards, weighting findings that appear in more than one report.",
+      "D": "Give each subagent a distinct slice (subtopic or source type), an objective, an output format and clear boundaries."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Vague delegation is the classic cause of duplicated work and gaps. Partitioning scope up front is cheaper than cleaning up afterwards.",
+    "explanation_wrong": {
+      "A": "It sacrifices parallelism and floods later agents with context just to say what to avoid.",
+      "B": "This multiplies duplication and cost; coverage left to chance stays uneven.",
+      "C": "Deduplication removes repeats but cannot recover the areas nobody researched."
+    },
+    "key_concept": "Delegation needs objective, output format, tools/sources guidance and boundaries.",
+    "memory_tip": "Divide the map before sending out the explorers.",
+    "common_trap": "Fixing duplication downstream instead of at delegation.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-008",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The synthesis output sometimes reveals missing aspects, but the pipeline publishes the report anyway. Which design addresses this?",
+    "options": {
+      "A": "The synthesis agent receives all web tools and keeps searching until it feels satisfied.",
+      "B": "Run every subagent a second time from the start and merge both sets of results before synthesis, since independent runs are likely to cover aspects the other one missed and the extra material can be deduplicated.",
+      "C": "The report agent appends a disclaimer saying coverage may be incomplete.",
+      "D": "The coordinator evaluates the synthesis for gaps, sends targeted follow-up queries to search or analysis subagents, and re-runs synthesis until coverage is sufficient, within a budget."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "This is an evaluator-optimizer loop with the coordinator as editor: read the draft, find what is missing, commission exactly that, and revise.",
+    "explanation_wrong": {
+      "A": "This over-provisions one role and loses the coordinator's control over scope and cost.",
+      "B": "Blind repetition costs double and may miss the same gaps again.",
+      "C": "A generic disclaimer neither identifies nor fills the gaps."
+    },
+    "key_concept": "Iterative refinement loops are driven by the coordinator.",
+    "memory_tip": "Editor, not photocopier: ask for the missing page, not the whole book again.",
+    "common_trap": "Treating the first synthesis as final.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-009",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your support system has billing and shipping subagents. They currently message each other directly, and failures are hard to trace. What architecture change helps most?",
+    "options": {
+      "A": "Keep the direct communication but add detailed logging inside each subagent, so that any failed exchange can be reconstructed afterwards.",
+      "B": "Adopt hub-and-spoke: route all delegation, results and errors through the coordinator.",
+      "C": "Merge everything into one agent with every tool from both domains.",
+      "D": "Give each subagent the other one's tools so they no longer need to communicate."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "With one hub, there is a single place to observe, apply consistent error handling and control what information each worker sees.",
+    "explanation_wrong": {
+      "A": "Logs help a little, but error handling and information flow remain scattered.",
+      "C": "A single agent with many tools tends to select worse; the problem was routing, not specialization.",
+      "D": "It removes specialization and increases tool selection errors."
+    },
+    "key_concept": "Coordinator-managed communication gives observability and consistent control.",
+    "memory_tip": "Air traffic goes through the tower, not plane to plane.",
+    "common_trap": "Letting subagents form an unobserved mesh.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-010",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "When is a coordinator with dynamically assigned workers a better fit than a fixed parallel split?",
+    "options": {
+      "A": "When every request has the same three independent steps.",
+      "B": "Whenever latency is not a concern, regardless of the task shape.",
+      "C": "When the subtasks cannot be known in advance and depend on the input, such as which files a feature request will touch.",
+      "D": "Only when the task needs a single model call."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Orchestrator-workers differs from plain parallelization because the orchestrator decides the subtasks at runtime. If you already know them, hardcode them.",
+    "explanation_wrong": {
+      "A": "Predictable steps suit a fixed workflow, which is simpler and cheaper.",
+      "B": "Latency tolerance alone does not justify orchestration complexity.",
+      "D": "A single call needs no orchestration at all."
+    },
+    "key_concept": "Choose orchestrator-workers for unpredictable subtask structure.",
+    "memory_tip": "Known menu: assembly line. Unknown order: head chef.",
+    "common_trap": "Adding an orchestrator where a fixed pipeline would do.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ]
+  },
+  {
+    "id": "ccar-d1-011",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which TWO statements about a multi-agent research design are sound? (Choose two.)",
+    "options": {
+      "A": "It fits broad questions with independent directions that can be explored in parallel.",
+      "B": "It removes the need to write detailed instructions for each worker.",
+      "C": "It guarantees that all subagents share one memory of what each has found.",
+      "D": "It is the best default for tightly coupled work where each step depends on the previous one.",
+      "E": "It consumes substantially more tokens than a single chat, so the task value should justify it."
+    },
+    "correct": [
+      "A",
+      "E"
+    ],
+    "explanation_correct": "Multi-agent shines on parallel, high-value exploration and pays for it in tokens and coordination.",
+    "explanation_wrong": {
+      "B": "Workers need more explicit briefs, because they start without the coordinator's context.",
+      "C": "Subagents have isolated context; sharing happens only through what is passed back and forth.",
+      "D": "Heavy dependencies limit parallelism and make coordination overhead outweigh the benefit."
+    },
+    "key_concept": "Weigh parallelism benefits against token cost and dependency structure.",
+    "memory_tip": "Many scouts for a wide field; one climber for a ladder.",
+    "common_trap": "Assuming multi-agent is an upgrade for every task.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ]
+  },
+  {
+    "id": "ccar-d1-012",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The synthesis subagent returns \"No findings were provided\", although the search subagent produced excellent results a moment earlier. What is the cause?",
+    "options": {
+      "A": "The synthesis subagent needs the same web tools as the search subagent to see its results.",
+      "B": "The search results expired from the shared agent memory before synthesis started, so the coordinator needs to launch the synthesis subagent sooner.",
+      "C": "Subagents inherit history only when they run in parallel.",
+      "D": "Subagents do not inherit the coordinator's history; the findings must be included explicitly in the synthesis prompt."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A non-fork subagent starts with its own system prompt and the delegation prompt. Whatever it needs has to travel in that prompt (or through files it can read).",
+    "explanation_wrong": {
+      "A": "Tools do not expose another agent's conversation.",
+      "B": "There is no automatic shared memory between subagent invocations.",
+      "C": "Execution order does not change context isolation."
+    },
+    "key_concept": "Explicit context passing between agents.",
+    "memory_tip": "A new contractor only knows what is in the brief.",
+    "common_trap": "Assuming \"same system\" means \"same memory\".",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-013",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your coordinator needs to launch three independent code analyses and currently waits for each before requesting the next. How do you reduce latency?",
+    "options": {
+      "A": "Have the coordinator emit all three subagent invocations in a single response so they run concurrently.",
+      "B": "Increase the coordinator's `max_tokens` so each analysis finishes faster.",
+      "C": "Run the second and third analyses only after the first one reports findings, so that effort is spent only where there is already evidence of a problem.",
+      "D": "Combine the three analyses into one very long subagent prompt."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Independent tasks should be requested together. Several invocations in one turn can execute in parallel; one per turn serializes them by construction.",
+    "explanation_wrong": {
+      "B": "The output limit of the coordinator does not change sequential scheduling.",
+      "C": "That changes what gets analyzed and is still sequential.",
+      "D": "One agent then does them one after another and mixes their contexts."
+    },
+    "key_concept": "Parallel spawning happens through multiple tool calls in one response.",
+    "memory_tip": "Order all three dishes at once.",
+    "common_trap": "Spawning across separate turns and calling it parallel.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ]
+  },
+  {
+    "id": "ccar-d1-014",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "needs_review",
+    "question": "In an Agent SDK application, the coordinator defines specialized subagents with `AgentDefinition`, but its calls to the subagent tool are blocked in a non-interactive run with `permissionMode: \"dontAsk\"`. What should you check?",
+    "options": {
+      "A": "That the subagents have no `description`, so the coordinator can pick them freely.",
+      "B": "That every subagent lists the coordinator's system prompt in its own definition.",
+      "C": "That the subagent tool (`Agent`, called `Task` in the exam guide and older versions) is included in the coordinator's `allowedTools`.",
+      "D": "That each subagent definition includes the subagent tool in its `tools` field."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "In `dontAsk` mode anything not pre-approved is denied. The parent needs the subagent-spawning tool in `allowedTools`. The exam guide calls it `Task`; current docs call it `Agent`, so recognize both.",
+    "explanation_wrong": {
+      "A": "`description` is required and is how the coordinator knows when to use each one.",
+      "B": "Prompt contents do not grant permission to invoke the tool.",
+      "D": "That concerns what a subagent may call, and listing there does not pre-approve the parent's call."
+    },
+    "key_concept": "Coordinators need the spawning tool allowed in order to delegate.",
+    "memory_tip": "Task = Agent: same door, new sign.",
+    "common_trap": "Looking for the problem in the subagent when the permission belongs to the parent.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-015",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A coordinator passes extracted claims to a verification subagent as one long prose paragraph, and source page numbers get lost. What is the best fix?",
+    "options": {
+      "A": "Pass the whole conversation transcript of the extraction step instead.",
+      "B": "Pass structured records that separate each claim from its metadata, such as document name, page and URL.",
+      "C": "Use a larger model for the coordinator so that its prose summary is more detailed and the downstream agent can infer where each claim came from.",
+      "D": "Ask the verification subagent to guess the page from the wording of each claim."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Attribution survives handoffs when it is a field, not a passing mention. Structured content plus metadata keeps each fact tied to its origin.",
+    "explanation_wrong": {
+      "A": "It is verbose and still does not guarantee a clear claim-to-source mapping.",
+      "C": "Capability does not create structure the format lacks.",
+      "D": "Guessing provenance produces fabricated citations."
+    },
+    "key_concept": "Preserve attribution with structured context between agents.",
+    "memory_tip": "Label the box before shipping it.",
+    "common_trap": "Compressing facts and sources into prose.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ]
+  },
+  {
+    "id": "ccar-d1-016",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A coordinator prompt gives each search subagent a rigid script: \"run these four exact queries, open the first two results of each, then stop\". Quality is poor on unfamiliar topics. What is the better prompt design?",
+    "options": {
+      "A": "State the research goal, quality criteria and boundaries, and let the subagent adapt its queries to what it finds.",
+      "B": "Remove all instructions except the topic name, so each subagent is completely free to choose its own goal, depth, sources and stopping point.",
+      "C": "Add many more exact queries to the script to cover additional cases.",
+      "D": "Have the coordinator read every result and dictate the next query one at a time."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Tell a capable worker what success looks like, not every keystroke. Goals and criteria leave room to follow evidence.",
+    "explanation_wrong": {
+      "B": "Without goals and boundaries, effort is unfocused and overlaps with other agents.",
+      "C": "A longer script is still blind to what the results reveal.",
+      "D": "That turns the subagent into a remote tool and loads the coordinator's context."
+    },
+    "key_concept": "Delegate goals and quality criteria rather than step-by-step procedures.",
+    "memory_tip": "Give the destination and the rules of the road, not every turn.",
+    "common_trap": "Confusing more detail with more rigid steps.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ]
+  },
+  {
+    "id": "ccar-d1-017",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Policy states that a refund may never be issued before the customer's identity is verified. The system prompt already says so, yet it was violated twice last month. What gives a guarantee?",
+    "options": {
+      "A": "Rewrite the instruction in capital letters and place it at the top of the system prompt.",
+      "B": "Add few-shot examples where verification always comes first.",
+      "C": "A programmatic gate that rejects `process_refund` until verification has succeeded in the current session.",
+      "D": "Require the model to state in its reply that it has verified the customer's identity before it is allowed, by instruction, to call the refund tool."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "When a mistake has financial or security consequences, the rule belongs in code. A gate does not depend on the model choosing to comply.",
+    "explanation_wrong": {
+      "A": "Emphasis may lower the failure rate but cannot make it zero.",
+      "B": "Examples influence behavior probabilistically; they do not enforce it.",
+      "D": "A self-declaration is not verification and can be wrong."
+    },
+    "key_concept": "Programmatic enforcement is deterministic; prompts are probabilistic.",
+    "memory_tip": "A locked door beats a \"please do not enter\" sign.",
+    "common_trap": "Answering a guarantee requirement with a stronger prompt.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-018",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A customer writes one message with a damaged item, a duplicate charge and a request to change the delivery address. Which handling is best?",
+    "options": {
+      "A": "Escalate immediately because messages with several issues are too complex.",
+      "B": "Split it into separate concerns, investigate them (in parallel where independent) with the shared customer context, and reply with one unified resolution.",
+      "C": "Handle only the first concern and ask the customer to send new messages for the others.",
+      "D": "Open three isolated conversations, one per concern, each starting without customer data, and send three separate replies as each one finishes its investigation."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Decompose, investigate, then synthesize. The customer asked once and should receive one coherent answer.",
+    "explanation_wrong": {
+      "A": "Several routine issues are not a policy gap or an inability to progress.",
+      "C": "It lowers first-contact resolution and pushes the work back to the customer.",
+      "D": "Verification gets repeated and the replies may contradict each other."
+    },
+    "key_concept": "Multi-concern requests are decomposed and recombined.",
+    "memory_tip": "Unpack the suitcase, handle each item, repack once.",
+    "common_trap": "Dropping concerns after the first.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-019",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The agent escalates to a human who cannot see the chat transcript. What should accompany the escalation?",
+    "options": {
+      "A": "Only the customer's last message.",
+      "B": "A note saying the model could not solve the case.",
+      "C": "A link to the raw tool logs of the session, so that the human can reconstruct the complete history without relying on any summary produced by the model.",
+      "D": "A structured summary with customer ID, root cause, amounts involved, actions already taken and a recommended next step."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A handoff is a briefing. Design it for someone who arrives cold and must act.",
+    "explanation_wrong": {
+      "A": "The human would have to rediscover everything.",
+      "B": "It carries no actionable information.",
+      "C": "The reader may lack access, and raw logs bury the key facts."
+    },
+    "key_concept": "Structured handoff protocols for mid-process escalation.",
+    "memory_tip": "Write it like a shift-change note.",
+    "common_trap": "Assuming the receiving human can read the conversation.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-020",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your CI agent must never run the deployment script unless the test tool has reported success for the same commit. Which design is most reliable?",
+    "options": {
+      "A": "The prompt explains that deploying untested code is dangerous and asks the agent to double-check.",
+      "B": "The harness records the successful test result per commit and a pre-tool hook denies the deployment call when that record is missing.",
+      "C": "The deploy tool description says \"use only after tests pass\".",
+      "D": "A second model reviews the transcript after every run, compares test results with deployment calls and reports any violation to the team for follow-up."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Preconditions on irreversible actions should be checked by code against recorded facts, at the moment of the call.",
+    "explanation_wrong": {
+      "A": "Explaining the reason helps, but compliance remains non-deterministic.",
+      "C": "Descriptions guide selection; they do not block execution.",
+      "D": "Detection after deployment is too late to prevent it."
+    },
+    "key_concept": "Prerequisite gates block downstream tools until conditions are met.",
+    "memory_tip": "Check the ticket at the door, not after the show.",
+    "common_trap": "Auditing instead of preventing.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://code.claude.com/docs/en/hooks"
+    ]
+  },
+  {
+    "id": "ccar-d1-021",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An extraction agent writes records to a production database. Which TWO controls give deterministic protection against writing unvalidated records? (Choose two.)",
+    "options": {
+      "A": "Few-shot examples showing validation happening before each write.",
+      "B": "Asking the model to rate its confidence and write only when confident.",
+      "C": "The write tool validates the record against the schema and business rules and refuses invalid input with a descriptive error.",
+      "D": "A system prompt sentence saying the agent must always validate before writing.",
+      "E": "A pre-tool hook denies the write unless the validation step has passed for that document."
+    },
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation_correct": "Both correct options live in code that runs regardless of what the model decides.",
+    "explanation_wrong": {
+      "A": "Examples shape behavior but enforce nothing.",
+      "B": "Self-rated confidence is neither calibrated nor a validation.",
+      "D": "It is guidance the model may fail to follow."
+    },
+    "key_concept": "Enforce invariants in tools and hooks.",
+    "memory_tip": "If code says no, the model cannot talk its way past.",
+    "common_trap": "Counting prompt techniques as controls.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-022",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which requirement justifies programmatic enforcement rather than a prompt instruction?",
+    "options": {
+      "A": "The agent should prefer concise answers.",
+      "B": "Commit messages should usually mention the module changed.",
+      "C": "Generated explanations should have a friendly tone.",
+      "D": "Production database credentials must never be read by the agent."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Ask: what happens if this fails once? If the answer is a security or money incident, use code.",
+    "explanation_wrong": {
+      "A": "Style preferences fit instructions.",
+      "B": "\"Usually\" signals a soft convention suited to guidance.",
+      "C": "Tone is a preference where occasional variation is acceptable."
+    },
+    "key_concept": "Match the enforcement strength to the business risk.",
+    "memory_tip": "Preferences go in prompts; prohibitions go in code.",
+    "common_trap": "Building hooks for style and prompts for security.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ]
+  },
+  {
+    "id": "ccar-d1-023",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Three MCP tools return dates as Unix timestamps, ISO 8601 strings and \"DD/MM/YY\". The agent sometimes miscalculates return windows. What is the most robust solution?",
+    "options": {
+      "A": "A `PostToolUse` hook that normalizes all dates in tool outputs before the model sees them.",
+      "B": "A `PreToolUse` hook that rewrites the dates.",
+      "C": "Asking the customer to confirm every date.",
+      "D": "A system prompt section that explains each of the three date formats with conversion examples, so the model can translate them whenever they appear."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Normalization is mechanical, so do it in code between the tool and the model. The model then reasons over one consistent format.",
+    "explanation_wrong": {
+      "B": "Before execution the tool output does not exist yet.",
+      "C": "It shifts a data problem onto the user and hurts resolution.",
+      "D": "The model must redo the conversion every time and can slip."
+    },
+    "key_concept": "`PostToolUse` transforms results before the model processes them.",
+    "memory_tip": "Translate at the border, not in the model's head.",
+    "common_trap": "Using the model as a format converter.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-024",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Refunds above $500 require a human. Which mechanism blocks such a call before it executes?",
+    "options": {
+      "A": "A line in the tool description stating the limit.",
+      "B": "A `Stop` hook that reviews the session at the end.",
+      "C": "A `PreToolUse` hook on the refund tool that returns a deny decision with a reason pointing to escalation.",
+      "D": "A `PostToolUse` hook on the refund tool that checks the amount returned by the backend and, if it is above the limit, notifies a human supervisor."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "`PreToolUse` sits between the model's request and the execution. Denying with a reason also tells the model what to do instead.",
+    "explanation_wrong": {
+      "A": "Descriptive text does not intercept anything.",
+      "B": "It runs after the actions have been taken.",
+      "D": "The money has already moved by then."
+    },
+    "key_concept": "Intercept outgoing calls to enforce compliance.",
+    "memory_tip": "Pre = prevent. Post = process.",
+    "common_trap": "Checking after an irreversible action.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ]
+  },
+  {
+    "id": "ccar-d1-025",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A `PreToolUse` hook should add a safe timeout flag to a command before it runs. It returns `updatedInput` containing only the new `timeout` field, and the tool then fails with a missing command. Why?",
+    "options": {
+      "A": "The matcher must be removed for input changes to merge correctly.",
+      "B": "`updatedInput` replaces the whole tool input, so unchanged fields must be included too.",
+      "C": "Input changes require a `PostToolUse` hook.",
+      "D": "Hooks cannot modify tool inputs at all and may only allow or deny, so the returned field was discarded together with the rest of the call."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "It is a replacement, not a patch. Copy the original input and add your change.",
+    "explanation_wrong": {
+      "A": "The matcher selects which tools trigger the hook; it does not control merging.",
+      "C": "Post hooks run after execution, too late to change input.",
+      "D": "Modifying input is a supported hook output."
+    },
+    "key_concept": "`updatedInput` must be a complete input object.",
+    "memory_tip": "You are handing in a new form, not a sticky note.",
+    "common_trap": "Assuming a partial update is merged.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ]
+  },
+  {
+    "id": "ccar-d1-026",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "After every file edit, your team wants the formatter to run without depending on Claude remembering to do it. What should you configure?",
+    "options": {
+      "A": "A slash command the developer types after each session.",
+      "B": "A path-scoped rule describing the formatting style.",
+      "C": "A CLAUDE.md instruction: \"always run the formatter after editing\".",
+      "D": "A `PostToolUse` hook matched to the file editing tools that runs the formatter."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Hooks run automatically on matching events, which turns a convention into a guarantee.",
+    "explanation_wrong": {
+      "A": "It depends on a human remembering.",
+      "B": "It adds context about style but executes nothing.",
+      "C": "Instructions are followed most of the time, not guaranteed."
+    },
+    "key_concept": "Use hooks for actions that must always happen.",
+    "memory_tip": "\"Always\" is a job for a hook.",
+    "common_trap": "Expecting memory files to execute commands.",
+    "references": [
+      "https://code.claude.com/docs/en/hooks",
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ]
+  },
+  {
+    "id": "ccar-d1-027",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Every pull request needs the same checks: lint-like issues per file, then cross-file data flow, then a summary. Which decomposition fits?",
+    "options": {
+      "A": "Prompt chaining: fixed sequential passes, each feeding the next.",
+      "B": "One prompt asking for all checks over all files at once.",
+      "C": "Three identical full reviews with majority voting.",
+      "D": "A dynamic orchestrator that invents a new plan for each pull request."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Predictable, multi-aspect work is the textbook case for a chain: focused calls with inspectable intermediate output.",
+    "explanation_wrong": {
+      "B": "Attention gets diluted and depth becomes uneven.",
+      "C": "Voting repeats the same overloaded task and can discard real findings.",
+      "D": "The steps are already known, so dynamic planning adds variance and cost."
+    },
+    "key_concept": "Fixed pipelines for predictable tasks.",
+    "memory_tip": "Same recipe every time? Write it down.",
+    "common_trap": "Choosing agentic flexibility where none is needed.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d1-028",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An engineer asks the agent to \"add meaningful tests to this large legacy service\" with no further detail. Which approach is best?",
+    "options": {
+      "A": "Generate one test file for every source file in alphabetical order.",
+      "B": "First map the structure and find high-impact areas, then build a prioritized plan that is revised as dependencies are discovered.",
+      "C": "Read every source file of the service into context at the start, so that all dependencies are known, and then write the complete test suite in one response.",
+      "D": "Define the complete list of tests up front from the folder names and follow it unchanged."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Open-ended work rewards adaptive decomposition: survey, prioritize, act, and update the plan with each discovery.",
+    "explanation_wrong": {
+      "A": "It spends effort evenly regardless of risk and ignores dependencies.",
+      "C": "It exhausts context and gives shallow coverage.",
+      "D": "A plan made before looking at the code cannot reflect what is really there."
+    },
+    "key_concept": "Dynamic decomposition for open-ended investigation.",
+    "memory_tip": "Scout first; keep the map in pencil.",
+    "common_trap": "Applying a fixed pipeline to an unknown territory.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ]
+  },
+  {
+    "id": "ccar-d1-029",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "extraction",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Contracts must first be classified, and only then does a type-specific extraction run. Which pattern describes this?",
+    "options": {
+      "A": "Voting: run the same extraction several times and take the most common result.",
+      "B": "Sectioning: run all type-specific extractions on every contract in parallel.",
+      "C": "A single universal prompt describing every contract type.",
+      "D": "Routing: classify the input and send it to a specialized prompt."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Routing lets each category get instructions and schema tuned to it.",
+    "explanation_wrong": {
+      "A": "Voting raises confidence on one task; it does not specialize by type.",
+      "B": "Most of that work would be irrelevant to the document.",
+      "C": "Instructions for different types compete and degrade accuracy."
+    },
+    "key_concept": "Routing separates concerns by input type.",
+    "memory_tip": "Mail room first, specialist second.",
+    "common_trap": "Cramming all types into one prompt.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ]
+  },
+  {
+    "id": "ccar-d1-030",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A task is: draft an API specification, check it against company conventions, then generate code only if it passes. Which design is best?",
+    "options": {
+      "A": "A chain with a programmatic gate between the check and code generation.",
+      "B": "Generate code first and derive the specification from it.",
+      "C": "One call asking for all three, trusting the model to stop if the check fails.",
+      "D": "Parallel calls that draft, check and generate at the same time."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Chaining trades some latency for accuracy and lets code verify intermediate results before continuing.",
+    "explanation_wrong": {
+      "B": "It inverts the requirement that code follows an approved spec.",
+      "C": "The gate becomes implicit and unverifiable.",
+      "D": "The later steps depend on the earlier output."
+    },
+    "key_concept": "Prompt chains can include programmatic gates.",
+    "memory_tip": "Inspect the part before bolting it on.",
+    "common_trap": "Parallelizing dependent steps.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ]
+  },
+  {
+    "id": "ccar-d1-031",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "devprod",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Yesterday you ran an investigation in a session named `auth-audit`. Nothing in the code changed. How do you continue it?",
+    "options": {
+      "A": "Run `claude --continue auth-audit` to select it by name.",
+      "B": "Start a new session and type the name `auth-audit` as the first message.",
+      "C": "Run `claude --resume auth-audit`.",
+      "D": "Run `claude --fork-session` alone."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "`--resume` accepts a session name or ID. With unchanged code, the earlier context is still valid.",
+    "explanation_wrong": {
+      "A": "`--continue` picks the most recent conversation in the directory; it is not selection by name.",
+      "B": "A new session has none of the earlier history.",
+      "D": "Forking only makes sense together with resuming or continuing an existing session."
+    },
+    "key_concept": "Named session resumption.",
+    "memory_tip": "Resume = by name; continue = the latest.",
+    "common_trap": "Confusing `--continue` with `--resume`.",
+    "references": [
+      "https://code.claude.com/docs/en/sessions",
+      "https://code.claude.com/docs/en/cli-reference"
+    ]
+  },
+  {
+    "id": "ccar-d1-032",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After analyzing a module, you want to try two different refactoring strategies without either one contaminating the other. What should you use?",
+    "options": {
+      "A": "Start two empty sessions and let each one re-read and re-analyze the module from scratch before trying its own strategy.",
+      "B": "Use `/compact` between the two strategies.",
+      "C": "Ask for both strategies alternately in the same session.",
+      "D": "Fork the session so each strategy branches from the same analyzed baseline."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A fork copies the conversation into a new session ID, leaving the original untouched. Note it branches conversation, not the files on disk.",
+    "explanation_wrong": {
+      "A": "It works but repeats the expensive analysis and the baselines may differ.",
+      "B": "Compaction summarizes the same history; it does not isolate branches.",
+      "C": "Decisions from one strategy leak into the other."
+    },
+    "key_concept": "`fork_session` / `--fork-session` for divergent exploration.",
+    "memory_tip": "Like a git branch for the conversation (not for the files).",
+    "common_trap": "Expecting a fork to isolate file changes.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/sessions",
+      "https://code.claude.com/docs/en/sessions"
+    ]
+  },
+  {
+    "id": "ccar-d1-033",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A session from last week contains many file reads. Since then a large refactor was merged. What is the most reliable way to continue the work?",
+    "options": {
+      "A": "Start a new session with a structured summary of the still-valid findings and have it re-read the changed areas.",
+      "B": "Resume the old session and instruct the agent to use its judgment to ignore any earlier file content that might have become outdated since then.",
+      "C": "Resume the old session and continue without mentioning the refactor.",
+      "D": "Fork the old session, since a fork refreshes the tool results."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Stale tool results are confident-looking misinformation. Carry over conclusions that still hold and rebuild the facts. If only a few files had changed, resuming and naming them would be reasonable.",
+    "explanation_wrong": {
+      "B": "It cannot know which results are stale without being told what changed.",
+      "C": "The model would reason from stale file contents as if current.",
+      "D": "A fork copies history exactly, including stale results."
+    },
+    "key_concept": "Choose resume or fresh-with-summary depending on how stale the context is.",
+    "memory_tip": "Old map, new city: bring your notes, redraw the map.",
+    "common_trap": "Resuming by default after big changes.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://code.claude.com/docs/en/agent-sdk/sessions"
+    ]
+  }
+]

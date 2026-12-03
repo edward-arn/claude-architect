@@ -1,0 +1,730 @@
+[
+  {
+    "id": "ccar-d2-001",
+    "domain": 2,
+    "topic": "2.1",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your system offers `analyze_content` and `analyze_document`, both described as \"Analyzes content and returns insights\". The agent often picks the wrong one for web pages. What is the best fix?",
+    "options": {
+      "A": "Add a third routing tool that inspects each request, decides which of the two analysis tools is appropriate and returns that decision to the agent before it calls one.",
+      "B": "Force `analyze_content` with `tool_choice` on every request.",
+      "C": "Add a sentence to the system prompt saying \"choose carefully between the analysis tools\".",
+      "D": "Rename and redescribe them by purpose, for example `extract_web_results` with web-specific inputs, outputs and boundaries versus the document tool."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The name and description are what the model reads to choose. If two tools look identical to a new colleague, they look identical to the model.",
+    "explanation_wrong": {
+      "A": "It adds a step and another selection problem while the overlap remains.",
+      "B": "It guarantees one tool, which is wrong whenever the input is a document.",
+      "C": "It gives no information that distinguishes them."
+    },
+    "key_concept": "Eliminate functional overlap through names and descriptions.",
+    "memory_tip": "Two doors need two different signs.",
+    "common_trap": "Adding routing layers around bad descriptions.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d2-002",
+    "domain": 2,
+    "topic": "2.1",
+    "scenario": "devprod",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which tool description is most likely to be used correctly?",
+    "options": {
+      "A": "A three-word summary, to save tokens.",
+      "B": "One that documents the internal classes, database tables and service calls the tool relies on, so the model understands exactly how the tool is implemented.",
+      "C": "One that states what the tool does, when to use it and when not to, what each parameter means, and its limitations.",
+      "D": "The same generic text for all tools, for consistency."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Documentation calls detailed descriptions the most important factor in tool performance. Write them as you would brief a new hire.",
+    "explanation_wrong": {
+      "A": "Too little information leaves selection and parameters to guesswork.",
+      "B": "Implementation details do not tell the model when to use it.",
+      "D": "Identical text destroys differentiation."
+    },
+    "key_concept": "Rich descriptions drive reliable tool use.",
+    "memory_tip": "What, when, when not, how, caveats.",
+    "common_trap": "Optimizing description length over clarity.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    ]
+  },
+  {
+    "id": "ccar-d2-003",
+    "domain": 2,
+    "topic": "2.1",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Descriptions of your tools are detailed, yet whenever a customer mentions the word \"account\", the agent calls `get_account_history`, even for password questions. What should you examine next?",
+    "options": {
+      "A": "The system prompt, for keyword-sensitive wording that creates an unintended association with that tool.",
+      "B": "Whether `max_tokens` is set so low that the model stops evaluating the other tools after the first plausible match it finds.",
+      "C": "Whether the tool list should be sent in alphabetical order.",
+      "D": "Whether the transport should change from stdio to HTTP."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A line such as \"for anything about accounts, check the account history\" can override good descriptions. The prompt and the tool docs must agree.",
+    "explanation_wrong": {
+      "B": "Output limits do not bias tool selection toward a keyword.",
+      "C": "Order is not the documented cause of keyword-triggered selection.",
+      "D": "Transport has no effect on which tool the model chooses."
+    },
+    "key_concept": "System prompt wording influences tool selection.",
+    "memory_tip": "Good signs can be overruled by a loud instruction.",
+    "common_trap": "Editing tool descriptions forever while the prompt causes the bias.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    ]
+  },
+  {
+    "id": "ccar-d2-004",
+    "domain": 2,
+    "topic": "2.1",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A generic `process_document(document, mode)` tool handles field extraction, summarization and claim checking. The agent frequently passes the wrong `mode` and receives unexpected output shapes. What is the best redesign?",
+    "options": {
+      "A": "Return every possible output on each call so the mode no longer matters.",
+      "B": "Split it into purpose-specific tools, each with its own input and output contract.",
+      "C": "Add more values to `mode` to cover edge cases.",
+      "D": "Keep the tool and retry automatically whenever the output looks unexpected."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "When one tool hides several behaviors with different outputs, separate names make intent explicit. This is different from consolidating steps that always happen together, which is also good design.",
+    "explanation_wrong": {
+      "A": "It floods context with irrelevant data.",
+      "C": "It makes the already ambiguous parameter harder to use.",
+      "D": "Retries treat the symptom of an unclear contract."
+    },
+    "key_concept": "Split generic tools with divergent contracts.",
+    "memory_tip": "One tool, one clear promise.",
+    "common_trap": "Believing fewer tools is always better.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    ]
+  },
+  {
+    "id": "ccar-d2-005",
+    "domain": 2,
+    "topic": "2.1",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An agent almost always chains `list_users`, then `list_events`, then `create_event`, passing large lists through context. What is the better tool design?",
+    "options": {
+      "A": "Move to a model with a larger context window and keep the three tools, since the intermediate lists will then fit comfortably alongside the conversation.",
+      "B": "A consolidated `schedule_event` tool that does the lookup internally and returns only what matters.",
+      "C": "Add few-shot examples showing the three-step chain.",
+      "D": "Return every field from all three tools so the agent has more information."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Design tools around the task the agent performs, not around your API endpoints. Deterministic glue belongs inside the tool.",
+    "explanation_wrong": {
+      "A": "Capacity does not remove the waste or the error opportunities.",
+      "C": "The chain still moves large intermediate data through the model.",
+      "D": "It wastes even more context."
+    },
+    "key_concept": "Consolidate steps that always occur together.",
+    "memory_tip": "Build tools for jobs, not for tables.",
+    "common_trap": "Mirroring every backend endpoint as a tool.",
+    "references": [
+      "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    ]
+  },
+  {
+    "id": "ccar-d2-006",
+    "domain": 2,
+    "topic": "2.1",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your agent connects to several services that each expose a tool called `search`, `get` or similar. Which TWO practices reduce selection errors? (Choose two.)",
+    "options": {
+      "A": "Namespace tool names by service and resource, such as `jira_issues_search`.",
+      "B": "Remove parameter descriptions to make definitions more compact.",
+      "C": "Give all tools short generic names so the model treats them as interchangeable.",
+      "D": "Expose every tool to every subagent to maximize flexibility.",
+      "E": "State in each description what the tool covers and when a neighboring tool is the better choice."
+    },
+    "correct": [
+      "A",
+      "E"
+    ],
+    "explanation_correct": "Clear namespaces plus explicit boundaries make the right choice obvious.",
+    "explanation_wrong": {
+      "B": "The model then has to guess argument semantics.",
+      "C": "Interchangeable names are exactly the source of misrouting.",
+      "D": "Larger, overlapping tool sets degrade selection."
+    },
+    "key_concept": "Namespacing and boundaries disambiguate tools.",
+    "memory_tip": "Surname plus first name.",
+    "common_trap": "Relying on the model to infer which service a generic name belongs to.",
+    "references": [
+      "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    ]
+  },
+  {
+    "id": "ccar-d2-007",
+    "domain": 2,
+    "topic": "2.2",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "`process_refund` fails because the order is outside the return window. What should the MCP tool return?",
+    "options": {
+      "A": "A successful result with an empty body.",
+      "B": "The text \"Operation failed\".",
+      "C": "A result flagged as a transient error with a suggested delay, so that the agent keeps retrying until the order system accepts the refund or a limit is reached.",
+      "D": "A result with `isError: true` stating it is a non-retryable business rule violation, with an explanation suitable for the customer."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The agent needs to know what kind of failure occurred, whether retrying can help, and what it may tell the customer.",
+    "explanation_wrong": {
+      "A": "The agent would believe the refund went through or that nothing happened.",
+      "B": "It gives no basis for deciding what to do or say.",
+      "C": "The rule will not change on retry."
+    },
+    "key_concept": "Structured error metadata enables correct recovery.",
+    "memory_tip": "Say what broke, whether to retry, and what to tell the human.",
+    "common_trap": "Marking business rejections as retryable.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/tools",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d2-008",
+    "domain": 2,
+    "topic": "2.2",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A code search tool returns an error whenever there are no matches. The agent keeps retrying with the same query. What should change?",
+    "options": {
+      "A": "Remove error handling so failures also return an empty list.",
+      "B": "Mark the no-match case as a transient error that includes a retry delay, so the agent waits for the index to refresh before searching again.",
+      "C": "Return a successful result with an empty match list, reserving errors for cases where the search could not run.",
+      "D": "Tell the agent in the prompt to stop after one error from any tool."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "\"I looked and found nothing\" is an answer. \"I could not look\" is a failure. Confusing them leads to wrong decisions in both directions.",
+    "explanation_wrong": {
+      "A": "Real access failures would look like genuine absence.",
+      "B": "Waiting does not create matches.",
+      "D": "Legitimate transient errors would no longer be retried."
+    },
+    "key_concept": "Distinguish empty results from access failures.",
+    "memory_tip": "An empty drawer is not a locked drawer.",
+    "common_trap": "Returning errors for valid empty results.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://modelcontextprotocol.io/specification/latest/server/tools"
+    ]
+  },
+  {
+    "id": "ccar-d2-009",
+    "domain": 2,
+    "topic": "2.2",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "According to the MCP specification, how should a server report that an API call made by a tool failed with invalid input from the model?",
+    "options": {
+      "A": "As a normal result whose text begins with the word \"Warning\".",
+      "B": "As a JSON-RPC protocol error with an invalid-method code, so that the client handles it before the model ever sees it.",
+      "C": "By closing the transport connection.",
+      "D": "As a tool result with `isError: true` and actionable text, so the model can correct itself."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "MCP has two channels: protocol errors for the plumbing, tool execution errors for things the model can act on.",
+    "explanation_wrong": {
+      "A": "Without the flag, clients and models may treat it as success.",
+      "B": "Protocol errors are for problems such as unknown tools or malformed requests that the model is unlikely to fix.",
+      "C": "It destroys the session instead of informing the model."
+    },
+    "key_concept": "`isError` communicates tool execution failures.",
+    "memory_tip": "Broken pipe: protocol. Wrong order: `isError`.",
+    "common_trap": "Using protocol errors for correctable input problems.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/tools"
+    ]
+  },
+  {
+    "id": "ccar-d2-010",
+    "domain": 2,
+    "topic": "2.2",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A document store tool can fail due to a timeout, a missing permission, or a malformed ID. The agent currently retries all three five times. What is the best change?",
+    "options": {
+      "A": "Return an error category and a retryable flag with a readable explanation, so only transient failures are retried.",
+      "B": "Reduce retries to one for every failure.",
+      "C": "Let the model infer the cause from a shared generic message.",
+      "D": "Hide permission errors from the model and report them as timeouts, so that the agent is not confused by access rules it has no ability to change."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Timeout: try again. Bad ID: fix the input. No permission: escalate. One message for all three prevents all three correct reactions.",
+    "explanation_wrong": {
+      "B": "Transient errors lose resilience and permanent ones are still retried once.",
+      "C": "The information needed to infer it is not there.",
+      "D": "The agent could not escalate or explain the real obstacle."
+    },
+    "key_concept": "Retryable versus non-retryable errors.",
+    "memory_tip": "Each failure type has its own next move.",
+    "common_trap": "Uniform error responses.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+    ]
+  },
+  {
+    "id": "ccar-d2-011",
+    "domain": 2,
+    "topic": "2.2",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Which error message helps an agent recover best after calling a log search tool with a bad date?",
+    "options": {
+      "A": "A full server stack trace.",
+      "B": "\"Invalid `start_date` '03/04': use ISO format, e.g. 2026-03-04. No search was run.\"",
+      "C": "\"Something went wrong, please try later.\"",
+      "D": "\"Error 4002.\""
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Good errors are instructions for the next attempt: what was wrong, what is expected, an example.",
+    "explanation_wrong": {
+      "A": "It is verbose and does not say what input to change.",
+      "C": "It suggests waiting, which will not help with a format problem.",
+      "D": "An opaque code gives the model nothing to fix."
+    },
+    "key_concept": "Actionable error messages.",
+    "memory_tip": "An error should read like a correction, not a shrug.",
+    "common_trap": "Returning internal codes or traces.",
+    "references": [
+      "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "https://modelcontextprotocol.io/specification/latest/server/tools"
+    ]
+  },
+  {
+    "id": "ccar-d2-012",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Each of your subagents has access to all 20 tools. The report writer sometimes runs web searches instead of writing. What should you do?",
+    "options": {
+      "A": "Ask the report writer politely, in its prompt, never to search.",
+      "B": "Run the report writer first so that nothing is left to search.",
+      "C": "Restrict each subagent to the few tools its role needs.",
+      "D": "Add more tools so the report writer has better writing options."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Role plus matching toolbox. Tools outside the specialty invite misuse and increase decision complexity.",
+    "explanation_wrong": {
+      "A": "It may help but the capability remains available.",
+      "B": "It cannot report before the research exists.",
+      "D": "More choices make selection worse."
+    },
+    "key_concept": "Scoped tool access per agent.",
+    "memory_tip": "The editor does not need a fishing rod.",
+    "common_trap": "Equating more tools with more capable agents.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://code.claude.com/docs/en/agent-sdk/subagents"
+    ]
+  },
+  {
+    "id": "ccar-d2-013",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "needs_review",
+    "question": "In an extraction request you define three schemas as tools (invoice, receipt, purchase order). The document type is unknown, and you must always receive structured output. Which `tool_choice` fits, on a model that supports it?",
+    "options": {
+      "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`",
+      "B": "`{\"type\": \"any\"}`",
+      "C": "`{\"type\": \"auto\"}`",
+      "D": "`{\"type\": \"none\"}`"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "`any` guarantees a tool call while leaving the choice of schema to the model. Caveat from current docs: some newer models and manual extended thinking reject `any` and forced selection.",
+    "explanation_wrong": {
+      "A": "It forces the invoice schema even for other document types.",
+      "C": "The model may reply with plain text and call nothing.",
+      "D": "It prevents tool use entirely."
+    },
+    "key_concept": "`auto` may talk, `any` must call, `tool` must call that one.",
+    "memory_tip": "Any door, but you must walk through one.",
+    "common_trap": "Using `auto` when output must be structured.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d2-014",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "needs_review",
+    "question": "Metadata extraction must run before any enrichment tool. On a model that supports forced tool use, how do you guarantee the first call?",
+    "options": {
+      "A": "Keep the forced `tool_choice` on every request of the conversation, so that no enrichment step can ever run without the metadata tool being selected first.",
+      "B": "Use `any` and list the metadata tool first.",
+      "C": "Set `tool_choice` to the specific `extract_metadata` tool on the first request, then continue with `auto` in follow-up turns.",
+      "D": "Mention in the metadata tool description that it is the most important."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Force the step that must happen, then release control. Note that not every current model accepts forced selection.",
+    "explanation_wrong": {
+      "A": "The model would be forced to call the same tool again and again.",
+      "B": "List order does not guarantee which tool is chosen.",
+      "D": "It nudges selection without guaranteeing it."
+    },
+    "key_concept": "Forced tool selection for mandatory first steps.",
+    "memory_tip": "Force once, then free.",
+    "common_trap": "Leaving the force on in later turns.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d2-015",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The synthesis agent needs quick checks of dates and names dozens of times per report, plus occasional deep verification. Delegating every check through the coordinator is slow. What is the best design?",
+    "options": {
+      "A": "Give synthesis a narrow fact-lookup tool for the simple checks and keep deep verification delegated through the coordinator.",
+      "B": "Have synthesis queue every check until the report is finished.",
+      "C": "Give the synthesis agent the full set of search and browsing tools, so that it can resolve any check, simple or deep, without a round trip to the coordinator.",
+      "D": "Skip verification for simple facts."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Least privilege with a targeted exception: cover the frequent cheap case locally, keep the rare complex case on the main path.",
+    "explanation_wrong": {
+      "B": "Later writing may depend on earlier answers, so corrections arrive too late.",
+      "C": "It breaks specialization and invites open-ended research inside synthesis.",
+      "D": "It trades reliability for speed unnecessarily."
+    },
+    "key_concept": "Scoped cross-role tools for high-frequency needs.",
+    "memory_tip": "A pocket dictionary, not the whole library.",
+    "common_trap": "All-or-nothing tool access.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d2-016",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Which TWO actions reduce tool misuse in a support agent that has a generic `fetch_url` tool and 18 other tools? (Choose two.)",
+    "options": {
+      "A": "Remove all descriptions to save context.",
+      "B": "Keep all tools and raise the output token limit.",
+      "C": "Set `tool_choice` to `any` on every turn.",
+      "D": "Replace `fetch_url` with a constrained tool that only loads documents from approved knowledge base URLs.",
+      "E": "Cut the tool set to those the role actually uses, moving the rest to specialized subagents if needed."
+    },
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation_correct": "Constrain what a tool can do and how many tools compete.",
+    "explanation_wrong": {
+      "A": "Selection becomes much less reliable.",
+      "B": "Output length does not affect selection complexity.",
+      "C": "It forces a call even when a plain reply is right."
+    },
+    "key_concept": "Constrained alternatives and fewer tools.",
+    "memory_tip": "Narrow tools, small toolbox.",
+    "common_trap": "Trying to fix misuse purely with prompting.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    ]
+  },
+  {
+    "id": "ccar-d2-017",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "devprod",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Where do you configure an MCP server so that everyone who clones the repository gets it?",
+    "options": {
+      "A": "In `~/.claude/CLAUDE.md`.",
+      "B": "In `.mcp.json` at the project root, committed to version control.",
+      "C": "In each developer's `~/.claude.json` under user scope.",
+      "D": "In `CLAUDE.md`, listing the server URL."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Project scope lives in `.mcp.json` and travels with the code. Claude Code asks each user to approve project servers.",
+    "explanation_wrong": {
+      "A": "It is personal and also not a server configuration.",
+      "C": "User scope is private to one machine and not shared by the repository.",
+      "D": "Memory files provide context; they do not register servers."
+    },
+    "key_concept": "Project scope for shared servers, user scope for personal ones.",
+    "memory_tip": "Team: in the repo. Mine: in my home.",
+    "common_trap": "Configuring shared tooling in personal files.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp"
+    ]
+  },
+  {
+    "id": "ccar-d2-018",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A shared `.mcp.json` needs an API token. Which TWO steps are correct? (Choose two.)",
+    "options": {
+      "A": "Put the token in the tool description.",
+      "B": "Commit the token because the repository is private.",
+      "C": "Have each developer paste the token into the committed file and remember not to commit it.",
+      "D": "Reference an environment variable such as `${ISSUES_TOKEN}` in `.mcp.json` and commit the file.",
+      "E": "Set the variable on each developer machine and in the CI secret store."
+    },
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation_correct": "Claude Code expands `${VAR}` (and `${VAR:-default}`) in `.mcp.json`, so the file can be shared while the secret stays outside.",
+    "explanation_wrong": {
+      "A": "It would be exposed to the model and to anyone reading the file.",
+      "B": "Secrets in version control spread and persist in history.",
+      "C": "It invites accidental commits."
+    },
+    "key_concept": "Environment variable expansion keeps credentials out of the repo.",
+    "memory_tip": "Commit the name of the key, never the key.",
+    "common_trap": "Hardcoding credentials.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp"
+    ]
+  },
+  {
+    "id": "ccar-d2-019",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Your MCP server offers semantic code search, but the agent keeps using Grep instead. What is the most effective first step?",
+    "options": {
+      "A": "Expand the MCP tool description to explain its capabilities, outputs and when it beats plain text search.",
+      "B": "Rename the MCP tool to `grep2`.",
+      "C": "Remove Grep from every agent that connects to the server, so that the semantic search tool becomes the only way left to search the code.",
+      "D": "Add the full server source code to the system prompt."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A thin description cannot compete with a familiar built-in tool. Tell the model what extra it gets.",
+    "explanation_wrong": {
+      "B": "It hides the difference instead of explaining it.",
+      "C": "Grep is still the right tool for exact string searches.",
+      "D": "It wastes context and is not a usable explanation."
+    },
+    "key_concept": "Descriptive MCP tools get adopted.",
+    "memory_tip": "If you do not advertise it, it will not be chosen.",
+    "common_trap": "Blaming the model before reading the description.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://code.claude.com/docs/en/mcp"
+    ]
+  },
+  {
+    "id": "ccar-d2-020",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Agents waste many tool calls just discovering which help articles exist before reading one. Which MCP feature addresses this best?",
+    "options": {
+      "A": "Define an MCP prompt for each article.",
+      "B": "Add a tool that returns the full text of every article at once.",
+      "C": "Expose the article catalog as MCP resources.",
+      "D": "Increase the tool timeout."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Resources are addressable content the application can surface, giving visibility into what exists without exploratory calls. Tools remain for actions.",
+    "explanation_wrong": {
+      "A": "Prompts are user-invoked templates, not a catalog for the agent to consult.",
+      "B": "It floods context with mostly irrelevant content.",
+      "D": "Latency per call is not the problem; unnecessary calls are."
+    },
+    "key_concept": "Resources for content catalogs, tools for actions.",
+    "memory_tip": "Resources are the shelf; tools are the hands.",
+    "common_trap": "Modeling everything as a tool.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/resources",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d2-021",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You need every file in the repository that calls a function named `chargeCard`. Which built-in tool should the agent use first?",
+    "options": {
+      "A": "Write, to create an index file.",
+      "B": "Glob, with the pattern `**/chargeCard*`.",
+      "C": "Read, opening every file in turn.",
+      "D": "Grep, to search file contents."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Grep answers \"which files contain this?\", Glob answers \"which files are named like this?\".",
+    "explanation_wrong": {
+      "A": "Writing finds nothing by itself.",
+      "B": "Glob matches file paths and names, not what is inside files.",
+      "C": "It consumes context for what a search does directly."
+    },
+    "key_concept": "Grep for content, Glob for paths.",
+    "memory_tip": "Grep looks inside; Glob looks at the label.",
+    "common_trap": "Using Glob to search code.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  },
+  {
+    "id": "ccar-d2-022",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An `Edit` call fails because the target line appears six times in the file and only one occurrence should change. What is the best next step?",
+    "options": {
+      "A": "Delete the file and create a new one from memory.",
+      "B": "Use `replace_all: true`.",
+      "C": "Include more surrounding context so the match is unique, or read the file and rewrite it if no unique anchor exists.",
+      "D": "Retry the same `Edit` call with identical arguments a few times, since the tool will eventually resolve which occurrence was intended."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "`Edit` demands a unique match to avoid changing the wrong place. Widen the anchor; Read plus Write is the fallback.",
+    "explanation_wrong": {
+      "A": "Without reading it, content would be lost.",
+      "B": "It would change all six occurrences.",
+      "D": "The match stays ambiguous."
+    },
+    "key_concept": "Edit requires unique text.",
+    "memory_tip": "Not unique? Add neighbors.",
+    "common_trap": "Reaching for `replace_all` to silence the error.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ]
+  }
+]
