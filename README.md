@@ -63,7 +63,7 @@ Detalhes:
 
 ## Questões
 
-122 questões em `data/bank/domain1.json` … `domain5.json`.
+182 questões em `data/bank/domain1.json` … `domain5.json`.
 
 ### Adicionar ou editar
 

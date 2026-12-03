@@ -914,5 +914,465 @@
       "memory_tip": "Nunca separe o fato do recibo.",
       "common_trap": "Tratar lista de fontes como atribuição."
     }
+  },
+  {
+    "id": "ccar-d5-019",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After many turns, a support agent summarizes history and later quotes a refund of \"around a hundred\" instead of 129.90, with the wrong delivery date. What design change prevents this?",
+    "options": {
+      "A": "Summarize more often so each summary is smaller.",
+      "B": "Ask the summarizer to be more careful with numbers, emphasizing that every figure and date matters.",
+      "C": "Ask the customer to repeat the values when needed.",
+      "D": "Keep exact amounts, dates and IDs in a structured block that is sent every turn and never summarized."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Facts that must stay exact belong outside the part that gets compressed.",
+    "explanation_wrong": {
+      "A": "Repeated summarization degrades detail further.",
+      "B": "Summaries can still compress or drop them.",
+      "C": "It shifts the system's job to the customer."
+    },
+    "key_concept": "Persistent case facts.",
+    "memory_tip": "Numbers on a sticky note, not in the minutes.",
+    "common_trap": "Trusting progressive summaries with figures.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    ],
+    "pt": {
+      "question": "Após muitos turnos, o agente resume o histórico e depois cita um estorno de \"cerca de cem\" em vez de 129,90, com data errada. Que mudança de desenho evita isso?",
+      "options": {
+        "A": "Resumir com mais frequência.",
+        "B": "Pedir ao resumidor mais cuidado com números, frisando que todo número e data importam.",
+        "C": "Pedir ao cliente que repita os valores.",
+        "D": "Manter valores, datas e IDs exatos em um bloco estruturado, enviado a cada turno e nunca resumido."
+      },
+      "explanation_correct": "Fatos que precisam ficar exatos ficam fora do que é comprimido.",
+      "explanation_wrong": {
+        "A": "Resumir repetidamente degrada mais.",
+        "B": "Resumos ainda podem comprimir ou perder.",
+        "C": "Passa ao cliente o trabalho do sistema."
+      },
+      "key_concept": "Bloco persistente de fatos do caso.",
+      "memory_tip": "Números no bilhete, não na ata.",
+      "common_trap": "Confiar valores a resumos progressivos."
+    }
+  },
+  {
+    "id": "ccar-d5-020",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Subagents return long narratives to a coordinator whose context is nearly full, and key facts are missed. Which change to the subagents' output helps most?",
+    "options": {
+      "A": "Return concise structured findings: key facts, sources, dates and relevance, with details available on request.",
+      "B": "Return their full reasoning so the coordinator can judge it, including every page they read, so nothing is lost.",
+      "C": "Send the same narrative twice to reinforce it.",
+      "D": "Return a single sentence with no sources."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The receiving agent needs high-signal, structured input.",
+    "explanation_wrong": {
+      "B": "It consumes even more of the scarce context.",
+      "C": "Duplication wastes context.",
+      "D": "It loses evidence and provenance."
+    },
+    "key_concept": "Pass structured findings upstream.",
+    "memory_tip": "Send the index card, not the diary.",
+    "common_trap": "Forwarding raw reasoning.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    ],
+    "pt": {
+      "question": "Subagentes devolvem longas narrativas a um coordenador quase sem contexto livre, e fatos importantes se perdem. Que mudança na saída deles ajuda mais?",
+      "options": {
+        "A": "Devolver achados estruturados e concisos: fatos, fontes, datas e relevância, com detalhes sob demanda.",
+        "B": "Devolver o raciocínio completo para o coordenador julgar, incluindo cada página lida, para nada se perder.",
+        "C": "Enviar a narrativa duas vezes para reforçar.",
+        "D": "Devolver uma frase sem fontes."
+      },
+      "explanation_correct": "Quem recebe precisa de entrada estruturada e de alto sinal.",
+      "explanation_wrong": {
+        "B": "Consome ainda mais o contexto escasso.",
+        "C": "Duplicar desperdiça contexto.",
+        "D": "Perde evidência e proveniência."
+      },
+      "key_concept": "Passe achados estruturados adiante.",
+      "memory_tip": "Mande a ficha, não o diário.",
+      "common_trap": "Repassar raciocínio bruto."
+    }
+  },
+  {
+    "id": "ccar-d5-021",
+    "domain": 5,
+    "topic": "5.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A customer is clearly irritated and asks why a replacement has not shipped. The case is within policy and the agent can resolve it. The customer has not asked for a person. What should the agent do?",
+    "options": {
+      "A": "Ignore the tone and ask the customer to calm down.",
+      "B": "Acknowledge the frustration, resolve the issue, and escalate if the customer then asks or insists.",
+      "C": "Escalate immediately because negative sentiment was detected, because negative sentiment shows the agent is failing.",
+      "D": "Escalate only if the model's self-rated confidence is below a threshold."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Resolving what is within reach, with empathy, is the right first action.",
+    "explanation_wrong": {
+      "A": "It worsens the interaction.",
+      "C": "Mood does not indicate that the case is complex.",
+      "D": "Self-rated confidence is a poor trigger."
+    },
+    "key_concept": "Sentiment alone is not an escalation trigger.",
+    "memory_tip": "Angry is not the same as hard.",
+    "common_trap": "Sentiment-based escalation.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Um cliente está claramente irritado e pergunta por que a troca não foi enviada. O caso está dentro da política, o agente pode resolver e o cliente não pediu uma pessoa. O que fazer?",
+      "options": {
+        "A": "Ignorar o tom e pedir calma.",
+        "B": "Reconhecer a frustração, resolver e escalar se o cliente então pedir ou insistir.",
+        "C": "Escalar imediatamente por sentimento negativo, porque o sentimento negativo mostra que o agente está falhando.",
+        "D": "Escalar só se a confiança autodeclarada for baixa."
+      },
+      "explanation_correct": "Resolver o que está ao alcance, com empatia, é o certo.",
+      "explanation_wrong": {
+        "A": "Piora o atendimento.",
+        "C": "Humor não indica que o caso é complexo.",
+        "D": "Confiança autodeclarada é gatilho ruim."
+      },
+      "key_concept": "Sentimento sozinho não é gatilho de escalonamento.",
+      "memory_tip": "Irritado não é o mesmo que difícil.",
+      "common_trap": "Escalar por sentimento."
+    }
+  },
+  {
+    "id": "ccar-d5-022",
+    "domain": 5,
+    "topic": "5.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A customer asks for a price match with a competitor. Your policy only covers price adjustments for your own store. What should the agent do?",
+    "options": {
+      "A": "Apply the own-store rule by analogy and refund the difference.",
+      "B": "Escalate, because the policy does not address this request.",
+      "C": "Approve it to preserve satisfaction.",
+      "D": "Ignore the question and offer a coupon."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A policy gap needs a human decision.",
+    "explanation_wrong": {
+      "A": "Extending a rule is a decision it was not given.",
+      "C": "The agent would be inventing policy.",
+      "D": "It does not address the request and may break policy."
+    },
+    "key_concept": "Escalate gaps and exceptions.",
+    "memory_tip": "Silent policy is not permission.",
+    "common_trap": "Improvising policy.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um cliente pede para cobrir o preço de um concorrente. A política só trata de ajuste de preço da própria loja. O que o agente deve fazer?",
+      "options": {
+        "A": "Aplicar por analogia a regra da própria loja e devolver a diferença.",
+        "B": "Escalar, pois a política não trata desse pedido.",
+        "C": "Aprovar para preservar a satisfação.",
+        "D": "Ignorar e oferecer um cupom."
+      },
+      "explanation_correct": "Lacuna de política pede decisão humana.",
+      "explanation_wrong": {
+        "A": "Estender a regra é decisão que não lhe cabe.",
+        "C": "O agente estaria inventando política.",
+        "D": "Não responde e pode violar a política."
+      },
+      "key_concept": "Escale lacunas e exceções.",
+      "memory_tip": "Política omissa não é permissão.",
+      "common_trap": "Improvisar política."
+    }
+  },
+  {
+    "id": "ccar-d5-023",
+    "domain": 5,
+    "topic": "5.3",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "One of four search subagents fails permanently because its source is down. What should the coordinator do?",
+    "options": {
+      "A": "Retry the failed source indefinitely before doing anything.",
+      "B": "Continue with the other results, try an alternative if one exists, and state the coverage gap in the report.",
+      "C": "Continue and write the report as if all four had succeeded.",
+      "D": "Abort the whole task and discard the three successful results, since a report with any missing source cannot be trusted."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Partial results are valuable when their limits are declared.",
+    "explanation_wrong": {
+      "A": "It blocks the pipeline on a permanent failure.",
+      "C": "It misleads readers about coverage.",
+      "D": "One failure should not destroy valid work."
+    },
+    "key_concept": "Degrade gracefully and be transparent.",
+    "memory_tip": "Deliver what you have and say what is missing.",
+    "common_trap": "All-or-nothing handling.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://modelcontextprotocol.io/specification/latest/server/tools"
+    ],
+    "pt": {
+      "question": "Um de quatro subagentes de busca falha de vez porque a fonte está fora do ar. O que o coordenador deve fazer?",
+      "options": {
+        "A": "Repetir indefinidamente antes de qualquer coisa.",
+        "B": "Seguir com os demais, tentar uma alternativa se houver e declarar a lacuna no relatório.",
+        "C": "Seguir como se os quatro tivessem dado certo.",
+        "D": "Abortar tudo e descartar os três resultados, já que um relatório sem uma fonte não é confiável."
+      },
+      "explanation_correct": "Resultado parcial vale quando os limites são declarados.",
+      "explanation_wrong": {
+        "A": "Trava o pipeline numa falha permanente.",
+        "C": "Engana quem lê sobre a cobertura.",
+        "D": "Uma falha não deve destruir trabalho válido."
+      },
+      "key_concept": "Degrade com elegância e transparência.",
+      "memory_tip": "Entregue o que tem e diga o que falta.",
+      "common_trap": "Tratamento tudo ou nada."
+    }
+  },
+  {
+    "id": "ccar-d5-024",
+    "domain": 5,
+    "topic": "5.3",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A code-analysis subagent hits intermittent timeouts from a build service. Which TWO behaviors are appropriate? (Choose two.)",
+    "options": {
+      "A": "Report only \"unavailable\" without context.",
+      "B": "Retry the transient failure locally a limited number of times.",
+      "C": "If it still fails, report the failure type, what was attempted and any partial results to the coordinator.",
+      "D": "Return an empty analysis marked as success, so the pipeline keeps running without interruption.",
+      "E": "Escalate every single timeout to the coordinator immediately."
+    },
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation_correct": "Recover what is recoverable where it happens, and propagate the rest with context.",
+    "explanation_wrong": {
+      "A": "The coordinator cannot choose a recovery.",
+      "D": "The coordinator would believe there is nothing to find.",
+      "E": "Recoverable errors would add noise upstream."
+    },
+    "key_concept": "Local recovery, then informative propagation.",
+    "memory_tip": "Fix small, report big, hide nothing.",
+    "common_trap": "Silent suppression.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://modelcontextprotocol.io/specification/latest/server/tools"
+    ],
+    "pt": {
+      "question": "Um subagente de análise sofre timeouts intermitentes de um serviço de build. Quais DOIS comportamentos são adequados? (Escolha dois.)",
+      "options": {
+        "A": "Reportar só \"indisponível\".",
+        "B": "Repetir localmente a falha transitória um número limitado de vezes.",
+        "C": "Se persistir, reportar ao coordenador o tipo de falha, o que foi tentado e os resultados parciais.",
+        "D": "Devolver análise vazia como sucesso, para o pipeline seguir sem interrupção.",
+        "E": "Escalar cada timeout imediatamente."
+      },
+      "explanation_correct": "Recupere onde acontece e propague o resto com contexto.",
+      "explanation_wrong": {
+        "A": "O coordenador não consegue decidir.",
+        "D": "O coordenador acharia que não há nada.",
+        "E": "Erros recuperáveis viram ruído acima."
+      },
+      "key_concept": "Recupere localmente, depois informe.",
+      "memory_tip": "Resolva o pequeno, reporte o grande, não esconda.",
+      "common_trap": "Supressão silenciosa."
+    }
+  },
+  {
+    "id": "ccar-d5-025",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "While exploring a legacy system, you want the main conversation to stay focused as you investigate \"where are all the places that write to the orders table?\". What helps most?",
+    "options": {
+      "A": "Restart the session after each file.",
+      "B": "Read every source file into the main conversation first.",
+      "C": "Ask from memory, without searching.",
+      "D": "Delegate that investigation to a subagent that returns a concise list of locations."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The subagent absorbs the verbose exploration and returns only what matters.",
+    "explanation_wrong": {
+      "A": "Findings would be lost.",
+      "B": "It floods the context.",
+      "C": "The answer would be generic and unverified."
+    },
+    "key_concept": "Isolate verbose discovery.",
+    "memory_tip": "Send a scout, keep the map clean.",
+    "common_trap": "Doing all exploration in the main context.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    ],
+    "pt": {
+      "question": "Ao explorar um sistema legado, você quer manter a conversa principal focada enquanto investiga \"onde se grava na tabela de pedidos?\". O que mais ajuda?",
+      "options": {
+        "A": "Reiniciar a sessão a cada arquivo.",
+        "B": "Ler todos os arquivos na conversa principal.",
+        "C": "Perguntar de memória, sem buscar.",
+        "D": "Delegar a investigação a um subagente que devolva uma lista concisa de locais."
+      },
+      "explanation_correct": "O subagente absorve a exploração e devolve só o que importa.",
+      "explanation_wrong": {
+        "A": "Os achados se perderiam.",
+        "B": "Inunda o contexto.",
+        "C": "A resposta seria genérica e sem verificação."
+      },
+      "key_concept": "Isole a descoberta verbosa.",
+      "memory_tip": "Mande um batedor, mantenha o mapa limpo.",
+      "common_trap": "Explorar tudo no contexto principal."
+    }
+  },
+  {
+    "id": "ccar-d5-026",
+    "domain": 5,
+    "topic": "5.5",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You want to send only risky extractions to reviewers using a per-field confidence score from the model. What must be done before relying on the threshold?",
+    "options": {
+      "A": "Use 0.8, a safe value for any task.",
+      "B": "Trust the scores, since the model knows when it is unsure.",
+      "C": "Measure only the overall average accuracy.",
+      "D": "Calibrate the threshold against a labeled validation set, checking accuracy by field and document type."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A score becomes useful only after it is shown to correspond to accuracy.",
+    "explanation_wrong": {
+      "A": "No threshold is universally valid.",
+      "B": "Raw self-confidence may not match real accuracy.",
+      "C": "Weak segments stay hidden."
+    },
+    "key_concept": "Calibrate before routing on confidence.",
+    "memory_tip": "Check the thermometer first.",
+    "common_trap": "Arbitrary thresholds.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ],
+    "pt": {
+      "question": "Você quer enviar a revisores só extrações arriscadas, usando uma confiança por campo dada pelo modelo. O que fazer antes de confiar no limiar?",
+      "options": {
+        "A": "Usar 0,8, um valor seguro para qualquer tarefa.",
+        "B": "Confiar, pois o modelo sabe quando está inseguro.",
+        "C": "Medir só o acerto médio geral.",
+        "D": "Calibrar o limiar com um conjunto rotulado, conferindo o acerto por campo e tipo de documento."
+      },
+      "explanation_correct": "A nota só serve depois de comprovada contra o acerto real.",
+      "explanation_wrong": {
+        "A": "Não existe limiar universal.",
+        "B": "A confiança bruta pode não bater com o acerto.",
+        "C": "Segmentos fracos ficam escondidos."
+      },
+      "key_concept": "Calibre antes de rotear por confiança.",
+      "memory_tip": "Confira o termômetro antes.",
+      "common_trap": "Limiar arbitrário."
+    }
+  },
+  {
+    "id": "ccar-d5-027",
+    "domain": 5,
+    "topic": "5.6",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A final report states \"adoption fell sharply\" but reviewers cannot find the origin of the claim after several summarization stages. What design prevents this?",
+    "options": {
+      "A": "Add a general bibliography at the end of the report listing every document that any subagent consulted.",
+      "B": "Keep only claims the model rates as certain.",
+      "C": "Ask the report writer to recall the sources.",
+      "D": "Each stage carries claim-to-source records with excerpts and dates, and synthesis preserves them when merging."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Provenance survives only if it is explicitly carried through every step.",
+    "explanation_wrong": {
+      "A": "It does not link a claim to its source.",
+      "B": "Certainty is not traceability.",
+      "C": "It may not have received them and could invent them."
+    },
+    "key_concept": "Keep claim and source together.",
+    "memory_tip": "Never separate a fact from its tag.",
+    "common_trap": "A bibliography instead of per-claim attribution.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ],
+    "pt": {
+      "question": "Um relatório afirma que \"a adoção caiu muito\", mas, após várias etapas de resumo, ninguém acha a origem. Que desenho evita isso?",
+      "options": {
+        "A": "Acrescentar uma bibliografia geral no fim listando todo documento consultado por algum subagente.",
+        "B": "Manter só o que o modelo considera certo.",
+        "C": "Pedir ao redator que lembre as fontes.",
+        "D": "Cada etapa leva registros afirmação–fonte com trecho e data, preservados na síntese."
+      },
+      "explanation_correct": "A proveniência só sobrevive se for carregada em cada etapa.",
+      "explanation_wrong": {
+        "A": "Não liga a afirmação à fonte.",
+        "B": "Certeza não é rastreabilidade.",
+        "C": "Ele pode não tê-las recebido e inventar."
+      },
+      "key_concept": "Mantenha afirmação e fonte juntas.",
+      "memory_tip": "Nunca separe o fato da etiqueta.",
+      "common_trap": "Bibliografia no lugar de atribuição por afirmação."
+    }
   }
 ]

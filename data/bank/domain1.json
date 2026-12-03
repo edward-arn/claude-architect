@@ -1680,5 +1680,815 @@
       "memory_tip": "Mapa velho, cidade nova: leve as anotações e redesenhe o mapa.",
       "common_trap": "Retomar por padrão depois de grandes mudanças."
     }
+  },
+  {
+    "id": "ccar-d1-034",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A support agent built on the Messages API occasionally ends a conversation with half a sentence and no tool call. Logs show these responses have `stop_reason: \"max_tokens\"`, but the loop treats every response without a `tool_use` block as final. What is the best fix?",
+    "options": {
+      "A": "Check whether the text ends with punctuation and, if not, send \"please continue\".",
+      "B": "Cap the loop at more iterations so the agent has room to finish.",
+      "C": "Add a system prompt rule asking the model to always finish its sentences and to plan shorter answers.",
+      "D": "Branch on each `stop_reason` and handle `max_tokens` as truncated output, continuing or retrying with a higher limit."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Every stop reason means something different. `max_tokens` says the output was cut, so it must not be delivered as a finished answer.",
+    "explanation_wrong": {
+      "A": "This guesses from text when a structured field already says what happened.",
+      "B": "Iteration count does not affect the length of one response.",
+      "C": "The model cannot override the output limit."
+    },
+    "key_concept": "Handle each stop reason explicitly.",
+    "memory_tip": "No tool call does not mean done.",
+    "common_trap": "Treating \"not `tool_use`\" as success.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+    ],
+    "pt": {
+      "question": "Um agente de suporte feito na Messages API às vezes encerra a conversa com uma frase pela metade e sem chamada de ferramenta. Os logs mostram `stop_reason: \"max_tokens\"`, mas o loop trata toda resposta sem bloco `tool_use` como final. Qual é a melhor correção?",
+      "options": {
+        "A": "Verificar se o texto termina com pontuação e, se não, enviar \"continue\".",
+        "B": "Aumentar o limite de iterações do loop para o agente ter espaço.",
+        "C": "Adicionar no system prompt uma regra pedindo que o modelo sempre termine as frases e que planeje respostas menores.",
+        "D": "Tratar cada `stop_reason` e considerar `max_tokens` como saída truncada, continuando ou repetindo com limite maior."
+      },
+      "explanation_correct": "Cada stop reason significa algo diferente. `max_tokens` diz que a saída foi cortada, então não pode ser entregue como resposta pronta.",
+      "explanation_wrong": {
+        "A": "Isso adivinha pelo texto quando já existe um campo estruturado.",
+        "B": "O número de iterações não muda o tamanho de uma resposta.",
+        "C": "O modelo não consegue ultrapassar o limite de saída."
+      },
+      "key_concept": "Trate cada stop reason explicitamente.",
+      "memory_tip": "Sem chamada de ferramenta não significa terminado.",
+      "common_trap": "Tratar \"não é `tool_use`\" como sucesso."
+    }
+  },
+  {
+    "id": "ccar-d1-035",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In a custom agent loop, Claude returns one `tool_use` block for a test runner. The tool crashes with an exception before producing output. How should the loop continue so the agent can react?",
+    "options": {
+      "A": "Return a `tool_result` for that `tool_use_id` with `is_error: true` and a description of the failure.",
+      "B": "End the loop and show the stack trace to the engineer.",
+      "C": "Send the exception as an ordinary user text message without a `tool_result`.",
+      "D": "Drop the assistant turn that requested the tool and call the model again with the previous history."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The error result keeps the conversation well formed and gives the model the information needed to adjust.",
+    "explanation_wrong": {
+      "B": "It removes the agent's chance to recover or try another approach.",
+      "C": "A `tool_use` must be answered by a matching `tool_result`.",
+      "D": "The model learns nothing and is likely to repeat the same call."
+    },
+    "key_concept": "Failures are returned as results, not hidden.",
+    "memory_tip": "Every call gets an answer, even a bad one.",
+    "common_trap": "Omitting the result when the tool fails.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+    ],
+    "pt": {
+      "question": "Em um loop próprio, o Claude retorna um bloco `tool_use` para um executor de testes. A ferramenta quebra com exceção antes de gerar saída. Como o loop deve continuar para o agente reagir?",
+      "options": {
+        "A": "Devolver um `tool_result` com aquele `tool_use_id`, `is_error: true` e a descrição da falha.",
+        "B": "Encerrar o loop e mostrar o stack trace à pessoa desenvolvedora.",
+        "C": "Enviar a exceção como mensagem de texto comum, sem `tool_result`.",
+        "D": "Remover o turno do assistente que pediu a ferramenta e chamar o modelo de novo com o histórico anterior."
+      },
+      "explanation_correct": "O resultado de erro mantém a conversa bem formada e dá ao modelo a informação para se ajustar.",
+      "explanation_wrong": {
+        "B": "Tira do agente a chance de se recuperar ou tentar outro caminho.",
+        "C": "Um `tool_use` precisa ser respondido por um `tool_result` correspondente.",
+        "D": "O modelo não aprende nada e tende a repetir a chamada."
+      },
+      "key_concept": "Falhas voltam como resultado, não são escondidas.",
+      "memory_tip": "Toda chamada recebe resposta, mesmo que ruim.",
+      "common_trap": "Omitir o resultado quando a ferramenta falha."
+    }
+  },
+  {
+    "id": "ccar-d1-036",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An Agent SDK research job sets `max_turns` as a safeguard. Some runs end with subtype `error_max_turns` after collecting most findings, and the pipeline publishes whatever text exists. Which TWO changes are appropriate? (Choose two.)",
+    "options": {
+      "A": "Check the result subtype and treat `error_max_turns` as an incomplete run.",
+      "B": "Resume the session, or restart with the saved findings, to finish the remaining work.",
+      "C": "Remove `max_turns` entirely so runs can never be cut, relying on the model to stop once the research is good enough.",
+      "D": "Treat any non-empty text as success, since the findings are mostly there.",
+      "E": "Ask the model in the prompt to never exceed the turn limit."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "The limit is a safety net; hitting it must be detected and the work completed or flagged.",
+    "explanation_wrong": {
+      "C": "It drops the protection against runaway loops.",
+      "D": "Partial work would be published as complete.",
+      "E": "A request does not guarantee the work fits."
+    },
+    "key_concept": "Check the result subtype.",
+    "memory_tip": "A safety net catching you is not a finish line.",
+    "common_trap": "Publishing partial output as final.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+    ],
+    "pt": {
+      "question": "Um job de pesquisa no Agent SDK usa `max_turns` como proteção. Algumas execuções terminam com subtipo `error_max_turns` depois de coletar quase tudo, e o pipeline publica o texto que existir. Quais DUAS mudanças são adequadas? (Escolha duas.)",
+      "options": {
+        "A": "Verificar o subtipo do resultado e tratar `error_max_turns` como execução incompleta.",
+        "B": "Retomar a sessão, ou reiniciar com os achados salvos, para terminar o que falta.",
+        "C": "Remover `max_turns` para que nenhuma execução seja cortada, confiando que o modelo pare quando a pesquisa estiver boa.",
+        "D": "Tratar qualquer texto não vazio como sucesso, já que os achados estão quase todos lá.",
+        "E": "Pedir no prompt que o modelo nunca ultrapasse o limite de turnos."
+      },
+      "explanation_correct": "O limite é rede de segurança; atingi-lo precisa ser detectado e o trabalho concluído ou sinalizado.",
+      "explanation_wrong": {
+        "C": "Remove a proteção contra loops descontrolados.",
+        "D": "Trabalho parcial seria publicado como completo.",
+        "E": "Um pedido não garante que o trabalho caiba."
+      },
+      "key_concept": "Confira o subtipo do resultado.",
+      "memory_tip": "Cair na rede não é cruzar a chegada.",
+      "common_trap": "Publicar saída parcial como final."
+    }
+  },
+  {
+    "id": "ccar-d1-037",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A multi-agent report on \"renewable energy storage\" covers only lithium batteries. Each subagent completed exactly what it was asked, with good sources. Where should you intervene first?",
+    "options": {
+      "A": "The report writer, instructing it to be more comprehensive.",
+      "B": "The synthesis subagent, asking it to fill gaps from its own knowledge.",
+      "C": "The coordinator's decomposition, so it identifies the main areas of the topic before delegating.",
+      "D": "The search subagents, giving them larger context windows so that each one can read many more pages per search."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "When every worker succeeds and coverage is still missing, the gap was created at delegation time.",
+    "explanation_wrong": {
+      "A": "It can only write about what was delegated and found.",
+      "B": "It would add unsourced claims instead of research.",
+      "D": "They did what was asked; the request was narrow."
+    },
+    "key_concept": "Trace the failure to the decomposition.",
+    "memory_tip": "Good answers to narrow questions are still narrow.",
+    "common_trap": "Fixing the downstream agent that only received partial work.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ],
+    "pt": {
+      "question": "Um relatório multiagente sobre \"armazenamento de energia renovável\" cobre só baterias de lítio. Cada subagente cumpriu exatamente o que foi pedido, com boas fontes. Onde intervir primeiro?",
+      "options": {
+        "A": "No redator, instruindo-o a ser mais abrangente.",
+        "B": "No subagente de síntese, pedindo que preencha lacunas com o próprio conhecimento.",
+        "C": "Na decomposição do coordenador, para que identifique as grandes áreas do tema antes de delegar.",
+        "D": "Nos subagentes de busca, dando janelas de contexto maiores para que cada um leia muito mais páginas por busca."
+      },
+      "explanation_correct": "Quando todos acertam e ainda falta cobertura, a lacuna nasceu na delegação.",
+      "explanation_wrong": {
+        "A": "Ele só escreve sobre o que foi delegado e encontrado.",
+        "B": "Adicionaria afirmações sem fonte em vez de pesquisa.",
+        "D": "Eles fizeram o pedido; o pedido é que era estreito."
+      },
+      "key_concept": "Rastreie a falha até a decomposição.",
+      "memory_tip": "Boas respostas a perguntas estreitas continuam estreitas.",
+      "common_trap": "Corrigir o agente final que só recebeu parte do trabalho."
+    }
+  },
+  {
+    "id": "ccar-d1-038",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An engineer's request is \"find why checkout latency doubled\". The team proposes five subagents working in parallel, but each hypothesis depends on what the previous measurement shows. What is the best design?",
+    "options": {
+      "A": "A coordinator that runs all five and takes the majority conclusion.",
+      "B": "A fixed prompt chain of the same five checks for every latency incident.",
+      "C": "Five parallel subagents, each assigned one fixed hypothesis up front, then merge reports.",
+      "D": "A single agent that investigates sequentially, delegating only self-contained searches."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Multi-agent setups pay off for independent directions. Tightly dependent steps work better in one context.",
+    "explanation_wrong": {
+      "A": "Voting does not resolve a causal chain.",
+      "B": "The path must adapt to what is found.",
+      "C": "The hypotheses are dependent, so most of the work would be wasted or misdirected."
+    },
+    "key_concept": "Parallelize only what is independent.",
+    "memory_tip": "No parallel road when each turn depends on the last.",
+    "common_trap": "Assuming more agents always means better results.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    "pt": {
+      "question": "O pedido é \"descubra por que a latência do checkout dobrou\". O time propõe cinco subagentes em paralelo, mas cada hipótese depende do que a medição anterior mostrar. Qual é o melhor desenho?",
+      "options": {
+        "A": "Um coordenador que roda os cinco e adota a conclusão da maioria.",
+        "B": "Uma cadeia fixa com as mesmas cinco checagens para todo incidente.",
+        "C": "Cinco subagentes em paralelo, cada um com uma hipótese fixa de antemão, e juntar os relatórios.",
+        "D": "Um único agente que investiga em sequência, delegando só buscas autocontidas."
+      },
+      "explanation_correct": "Multiagente compensa em frentes independentes. Passos muito dependentes funcionam melhor em um só contexto.",
+      "explanation_wrong": {
+        "A": "Votação não resolve uma cadeia causal.",
+        "B": "O caminho precisa se adaptar ao que é encontrado.",
+        "C": "As hipóteses são dependentes, então boa parte do trabalho seria desperdiçada."
+      },
+      "key_concept": "Paralelize só o que é independente.",
+      "memory_tip": "Não há via paralela quando cada curva depende da anterior.",
+      "common_trap": "Achar que mais agentes sempre dá resultado melhor."
+    }
+  },
+  {
+    "id": "ccar-d1-039",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "After the first synthesis, the coordinator notices that regional data for one continent is missing. What should it do next?",
+    "options": {
+      "A": "Publish the report and silently omit the region.",
+      "B": "Restart the whole pipeline with the original request.",
+      "C": "Delegate a targeted follow-up search for that gap and synthesize again.",
+      "D": "Ask the synthesis agent to estimate the figures from the other regions."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Iterative refinement targets only what is missing.",
+    "explanation_wrong": {
+      "A": "Readers would assume the coverage is complete.",
+      "B": "It repeats finished work and may miss the same gap.",
+      "D": "That fabricates data."
+    },
+    "key_concept": "Evaluate, find gaps, delegate again.",
+    "memory_tip": "Patch the hole, do not rebuild the house.",
+    "common_trap": "Estimating missing data.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ],
+    "pt": {
+      "question": "Após a primeira síntese, o coordenador nota que faltam dados regionais de um continente. O que fazer em seguida?",
+      "options": {
+        "A": "Publicar o relatório omitindo a região em silêncio.",
+        "B": "Reiniciar o pipeline inteiro com o pedido original.",
+        "C": "Delegar uma busca pontual para a lacuna e sintetizar de novo.",
+        "D": "Pedir à síntese que estime os números a partir das outras regiões."
+      },
+      "explanation_correct": "O refinamento iterativo ataca só o que falta.",
+      "explanation_wrong": {
+        "A": "Quem lê presumiria cobertura completa.",
+        "B": "Repete o que já está pronto e pode falhar na mesma lacuna.",
+        "D": "Isso fabrica dados."
+      },
+      "key_concept": "Avaliar, achar lacunas, delegar de novo.",
+      "memory_tip": "Tape o buraco, não refaça a casa.",
+      "common_trap": "Estimar dados ausentes."
+    }
+  },
+  {
+    "id": "ccar-d1-040",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A coordinator asks a verification subagent: \"Check whether those numbers are right.\" The subagent replies that it does not know which numbers. What is the best fix?",
+    "options": {
+      "A": "Run the same delegation again, since the first call primes the subagent.",
+      "B": "Enable shared memory so subagents read the coordinator's conversation by default.",
+      "C": "Include the claims, their sources and the expected output format in the delegation prompt.",
+      "D": "Give the verification subagent more tools so it can find the numbers."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The delegation prompt is how the information reaches the subagent.",
+    "explanation_wrong": {
+      "A": "Invocations do not carry memory to each other.",
+      "B": "A regular subagent starts fresh and receives context through the prompt.",
+      "D": "It would still not know which claims were meant."
+    },
+    "key_concept": "Pass context explicitly.",
+    "memory_tip": "\"Those\" means nothing to a newcomer.",
+    "common_trap": "Writing prompts as if the subagent saw the conversation.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents"
+    ],
+    "pt": {
+      "question": "O coordenador pede a um subagente verificador: \"Confira se aqueles números estão certos.\" O subagente responde que não sabe quais números. Qual é a melhor correção?",
+      "options": {
+        "A": "Repetir a delegação, já que a primeira chamada prepara o subagente.",
+        "B": "Ativar memória compartilhada para os subagentes lerem a conversa do coordenador por padrão.",
+        "C": "Incluir no pedido as afirmações, as fontes e o formato de saída esperado.",
+        "D": "Dar mais ferramentas ao verificador para ele achar os números."
+      },
+      "explanation_correct": "O prompt de delegação é o caminho da informação até o subagente.",
+      "explanation_wrong": {
+        "A": "Invocações não levam memória uma para a outra.",
+        "B": "Um subagente comum começa do zero e recebe contexto pelo prompt.",
+        "D": "Ele continuaria sem saber quais afirmações."
+      },
+      "key_concept": "Passe o contexto explicitamente.",
+      "memory_tip": "\"Aqueles\" não diz nada a quem acabou de chegar.",
+      "common_trap": "Escrever como se o subagente tivesse visto a conversa."
+    }
+  },
+  {
+    "id": "ccar-d1-041",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A coordinator must analyze four independent services. It emits one subagent call, waits for the result, then emits the next. Which change most reduces total latency without losing isolation?",
+    "options": {
+      "A": "Have the coordinator issue the four subagent calls in the same response.",
+      "B": "Lower `max_turns` for each subagent.",
+      "C": "Merge the four services into a single subagent prompt so that it can compare all of them at once.",
+      "D": "Give the coordinator all the read tools and remove the subagents."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Several calls in one response can run in parallel, each in its own context.",
+    "explanation_wrong": {
+      "B": "It truncates work and does not make calls concurrent.",
+      "C": "It runs them in one diluted context.",
+      "D": "The coordinator context would fill with all four explorations."
+    },
+    "key_concept": "Parallel delegation happens in a single turn.",
+    "memory_tip": "Ask for everything at once.",
+    "common_trap": "One spawn per turn.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents"
+    ],
+    "pt": {
+      "question": "O coordenador precisa analisar quatro serviços independentes. Ele chama um subagente, espera e só então chama o próximo. Que mudança reduz mais a latência sem perder o isolamento?",
+      "options": {
+        "A": "Fazer o coordenador emitir as quatro chamadas de subagente na mesma resposta.",
+        "B": "Reduzir `max_turns` de cada subagente.",
+        "C": "Juntar os quatro serviços em um único prompt de subagente para que ele compare todos de uma vez.",
+        "D": "Dar ao coordenador todas as ferramentas de leitura e remover os subagentes."
+      },
+      "explanation_correct": "Várias chamadas na mesma resposta podem rodar em paralelo, cada uma em seu contexto.",
+      "explanation_wrong": {
+        "B": "Corta trabalho e não torna as chamadas concorrentes.",
+        "C": "Roda tudo em um contexto diluído.",
+        "D": "O contexto do coordenador se encheria com as quatro explorações."
+      },
+      "key_concept": "Delegação paralela acontece em um único turno.",
+      "memory_tip": "Peça tudo de uma vez.",
+      "common_trap": "Um subagente por turno."
+    }
+  },
+  {
+    "id": "ccar-d1-042",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "You define a `security-reviewer` in the Agent SDK. It should read code but must never modify files or run commands. Which configuration choice enforces this for that subagent?",
+    "options": {
+      "A": "Write \"never modify files\" in its `description` and repeat that restriction in capital letters there.",
+      "B": "Set the `tools` of its `AgentDefinition` to read-only tools such as `Read`, `Grep` and `Glob`.",
+      "C": "Write \"you are read-only\" in its `prompt` and leave `tools` unset.",
+      "D": "Lower the model tier for that subagent."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Restricting the tool list removes the capability instead of asking the model to avoid it.",
+    "explanation_wrong": {
+      "A": "The description guides when to use it, not what it may do.",
+      "C": "Unset tools are inherited, so only the instruction would protect you.",
+      "D": "The model choice does not change permissions."
+    },
+    "key_concept": "Least privilege per subagent.",
+    "memory_tip": "No knife, no cut.",
+    "common_trap": "Relying on prompt wording for permissions.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents"
+    ],
+    "pt": {
+      "question": "Você define um `security-reviewer` no Agent SDK. Ele deve ler código, mas nunca modificar arquivos nem executar comandos. Que configuração impõe isso para o subagente?",
+      "options": {
+        "A": "Escrever \"nunca modifique arquivos\" em `description` e repetir a restrição ali em letras maiúsculas.",
+        "B": "Definir em `tools` do `AgentDefinition` apenas ferramentas de leitura, como `Read`, `Grep` e `Glob`.",
+        "C": "Escrever \"você é somente leitura\" no `prompt` e deixar `tools` sem definir.",
+        "D": "Usar um modelo menor nesse subagente."
+      },
+      "explanation_correct": "Restringir a lista remove a capacidade em vez de pedir que o modelo evite.",
+      "explanation_wrong": {
+        "A": "A descrição orienta quando usá-lo, não o que ele pode fazer.",
+        "C": "Sem `tools`, ele herda as ferramentas; só a instrução protegeria.",
+        "D": "O modelo não muda permissões."
+      },
+      "key_concept": "Menor privilégio por subagente.",
+      "memory_tip": "Sem faca, sem corte.",
+      "common_trap": "Confiar no texto do prompt para permissões."
+    }
+  },
+  {
+    "id": "ccar-d1-043",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A support agent must verify identity before `get_order_history`, `process_refund` and `change_address`. Monitoring shows it skips verification in 3% of cases despite strong prompt wording and few-shot examples. What is the most appropriate change?",
+    "options": {
+      "A": "Have a second model review transcripts daily for violations.",
+      "B": "Add more few-shot examples showing verification first, covering each of the three protected operations.",
+      "C": "Block those three tools in code until a successful verification is recorded for the session.",
+      "D": "Add a routing classifier that enables tools according to the type of request."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A required order with security impact needs a programmatic prerequisite.",
+    "explanation_wrong": {
+      "A": "It detects violations after the harm.",
+      "B": "It lowers the rate but cannot make it zero.",
+      "D": "It controls which tools exist, not the order of operations."
+    },
+    "key_concept": "Guarantees come from code.",
+    "memory_tip": "Three percent of security is a breach.",
+    "common_trap": "Strengthening wording when zero failures are required.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+    ],
+    "pt": {
+      "question": "Um agente de suporte precisa verificar a identidade antes de `get_order_history`, `process_refund` e `change_address`. O monitoramento mostra que ele pula a verificação em 3% dos casos, apesar de texto enfático e few-shot. Qual é a mudança mais adequada?",
+      "options": {
+        "A": "Fazer um segundo modelo revisar as transcrições diariamente.",
+        "B": "Adicionar mais exemplos few-shot com a verificação primeiro, cobrindo cada uma das três operações protegidas.",
+        "C": "Bloquear as três ferramentas em código até haver verificação bem-sucedida registrada na sessão.",
+        "D": "Adicionar um classificador que habilita ferramentas conforme o tipo de pedido."
+      },
+      "explanation_correct": "Uma ordem obrigatória com impacto de segurança exige pré-requisito programático.",
+      "explanation_wrong": {
+        "A": "Detecta a violação depois do dano.",
+        "B": "Reduz a taxa, mas não a zera.",
+        "D": "Controla quais ferramentas existem, não a ordem."
+      },
+      "key_concept": "Garantias vêm do código.",
+      "memory_tip": "Três por cento em segurança é violação.",
+      "common_trap": "Reforçar o texto quando é preciso falha zero."
+    }
+  },
+  {
+    "id": "ccar-d1-044",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A customer's case is escalated mid-investigation. Human agents complain they must ask the customer everything again. Which handoff payload is best?",
+    "options": {
+      "A": "The model's confidence score and the sentiment of the conversation.",
+      "B": "A structured summary with customer ID, issue and root cause found, amounts, actions taken and recommended next step.",
+      "C": "The complete raw transcript, including every tool response, so the human has every detail and nothing is left out.",
+      "D": "A one-line note: \"customer needs help with an order\"."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The receiver needs the facts and the state of the work, in a form that can be acted on at once.",
+    "explanation_wrong": {
+      "A": "Neither tells the human what happened or what to do.",
+      "C": "The relevant facts get buried and take long to extract.",
+      "D": "It carries almost no usable information."
+    },
+    "key_concept": "Hand off structured context.",
+    "memory_tip": "Write it so nobody has to ask again.",
+    "common_trap": "Dumping the transcript.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um caso é escalado no meio da investigação. Os atendentes reclamam que precisam perguntar tudo de novo. Qual conteúdo de repasse é o melhor?",
+      "options": {
+        "A": "A confiança do modelo e o sentimento da conversa.",
+        "B": "Um resumo estruturado com ID do cliente, problema e causa encontrada, valores, ações feitas e próximo passo recomendado.",
+        "C": "A transcrição bruta completa, com todas as respostas de ferramentas, para o atendente ter todos os detalhes sem faltar nada.",
+        "D": "Uma linha: \"cliente precisa de ajuda com um pedido\"."
+      },
+      "explanation_correct": "Quem recebe precisa dos fatos e do estado do trabalho, prontos para agir.",
+      "explanation_wrong": {
+        "A": "Nenhum diz o que houve ou o que fazer.",
+        "C": "Os fatos relevantes ficam soterrados.",
+        "D": "Não leva quase nenhuma informação útil."
+      },
+      "key_concept": "Repasse contexto estruturado.",
+      "memory_tip": "Escreva para ninguém precisar perguntar de novo.",
+      "common_trap": "Despejar a transcrição."
+    }
+  },
+  {
+    "id": "ccar-d1-045",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In your team's agent, commits must only happen after the linter passes. Developers sometimes tell the agent to \"skip the checks, it is urgent\", and it complies. Which TWO measures give protection that conversation cannot override? (Choose two.)",
+    "options": {
+      "A": "A skill describing the correct commit procedure.",
+      "B": "A server-side check in the repository that rejects pushes failing the linter.",
+      "C": "A `PreToolUse` hook that denies commit commands unless a passing lint result exists for the current changes.",
+      "D": "A bolder instruction in `CLAUDE.md` that urgency never justifies skipping checks, repeated at the top and the bottom.",
+      "E": "Asking the agent to confirm in writing that it ran the linter."
+    },
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation_correct": "Both controls act in code, independently of what is said in the chat.",
+    "explanation_wrong": {
+      "A": "A procedure can still be skipped.",
+      "D": "Memory files guide behavior but do not enforce it.",
+      "E": "A statement is not proof of execution."
+    },
+    "key_concept": "Enforce outside the conversation.",
+    "memory_tip": "If words can unlock it, it is not a lock.",
+    "common_trap": "Treating `CLAUDE.md` as enforcement.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ],
+    "pt": {
+      "question": "No agente do time, commits só podem ocorrer depois que o linter passar. Às vezes alguém diz \"pule as checagens, é urgente\" e o agente obedece. Quais DUAS medidas protegem de forma que a conversa não consiga contornar? (Escolha duas.)",
+      "options": {
+        "A": "Uma skill descrevendo o procedimento correto de commit.",
+        "B": "Uma checagem no servidor do repositório que rejeita pushes que falham no linter.",
+        "C": "Um hook `PreToolUse` que nega comandos de commit sem resultado de lint aprovado para as mudanças atuais.",
+        "D": "Uma instrução mais enfática no `CLAUDE.md` de que urgência nunca justifica pular checagens, repetida no início e no fim.",
+        "E": "Pedir que o agente confirme por escrito que rodou o linter."
+      },
+      "explanation_correct": "Os dois controles atuam em código, independentemente do que se diz no chat.",
+      "explanation_wrong": {
+        "A": "Um procedimento ainda pode ser pulado.",
+        "D": "Arquivos de memória orientam, mas não impõem.",
+        "E": "Uma declaração não prova a execução."
+      },
+      "key_concept": "Imponha fora da conversa.",
+      "memory_tip": "Se palavras destravam, não é trava.",
+      "common_trap": "Tratar `CLAUDE.md` como imposição."
+    }
+  },
+  {
+    "id": "ccar-d1-046",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Three MCP tools return order status as `\"S2\"`, `2` and `\"shipped\"`. The agent misreports delivery states, and you cannot change the third-party servers. What is the best solution?",
+    "options": {
+      "A": "A `PostToolUse` hook that maps each tool's value to one canonical status before Claude reads it.",
+      "B": "Few-shot examples for each of the three formats.",
+      "C": "A table of status codes in the system prompt, for the model to translate, with examples of each of the three formats.",
+      "D": "A `PreToolUse` hook that rewrites the request so the servers answer uniformly."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Deterministic normalization belongs after the tool runs and before the model sees the data.",
+    "explanation_wrong": {
+      "B": "Still relies on the model to convert every time.",
+      "C": "Translation stays probabilistic.",
+      "D": "Changing inputs does not change a server's output format."
+    },
+    "key_concept": "Normalize in `PostToolUse`.",
+    "memory_tip": "Post = after = clean the output.",
+    "common_trap": "Using prompts for mechanical conversions.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ],
+    "pt": {
+      "question": "Três ferramentas MCP retornam o status do pedido como `\"S2\"`, `2` e `\"shipped\"`. O agente informa estados errados, e você não pode alterar os servidores de terceiros. Qual a melhor solução?",
+      "options": {
+        "A": "Um hook `PostToolUse` que converte cada valor para um status canônico antes de o Claude ler.",
+        "B": "Exemplos few-shot para cada formato.",
+        "C": "Uma tabela de códigos no system prompt para o modelo traduzir, com exemplos de cada um dos três formatos.",
+        "D": "Um hook `PreToolUse` que reescreve a requisição para os servidores responderem igual."
+      },
+      "explanation_correct": "Normalização determinística fica depois da ferramenta e antes de o modelo ver o dado.",
+      "explanation_wrong": {
+        "B": "Ainda depende de o modelo converter sempre.",
+        "C": "A tradução continua probabilística.",
+        "D": "Mudar a entrada não muda o formato de saída do servidor."
+      },
+      "key_concept": "Normalize no `PostToolUse`.",
+      "memory_tip": "Post = depois = limpar a saída.",
+      "common_trap": "Usar prompt para conversões mecânicas."
+    }
+  },
+  {
+    "id": "ccar-d1-047",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A `PreToolUse` hook must prevent writes to files under `config/production/`. When it blocks, the agent keeps retrying with small variations. What most helps the agent move on correctly?",
+    "options": {
+      "A": "Move the rule to the system prompt and remove the hook.",
+      "B": "Allow the write and revert it afterwards with a `PostToolUse` hook.",
+      "C": "Deny without any reason, so the model does not argue with it or try to find a way around the restriction.",
+      "D": "Return a deny decision whose reason explains the rule and names the allowed alternative."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The block keeps the guarantee, and the reason gives the model what it needs to change course.",
+    "explanation_wrong": {
+      "A": "It loses the guarantee.",
+      "B": "The forbidden action would already have happened.",
+      "C": "Without a reason the agent cannot choose another path."
+    },
+    "key_concept": "A denial should teach the next step.",
+    "memory_tip": "Say no, and say what instead.",
+    "common_trap": "Silent denials.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks"
+    ],
+    "pt": {
+      "question": "Um hook `PreToolUse` deve impedir escritas em `config/production/`. Quando bloqueia, o agente insiste com pequenas variações. O que mais ajuda o agente a seguir corretamente?",
+      "options": {
+        "A": "Mover a regra para o system prompt e remover o hook.",
+        "B": "Permitir a escrita e revertê-la depois com `PostToolUse`.",
+        "C": "Negar sem motivo, para o modelo não discutir nem tentar contornar a restrição.",
+        "D": "Retornar decisão de negação com um motivo que explique a regra e indique a alternativa permitida."
+      },
+      "explanation_correct": "O bloqueio mantém a garantia, e o motivo dá ao modelo o que precisa para mudar de rumo.",
+      "explanation_wrong": {
+        "A": "Perde a garantia.",
+        "B": "A ação proibida já teria acontecido.",
+        "C": "Sem motivo o agente não escolhe outro caminho."
+      },
+      "key_concept": "Uma negação deve ensinar o próximo passo.",
+      "memory_tip": "Diga não, e diga o que fazer.",
+      "common_trap": "Negações mudas."
+    }
+  },
+  {
+    "id": "ccar-d1-048",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A review of a 30-file pull request gives detailed comments on the first files and shallow ones on the rest, and misses a broken contract between two modules. Which decomposition is best?",
+    "options": {
+      "A": "Three full passes, reporting only issues found by at least two.",
+      "B": "Per-file passes only, with no further step.",
+      "C": "One pass with a model that has a larger context window, so all 30 files fit together.",
+      "D": "Per-file review passes followed by a separate pass focused on cross-file data flow."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Local passes give depth; the integration pass looks at what no single file shows.",
+    "explanation_wrong": {
+      "A": "It suppresses real findings that appear intermittently.",
+      "B": "Cross-module problems stay invisible.",
+      "C": "Capacity does not fix diluted attention."
+    },
+    "key_concept": "Split by focus, then integrate.",
+    "memory_tip": "Trees first, then the forest.",
+    "common_trap": "Buying a bigger window for an attention problem.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    "pt": {
+      "question": "A revisão de um PR com 30 arquivos comenta bem os primeiros, superficialmente o resto, e não vê um contrato quebrado entre dois módulos. Qual decomposição é a melhor?",
+      "options": {
+        "A": "Três passadas completas, reportando só o que aparecer em duas.",
+        "B": "Apenas passadas por arquivo, sem etapa seguinte.",
+        "C": "Uma única passada com um modelo de janela maior, para os 30 arquivos caberem juntos.",
+        "D": "Passadas por arquivo seguidas de uma passada separada focada no fluxo entre arquivos."
+      },
+      "explanation_correct": "Passadas locais dão profundidade; a de integração vê o que nenhum arquivo mostra sozinho.",
+      "explanation_wrong": {
+        "A": "Suprime achados reais intermitentes.",
+        "B": "Problemas entre módulos continuam invisíveis.",
+        "C": "Capacidade não resolve atenção diluída."
+      },
+      "key_concept": "Divida por foco, depois integre.",
+      "memory_tip": "Primeiro as árvores, depois a floresta.",
+      "common_trap": "Comprar janela maior para um problema de atenção."
+    }
+  },
+  {
+    "id": "ccar-d1-049",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You resume an analysis session after a colleague changed two files that the agent had read. The rest of the code is unchanged. What is the most efficient approach?",
+    "options": {
+      "A": "Resume and tell the agent which two files changed so it re-reads and updates its analysis.",
+      "B": "Resume and say nothing, because the agent detects file changes by itself.",
+      "C": "Discard the session and explore the whole repository again.",
+      "D": "Fork the session, which refreshes the earlier file reads."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A targeted notice keeps the useful context and fixes the stale part.",
+    "explanation_wrong": {
+      "B": "The history still holds the old contents.",
+      "C": "It wastes the analysis that is still valid.",
+      "D": "Forking copies history; it does not refresh it."
+    },
+    "key_concept": "Tell a resumed session what changed.",
+    "memory_tip": "Brief the returning colleague on the news.",
+    "common_trap": "Assuming old reads refresh themselves.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/sessions"
+    ],
+    "pt": {
+      "question": "Você retoma uma sessão de análise depois que alguém alterou dois arquivos que o agente tinha lido. O resto não mudou. Qual a abordagem mais eficiente?",
+      "options": {
+        "A": "Retomar e informar quais dois arquivos mudaram, para ele reler e atualizar a análise.",
+        "B": "Retomar sem avisar, pois o agente detecta mudanças sozinho.",
+        "C": "Descartar a sessão e explorar o repositório todo de novo.",
+        "D": "Ramificar a sessão, o que atualiza as leituras anteriores."
+      },
+      "explanation_correct": "Um aviso pontual mantém o contexto útil e corrige a parte velha.",
+      "explanation_wrong": {
+        "B": "O histórico ainda guarda o conteúdo antigo.",
+        "C": "Desperdiça a análise ainda válida.",
+        "D": "Fork copia o histórico; não o atualiza."
+      },
+      "key_concept": "Diga à sessão retomada o que mudou.",
+      "memory_tip": "Atualize quem está voltando.",
+      "common_trap": "Supor que leituras antigas se atualizam sozinhas."
+    }
   }
 ]

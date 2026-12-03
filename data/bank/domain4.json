@@ -1272,5 +1272,612 @@
       "memory_tip": "O revisor não deve ter ouvido as desculpas.",
       "common_trap": "Esperar que o autor se desafie."
     }
+  },
+  {
+    "id": "ccar-d4-026",
+    "domain": 4,
+    "topic": "4.1",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An automated reviewer was told to \"only report high-confidence issues\", yet developers still get many style nitpicks, and a real null dereference was skipped. What is the best change?",
+    "options": {
+      "A": "Raise the bar to \"only report very high-confidence issues\" and to stay silent whenever there is any doubt at all.",
+      "B": "Limit the review to five comments per pull request.",
+      "C": "Filter out findings whose self-reported confidence is under 0.9.",
+      "D": "Replace the confidence wording with explicit categories to report and to skip, with examples of each severity."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Categorical criteria say what matters; confidence adjectives do not.",
+    "explanation_wrong": {
+      "A": "The criterion stays vague.",
+      "B": "It could keep nitpicks and drop the bug.",
+      "C": "Uncalibrated confidence does not separate nitpicks from bugs."
+    },
+    "key_concept": "Be explicit about what to report.",
+    "memory_tip": "Name it, do not rate it.",
+    "common_trap": "\"Be conservative\" instructions.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Um revisor automático foi instruído a \"reportar só problemas de alta confiança\", mas ainda chegam muitas implicâncias de estilo, e uma desreferência nula real foi ignorada. Qual a melhor mudança?",
+      "options": {
+        "A": "Subir para \"só confiança muito alta\" e calar sempre que houver qualquer dúvida.",
+        "B": "Limitar a cinco comentários por PR.",
+        "C": "Filtrar achados com confiança autodeclarada abaixo de 0,9.",
+        "D": "Trocar o texto sobre confiança por categorias explícitas a reportar e ignorar, com exemplos de cada severidade."
+      },
+      "explanation_correct": "Critérios por categoria dizem o que importa; adjetivos de confiança não.",
+      "explanation_wrong": {
+        "A": "O critério continua vago.",
+        "B": "Pode manter implicâncias e cortar o bug.",
+        "C": "Confiança não calibrada não separa implicância de bug."
+      },
+      "key_concept": "Seja explícito sobre o que reportar.",
+      "memory_tip": "Nomeie, não gradue.",
+      "common_trap": "Instruções do tipo \"seja conservador\"."
+    }
+  },
+  {
+    "id": "ccar-d4-027",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An extractor handles tables well but returns null for measurements written inside narrative sentences, although the information is there. What should you add first?",
+    "options": {
+      "A": "Lower the number of fields to extract.",
+      "B": "Retry each null result five times.",
+      "C": "Few-shot examples showing correct extraction from narrative text, next to a tabular one.",
+      "D": "Make every measurement field required and non-nullable, so the model always returns a value from the sentences."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Examples of the varied structure teach where the value can be found.",
+    "explanation_wrong": {
+      "A": "It drops needed data without fixing the cause.",
+      "B": "It does not show how to read that format.",
+      "D": "It pushes the model to invent when data is truly absent."
+    },
+    "key_concept": "Show examples across document formats.",
+    "memory_tip": "Teach every shape you expect.",
+    "common_trap": "Requiring fields to fix extraction.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Um extrator lida bem com tabelas, mas devolve null para medidas escritas em frases corridas, embora a informação exista. O que adicionar primeiro?",
+      "options": {
+        "A": "Reduzir os campos extraídos.",
+        "B": "Repetir cinco vezes cada null.",
+        "C": "Exemplos few-shot de extração correta em texto corrido, ao lado de um em tabela.",
+        "D": "Tornar todo campo de medida obrigatório e não nulo, para o modelo sempre devolver um valor tirado das frases."
+      },
+      "explanation_correct": "Exemplos da estrutura variada ensinam onde o valor pode estar.",
+      "explanation_wrong": {
+        "A": "Perde dados sem corrigir a causa.",
+        "B": "Não ensina a ler esse formato.",
+        "D": "Leva o modelo a inventar quando o dado falta de fato."
+      },
+      "key_concept": "Mostre exemplos em formatos variados.",
+      "memory_tip": "Ensine todo formato que espera.",
+      "common_trap": "Obrigar campos para \"consertar\" a extração."
+    }
+  },
+  {
+    "id": "ccar-d4-028",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A schema requires `warranty_months` as an integer. Documents without a warranty come back with `12`. What is the best fix?",
+    "options": {
+      "A": "Allow `null` for the field and instruct the model to use it when the document states no warranty.",
+      "B": "Add `\"default\": 0` and treat zero as absent in the schema so downstream code never receives a missing value.",
+      "C": "Switch the type to string.",
+      "D": "Validate that the value is between 0 and 120."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A required value with no way to say \"not present\" invites fabrication.",
+    "explanation_wrong": {
+      "B": "Zero is a meaningful value and does not stop invention.",
+      "C": "A required string still forces some answer.",
+      "D": "A fabricated 12 passes the range check."
+    },
+    "key_concept": "Make possibly absent fields nullable.",
+    "memory_tip": "Give the model an honest way out.",
+    "common_trap": "Range checks as an anti-hallucination fix.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ],
+    "pt": {
+      "question": "Um esquema exige `warranty_months` inteiro. Documentos sem garantia voltam com `12`. Qual a melhor correção?",
+      "options": {
+        "A": "Permitir `null` no campo e instruir a usá-lo quando o documento não mencionar garantia.",
+        "B": "Adicionar `\"default\": 0` e tratar zero como ausente no esquema para o sistema nunca receber valor ausente.",
+        "C": "Mudar o tipo para texto.",
+        "D": "Validar que o valor está entre 0 e 120."
+      },
+      "explanation_correct": "Campo obrigatório sem como dizer \"não há\" convida à invenção.",
+      "explanation_wrong": {
+        "B": "Zero é um valor com significado e não impede a invenção.",
+        "C": "Texto obrigatório ainda força uma resposta.",
+        "D": "Um 12 inventado passa na faixa."
+      },
+      "key_concept": "Campos que podem faltar devem aceitar null.",
+      "memory_tip": "Dê ao modelo uma saída honesta.",
+      "common_trap": "Usar faixa de valores contra invenção."
+    }
+  },
+  {
+    "id": "ccar-d4-029",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Using structured outputs, every response now matches the schema. A manager concludes validation code can be deleted. What is correct?",
+    "options": {
+      "A": "Delete it and rely on `strict: true`.",
+      "B": "Keep only a check that the JSON parses.",
+      "C": "Keep semantic checks, because a schema-valid value can still be wrong or in the wrong field.",
+      "D": "Delete it; schema conformance guarantees correctness and the extracted values no longer need to be checked."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Schemas remove syntax errors; business rules need their own validation.",
+    "explanation_wrong": {
+      "A": "Strictness also constrains only structure.",
+      "B": "That is exactly what the schema already covers.",
+      "D": "Conformance is about shape, not truth."
+    },
+    "key_concept": "Valid shape is not valid meaning.",
+    "memory_tip": "A neat form can hold a wrong answer.",
+    "common_trap": "Equating schema validity with accuracy.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ],
+    "pt": {
+      "question": "Com structured outputs, toda resposta agora segue o esquema. A gerência conclui que o código de validação pode ser apagado. O que é correto?",
+      "options": {
+        "A": "Apagar e confiar em `strict: true`.",
+        "B": "Manter só a checagem de que o JSON é válido.",
+        "C": "Manter as checagens semânticas, pois um valor válido no esquema pode estar errado ou no campo errado.",
+        "D": "Apagar; conformidade garante correção e os valores extraídos não precisam mais de checagem."
+      },
+      "explanation_correct": "O esquema elimina erro de sintaxe; regra de negócio pede validação própria.",
+      "explanation_wrong": {
+        "A": "Strict também só restringe a estrutura.",
+        "B": "É justamente o que o esquema já cobre.",
+        "D": "Conformidade trata da forma, não da verdade."
+      },
+      "key_concept": "Forma válida não é sentido válido.",
+      "memory_tip": "Formulário caprichado pode ter resposta errada.",
+      "common_trap": "Confundir validade com acerto."
+    }
+  },
+  {
+    "id": "ccar-d4-030",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A classification schema has an `enum` of document types. New kinds keep appearing and are forced into the wrong category. Which TWO changes help while keeping the output machine-readable? (Choose two.)",
+    "options": {
+      "A": "Add an `\"unclear\"` value for ambiguous documents.",
+      "B": "Add an `\"other\"` value together with a free-text detail field.",
+      "C": "Remove the `enum` and accept any string.",
+      "D": "Tell the model to pick the closest category with confidence.",
+      "E": "Retry until the model picks a different value."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "Escape values keep the enum useful and make new cases visible.",
+    "explanation_wrong": {
+      "C": "Downstream code loses a stable set of values.",
+      "D": "It institutionalizes the misclassification.",
+      "E": "No retry adds the missing category."
+    },
+    "key_concept": "Design enums with \"other\" and \"unclear\".",
+    "memory_tip": "Leave a drawer for the unexpected.",
+    "common_trap": "Dropping the enum entirely.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+    ],
+    "pt": {
+      "question": "Um esquema de classificação tem um `enum` de tipos. Surgem tipos novos que são forçados na categoria errada. Quais DUAS mudanças ajudam mantendo a saída legível por máquina? (Escolha duas.)",
+      "options": {
+        "A": "Adicionar o valor `\"unclear\"` para documentos ambíguos.",
+        "B": "Adicionar o valor `\"other\"` com um campo de detalhe em texto.",
+        "C": "Remover o `enum` e aceitar qualquer texto.",
+        "D": "Mandar escolher a categoria mais próxima com confiança.",
+        "E": "Repetir até escolher outro valor."
+      },
+      "explanation_correct": "Valores de escape mantêm o enum útil e tornam casos novos visíveis.",
+      "explanation_wrong": {
+        "C": "O sistema perde um conjunto estável de valores.",
+        "D": "Institucionaliza o erro de classificação.",
+        "E": "Repetir não cria a categoria que falta."
+      },
+      "key_concept": "Projete enums com \"other\" e \"unclear\".",
+      "memory_tip": "Deixe uma gaveta para o imprevisto.",
+      "common_trap": "Jogar o enum fora."
+    }
+  },
+  {
+    "id": "ccar-d4-031",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Validation fails because `issue_date` is missing. The source is a scanned page where the date area was cut off. The pipeline retries with the error message until a date appears. What should change?",
+    "options": {
+      "A": "Fill in today's date automatically.",
+      "B": "Stop retrying, mark the date as unavailable and route the document to a person or to rescanning.",
+      "C": "Accept whatever date appears on the third attempt.",
+      "D": "Retry more times with a stronger instruction that the date is mandatory, pointing out that the schema rejects an empty value."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Retries correct mistakes, not absent information.",
+    "explanation_wrong": {
+      "A": "It records false data.",
+      "C": "A value that is not in the source cannot be right.",
+      "D": "Pressure produces an invented date."
+    },
+    "key_concept": "Know when a retry cannot work.",
+    "memory_tip": "You cannot read what is not on the page.",
+    "common_trap": "Retrying until something validates.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    ],
+    "pt": {
+      "question": "A validação falha porque falta `issue_date`. A fonte é uma página escaneada com a área da data cortada. O pipeline repete com a mensagem de erro até surgir uma data. O que mudar?",
+      "options": {
+        "A": "Preencher com a data de hoje.",
+        "B": "Parar de repetir, marcar a data como indisponível e mandar para uma pessoa ou nova digitalização.",
+        "C": "Aceitar a data que surgir na terceira tentativa.",
+        "D": "Repetir mais vezes com instrução mais forte de que a data é obrigatória, lembrando que o esquema rejeita valor vazio."
+      },
+      "explanation_correct": "Repetição corrige erro, não informação ausente.",
+      "explanation_wrong": {
+        "A": "Registra dado falso.",
+        "C": "Um valor que não está na fonte não é confiável.",
+        "D": "A pressão produz data inventada."
+      },
+      "key_concept": "Saiba quando repetir não funciona.",
+      "memory_tip": "Não se lê o que não está na página.",
+      "common_trap": "Repetir até algo passar."
+    }
+  },
+  {
+    "id": "ccar-d4-032",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A validation retry sends only \"Your output was invalid, try again\" and often repeats the same mistake. What should the retry include?",
+    "options": {
+      "A": "A request to lower its confidence.",
+      "B": "Only the original document again, relying on a fresh attempt to read it correctly.",
+      "C": "The original document, the failed output and the specific validation errors.",
+      "D": "Only the list of required fields."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Specific feedback lets the model fix exactly what failed.",
+    "explanation_wrong": {
+      "A": "Confidence does not fix a value.",
+      "B": "Nothing tells the model what went wrong.",
+      "D": "Without the source and the error it cannot correct precisely."
+    },
+    "key_concept": "Retry with error details.",
+    "memory_tip": "Say what, where and why.",
+    "common_trap": "Generic \"try again\".",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "A repetição envia apenas \"Sua saída foi inválida, tente de novo\" e o erro se repete. O que a nova tentativa deve incluir?",
+      "options": {
+        "A": "Um pedido para baixar a confiança.",
+        "B": "Só o documento original de novo, confiando que uma nova tentativa leia corretamente.",
+        "C": "O documento original, a saída que falhou e os erros específicos de validação.",
+        "D": "Só a lista de campos obrigatórios."
+      },
+      "explanation_correct": "Feedback específico permite corrigir exatamente o que falhou.",
+      "explanation_wrong": {
+        "A": "Confiança não corrige valor.",
+        "B": "Nada diz o que deu errado.",
+        "D": "Sem fonte e erro não há correção precisa."
+      },
+      "key_concept": "Repita com o erro detalhado.",
+      "memory_tip": "Diga o quê, onde e por quê.",
+      "common_trap": "\"Tente de novo\" genérico."
+    }
+  },
+  {
+    "id": "ccar-d4-033",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team runs two Claude jobs: a pre-merge check developers wait for, and a nightly test-generation sweep. A manager wants to move both to the Message Batches API for the discount. What do you recommend?",
+    "options": {
+      "A": "Move both and poll every few seconds to speed up the blocking one.",
+      "B": "Keep both synchronous because batch results cannot be matched to requests.",
+      "C": "Move only the nightly sweep to batches and keep the pre-merge check synchronous.",
+      "D": "Move both, since batches usually finish quickly, so the discount applies to the whole workload."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Batches trade latency guarantees for lower cost, which suits work nobody is waiting for.",
+    "explanation_wrong": {
+      "A": "Polling does not make processing faster.",
+      "B": "`custom_id` matches them.",
+      "D": "Typical speed is not a guarantee for a blocking step."
+    },
+    "key_concept": "Batch only latency-tolerant work.",
+    "memory_tip": "If someone waits, do not batch.",
+    "common_trap": "Counting on typical processing time.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ],
+    "pt": {
+      "question": "O time tem dois jobs: uma checagem antes do merge, que as pessoas aguardam, e uma geração noturna de testes. A gerência quer mover os dois para a Message Batches API pelo desconto. O que recomendar?",
+      "options": {
+        "A": "Mover os dois e consultar a cada poucos segundos para acelerar.",
+        "B": "Manter os dois síncronos porque não dá para correlacionar resultados.",
+        "C": "Mover só a geração noturna para lote e manter a checagem de merge síncrona.",
+        "D": "Mover os dois, pois lotes costumam terminar rápido, para o desconto valer em toda a carga."
+      },
+      "explanation_correct": "Lote troca garantia de latência por custo menor, bom para o que ninguém espera.",
+      "explanation_wrong": {
+        "A": "Consultar não acelera o processamento.",
+        "B": "`custom_id` faz a correlação.",
+        "D": "Velocidade típica não é garantia para um passo bloqueante."
+      },
+      "key_concept": "Lote só para o que tolera espera.",
+      "memory_tip": "Se alguém espera, não vá de lote.",
+      "common_trap": "Contar com o tempo típico."
+    }
+  },
+  {
+    "id": "ccar-d4-034",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "extraction",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In a batch of 10,000 documents, 200 results come back as `errored` or `expired`. What is the efficient next step?",
+    "options": {
+      "A": "Match failures by their position in the results file.",
+      "B": "Identify them by `custom_id`, fix what caused errors and resubmit only those.",
+      "C": "Resubmit all 10,000 documents, so every result comes from the same run and stays consistent.",
+      "D": "Discard them as noise."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "`custom_id` lets you isolate and reprocess only what failed.",
+    "explanation_wrong": {
+      "A": "Result order is not guaranteed.",
+      "C": "It pays again for 9,800 successes.",
+      "D": "Data would be silently missing."
+    },
+    "key_concept": "Resubmit failures only.",
+    "memory_tip": "Tag, find, fix, resend.",
+    "common_trap": "Relying on order.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ],
+    "pt": {
+      "question": "Em um lote de 10.000 documentos, 200 voltam como `errored` ou `expired`. Qual o próximo passo eficiente?",
+      "options": {
+        "A": "Localizar as falhas pela posição no arquivo.",
+        "B": "Identificá-los por `custom_id`, corrigir a causa dos erros e reenviar só esses.",
+        "C": "Reenviar os 10.000, para todos os resultados virem da mesma execução, com consistência.",
+        "D": "Descartar como ruído."
+      },
+      "explanation_correct": "`custom_id` permite isolar e reprocessar só o que falhou.",
+      "explanation_wrong": {
+        "A": "A ordem dos resultados não é garantida.",
+        "C": "Paga de novo por 9.800 sucessos.",
+        "D": "Faltariam dados em silêncio."
+      },
+      "key_concept": "Reenvie só as falhas.",
+      "memory_tip": "Marque, ache, corrija, reenvie.",
+      "common_trap": "Confiar na ordem."
+    }
+  },
+  {
+    "id": "ccar-d4-035",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Before submitting a large batch with a new extraction prompt, which practice most reduces the cost of mistakes?",
+    "options": {
+      "A": "Submit the largest documents first.",
+      "B": "Test and refine the prompt on a representative sample with synchronous calls.",
+      "C": "Increase `max_tokens` for every request.",
+      "D": "Submit everything and fix problems with a second full batch."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A fast feedback loop on a sample catches problems before they are multiplied.",
+    "explanation_wrong": {
+      "A": "Order does not reveal prompt problems early or reliably.",
+      "C": "It does not test the prompt.",
+      "D": "It doubles the cost and the waiting time."
+    },
+    "key_concept": "Validate on a sample first.",
+    "memory_tip": "Taste the soup before serving a hundred.",
+    "common_trap": "Debugging through batches.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ],
+    "pt": {
+      "question": "Antes de enviar um lote grande com um prompt novo, qual prática mais reduz o custo de erros?",
+      "options": {
+        "A": "Enviar primeiro os maiores.",
+        "B": "Testar e ajustar o prompt em uma amostra representativa com chamadas síncronas.",
+        "C": "Aumentar `max_tokens` em tudo.",
+        "D": "Enviar tudo e corrigir com um segundo lote completo."
+      },
+      "explanation_correct": "Um ciclo rápido em amostra pega problemas antes de multiplicá-los.",
+      "explanation_wrong": {
+        "A": "A ordem não revela problemas de forma confiável.",
+        "C": "Não testa o prompt.",
+        "D": "Dobra custo e espera."
+      },
+      "key_concept": "Valide numa amostra primeiro.",
+      "memory_tip": "Prove antes de servir cem pratos.",
+      "common_trap": "Depurar usando lotes."
+    }
+  },
+  {
+    "id": "ccar-d4-036",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A single review pass over a large change gives contradictory feedback: a pattern is flagged in one file and approved in another. Which design is best?",
+    "options": {
+      "A": "Use a larger context window for the single pass.",
+      "B": "Run the single pass three times and keep majority findings.",
+      "C": "Ask developers to split every change into one-file pull requests, so that each review always fits in a single focused pass.",
+      "D": "Review files in focused passes with the same explicit criteria, then run an integration pass over the findings."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Focus plus shared criteria improves depth and consistency, and integration reconciles.",
+    "explanation_wrong": {
+      "A": "Attention dilution is not a capacity problem.",
+      "B": "Majority voting can hide real bugs.",
+      "C": "It moves the burden to people and loses cross-file review."
+    },
+    "key_concept": "Multi-pass review for large changes.",
+    "memory_tip": "Same ruler, one file at a time.",
+    "common_trap": "Majority voting.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "pt": {
+      "question": "Uma passada única sobre uma mudança grande dá feedback contraditório: um padrão é apontado em um arquivo e aprovado em outro. Qual o melhor desenho?",
+      "options": {
+        "A": "Usar janela maior na passada única.",
+        "B": "Rodar três vezes e manter o que a maioria apontar.",
+        "C": "Pedir que todo PR tenha um só arquivo, para que cada revisão caiba sempre em uma passada focada.",
+        "D": "Revisar arquivos em passadas focadas com os mesmos critérios explícitos e depois uma passada de integração sobre os achados."
+      },
+      "explanation_correct": "Foco e critérios comuns dão profundidade e consistência, e a integração concilia.",
+      "explanation_wrong": {
+        "A": "Diluição de atenção não é falta de capacidade.",
+        "B": "Votação pode esconder bugs reais.",
+        "C": "Joga o peso nas pessoas e perde a visão entre arquivos."
+      },
+      "key_concept": "Revisão em várias passadas para mudanças grandes.",
+      "memory_tip": "A mesma régua, um arquivo por vez.",
+      "common_trap": "Votação por maioria."
+    }
+  },
+  {
+    "id": "ccar-d4-037",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A report is generated and then the same conversation is asked to verify its claims; it confirms almost everything. Which verification design is stronger?",
+    "options": {
+      "A": "Accept it if no contradiction appears inside the text.",
+      "B": "The same conversation with a longer output limit.",
+      "C": "The same conversation, asked to rate its confidence from 1 to 10 for every claim and remove those scored below seven.",
+      "D": "A separate instance that receives the claims and sources, without the drafting reasoning."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Independence from the drafting context makes errors easier to question.",
+    "explanation_wrong": {
+      "A": "A consistent report can still be wrong against its sources.",
+      "B": "Length does not give independence.",
+      "C": "Self-rating shares the same blind spots."
+    },
+    "key_concept": "Verify with fresh eyes and the sources.",
+    "memory_tip": "Fresh reviewer, original evidence.",
+    "common_trap": "Self-confidence as verification.",
+    "references": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    "pt": {
+      "question": "Um relatório é gerado e a mesma conversa é solicitada a verificar as afirmações; ela confirma quase tudo. Que desenho de verificação é mais forte?",
+      "options": {
+        "A": "Aceitar se não houver contradição no texto.",
+        "B": "A mesma conversa com limite de saída maior.",
+        "C": "A mesma conversa, dando nota de confiança de 1 a 10 em cada afirmação e remover as abaixo de sete.",
+        "D": "Uma instância separada que recebe as afirmações e fontes, sem o raciocínio da redação."
+      },
+      "explanation_correct": "Independência do contexto de redação facilita questionar erros.",
+      "explanation_wrong": {
+        "A": "Um texto coerente pode divergir das fontes.",
+        "B": "Tamanho não dá independência.",
+        "C": "A autoavaliação tem os mesmos pontos cegos."
+      },
+      "key_concept": "Verifique com olhos novos e as fontes.",
+      "memory_tip": "Revisor novo, evidência original.",
+      "common_trap": "Autoconfiança como verificação."
+    }
   }
 ]

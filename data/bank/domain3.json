@@ -1231,5 +1231,609 @@
       "memory_tip": "Mostre o que existe; explique o que quer.",
       "common_trap": "Resolver qualidade aumentando quantidade."
     }
+  },
+  {
+    "id": "ccar-d3-025",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A developer wants personal notes about their local sandbox URLs to load only in this project and never reach teammates. Where should they go?",
+    "options": {
+      "A": "In `~/.claude/CLAUDE.md`.",
+      "B": "In `CLAUDE.local.md` at the project root, kept out of version control.",
+      "C": "In the project `CLAUDE.md`, under a heading with their name.",
+      "D": "In a file under `.claude/rules/` without `paths`."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A local project memory file is private and limited to this repository.",
+    "explanation_wrong": {
+      "A": "It loads in every project, not only this one.",
+      "C": "It would be committed and loaded for everyone.",
+      "D": "Project rules are shared with the team."
+    },
+    "key_concept": "Local file for personal, project-only notes.",
+    "memory_tip": "Local = mine and here.",
+    "common_trap": "Using user memory for project-specific notes.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "pt": {
+      "question": "Alguém quer que notas pessoais sobre URLs do seu ambiente local carreguem só neste projeto e nunca cheguem ao time. Onde colocá-las?",
+      "options": {
+        "A": "Em `~/.claude/CLAUDE.md`.",
+        "B": "Em `CLAUDE.local.md` na raiz do projeto, fora do controle de versão.",
+        "C": "No `CLAUDE.md` do projeto, sob um título com seu nome.",
+        "D": "Em um arquivo em `.claude/rules/` sem `paths`."
+      },
+      "explanation_correct": "Um arquivo local de memória é privado e restrito a este repositório.",
+      "explanation_wrong": {
+        "A": "Carrega em todos os projetos, não só neste.",
+        "C": "Seria versionado e carregado para todos.",
+        "D": "Regras do projeto são compartilhadas."
+      },
+      "key_concept": "Arquivo local para notas pessoais do projeto.",
+      "memory_tip": "Local = meu e daqui.",
+      "common_trap": "Usar memória de usuário para algo de um projeto."
+    }
+  },
+  {
+    "id": "ccar-d3-026",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A monorepo's root `CLAUDE.md` imports five long standards files with `@`. The team expected this to shrink the context used at startup, but it did not. Why, and what would help?",
+    "options": {
+      "A": "Imported files load at launch; move file-type guidance into path-scoped rules and procedures into skills.",
+      "B": "Imports load only on demand, so the measurement must be wrong and should be repeated after several real tasks.",
+      "C": "Rename the imported files to `CLAUDE.md` in the same folder.",
+      "D": "Imports are ignored in monorepos; copy the text into the root file."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "`@` imports organize content but do not defer it.",
+    "explanation_wrong": {
+      "B": "Imports are expanded at launch.",
+      "C": "A folder has one such file and it would still load.",
+      "D": "They work, and copying changes nothing about size."
+    },
+    "key_concept": "Imports organize; rules and skills defer.",
+    "memory_tip": "`@` is copy-paste, not lazy load.",
+    "common_trap": "Expecting imports to save tokens.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "pt": {
+      "question": "O `CLAUDE.md` raiz de um monorepo importa cinco arquivos longos com `@`. O time esperava reduzir o contexto inicial, mas não reduziu. Por quê e o que ajudaria?",
+      "options": {
+        "A": "Arquivos importados carregam no início; mova orientações por tipo de arquivo para regras com `paths` e procedimentos para skills.",
+        "B": "Imports só carregam sob demanda, então a medição está errada e deve ser repetida após várias tarefas reais.",
+        "C": "Renomear os importados para `CLAUDE.md` na mesma pasta.",
+        "D": "Imports são ignorados em monorepos; copie o texto para o arquivo raiz."
+      },
+      "explanation_correct": "Imports com `@` organizam, mas não adiam o carregamento.",
+      "explanation_wrong": {
+        "B": "Imports são expandidos na inicialização.",
+        "C": "Não resolve o carregamento inicial.",
+        "D": "Funcionam, e copiar não muda o tamanho."
+      },
+      "key_concept": "Import organiza; regra e skill adiam.",
+      "memory_tip": "`@` é copiar e colar, não carregar depois.",
+      "common_trap": "Esperar que import economize tokens."
+    }
+  },
+  {
+    "id": "ccar-d3-027",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The whole team should be able to run the same release-checklist command after cloning the repository. Where should it be created?",
+    "options": {
+      "A": "In the project's `.claude/skills/` (or `.claude/commands/`) directory, committed to git.",
+      "B": "In each developer's `~/.claude/skills/`, following a setup guide kept in the repository README.",
+      "C": "As a section of the project `CLAUDE.md`.",
+      "D": "In `.mcp.json`."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Project-level skills travel with the repository.",
+    "explanation_wrong": {
+      "B": "Personal skills are not shared by cloning.",
+      "C": "It loads always and is not an invocable command.",
+      "D": "That file configures MCP servers."
+    },
+    "key_concept": "Shared means in the repo.",
+    "memory_tip": "Clone brings it, or it is not shared.",
+    "common_trap": "Creating team commands in the home directory.",
+    "references": [
+      "https://code.claude.com/docs/en/skills"
+    ],
+    "pt": {
+      "question": "O time inteiro deve poder rodar o mesmo comando de checklist de release depois de clonar o repositório. Onde criá-lo?",
+      "options": {
+        "A": "No diretório `.claude/skills/` (ou `.claude/commands/`) do projeto, versionado.",
+        "B": "No `~/.claude/skills/` de cada pessoa, seguindo um guia de configuração no README do repositório.",
+        "C": "Como seção do `CLAUDE.md` do projeto.",
+        "D": "No `.mcp.json`."
+      },
+      "explanation_correct": "Skills de projeto viajam com o repositório.",
+      "explanation_wrong": {
+        "B": "Skills pessoais não vêm no clone.",
+        "C": "Carrega sempre e não é comando invocável.",
+        "D": "Esse arquivo configura servidores MCP."
+      },
+      "key_concept": "Compartilhado significa no repositório.",
+      "memory_tip": "Se não vem no clone, não é do time.",
+      "common_trap": "Criar comando do time na home."
+    }
+  },
+  {
+    "id": "ccar-d3-028",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A skill that audits dependencies produces very long exploratory output and should not see or pollute the current conversation. It must return a short summary. What should its frontmatter include?",
+    "options": {
+      "A": "`allowed-tools: Read`, so the output stays short, since fewer tools mean the audit writes much less text.",
+      "B": "`context: fork`, so it runs in a subagent and only the result returns.",
+      "C": "`argument-hint: summary`.",
+      "D": "`disable-model-invocation: true`."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Forked execution keeps the noisy work in a separate context.",
+    "explanation_wrong": {
+      "A": "Tool pre-approval does not isolate the context.",
+      "C": "It is only a hint about arguments.",
+      "D": "It controls who can trigger it, not where it runs."
+    },
+    "key_concept": "`context: fork` isolates a skill.",
+    "memory_tip": "Fork the noise, keep the summary.",
+    "common_trap": "Confusing tool permissions with isolation.",
+    "references": [
+      "https://code.claude.com/docs/en/skills"
+    ],
+    "pt": {
+      "question": "Uma skill de auditoria de dependências gera exploração muito longa e não deve ver nem poluir a conversa atual. Deve devolver um resumo curto. O que o frontmatter deve incluir?",
+      "options": {
+        "A": "`allowed-tools: Read`, para a saída ficar curta, já que menos ferramentas fazem a auditoria escrever bem menos.",
+        "B": "`context: fork`, para rodar em subagente e só o resultado voltar.",
+        "C": "`argument-hint: summary`.",
+        "D": "`disable-model-invocation: true`."
+      },
+      "explanation_correct": "A execução em fork mantém o trabalho ruidoso em outro contexto.",
+      "explanation_wrong": {
+        "A": "Pré-aprovar ferramentas não isola o contexto.",
+        "C": "É só uma dica sobre argumentos.",
+        "D": "Controla quem aciona, não onde roda."
+      },
+      "key_concept": "`context: fork` isola a skill.",
+      "memory_tip": "Ramifique o ruído, fique com o resumo.",
+      "common_trap": "Confundir permissão com isolamento."
+    }
+  },
+  {
+    "id": "ccar-d3-029",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A deploy skill must run only when a person types its command, never because Claude decided it was relevant. Which setting achieves this?",
+    "options": {
+      "A": "`disable-model-invocation: true` in the skill frontmatter.",
+      "B": "`argument-hint: \"[confirm]\"`.",
+      "C": "A description that says \"only when the user asks\".",
+      "D": "`context: fork`."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The setting removes the model's ability to invoke the skill on its own.",
+    "explanation_wrong": {
+      "B": "A hint enforces nothing.",
+      "C": "The model could still choose to invoke it.",
+      "D": "It isolates execution but does not restrict who triggers it."
+    },
+    "key_concept": "Side-effect skills should be user-invoked.",
+    "memory_tip": "Dangerous button, human finger.",
+    "common_trap": "Trusting description wording.",
+    "references": [
+      "https://code.claude.com/docs/en/skills"
+    ],
+    "pt": {
+      "question": "Uma skill de deploy deve rodar somente quando uma pessoa digitar o comando, nunca porque o Claude achou relevante. Qual configuração faz isso?",
+      "options": {
+        "A": "`disable-model-invocation: true` no frontmatter da skill.",
+        "B": "`argument-hint: \"[confirm]\"`.",
+        "C": "Uma descrição dizendo \"somente quando o usuário pedir\".",
+        "D": "`context: fork`."
+      },
+      "explanation_correct": "A configuração tira do modelo a capacidade de acionar sozinho.",
+      "explanation_wrong": {
+        "B": "Uma dica não impõe nada.",
+        "C": "O modelo ainda poderia acionar.",
+        "D": "Isola a execução, mas não restringe quem aciona."
+      },
+      "key_concept": "Skills com efeito colateral devem ser acionadas pela pessoa.",
+      "memory_tip": "Botão perigoso, dedo humano.",
+      "common_trap": "Confiar na redação da descrição."
+    }
+  },
+  {
+    "id": "ccar-d3-030",
+    "domain": 3,
+    "topic": "3.3",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "API handlers live in `src/api/**`, `services/*/api/**` and `plugins/*/api/**`. Their conventions should load only when such files are being worked on. What is the best solution?",
+    "options": {
+      "A": "A skill that developers remember to invoke.",
+      "B": "The conventions in the root `CLAUDE.md`.",
+      "C": "A copy of the conventions in a `CLAUDE.md` inside every API folder.",
+      "D": "One rule file in `.claude/rules/` whose `paths` lists globs covering those locations."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Path globs express a convention that spans folders, in one place.",
+    "explanation_wrong": {
+      "A": "It depends on someone remembering.",
+      "B": "They would load in every session.",
+      "C": "Duplicates drift apart and new folders are missed."
+    },
+    "key_concept": "Scattered file types call for `paths`.",
+    "memory_tip": "One rule, many folders.",
+    "common_trap": "Duplicating folder memory files.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "pt": {
+      "question": "Handlers de API ficam em `src/api/**`, `services/*/api/**` e `plugins/*/api/**`. As convenções devem carregar só quando se trabalha nesses arquivos. Qual a melhor solução?",
+      "options": {
+        "A": "Uma skill que as pessoas lembrem de acionar.",
+        "B": "As convenções no `CLAUDE.md` raiz.",
+        "C": "Uma cópia das convenções em um `CLAUDE.md` dentro de cada pasta de API.",
+        "D": "Um arquivo em `.claude/rules/` cujo `paths` lista globs para esses locais."
+      },
+      "explanation_correct": "Globs expressam em um só lugar uma convenção espalhada.",
+      "explanation_wrong": {
+        "A": "Depende de alguém lembrar.",
+        "B": "Carregariam em toda sessão.",
+        "C": "Cópias divergem e pastas novas ficam de fora."
+      },
+      "key_concept": "Arquivos espalhados pedem `paths`.",
+      "memory_tip": "Uma regra, muitas pastas.",
+      "common_trap": "Duplicar arquivos por pasta."
+    }
+  },
+  {
+    "id": "ccar-d3-031",
+    "domain": 3,
+    "topic": "3.4",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "You must change a date format string in one function; the expected output is known and a test exists. Which approach fits?",
+    "options": {
+      "A": "Launch subagents to explore the whole repository.",
+      "B": "Use plan mode to compare several architectures first.",
+      "C": "Make the change directly and run the test.",
+      "D": "Write a new skill for date changes before editing."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Small, well-understood and verifiable changes are done directly.",
+    "explanation_wrong": {
+      "A": "Far more effort than the change requires.",
+      "B": "There is no design decision to make.",
+      "D": "A one-off fix needs no reusable procedure."
+    },
+    "key_concept": "Match process to uncertainty.",
+    "memory_tip": "Clear and small: just do it, then test.",
+    "common_trap": "Planning everything.",
+    "references": [
+      "https://code.claude.com/docs/en/permission-modes"
+    ],
+    "pt": {
+      "question": "É preciso mudar um formato de data em uma função; a saída esperada é conhecida e há teste. Qual abordagem se encaixa?",
+      "options": {
+        "A": "Disparar subagentes para explorar o repositório todo.",
+        "B": "Usar plan mode para comparar arquiteturas antes.",
+        "C": "Fazer a mudança direto e rodar o teste.",
+        "D": "Criar uma skill para mudanças de data antes de editar."
+      },
+      "explanation_correct": "Mudanças pequenas, claras e verificáveis são feitas direto.",
+      "explanation_wrong": {
+        "A": "Muito mais esforço que o necessário.",
+        "B": "Não há decisão de projeto.",
+        "D": "Um ajuste pontual não pede procedimento."
+      },
+      "key_concept": "Ajuste o processo à incerteza.",
+      "memory_tip": "Claro e pequeno: faça e teste.",
+      "common_trap": "Planejar tudo."
+    }
+  },
+  {
+    "id": "ccar-d3-032",
+    "domain": 3,
+    "topic": "3.4",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A migration to a new authentication library touches dozens of files and the team disagrees on whether to adapt call sites or write a compatibility layer. Which TWO actions are appropriate first? (Choose two.)",
+    "options": {
+      "A": "Increase `max_turns` so the agent can finish in one go.",
+      "B": "Produce a plan comparing both approaches for the team to approve.",
+      "C": "Start editing file by file and decide the strategy when problems appear.",
+      "D": "Explore usage in plan mode before any file is modified.",
+      "E": "Run both migrations on the main branch and keep whichever compiles."
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation_correct": "Known complexity and an open design decision call for planning first.",
+    "explanation_wrong": {
+      "A": "It does not address the open decision.",
+      "C": "Rework is likely because the choice affects every file.",
+      "E": "Compiling is not a design criterion and it risks the codebase."
+    },
+    "key_concept": "Decide before editing.",
+    "memory_tip": "Blueprint before the wall comes down.",
+    "common_trap": "\"Start and see\".",
+    "references": [
+      "https://code.claude.com/docs/en/permission-modes"
+    ],
+    "pt": {
+      "question": "A migração para uma nova biblioteca de autenticação afeta dezenas de arquivos e o time discorda entre adaptar as chamadas ou criar uma camada de compatibilidade. Quais DUAS ações vêm primeiro? (Escolha duas.)",
+      "options": {
+        "A": "Aumentar `max_turns` para terminar de uma vez.",
+        "B": "Produzir um plano comparando as duas abordagens para o time aprovar.",
+        "C": "Começar a editar arquivo por arquivo e decidir quando surgirem problemas.",
+        "D": "Explorar o uso em plan mode antes de modificar qualquer arquivo.",
+        "E": "Aplicar as duas na branch principal e ficar com a que compilar."
+      },
+      "explanation_correct": "Complexidade conhecida e decisão em aberto pedem planejamento.",
+      "explanation_wrong": {
+        "A": "Não trata a decisão em aberto.",
+        "C": "Retrabalho provável, pois a escolha afeta todos.",
+        "E": "Compilar não é critério de projeto e arrisca o código."
+      },
+      "key_concept": "Decida antes de editar.",
+      "memory_tip": "Planta antes de derrubar a parede.",
+      "common_trap": "\"Começa e vê\"."
+    }
+  },
+  {
+    "id": "ccar-d3-033",
+    "domain": 3,
+    "topic": "3.5",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Claude's implementation of a parser keeps failing on edge cases you describe in prose after each attempt. Which approach gives the most reliable improvement?",
+    "options": {
+      "A": "Ask Claude to try again without further input.",
+      "B": "Write tests for the expected behavior, including the edge cases, and iterate on the failures.",
+      "C": "Rewrite the description in capital letters and mark every edge case as mandatory.",
+      "D": "Start a new session for each attempt with the same wording."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Failing tests are precise, repeatable feedback.",
+    "explanation_wrong": {
+      "A": "It gives no signal about what is wrong.",
+      "C": "Emphasis adds no information.",
+      "D": "The ambiguity remains."
+    },
+    "key_concept": "Give verifiable signals.",
+    "memory_tip": "Show the red test.",
+    "common_trap": "Repeating prose.",
+    "references": [
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "pt": {
+      "question": "A implementação de um parser pelo Claude continua falhando em casos de borda que você descreve em texto a cada tentativa. Qual abordagem melhora de forma mais confiável?",
+      "options": {
+        "A": "Pedir nova tentativa sem mais informações.",
+        "B": "Escrever testes do comportamento esperado, com os casos de borda, e iterar sobre as falhas.",
+        "C": "Reescrever a descrição em letras maiúsculas e marcar todo caso de borda como obrigatório.",
+        "D": "Abrir sessão nova a cada tentativa com o mesmo texto."
+      },
+      "explanation_correct": "Testes que falham são feedback preciso e repetível.",
+      "explanation_wrong": {
+        "A": "Não dá sinal do que está errado.",
+        "C": "Ênfase não acrescenta informação.",
+        "D": "A ambiguidade permanece."
+      },
+      "key_concept": "Dê sinais verificáveis.",
+      "memory_tip": "Mostre o teste vermelho.",
+      "common_trap": "Repetir o texto."
+    }
+  },
+  {
+    "id": "ccar-d3-034",
+    "domain": 3,
+    "topic": "3.6",
+    "scenario": "ci",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A pipeline step running `claude \"review this change\"` hangs until the job times out. What is the fix?",
+    "options": {
+      "A": "Add `-p` (`--print`) so it runs non-interactively and exits.",
+      "B": "Redirect the output to a file.",
+      "C": "Increase the job timeout.",
+      "D": "Set the environment variable `CLAUDE_HEADLESS=true`."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Interactive mode waits for a person; print mode does not.",
+    "explanation_wrong": {
+      "B": "It does not change the interactive mode.",
+      "C": "It would keep waiting for input.",
+      "D": "That is not a documented option."
+    },
+    "key_concept": "CI needs `-p`.",
+    "memory_tip": "No `-p`, no progress.",
+    "common_trap": "Invented environment variables.",
+    "references": [
+      "https://code.claude.com/docs/en/headless"
+    ],
+    "pt": {
+      "question": "Um passo do pipeline com `claude \"review this change\"` fica parado até o job estourar o tempo. Qual a correção?",
+      "options": {
+        "A": "Adicionar `-p` (`--print`) para rodar sem interação e encerrar.",
+        "B": "Redirecionar a saída para um arquivo.",
+        "C": "Aumentar o timeout do job.",
+        "D": "Definir `CLAUDE_HEADLESS=true`."
+      },
+      "explanation_correct": "O modo interativo espera uma pessoa; o print não.",
+      "explanation_wrong": {
+        "B": "Não muda o modo interativo.",
+        "C": "Continuaria esperando entrada.",
+        "D": "Não é uma opção documentada."
+      },
+      "key_concept": "CI precisa de `-p`.",
+      "memory_tip": "Sem `-p`, não anda.",
+      "common_trap": "Variáveis inventadas."
+    }
+  },
+  {
+    "id": "ccar-d3-035",
+    "domain": 3,
+    "topic": "3.6",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A script parses the review text with regular expressions to create PR comments, and it breaks whenever the wording changes. What is the most robust fix?",
+    "options": {
+      "A": "Use `--output-format text` and more tolerant regular expressions.",
+      "B": "Use `--output-format json` with `--json-schema` and read the findings from `structured_output`.",
+      "C": "Post the whole text as a single comment.",
+      "D": "Ask in the prompt for the exact same wording every time, with a sample comment in the prompt showing the format."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A declared schema gives the script a stable structure.",
+    "explanation_wrong": {
+      "A": "Free text stays fragile.",
+      "C": "It gives up per-line comments.",
+      "D": "Wording still varies."
+    },
+    "key_concept": "Machines should read structured output.",
+    "memory_tip": "Schema in, fields out.",
+    "common_trap": "Parsing prose.",
+    "references": [
+      "https://code.claude.com/docs/en/headless"
+    ],
+    "pt": {
+      "question": "Um script extrai comentários da revisão com expressões regulares e quebra sempre que a redação muda. Qual a correção mais robusta?",
+      "options": {
+        "A": "Usar `--output-format text` e expressões mais tolerantes.",
+        "B": "Usar `--output-format json` com `--json-schema` e ler os achados em `structured_output`.",
+        "C": "Publicar o texto inteiro em um comentário.",
+        "D": "Pedir no prompt sempre a mesma redação, com um comentário modelo no prompt mostrando o formato."
+      },
+      "explanation_correct": "Um esquema declarado dá ao script uma estrutura estável.",
+      "explanation_wrong": {
+        "A": "Texto livre continua frágil.",
+        "C": "Abre mão dos comentários por linha.",
+        "D": "A redação ainda varia."
+      },
+      "key_concept": "Máquinas devem ler saída estruturada.",
+      "memory_tip": "Esquema entra, campos saem.",
+      "common_trap": "Interpretar texto livre."
+    }
+  },
+  {
+    "id": "ccar-d3-036",
+    "domain": 3,
+    "topic": "3.6",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The same Claude session that implemented a feature in CI is then asked to \"double-check your work\" and approves it, but a serious logic error reaches production. What change best addresses the cause?",
+    "options": {
+      "A": "Add \"be very critical\" to the follow-up request.",
+      "B": "Ask the same session to review three times, each time with an instruction to look at a different kind of error.",
+      "C": "Allow more tools in the implementing session.",
+      "D": "Run the review as a separate invocation that receives the diff and review criteria, not the implementation history."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A fresh instance does not share the assumptions made while writing the code.",
+    "explanation_wrong": {
+      "A": "The reasoning context that biased it is still there.",
+      "B": "It keeps the same assumptions each time.",
+      "C": "Tools do not remove the bias."
+    },
+    "key_concept": "Independent review needs independent context.",
+    "memory_tip": "Nobody grades their own exam.",
+    "common_trap": "Self-review as a quality gate.",
+    "references": [
+      "https://code.claude.com/docs/en/headless",
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "pt": {
+      "question": "A mesma sessão que implementou uma funcionalidade no CI é orientada a \"revisar seu trabalho\", aprova, e um erro grave chega à produção. Que mudança trata melhor a causa?",
+      "options": {
+        "A": "Acrescentar \"seja muito crítico\".",
+        "B": "Pedir à mesma sessão três revisões, cada vez pedindo atenção a um tipo diferente de erro.",
+        "C": "Liberar mais ferramentas na sessão que implementou.",
+        "D": "Rodar a revisão como invocação separada, com o diff e os critérios, sem o histórico da implementação."
+      },
+      "explanation_correct": "Uma instância nova não compartilha as premissas de quem escreveu.",
+      "explanation_wrong": {
+        "A": "O raciocínio que enviesa continua lá.",
+        "B": "Mantém as mesmas premissas.",
+        "C": "Ferramentas não tiram o viés."
+      },
+      "key_concept": "Revisão independente exige contexto independente.",
+      "memory_tip": "Ninguém corrige a própria prova.",
+      "common_trap": "Autorrevisão como portão de qualidade."
+    }
   }
 ]

@@ -4,7 +4,7 @@ Instruções para agentes de IA (Claude Code e outros) que forem instalar, rodar
 
 ## O que é
 
-App local de estudo para a certificação Claude Certified Architect – Foundations (CCAR-F): guia de conteúdos, 122 questões, simulados e prova cronometrada. Material **não oficial**, sem questões reais da prova.
+App local de estudo para a certificação Claude Certified Architect – Foundations (CCAR-F): guia de conteúdos, 182 questões, simulados e prova cronometrada. Material **não oficial**, sem questões reais da prova.
 
 ## Instalar e rodar
 
@@ -54,7 +54,7 @@ docker compose ps
 curl http://localhost:3090/api/health
 ```
 
-Esperado: `postgres`, `backend` e `frontend` saudáveis e `{"ok":true,"questions":122}` (o número cresce se alguém adicionar questões). No PowerShell use `curl.exe` ou `Invoke-RestMethod`. Os serviços podem levar até um minuto.
+Esperado: `postgres`, `backend` e `frontend` saudáveis e `{"ok":true,"questions":182}` (o número cresce se alguém adicionar questões). No PowerShell use `curl.exe` ou `Invoke-RestMethod`. Os serviços podem levar até um minuto.
 
 ### 5. Entregar
 
