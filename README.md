@@ -1,0 +1,139 @@
+# CCAR-F Study
+
+App de estudo para a certificação **Claude Certified Architect – Foundations (CCAR-F)**, rodando na sua máquina e acessível pelo tablet.
+
+> **Aviso:** projeto independente, **não oficial** e sem vínculo com a Anthropic. As questões são originais, escritas a partir de documentação pública, e **não contêm questões reais da prova**. A nota exibida é uma estimativa.
+
+## Instalar e subir
+
+Requisito: Docker Desktop aberto. Na pasta do projeto:
+
+```powershell
+docker compose up -d --build
+```
+
+Abra http://localhost:3090. A porta 3090 evita conflito com o simulador do ENEM (3080).
+
+- A primeira execução precisa de internet (baixa imagens e pacotes). Depois funciona offline: `docker compose up -d`. Só os links de referência precisam de internet.
+- Parar: `docker compose down`. O histórico fica no volume `ccarf_pg`. `docker compose down -v` **apaga** o histórico.
+- Opcional: copie `.env.example` para `.env` para mudar porta ou senha.
+- Backup do histórico: abra http://localhost:3090/api/export e salve o JSON.
+
+## Acessar pelo tablet
+
+1. PC e tablet na mesma rede Wi-Fi.
+2. Descubra o IP do PC com `ipconfig` e procure "Endereço IPv4" no adaptador **Wi-Fi** (ignore WSL, vEthernet e Tailscale).
+3. No tablet, abra `http://SEU_IP:3090`.
+4. Se não abrir, libere a porta no firewall (PowerShell **como administrador**, rede marcada como *Privada*):
+
+```powershell
+New-NetFirewallRule -DisplayName "CCAR-F Study 3090" -Direction Inbound -Protocol TCP -LocalPort 3090 -Action Allow -Profile Private
+```
+
+Para remover: `Remove-NetFirewallRule -DisplayName "CCAR-F Study 3090"`. O app não tem login: não o exponha em redes públicas.
+
+## Modos
+
+| Modo | Como funciona |
+|---|---|
+| Prova | 60 questões de 4 cenários sorteados, nos pesos dos domínios (16/11/12/12/9). 120 min, navegação livre, marcar para revisar, sem feedback até o fim. Nota 100–1000, corte 720, desempenho por domínio e cenário e revisão completa. |
+| Simulado | 10 a 60 questões com feedback imediato. Erro mostra a explicação completa; acerto mostra a resumida (com botão para ver tudo). |
+| Estudo | Filtros por domínio, cenário, dificuldade e high-yield. |
+| Revisão de erros | Questões cuja última resposta foi errada. Histórico por domínio e evolução entre tentativas. |
+| Flashcards e cheat sheets | 40 cartões e um resumo por domínio. |
+
+Detalhes:
+
+- A nota é linear (`100 + 900 × acertos / 60`; passa com 42 de 60). A escala real da Anthropic não é publicada.
+- Itens de múltipla resposta só contam se você marcar exatamente as duas corretas.
+- O cronômetro é controlado pelo servidor e continua mesmo se a página for fechada.
+- O progresso fica no PostgreSQL, então PC e tablet veem o mesmo histórico.
+
+## Questões
+
+122 questões em `data/bank/domain1.json` … `domain5.json`.
+
+### Adicionar ou editar
+
+```json
+{
+  "id": "ccar-d1-034",
+  "domain": 1,
+  "topic": "1.1",
+  "scenario": "support",
+  "difficulty": "medium",
+  "priority": "high",
+  "high_yield": true,
+  "status": "ok",
+  "question": "…",
+  "options": { "A": "…", "B": "…", "C": "…", "D": "…" },
+  "correct": ["B"],
+  "explanation_correct": "…",
+  "explanation_wrong": { "A": "…", "C": "…", "D": "…" },
+  "key_concept": "…",
+  "memory_tip": "…",
+  "common_trap": "…",
+  "references": ["https://code.claude.com/docs/en/…"]
+}
+```
+
+- `scenario`: `support`, `codegen`, `research`, `devprod`, `ci` ou `extraction`.
+- `topic`: task statement do guia (1.1 a 5.6). `priority` e `high_yield` precisam bater com o tópico.
+- Resposta única: opções A–D e 1 letra. Múltipla: A–E, 2 letras e "Choose two" no enunciado.
+- Use crases para `código`.
+
+Depois:
+
+```powershell
+npm run validate          # schema, distribuição, referências, needs_review
+docker compose restart backend
+```
+
+`npm test` testa o sorteio da prova e o cálculo da nota. `npm run topics` regenera [docs/high-yield-topics.md](docs/high-yield-topics.md). Não precisa de `npm install` (só Node 22.18+).
+
+## Priorização high-yield
+
+`pontuação = peso do domínio × (1 + relatos públicos que citam o tema + exemplo no guia + exercício no guia)`. Pontuação ≥ 100 é `high` e vira `high_yield`. É uma **estimativa de prioridade**, não a frequência real da prova. Tabela em [docs/high-yield-topics.md](docs/high-yield-topics.md); as fórmulas estão em `scripts/topics.mjs`. O domínio 5 não tem tópico `high` por causa do peso menor (15%), não por ser dispensável.
+
+## Questões `needs_review`
+
+| id | Motivo |
+|---|---|
+| ccar-d1-014 | Nome da ferramenta de subagentes: `Task` (guia) vs `Agent` (docs atuais). |
+| ccar-d2-013 | `tool_choice: "any"` é rejeitado por alguns modelos atuais. |
+| ccar-d2-014 | O mesmo para seleção forçada. |
+| ccar-d3-008 | `allowed-tools`: o guia diz que restringe; a documentação diz que só pré-aprova. |
+| ccar-d4-013 | Structured outputs como alternativa à ferramenta forçada é posterior à ênfase do guia. |
+
+## Divergências entre fontes
+
+Regra: a oficial prevalece. Onde o guia e a documentação atual (ambos oficiais) divergem, a questão explica os dois lados.
+
+| Tema | Fonte A | Fonte B | Decisão |
+|---|---|---|---|
+| Pesos | Guia: 27/18/20/20/15 | Um post no dev.to: 25/20/20/20/15 | Guia |
+| Formato | Guia: múltipla escolha **e múltipla resposta** | Pedido original: 1 correta | Incluídas 14 de múltipla resposta (decisão sua) |
+| Subagentes | Guia: ferramenta `Task` | Docs: renomeada para `Agent` | Citar os dois |
+| `allowed-tools` | Guia: restringe | Docs: só pré-aprova; `disallowed-tools` remove | Seguir docs e avisar. Na prova, reconheça o enquadramento do guia |
+| Comandos | Guia: `.claude/commands/` | Docs: comandos foram incorporados às skills (o diretório ainda funciona) | Ambos válidos |
+| `tool_choice` | Guia: `any` e forçado | Docs: falham em alguns modelos novos e com extended thinking manual | Ensinar o conceito e avisar |
+| Exemplos few-shot | Guia: 2–4 | Docs: 3–5 | Nenhuma questão cobra o número |
+| Validade | Guia: 12 meses | Udacity: 6 meses | Guia |
+| Taxa | Guia: US$ 125 | Um relato: grátis para parceiros | Guia |
+| Escopo | Pedido original: pesquisar prompt caching e rate limits | Guia: fora do escopo (caching só quanto a existir) | Sem questões sobre isso |
+
+## Limitações
+
+- **O exam guide usado não teve a autenticidade confirmada** (ver [docs/sources.md](docs/sources.md)).
+- As respostas foram conferidas contra resumos da documentação e contra o guia, sem revisão por um segundo especialista. Se discordar de alguma, confira o link da referência.
+- Muitas questões de julgamento arquitetural se apoiam no guia e nos artigos de engenharia, não em uma frase literal da documentação.
+- Alguns conceitos coincidem com os das questões de exemplo do guia, com texto próprio. Acertá-las não mede sozinho a prontidão.
+- Os distratores tendem a ser mais fáceis que os de uma prova real. Não trate a nota daqui como previsão.
+
+## Decisões do projeto
+
+- **Stack e execução:** as mesmas do `enem-2026` (React, Vite, NestJS, Prisma, PostgreSQL, nginx, Docker Compose). O `enem-2026` não foi alterado.
+- **Visual:** tema próprio inspirado no estilo do Claude (creme, terracota, títulos serifados), com fontes do sistema, sem logo ou marca da Anthropic.
+- **Banco em JSON:** lido pelo backend na inicialização; o PostgreSQL guarda só tentativas e respostas.
+- **Cenários:** todos têm questões de vários domínios, para que qualquer sorteio de 4 preencha os pesos.
+- **Respostas do usuário (fase 0):** uso prático mas com foco em conceitos de prova; pesquisa aprofundada; dificuldade ~20/50/30; flashcards e cheat sheets; reforço em todas as áreas; progresso no servidor.
