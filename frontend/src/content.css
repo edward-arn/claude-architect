@@ -95,3 +95,8 @@
 /* Tailwind preflight removes list markers. */
 .topic ul,.sheet ul,.versus ul{list-style:disc}
 .topic li::marker,.sheet li::marker{color:var(--accent)}
+
+.header-end{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.lang-switch{display:flex;border:1px solid var(--accent);border-radius:999px;overflow:hidden}
+.lang-switch button{border:0;border-radius:0;background:transparent;padding:6px 12px;min-height:36px;font-weight:700;font-size:.8rem;color:var(--accent)}
+.lang-switch button.on{background:var(--accent);color:#fff}

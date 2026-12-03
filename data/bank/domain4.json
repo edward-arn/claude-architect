@@ -30,7 +30,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um revisor automático reporta problemas triviais demais. Qual instrução tem mais chance de melhorar a precisão?",
+      "options": {
+        "A": "\"Seja conservador.\"",
+        "B": "\"Tenha cuidado e reporte só o que tiver muita confiança, omitindo o duvidoso ou sem importância.\"",
+        "C": "\"Você é um revisor de classe mundial.\"",
+        "D": "Definir quais categorias reportar (bugs, segurança) e quais ignorar (estilo, convenções locais), com exemplos."
+      },
+      "explanation_correct": "Precisão vem de critérios categóricos que o modelo consegue aplicar, não de adjetivos.",
+      "explanation_wrong": {
+        "A": "Não diz o que deixar de fora.",
+        "B": "Filtrar por confiança não define relevância, e a autoconfiança é mal calibrada.",
+        "C": "Um papel não acrescenta critérios de decisão."
+      },
+      "key_concept": "Critérios explícitos vencem cautela vaga.",
+      "memory_tip": "Diga o que conta.",
+      "common_trap": "Usar \"tenha cuidado\" como filtro."
+    }
   },
   {
     "id": "ccar-d4-002",
@@ -62,7 +80,25 @@
     "common_trap": "Improving gradually while the noise keeps eroding trust.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Uma categoria (sugestões de nomes) tem altíssima taxa de falsos positivos, e os devs agora ignoram o bot inteiro, inclusive achados de segurança. Qual é a melhor ação imediata?",
+      "options": {
+        "A": "Desativar temporariamente a categoria ruidosa enquanto melhora seus critérios.",
+        "B": "Adicionar aviso de que alguns achados podem estar errados.",
+        "C": "Baixar a severidade de todos os achados.",
+        "D": "Manter tudo ativo e pedir que leiam cada comentário antes de descartar."
+      },
+      "explanation_correct": "Falsos positivos numa categoria envenenam a confiança nas outras. Tire o ruído primeiro e reintroduza quando estiver preciso.",
+      "explanation_wrong": {
+        "B": "Acelera a desconfiança e não muda a saída.",
+        "C": "Achados de segurança perderiam urgência.",
+        "D": "O problema é fadiga de alertas; pedir mais não resolve."
+      },
+      "key_concept": "A taxa de falsos positivos governa a confiança.",
+      "memory_tip": "Silencie o alarme quebrado antes que ignorem todos.",
+      "common_trap": "Melhorar aos poucos enquanto o ruído corrói a confiança."
+    }
   },
   {
     "id": "ccar-d4-003",
@@ -95,7 +131,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    ]
+    ],
+    "pt": {
+      "question": "Um verificador de comentários marca muitos comentários inofensivos. Qual critério substitui melhor \"verifique se os comentários estão corretos\"?",
+      "options": {
+        "A": "\"Verifique com muito cuidado se os comentários estão corretos.\"",
+        "B": "\"Marque um comentário só quando o comportamento que ele afirma contradiz o que o código faz.\"",
+        "C": "\"Marque qualquer comentário que possa melhorar em precisão, clareza ou completude.\"",
+        "D": "\"Marque comentários a seu critério.\""
+      },
+      "explanation_correct": "Uma condição testável diz ao modelo exatamente quando falar.",
+      "explanation_wrong": {
+        "A": "O mesmo teste vago com mais ênfase.",
+        "C": "Alarga a rede e cria mais ruído.",
+        "D": "Deixa o padrão indefinido."
+      },
+      "key_concept": "Declare a condição que dispara um achado.",
+      "memory_tip": "Se não dá para testar, não é critério.",
+      "common_trap": "Palavras de qualidade sem regra de decisão."
+    }
   },
   {
     "id": "ccar-d4-004",
@@ -128,7 +182,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    ]
+    ],
+    "pt": {
+      "question": "Os rótulos de severidade variam entre execuções para problemas parecidos. O que ajuda mais?",
+      "options": {
+        "A": "Rodar duas vezes e tirar a média.",
+        "B": "Pedir severidade de 1 a 100.",
+        "C": "Definir cada nível com critérios explícitos e um exemplo concreto de código.",
+        "D": "Remover a severidade da saída."
+      },
+      "explanation_correct": "Âncoras fazem a escala: exemplos mostram onde fica cada fronteira.",
+      "explanation_wrong": {
+        "A": "Média de julgamentos inconsistentes não define os níveis.",
+        "B": "Escala mais fina, mesmo sentido indefinido.",
+        "D": "Perde informação de que o time precisa."
+      },
+      "key_concept": "Critérios de severidade com exemplos.",
+      "memory_tip": "Régua precisa de marcas.",
+      "common_trap": "Supor que rótulos como \"alto\" se explicam sozinhos."
+    }
   },
   {
     "id": "ccar-d4-005",
@@ -161,7 +233,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Instruções detalhadas de formato ainda geram resultados inconsistentes. Qual é o acréscimo mais eficaz?",
+      "options": {
+        "A": "Uma frase de penalidade mais forte.",
+        "B": "Uma lista maior de adjetivos sobre boas respostas.",
+        "C": "Alguns exemplos diversos e bem escolhidos de entrada e saída, claramente delimitados.",
+        "D": "Trinta exemplos quase idênticos."
+      },
+      "explanation_correct": "Exemplos são o jeito mais direto de mostrar formato e julgamento. A documentação recomenda alguns poucos, envoltos em tags.",
+      "explanation_wrong": {
+        "A": "Não mostra o formato.",
+        "B": "Descrições são o que já falhou.",
+        "D": "Exemplos redundantes custam tokens e induzem cópia rígida."
+      },
+      "key_concept": "Few-shot para consistência.",
+      "memory_tip": "Foto do prato vale mais que um parágrafo.",
+      "common_trap": "Quantidade em vez de variedade."
+    }
   },
   {
     "id": "ccar-d4-006",
@@ -194,7 +284,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    ]
+    ],
+    "pt": {
+      "question": "Seu agente lida bem com casos claros, mas é inconsistente quando o pedido pode ser devolução ou garantia. Que tipo de exemplo adicionar?",
+      "options": {
+        "A": "Alguns casos ambíguos mostrando a ação escolhida e por que venceu a alternativa plausível.",
+        "B": "Uma tabela de palavras-chave para ações.",
+        "C": "Muitos exemplos mostrando só a ação final, para não enviesar com justificativa.",
+        "D": "Muitos exemplos de devolução óbvia."
+      },
+      "explanation_correct": "Mostrar o raciocínio nos casos limítrofes ensina um julgamento que se transfere a casos novos.",
+      "explanation_wrong": {
+        "B": "Mapeamento rígido falha quando as palavras são ambíguas.",
+        "C": "Dão pouco para generalizar nos limítrofes.",
+        "D": "Reforçam o que já funciona."
+      },
+      "key_concept": "Mire o few-shot na ambiguidade e explique a escolha.",
+      "memory_tip": "Ensine com os casos difíceis.",
+      "common_trap": "Exemplos só de casos fáceis."
+    }
   },
   {
     "id": "ccar-d4-007",
@@ -227,7 +335,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    ]
+    ],
+    "pt": {
+      "question": "A extração devolve `null` no campo de metodologia em artigos que a inserem em outras seções, sem título \"Métodos\". O que adicionar?",
+      "options": {
+        "A": "Uma regra de que o campo nunca pode ser nulo.",
+        "B": "Repetir até aparecer um valor.",
+        "C": "Exigir que os autores reformatem os documentos.",
+        "D": "Exemplos mostrando a extração correta em documentos de estruturas diferentes."
+      },
+      "explanation_correct": "Few-shot com layouts variados mostra onde a informação pode se esconder.",
+      "explanation_wrong": {
+        "A": "Pressiona o modelo a inventar.",
+        "B": "Repetir sem orientação nova incentiva fabricação.",
+        "C": "Entradas reais estão fora do seu controle."
+      },
+      "key_concept": "Exemplos para variedade estrutural.",
+      "memory_tip": "Mostre o mesmo fato com roupas diferentes.",
+      "common_trap": "Tornar campos obrigatórios para forçar a extração."
+    }
   },
   {
     "id": "ccar-d4-008",
@@ -260,7 +386,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    ]
+    ],
+    "pt": {
+      "question": "Que desenho de few-shot reduz mais os falsos positivos em revisão de código e ainda generaliza?",
+      "options": {
+        "A": "Exemplos de código excelente em outras linguagens.",
+        "B": "Pares contrastando um padrão local aceitável com um defeito real parecido, com uma razão curta para cada.",
+        "C": "Uma única revisão perfeita copiada inteira.",
+        "D": "Uma coleção grande só de defeitos reais."
+      },
+      "explanation_correct": "O que precisa ser aprendido é a fronteira entre o correto e o defeituoso: mostre os dois lados.",
+      "explanation_wrong": {
+        "A": "Não ensinam a fronteira no seu código.",
+        "C": "Um exemplo convida a imitar seus detalhes.",
+        "D": "Sem negativos, o modelo aprende a marcar tudo que se parece."
+      },
+      "key_concept": "Exemplos contrastivos reduzem falsos positivos.",
+      "memory_tip": "Mostre o que não marcar.",
+      "common_trap": "Fornecer só achados positivos."
+    }
   },
   {
     "id": "ccar-d4-009",
@@ -293,7 +437,25 @@
     "references": [
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
-    ]
+    ],
+    "pt": {
+      "question": "O código seguinte às vezes falha ao ler o JSON pedido só por instrução no prompt. Qual é a correção mais confiável?",
+      "options": {
+        "A": "Escrever \"retorne só JSON válido\" em maiúsculas.",
+        "B": "Impor o formato com JSON schema, via strict tool use ou structured outputs.",
+        "C": "Cortar com script tudo antes da primeira chave.",
+        "D": "Pedir ao modelo que confira o JSON."
+      },
+      "explanation_correct": "A geração restrita por esquema elimina erros de sintaxe na origem. Recusas e truncamento por `max_tokens` ainda podem quebrar a conformidade.",
+      "explanation_wrong": {
+        "A": "Continua sendo pedido, não restrição.",
+        "C": "Remenda alguns casos e deixa passar conteúdo malformado.",
+        "D": "Autoconferência não garante sintaxe."
+      },
+      "key_concept": "Esquemas garantem estrutura.",
+      "memory_tip": "Restrinja, não implore.",
+      "common_trap": "Pós-processar em vez de restringir."
+    }
   },
   {
     "id": "ccar-d4-010",
@@ -326,7 +488,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Notas passam na validação de esquema, mas às vezes os itens não somam o total. O que é verdade?",
+      "options": {
+        "A": "Esquemas garantem estrutura, não significado; adicione validação semântica, como recalcular o total.",
+        "B": "O limite de saída está baixo: com `max_tokens` maior, o modelo confere a conta e o esquema garante a igualdade.",
+        "C": "Tornar todos os campos obrigatórios corrige as somas.",
+        "D": "O esquema está quebrado; o modo strict acertaria as somas."
+      },
+      "explanation_correct": "Um formulário com cada coisa no seu campo ainda pode ter números errados. Confira o sentido em código.",
+      "explanation_wrong": {
+        "B": "Tamanho não tem relação com correção semântica.",
+        "C": "Obrigatoriedade não diz nada sobre consistência dos valores.",
+        "D": "Strict restringe tipos e formato, não aritmética."
+      },
+      "key_concept": "Erros de sintaxe versus erros semânticos.",
+      "memory_tip": "Válido não é o mesmo que verdadeiro.",
+      "common_trap": "Confiar na validade do esquema como correção."
+    }
   },
   {
     "id": "ccar-d4-011",
@@ -359,7 +539,25 @@
     "references": [
       "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Alguns contratos não têm data de término, mas a saída sempre traz uma plausível. Que mudança de esquema resolve?",
+      "options": {
+        "A": "Adicionar mais exemplos de datas.",
+        "B": "Manter obrigatória e exigir formato mais estrito.",
+        "C": "Remover a validação desse campo e repassar o que o modelo devolver.",
+        "D": "Tornar o campo anulável (ou opcional) e instruir a usar null quando o documento não informar."
+      },
+      "explanation_correct": "Campos obrigatórios pressionam o modelo a preencher. Dê a \"não consta\" uma representação legítima.",
+      "explanation_wrong": {
+        "A": "Não dão permissão para deixar vazio.",
+        "B": "Campo obrigatório ainda exige valor, agora bem formatado e inventado.",
+        "C": "O valor inventado continuaria sendo produzido."
+      },
+      "key_concept": "Campos anuláveis evitam fabricação.",
+      "memory_tip": "Deixe um lugar para \"não sei\" no formulário.",
+      "common_trap": "Exigir dados que a fonte pode não ter."
+    }
   },
   {
     "id": "ccar-d4-012",
@@ -392,7 +590,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
-    ]
+    ],
+    "pt": {
+      "question": "Um enum `category` não consegue listar todos os tipos de documento, e os incomuns são forçados ao valor errado. Qual é o melhor desenho?",
+      "options": {
+        "A": "Adicionar centenas de valores.",
+        "B": "Trocar o enum por string livre.",
+        "C": "Adicionar `\"other\"` com um campo de detalhe em texto, e `\"unclear\"` para casos ambíguos.",
+        "D": "Rejeitar documentos que não casem."
+      },
+      "explanation_correct": "Mantenha o vocabulário controlado, com uma saída de emergência que preserva informação.",
+      "explanation_wrong": {
+        "A": "Impossível de manter e ainda incompleto.",
+        "B": "Os sistemas seguintes perdem categorias consistentes.",
+        "D": "Descarta entradas válidas."
+      },
+      "key_concept": "Enums extensíveis com \"other\" + detalhe.",
+      "memory_tip": "Lista fechada, caixa de comentário aberta.",
+      "common_trap": "Forçar todo caso num conjunto fechado."
+    }
   },
   {
     "id": "ccar-d4-013",
@@ -425,7 +641,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
-    ]
+    ],
+    "pt": {
+      "question": "Em um modelo que rejeita `tool_choice` forçado, você ainda precisa de resposta conforme seu JSON schema. O que usar?",
+      "options": {
+        "A": "Temperatura mais alta.",
+        "B": "Prefill do assistant com uma chave de abertura.",
+        "C": "Structured outputs com `output_config.format` do tipo `json_schema`.",
+        "D": "`tool_choice: {\"type\": \"none\"}`."
+      },
+      "explanation_correct": "As saídas JSON restringem a resposta direta sem precisar forçar ferramenta. Isso evoluiu depois do exam guide, que enfatiza `tool_use`.",
+      "explanation_wrong": {
+        "A": "Aleatoriedade não impõe esquema.",
+        "B": "Prefill do último turno do assistant não é suportado em modelos recentes.",
+        "D": "Desativa ferramentas e não impõe esquema."
+      },
+      "key_concept": "Structured outputs como alternativa à ferramenta forçada.",
+      "memory_tip": "Não dá para forçar? Formate a própria resposta.",
+      "common_trap": "Depender de truques antigos de prefill."
+    }
   },
   {
     "id": "ccar-d4-014",
@@ -459,7 +693,26 @@
     "common_trap": "Blind resubmission.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um registro falha na validação por data em formato errado. Além do documento original, quais DOIS itens a nova tentativa deve incluir? (Escolha dois.)",
+      "options": {
+        "A": "A extração que falhou.",
+        "B": "Apenas um \"tente de novo\".",
+        "C": "Instrução para descartar a data se houver dúvida.",
+        "D": "Um documento sem relação para reiniciar o contexto.",
+        "E": "O erro específico de validação."
+      },
+      "explanation_correct": "O feedback transforma repetição cega em correção.",
+      "explanation_wrong": {
+        "B": "Não diz o que mudar.",
+        "C": "A informação existe; descartar perde dado em vez de corrigir o formato.",
+        "D": "O modelo extrairia outra coisa."
+      },
+      "key_concept": "Retry com o erro como feedback.",
+      "memory_tip": "Diga o que estava errado e mostre a fonte.",
+      "common_trap": "Reenviar às cegas."
+    }
   },
   {
     "id": "ccar-d4-015",
@@ -492,7 +745,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    ]
+    ],
+    "pt": {
+      "question": "Após três tentativas, falta um número de referência obrigatório. O documento diz \"ver anexo\", e o anexo não foi fornecido. O que o sistema deve fazer?",
+      "options": {
+        "A": "Continuar repetindo com redação mais forte.",
+        "B": "Parar, marcar o campo como indisponível e encaminhar para obter o anexo ou para revisão humana.",
+        "C": "Aceitar a melhor inferência do modelo e seguir.",
+        "D": "Tornar o esquema mais estrito."
+      },
+      "explanation_correct": "Retries corrigem erros de formato e estrutura. Não corrigem informação ausente.",
+      "explanation_wrong": {
+        "A": "Nenhuma redação extrai o que não está lá.",
+        "C": "Um identificador chutado corrompe os dados.",
+        "D": "Rigidez não cria conteúdo que falta."
+      },
+      "key_concept": "Saiba quando repetir é inútil.",
+      "memory_tip": "Não dá para reler uma página que você nunca recebeu.",
+      "common_trap": "Tratar toda falha como repetível."
+    }
   },
   {
     "id": "ccar-d4-016",
@@ -524,7 +795,25 @@
     "common_trap": "Improving prompts from anecdotes.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Devs descartam com frequência certos achados, mas você não sabe quais padrões de código os causam. O que adicionar à saída estruturada?",
+      "options": {
+        "A": "Só o nome e a versão do modelo.",
+        "B": "Um identificador aleatório por achado.",
+        "C": "Apenas uma justificativa longa em texto.",
+        "D": "Um campo `detected_pattern` em cada achado, analisado contra os descartes."
+      },
+      "explanation_correct": "Um rótulo consistente torna os descartes mensuráveis, para corrigir primeiro o pior gatilho.",
+      "explanation_wrong": {
+        "A": "Não diz qual construção disparou o achado.",
+        "B": "Ids únicos não agrupam causas parecidas.",
+        "C": "Difícil de agregar."
+      },
+      "key_concept": "Loops de feedback precisam de sinais estruturados.",
+      "memory_tip": "Etiquete para contar.",
+      "common_trap": "Melhorar prompts por anedotas."
+    }
   },
   {
     "id": "ccar-d4-017",
@@ -558,7 +847,26 @@
     "common_trap": "Letting the model fix source data silently.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Notas de origem às vezes têm erros de aritmética. Quais DOIS campos do esquema ajudam a expô-los? (Escolha dois.)",
+      "options": {
+        "A": "Um único `total` que o modelo corrige em silêncio.",
+        "B": "Um campo `looks_fine` sempre verdadeiro.",
+        "C": "`calculated_total` calculado dos itens, ao lado de `stated_total` copiado do documento.",
+        "D": "Remover os itens para encurtar os registros.",
+        "E": "Um booleano `conflict_detected` para dados inconsistentes."
+      },
+      "explanation_correct": "Guarde o que o documento diz e o que os dados implicam, e sinalize a divergência.",
+      "explanation_wrong": {
+        "A": "Corrigir esconde a divergência e perde o original.",
+        "B": "Não carrega informação.",
+        "D": "A soma não poderia mais ser conferida."
+      },
+      "key_concept": "Campos de autocorreção expõem inconsistências.",
+      "memory_tip": "Registre a afirmação e a conta.",
+      "common_trap": "Deixar o modelo consertar a fonte em silêncio."
+    }
   },
   {
     "id": "ccar-d4-018",
@@ -590,7 +898,25 @@
     "common_trap": "Paying for real time that nobody uses.",
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
-    ]
+    ],
+    "pt": {
+      "question": "É preciso processar 50.000 documentos arquivados; os resultados são necessários em alguns dias e o custo importa. Que API serve?",
+      "options": {
+        "A": "Uma requisição com os 50.000 documentos.",
+        "B": "A Message Batches API.",
+        "C": "Requisições com streaming.",
+        "D": "Requisições síncronas em loop ao preço normal."
+      },
+      "explanation_correct": "Lotes custam 50% menos em troca de processamento assíncrono que pode levar até 24 horas.",
+      "explanation_wrong": {
+        "A": "Excede de longe qualquer janela de contexto.",
+        "C": "Streaming muda a entrega, não o preço.",
+        "D": "Paga preço cheio por uma latência desnecessária."
+      },
+      "key_concept": "Lote para volume tolerante a latência.",
+      "memory_tip": "Muito e sem pressa: lote.",
+      "common_trap": "Pagar por tempo real que ninguém usa."
+    }
   },
   {
     "id": "ccar-d4-019",
@@ -623,7 +949,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um dev espera a checagem pré-merge, e um gerente propõe a batch API para economizar porque \"costuma terminar em uma hora\". Como responder?",
+      "options": {
+        "A": "Mudar, pois há garantia de resultado em uma hora.",
+        "B": "Mudar e consultar a cada poucos segundos.",
+        "C": "Mudar os dois fluxos e cancelar o lote para cair em chamada síncrona se demorar alguns minutos.",
+        "D": "Manter a checagem bloqueante síncrona; lotes não têm garantia de latência adequada."
+      },
+      "explanation_correct": "\"Geralmente rápido\" não é SLA. Escolha a API conforme haja alguém esperando.",
+      "explanation_wrong": {
+        "A": "Não há essa garantia; pode levar até 24 horas.",
+        "B": "Consultar não faz o lote terminar antes.",
+        "C": "Adiciona complexidade e ainda deixa devs esperando."
+      },
+      "key_concept": "Fluxos bloqueantes precisam de chamadas síncronas.",
+      "memory_tip": "Se um humano espera, não enfileire.",
+      "common_trap": "Otimizar preço num caminho crítico de latência."
+    }
   },
   {
     "id": "ccar-d4-020",
@@ -655,7 +999,25 @@
     "common_trap": "Assuming order.",
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
-    ]
+    ],
+    "pt": {
+      "question": "Um lote devolve resultados em ordem diferente da enviada. Como casá-los?",
+      "options": {
+        "A": "Pelo `custom_id` definido em cada requisição.",
+        "B": "Pedindo ao Claude que ordene.",
+        "C": "Comparando o tamanho das saídas.",
+        "D": "Pela posição no arquivo de resultados."
+      },
+      "explanation_correct": "`custom_id` é a chave de correlação. Use-o também para reenviar só as falhas.",
+      "explanation_wrong": {
+        "B": "Desnecessário e pouco confiável.",
+        "C": "Tamanho não identifica requisição.",
+        "D": "A ordem não é garantida."
+      },
+      "key_concept": "`custom_id` correlaciona requisições e resultados.",
+      "memory_tip": "Case pelo número da senha, não pela posição na fila.",
+      "common_trap": "Presumir a ordem."
+    }
   },
   {
     "id": "ccar-d4-021",
@@ -688,7 +1050,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Documentos chegam continuamente e cada um precisa ser processado em até 30 horas. Lotes podem levar 24 horas. Que agendamento é seguro?",
+      "options": {
+        "A": "Um lote por dia.",
+        "B": "Acumular até 10.000 e enviar um lote grande.",
+        "C": "Enviar a cada 12 horas.",
+        "D": "Enviar um lote a cada 4 horas, deixando folga no limite de 30."
+      },
+      "explanation_correct": "Pior caso = espera até o envio + processamento. Com 24 h de processamento, a espera deve ficar abaixo de 6 h; 4 dá folga. Requisições expiradas ainda precisam de plano.",
+      "explanation_wrong": {
+        "A": "Um documento pode esperar 24 h e depois mais 24: 48 h.",
+        "B": "O volume de chegada, não o prazo, controlaria a latência.",
+        "C": "Pior caso 12 + 24 = 36 h, acima do limite."
+      },
+      "key_concept": "Calcule a janela de lote a partir do SLA.",
+      "memory_tip": "Espera + 24 precisa caber na promessa.",
+      "common_trap": "Esquecer o tempo aguardando o envio."
+    }
   },
   {
     "id": "ccar-d4-022",
@@ -721,7 +1101,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Que fluxo se encaixa mal em uma única requisição de lote?",
+      "options": {
+        "A": "Um em que o Claude chama sua ferramenta do lado do cliente, espera o resultado e continua raciocinando.",
+        "B": "Classificar um acúmulo de chamados.",
+        "C": "Resumir milhares de artigos independentes durante a noite.",
+        "D": "Uma auditoria semanal de documentos."
+      },
+      "explanation_correct": "Cada entrada do lote é uma requisição assíncrona: seu código não está no loop para executar ferramentas no meio. Definições de ferramentas e server tools são suportadas, mas um loop de vários turnos exige novas requisições.",
+      "explanation_wrong": {
+        "B": "Tolera latência e é independente.",
+        "C": "Requisições únicas independentes são ideais.",
+        "D": "Agendada e não bloqueante."
+      },
+      "key_concept": "Lotes não têm loop de ferramentas do cliente no meio da requisição.",
+      "memory_tip": "Não dá para conversar por correio.",
+      "common_trap": "Achar que lotes rejeitam ferramentas."
+    }
   },
   {
     "id": "ccar-d4-023",
@@ -754,7 +1152,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://www.anthropic.com/engineering/building-effective-agents"
-    ]
+    ],
+    "pt": {
+      "question": "Uma revisão única de 20 arquivos dá comentários profundos em alguns e perde bugs óbvios em outros. Qual é a melhor reestruturação?",
+      "options": {
+        "A": "Revisar só os maiores arquivos.",
+        "B": "Usar um modelo com janela maior e manter uma passada.",
+        "C": "Revisar cada arquivo em sua própria passada e depois rodar uma passada de integração entre arquivos.",
+        "D": "Pedir à passada única que \"trate todos os arquivos igualmente\"."
+      },
+      "explanation_correct": "Passadas focadas dão atenção total a cada arquivo; a de integração procura o que só aparece entre arquivos.",
+      "explanation_wrong": {
+        "A": "Bugs também se escondem em arquivos pequenos.",
+        "B": "Caber mais texto não garante atenção uniforme.",
+        "D": "A mesma sobrecarga continua."
+      },
+      "key_concept": "Revisão em várias passadas contra diluição de atenção.",
+      "memory_tip": "Uma lupa por página, depois leia a história.",
+      "common_trap": "Resolver atenção com capacidade."
+    }
   },
   {
     "id": "ccar-d4-024",
@@ -786,7 +1202,25 @@
     "common_trap": "Using raw confidence as truth.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Você quer mandar só decisões automáticas duvidosas para uma segunda checagem. Qual desenho é razoável?",
+      "options": {
+        "A": "Confiar na primeira passada sempre que ela disser ter certeza.",
+        "B": "Uma passada de verificação que informa confiança por achado, com limiares calibrados em exemplos rotulados.",
+        "C": "Mandar toda decisão para três execuções idênticas e aceitar qualquer resposta.",
+        "D": "Usar o tamanho da resposta como medida de confiança."
+      },
+      "explanation_correct": "Confiança só serve para rotear depois de medida a relação com a precisão real.",
+      "explanation_wrong": {
+        "A": "Autoavaliação sem calibração não é confiável.",
+        "C": "Sem roteamento e sem critério.",
+        "D": "Tamanho não tem relação com acerto."
+      },
+      "key_concept": "Confiança calibrada para rotear revisões.",
+      "memory_tip": "Termômetro precisa de calibração antes de ser levado a sério.",
+      "common_trap": "Usar a confiança bruta como verdade."
+    }
   },
   {
     "id": "ccar-d4-025",
@@ -819,6 +1253,24 @@
     "references": [
       "https://code.claude.com/docs/en/best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Por que usar uma segunda instância independente do Claude para revisar código gerado?",
+      "options": {
+        "A": "Ela não tem o contexto de raciocínio do gerador, então tende mais a questionar as suposições.",
+        "B": "Garante que não sobrem bugs.",
+        "C": "Compartilha a memória do gerador e julga cada linha pelas intenções.",
+        "D": "Executa o código mais rápido."
+      },
+      "explanation_correct": "A independência é o ponto: julgue o artefato, não as intenções por trás.",
+      "explanation_wrong": {
+        "B": "A revisão melhora a detecção, mas não garante nada.",
+        "C": "Independência significa não compartilhar o contexto.",
+        "D": "Revisão independente não tem a ver com velocidade."
+      },
+      "key_concept": "Instâncias de revisão independentes.",
+      "memory_tip": "O revisor não deve ter ouvido as desculpas.",
+      "common_trap": "Esperar que o autor se desafie."
+    }
   }
 ]

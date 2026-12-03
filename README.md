@@ -38,7 +38,11 @@ Para remover: `Remove-NetFirewallRule -DisplayName "CCAR-F Study 3090"`. O app n
 
 Dois blocos: **Conteúdos** e **Simulados e Provas**.
 
-**Conteúdos** é o guia de estudo em português (termos e código em inglês, como na prova): abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/`; após editar, rode `docker compose up -d --build`.
+**Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
+
+## Idiomas
+
+O botão **PT / EN** no cabeçalho troca o idioma de interface, guia, questões, explicações, cenários, flashcards e cheat sheets. A escolha fica salva no navegador de cada aparelho (padrão: português). Termos técnicos e código ficam em inglês. O inglês é o texto original das questões; o português é tradução. **A prova real é em inglês**: antes de fazê-la, treine em EN.
 
 ## Modos
 
@@ -89,6 +93,7 @@ Detalhes:
 - `topic`: task statement do guia (1.1 a 5.6). `priority` e `high_yield` precisam bater com o tópico.
 - Resposta única: opções A–D e 1 letra. Múltipla: A–E, 2 letras e "Choose two" no enunciado.
 - Use crases para `código`.
+- `pt` é obrigatório: `{ question, options, explanation_correct, explanation_wrong, key_concept, memory_tip, common_trap }`, com as mesmas letras do inglês.
 
 Depois:
 

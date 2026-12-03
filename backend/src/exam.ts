@@ -1,5 +1,6 @@
 // Pure exam rules (no framework imports) so they can be unit tested with `node --test`.
 export type Question = {
+  pt: { question: string; options: Record<string, string>; explanation_correct: string; explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string };
   id: string; domain: number; topic: string; scenario: string; difficulty: string; priority: string; high_yield: boolean;
   status: string; question: string; options: Record<string, string>; correct: string[]; explanation_correct: string;
   explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string; references: string[];

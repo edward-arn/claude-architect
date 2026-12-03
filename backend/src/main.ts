@@ -14,8 +14,8 @@ const byId = new Map(bank.map(q => [q.id, q]));
 
 @Injectable() class Db extends PrismaClient {}
 
-const publicQuestion = (q: Question) => ({ id: q.id, domain: q.domain, scenario: q.scenario, difficulty: q.difficulty, high_yield: q.high_yield, status: q.status, question: q.question, options: q.options, choose: q.correct.length });
-const solution = (q: Question) => ({ correct: q.correct, explanation_correct: q.explanation_correct, explanation_wrong: q.explanation_wrong, key_concept: q.key_concept, memory_tip: q.memory_tip, common_trap: q.common_trap, references: q.references });
+const publicQuestion = (q: Question) => ({ id: q.id, domain: q.domain, scenario: q.scenario, difficulty: q.difficulty, high_yield: q.high_yield, status: q.status, question: q.question, options: q.options, choose: q.correct.length, pt: { question: q.pt.question, options: q.pt.options } });
+const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation_correct, explanation_wrong: q.pt.explanation_wrong, key_concept: q.pt.key_concept, memory_tip: q.pt.memory_tip, common_trap: q.pt.common_trap }, correct: q.correct, explanation_correct: q.explanation_correct, explanation_wrong: q.explanation_wrong, key_concept: q.key_concept, memory_tip: q.memory_tip, common_trap: q.common_trap, references: q.references });
 
 @Controller() class Api {
   constructor(private db: Db) {}
@@ -26,7 +26,10 @@ const solution = (q: Question) => ({ correct: q.correct, explanation_correct: q.
     return { ...meta, questions: bank.map(q => ({ id: q.id, domain: q.domain, scenario: q.scenario, difficulty: q.difficulty, high_yield: q.high_yield })) };
   }
 
-  @Get('study') study() { return { flashcards: readJson('study/flashcards.json'), cheatsheets: readJson('study/cheatsheets.json') }; }
+  @Get('study') study() {
+    const set = (suffix: string) => ({ flashcards: readJson(`study/flashcards${suffix}.json`), cheatsheets: readJson(`study/cheatsheets${suffix}.json`) });
+    return { en: set(''), pt: set('.pt') };
+  }
 
   /** Questions whose most recent graded answer is wrong. */
   private async wrongIds() {

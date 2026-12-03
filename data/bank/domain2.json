@@ -31,7 +31,25 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "https://www.anthropic.com/engineering/writing-tools-for-agents",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Seu sistema oferece `analyze_content` e `analyze_document`, ambas descritas como \"Analisa conteúdo e retorna insights\". O agente costuma errar com páginas web. Qual é a melhor correção?",
+      "options": {
+        "A": "Adicionar uma terceira ferramenta roteadora que decide qual das duas usar.",
+        "B": "Forçar `analyze_content` com `tool_choice` em toda requisição.",
+        "C": "Acrescentar ao system prompt \"escolha com cuidado entre as ferramentas de análise\".",
+        "D": "Renomear e redescrever pelo propósito, por exemplo `extract_web_results`, com entradas, saídas e limites específicos para web."
+      },
+      "explanation_correct": "Nome e descrição são o que o modelo lê para escolher. Se duas ferramentas parecem iguais para um colega novo, parecem iguais para o modelo.",
+      "explanation_wrong": {
+        "A": "Adiciona um passo e outro problema de escolha, e a sobreposição continua.",
+        "B": "Garante uma ferramenta, errada sempre que a entrada for documento.",
+        "C": "Não dá informação que as distinga."
+      },
+      "key_concept": "Elimine a sobreposição por meio de nomes e descrições.",
+      "memory_tip": "Duas portas precisam de duas placas diferentes.",
+      "common_trap": "Adicionar camadas de roteamento sobre descrições ruins."
+    }
   },
   {
     "id": "ccar-d2-002",
@@ -63,7 +81,25 @@
     "common_trap": "Optimizing description length over clarity.",
     "references": [
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
-    ]
+    ],
+    "pt": {
+      "question": "Qual descrição de ferramenta tem mais chance de ser usada corretamente?",
+      "options": {
+        "A": "Um resumo de três palavras, para economizar tokens.",
+        "B": "Uma que documenta classes internas, tabelas e chamadas de serviço, para o modelo entender a implementação.",
+        "C": "Uma que diz o que a ferramenta faz, quando usar e quando não, o que significa cada parâmetro e suas limitações.",
+        "D": "O mesmo texto genérico em todas, por consistência."
+      },
+      "explanation_correct": "A documentação aponta descrições detalhadas como o fator mais importante no desempenho das ferramentas. Escreva como se instruísse um novo colega.",
+      "explanation_wrong": {
+        "A": "Informação de menos deixa escolha e parâmetros na adivinhação.",
+        "B": "Detalhes de implementação não dizem quando usar.",
+        "D": "Texto idêntico destrói a diferenciação."
+      },
+      "key_concept": "Descrições ricas geram uso confiável.",
+      "memory_tip": "O quê, quando, quando não, como, ressalvas.",
+      "common_trap": "Otimizar o tamanho da descrição em vez da clareza."
+    }
   },
   {
     "id": "ccar-d2-003",
@@ -96,7 +132,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
-    ]
+    ],
+    "pt": {
+      "question": "Suas descrições são detalhadas, mas sempre que o cliente diz \"conta\" o agente chama `get_account_history`, até para dúvidas de senha. O que examinar em seguida?",
+      "options": {
+        "A": "O system prompt, em busca de redação sensível a palavras-chave que crie associação indevida com a ferramenta.",
+        "B": "Se o `max_tokens` está tão baixo que o modelo para de avaliar outras ferramentas.",
+        "C": "Se a lista de ferramentas deve ir em ordem alfabética.",
+        "D": "Se o transporte deve mudar de stdio para HTTP."
+      },
+      "explanation_correct": "Uma frase como \"para qualquer assunto de conta, consulte o histórico\" pode sobrepor boas descrições. Prompt e documentação das ferramentas precisam concordar.",
+      "explanation_wrong": {
+        "B": "Limite de saída não enviesa a escolha para uma palavra.",
+        "C": "A ordem não é causa documentada de escolha por palavra-chave.",
+        "D": "O transporte não afeta qual ferramenta o modelo escolhe."
+      },
+      "key_concept": "A redação do system prompt influencia a escolha de ferramentas.",
+      "memory_tip": "Boas placas podem ser anuladas por uma ordem em voz alta.",
+      "common_trap": "Editar descrições sem fim enquanto o prompt causa o viés."
+    }
   },
   {
     "id": "ccar-d2-004",
@@ -129,7 +183,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://www.anthropic.com/engineering/writing-tools-for-agents"
-    ]
+    ],
+    "pt": {
+      "question": "Uma ferramenta genérica `process_document(document, mode)` faz extração, resumo e checagem. O agente erra o `mode` com frequência e recebe formatos inesperados. Qual é o melhor redesenho?",
+      "options": {
+        "A": "Devolver todas as saídas possíveis em toda chamada, para o modo não importar.",
+        "B": "Dividir em ferramentas específicas, cada uma com contrato próprio de entrada e saída.",
+        "C": "Adicionar mais valores a `mode` para cobrir casos de borda.",
+        "D": "Manter a ferramenta e repetir automaticamente quando a saída parecer estranha."
+      },
+      "explanation_correct": "Quando uma ferramenta esconde vários comportamentos com saídas diferentes, nomes separados explicitam a intenção. Isso difere de consolidar passos que sempre andam juntos, o que também é bom desenho.",
+      "explanation_wrong": {
+        "A": "Enche o contexto de dados irrelevantes.",
+        "C": "Torna ainda mais difícil um parâmetro já ambíguo.",
+        "D": "Repetir trata o sintoma de um contrato pouco claro."
+      },
+      "key_concept": "Divida ferramentas genéricas com contratos divergentes.",
+      "memory_tip": "Uma ferramenta, uma promessa clara.",
+      "common_trap": "Achar que menos ferramentas é sempre melhor."
+    }
   },
   {
     "id": "ccar-d2-005",
@@ -162,7 +234,25 @@
     "references": [
       "https://www.anthropic.com/engineering/writing-tools-for-agents",
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
-    ]
+    ],
+    "pt": {
+      "question": "Um agente quase sempre encadeia `list_users`, `list_events` e `create_event`, passando listas grandes pelo contexto. Qual é o melhor desenho?",
+      "options": {
+        "A": "Trocar por um modelo com janela maior e manter as três, pois as listas caberão.",
+        "B": "Uma ferramenta consolidada `schedule_event` que faz a busca internamente e devolve só o que importa.",
+        "C": "Adicionar exemplos few-shot mostrando a cadeia de três passos.",
+        "D": "Devolver todos os campos das três para o agente ter mais informação."
+      },
+      "explanation_correct": "Desenhe ferramentas em torno da tarefa do agente, não dos endpoints da API. A cola determinística fica dentro da ferramenta.",
+      "explanation_wrong": {
+        "A": "Capacidade não remove o desperdício nem as chances de erro.",
+        "C": "A cadeia continua passando dados volumosos pelo modelo.",
+        "D": "Desperdiça ainda mais contexto."
+      },
+      "key_concept": "Consolide passos que sempre ocorrem juntos.",
+      "memory_tip": "Crie ferramentas para trabalhos, não para tabelas.",
+      "common_trap": "Espelhar cada endpoint como uma ferramenta."
+    }
   },
   {
     "id": "ccar-d2-006",
@@ -197,7 +287,26 @@
     "references": [
       "https://www.anthropic.com/engineering/writing-tools-for-agents",
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
-    ]
+    ],
+    "pt": {
+      "question": "Seu agente se conecta a vários serviços que expõem ferramentas chamadas `search`, `get` e similares. Quais DUAS práticas reduzem erros de escolha? (Escolha duas.)",
+      "options": {
+        "A": "Usar namespace por serviço e recurso, como `jira_issues_search`.",
+        "B": "Remover descrições de parâmetros para compactar.",
+        "C": "Dar nomes curtos e genéricos para o modelo tratá-las como intercambiáveis.",
+        "D": "Expor todas as ferramentas a todos os subagentes.",
+        "E": "Dizer em cada descrição o que ela cobre e quando a vizinha é melhor."
+      },
+      "explanation_correct": "Namespaces claros e limites explícitos tornam a escolha certa óbvia.",
+      "explanation_wrong": {
+        "B": "O modelo passa a adivinhar o significado dos argumentos.",
+        "C": "Nomes intercambiáveis são justamente a origem do erro.",
+        "D": "Conjuntos maiores e sobrepostos pioram a escolha."
+      },
+      "key_concept": "Namespaces e limites desambiguam ferramentas.",
+      "memory_tip": "Nome e sobrenome.",
+      "common_trap": "Esperar que o modelo infira a qual serviço pertence um nome genérico."
+    }
   },
   {
     "id": "ccar-d2-007",
@@ -230,7 +339,25 @@
     "references": [
       "https://modelcontextprotocol.io/specification/latest/server/tools",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "`process_refund` falha porque o pedido passou do prazo de devolução. O que a ferramenta MCP deve retornar?",
+      "options": {
+        "A": "Um resultado de sucesso com corpo vazio.",
+        "B": "O texto \"Operação falhou\".",
+        "C": "Um erro transitório com atraso sugerido, para o agente repetir até aceitarem ou atingir um limite.",
+        "D": "Um resultado com `isError: true` dizendo que é violação de regra de negócio não repetível, com explicação adequada ao cliente."
+      },
+      "explanation_correct": "O agente precisa saber o tipo de falha, se repetir ajuda e o que pode dizer ao cliente.",
+      "explanation_wrong": {
+        "A": "O agente acharia que o reembolso saiu ou que nada aconteceu.",
+        "B": "Não dá base para decidir o que fazer ou dizer.",
+        "C": "A regra não muda ao repetir."
+      },
+      "key_concept": "Metadados de erro estruturados permitem a recuperação correta.",
+      "memory_tip": "Diga o que quebrou, se vale repetir e o que contar ao humano.",
+      "common_trap": "Marcar recusas de negócio como repetíveis."
+    }
   },
   {
     "id": "ccar-d2-008",
@@ -263,7 +390,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://modelcontextprotocol.io/specification/latest/server/tools"
-    ]
+    ],
+    "pt": {
+      "question": "Uma busca de código retorna erro quando não há resultados. O agente fica repetindo a consulta. O que mudar?",
+      "options": {
+        "A": "Remover o tratamento de erro para que falhas também retornem lista vazia.",
+        "B": "Marcar a ausência de resultados como erro transitório com atraso, para o índice atualizar.",
+        "C": "Retornar sucesso com lista vazia, reservando erros para quando a busca não pôde rodar.",
+        "D": "Dizer no prompt para parar após um erro de qualquer ferramenta."
+      },
+      "explanation_correct": "\"Procurei e não achei\" é resposta. \"Não consegui procurar\" é falha. Confundir leva a decisões erradas nos dois sentidos.",
+      "explanation_wrong": {
+        "A": "Falhas reais de acesso pareceriam ausência verdadeira.",
+        "B": "Esperar não cria resultados.",
+        "D": "Erros transitórios legítimos deixariam de ser repetidos."
+      },
+      "key_concept": "Diferencie resultado vazio de falha de acesso.",
+      "memory_tip": "Gaveta vazia não é gaveta trancada.",
+      "common_trap": "Retornar erro para resultado vazio válido."
+    }
   },
   {
     "id": "ccar-d2-009",
@@ -295,7 +440,25 @@
     "common_trap": "Using protocol errors for correctable input problems.",
     "references": [
       "https://modelcontextprotocol.io/specification/latest/server/tools"
-    ]
+    ],
+    "pt": {
+      "question": "Segundo a especificação MCP, como um servidor deve reportar que uma chamada de API da ferramenta falhou por entrada inválida do modelo?",
+      "options": {
+        "A": "Como resultado normal cujo texto começa com \"Aviso\".",
+        "B": "Como erro de protocolo JSON-RPC de método inválido, para o cliente tratar antes de o modelo ver.",
+        "C": "Fechando a conexão de transporte.",
+        "D": "Como resultado de ferramenta com `isError: true` e texto acionável, para o modelo se corrigir."
+      },
+      "explanation_correct": "O MCP tem dois canais: erros de protocolo para o encanamento, erros de execução para o que o modelo pode resolver.",
+      "explanation_wrong": {
+        "A": "Sem a flag, clientes e modelos podem tratar como sucesso.",
+        "B": "Erros de protocolo são para ferramenta desconhecida ou requisição malformada, que o modelo dificilmente corrige.",
+        "C": "Destrói a sessão em vez de informar o modelo."
+      },
+      "key_concept": "`isError` comunica falhas de execução da ferramenta.",
+      "memory_tip": "Cano quebrado: protocolo. Pedido errado: `isError`.",
+      "common_trap": "Usar erro de protocolo para entradas corrigíveis."
+    }
   },
   {
     "id": "ccar-d2-010",
@@ -328,7 +491,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
-    ]
+    ],
+    "pt": {
+      "question": "Uma ferramenta de documentos pode falhar por timeout, falta de permissão ou ID malformado. O agente repete os três casos cinco vezes. Qual é a melhor mudança?",
+      "options": {
+        "A": "Retornar categoria do erro e um indicador de repetição com explicação legível, para repetir só falhas transitórias.",
+        "B": "Reduzir para uma repetição em qualquer falha.",
+        "C": "Deixar o modelo inferir a causa a partir de uma mensagem genérica.",
+        "D": "Esconder erros de permissão e reportá-los como timeout."
+      },
+      "explanation_correct": "Timeout: tentar de novo. ID ruim: corrigir. Sem permissão: escalar. Uma mensagem única impede as três reações corretas.",
+      "explanation_wrong": {
+        "B": "Falhas transitórias perdem resiliência e as permanentes ainda são repetidas.",
+        "C": "A informação para inferir não está lá.",
+        "D": "O agente não poderia escalar nem explicar o obstáculo real."
+      },
+      "key_concept": "Erros repetíveis versus não repetíveis.",
+      "memory_tip": "Cada tipo de falha tem seu próximo passo.",
+      "common_trap": "Respostas de erro uniformes."
+    }
   },
   {
     "id": "ccar-d2-011",
@@ -361,7 +542,25 @@
     "references": [
       "https://www.anthropic.com/engineering/writing-tools-for-agents",
       "https://modelcontextprotocol.io/specification/latest/server/tools"
-    ]
+    ],
+    "pt": {
+      "question": "Que mensagem de erro mais ajuda o agente a se recuperar após chamar a busca de logs com uma data inválida?",
+      "options": {
+        "A": "O stack trace completo do servidor.",
+        "B": "\"`start_date` '03/04' inválida: use o formato ISO, ex.: 2026-03-04. Nenhuma busca foi executada.\"",
+        "C": "\"Algo deu errado, tente mais tarde.\"",
+        "D": "\"Erro 4002.\""
+      },
+      "explanation_correct": "Bons erros são instruções para a próxima tentativa: o que estava errado, o esperado, um exemplo.",
+      "explanation_wrong": {
+        "A": "É verboso e não diz qual entrada mudar.",
+        "C": "Sugere esperar, o que não resolve um problema de formato.",
+        "D": "Um código opaco não dá nada para o modelo corrigir."
+      },
+      "key_concept": "Mensagens de erro acionáveis.",
+      "memory_tip": "Um erro deve soar como correção, não como um dar de ombros.",
+      "common_trap": "Retornar códigos internos ou traces."
+    }
   },
   {
     "id": "ccar-d2-012",
@@ -394,7 +593,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://code.claude.com/docs/en/agent-sdk/subagents"
-    ]
+    ],
+    "pt": {
+      "question": "Cada subagente tem acesso às 20 ferramentas. O redator do relatório às vezes faz buscas web em vez de escrever. O que fazer?",
+      "options": {
+        "A": "Pedir educadamente, no prompt, que ele nunca busque.",
+        "B": "Rodar o redator primeiro para não haver nada a buscar.",
+        "C": "Restringir cada subagente às poucas ferramentas do seu papel.",
+        "D": "Dar mais ferramentas para o redator ter melhores opções de escrita."
+      },
+      "explanation_correct": "Papel e caixa de ferramentas compatível. Ferramentas fora da especialidade convidam ao mau uso e aumentam a complexidade da decisão.",
+      "explanation_wrong": {
+        "A": "Pode ajudar, mas a capacidade continua disponível.",
+        "B": "Não dá para relatar antes de existir a pesquisa.",
+        "D": "Mais opções pioram a escolha."
+      },
+      "key_concept": "Acesso a ferramentas restrito por agente.",
+      "memory_tip": "O editor não precisa de vara de pescar.",
+      "common_trap": "Igualar mais ferramentas a agentes mais capazes."
+    }
   },
   {
     "id": "ccar-d2-013",
@@ -427,7 +644,25 @@
     "references": [
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Em uma extração você define três esquemas como ferramentas (nota fiscal, recibo, pedido de compra). O tipo é desconhecido e a saída precisa ser sempre estruturada. Qual `tool_choice`, em um modelo que o suporte?",
+      "options": {
+        "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`",
+        "B": "`{\"type\": \"any\"}`",
+        "C": "`{\"type\": \"auto\"}`",
+        "D": "`{\"type\": \"none\"}`"
+      },
+      "explanation_correct": "`any` garante uma chamada de ferramenta e deixa o modelo escolher o esquema. Ressalva da documentação atual: alguns modelos novos e o extended thinking manual rejeitam `any` e seleção forçada.",
+      "explanation_wrong": {
+        "A": "Força o esquema de nota fiscal até para outros tipos.",
+        "C": "O modelo pode responder em texto sem chamar nada.",
+        "D": "Impede o uso de ferramentas."
+      },
+      "key_concept": "`auto` pode falar, `any` precisa chamar, `tool` precisa chamar aquela.",
+      "memory_tip": "Qualquer porta, mas tem de atravessar uma.",
+      "common_trap": "Usar `auto` quando a saída precisa ser estruturada."
+    }
   },
   {
     "id": "ccar-d2-014",
@@ -460,7 +695,25 @@
     "references": [
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "A extração de metadados precisa rodar antes de qualquer enriquecimento. Em um modelo com seleção forçada, como garantir a primeira chamada?",
+      "options": {
+        "A": "Manter o `tool_choice` forçado em toda a conversa.",
+        "B": "Usar `any` e listar a ferramenta de metadados primeiro.",
+        "C": "Definir `tool_choice` para `extract_metadata` na primeira requisição e usar `auto` nos turnos seguintes.",
+        "D": "Escrever na descrição da ferramenta que ela é a mais importante."
+      },
+      "explanation_correct": "Force o passo que precisa acontecer e depois solte o controle. Nem todo modelo atual aceita seleção forçada.",
+      "explanation_wrong": {
+        "A": "O modelo seria obrigado a chamar a mesma ferramenta repetidamente.",
+        "B": "A ordem da lista não garante a escolha.",
+        "D": "Só incentiva, sem garantir."
+      },
+      "key_concept": "Seleção forçada para primeiros passos obrigatórios.",
+      "memory_tip": "Force uma vez, depois libere.",
+      "common_trap": "Deixar o forçamento ligado nos turnos seguintes."
+    }
   },
   {
     "id": "ccar-d2-015",
@@ -492,7 +745,25 @@
     "common_trap": "All-or-nothing tool access.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "O agente de síntese precisa conferir datas e nomes dezenas de vezes por relatório, além de verificações profundas ocasionais. Delegar tudo pelo coordenador é lento. Qual é o melhor desenho?",
+      "options": {
+        "A": "Dar à síntese uma ferramenta restrita de consulta de fatos para os casos simples e manter a verificação profunda via coordenador.",
+        "B": "Fazer a síntese enfileirar as checagens até terminar o relatório.",
+        "C": "Dar à síntese todas as ferramentas de busca e navegação, para resolver qualquer checagem sem ida ao coordenador.",
+        "D": "Pular a verificação de fatos simples."
+      },
+      "explanation_correct": "Menor privilégio com exceção direcionada: resolva localmente o caso frequente e barato, mantenha o raro e complexo no caminho principal.",
+      "explanation_wrong": {
+        "B": "A escrita posterior pode depender de respostas anteriores, e as correções chegam tarde.",
+        "C": "Quebra a especialização e convida à pesquisa aberta dentro da síntese.",
+        "D": "Troca confiabilidade por velocidade sem necessidade."
+      },
+      "key_concept": "Ferramentas entre papéis, restritas, para necessidades frequentes.",
+      "memory_tip": "Um dicionário de bolso, não a biblioteca inteira.",
+      "common_trap": "Acesso a ferramentas tudo ou nada."
+    }
   },
   {
     "id": "ccar-d2-016",
@@ -527,7 +798,26 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://www.anthropic.com/engineering/writing-tools-for-agents"
-    ]
+    ],
+    "pt": {
+      "question": "Quais DUAS ações reduzem o mau uso de ferramentas em um agente de suporte com um `fetch_url` genérico e outras 18? (Escolha duas.)",
+      "options": {
+        "A": "Remover as descrições para economizar contexto.",
+        "B": "Manter tudo e aumentar o limite de saída.",
+        "C": "Definir `tool_choice` como `any` em todo turno.",
+        "D": "Trocar `fetch_url` por uma ferramenta restrita que só carrega documentos de URLs aprovadas da base de conhecimento.",
+        "E": "Reduzir o conjunto ao que o papel usa de fato, movendo o resto para subagentes se preciso."
+      },
+      "explanation_correct": "Restrinja o que uma ferramenta pode fazer e quantas competem.",
+      "explanation_wrong": {
+        "A": "A escolha fica muito menos confiável.",
+        "B": "O tamanho da saída não afeta a complexidade da escolha.",
+        "C": "Força uma chamada mesmo quando basta responder."
+      },
+      "key_concept": "Alternativas restritas e menos ferramentas.",
+      "memory_tip": "Ferramentas estreitas, caixa pequena.",
+      "common_trap": "Tentar resolver só com prompt."
+    }
   },
   {
     "id": "ccar-d2-017",
@@ -559,7 +849,25 @@
     "common_trap": "Configuring shared tooling in personal files.",
     "references": [
       "https://code.claude.com/docs/en/mcp"
-    ]
+    ],
+    "pt": {
+      "question": "Onde configurar um servidor MCP para que todos que clonarem o repositório o recebam?",
+      "options": {
+        "A": "Em `~/.claude/CLAUDE.md`.",
+        "B": "Em `.mcp.json` na raiz do projeto, versionado.",
+        "C": "No `~/.claude.json` de cada desenvolvedor, em escopo de usuário.",
+        "D": "No `CLAUDE.md`, listando a URL do servidor."
+      },
+      "explanation_correct": "O escopo de projeto vive em `.mcp.json` e viaja com o código. O Claude Code pede que cada usuário aprove os servidores do projeto.",
+      "explanation_wrong": {
+        "A": "É pessoal e nem sequer configura servidor.",
+        "C": "O escopo de usuário é privado de uma máquina.",
+        "D": "Arquivos de memória dão contexto; não registram servidores."
+      },
+      "key_concept": "Escopo de projeto para servidores compartilhados, de usuário para pessoais.",
+      "memory_tip": "Do time: no repo. Meu: na minha home.",
+      "common_trap": "Configurar ferramentas compartilhadas em arquivos pessoais."
+    }
   },
   {
     "id": "ccar-d2-018",
@@ -593,7 +901,26 @@
     "common_trap": "Hardcoding credentials.",
     "references": [
       "https://code.claude.com/docs/en/mcp"
-    ]
+    ],
+    "pt": {
+      "question": "Um `.mcp.json` compartilhado precisa de um token de API. Quais DOIS passos são corretos? (Escolha dois.)",
+      "options": {
+        "A": "Colocar o token na descrição da ferramenta.",
+        "B": "Commitar o token porque o repositório é privado.",
+        "C": "Pedir que cada um cole o token no arquivo versionado e lembre de não commitar.",
+        "D": "Referenciar uma variável de ambiente como `${ISSUES_TOKEN}` no `.mcp.json` e commitar o arquivo.",
+        "E": "Definir a variável em cada máquina e no cofre de segredos do CI."
+      },
+      "explanation_correct": "O Claude Code expande `${VAR}` (e `${VAR:-default}`) no `.mcp.json`, então o arquivo é compartilhado e o segredo fica fora.",
+      "explanation_wrong": {
+        "A": "Ficaria exposto ao modelo e a quem ler o arquivo.",
+        "B": "Segredos no versionamento se espalham e ficam no histórico.",
+        "C": "Convida a commits acidentais."
+      },
+      "key_concept": "Variáveis de ambiente mantêm credenciais fora do repositório.",
+      "memory_tip": "Commite o nome da chave, nunca a chave.",
+      "common_trap": "Fixar credenciais no código."
+    }
   },
   {
     "id": "ccar-d2-019",
@@ -626,7 +953,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://code.claude.com/docs/en/mcp"
-    ]
+    ],
+    "pt": {
+      "question": "Seu servidor MCP oferece busca semântica de código, mas o agente continua usando Grep. Qual é o primeiro passo mais eficaz?",
+      "options": {
+        "A": "Ampliar a descrição da ferramenta MCP explicando capacidades, saídas e quando ela supera a busca textual.",
+        "B": "Renomear a ferramenta MCP para `grep2`.",
+        "C": "Remover o Grep de todo agente ligado ao servidor.",
+        "D": "Colocar o código fonte do servidor no system prompt."
+      },
+      "explanation_correct": "Uma descrição pobre não compete com uma ferramenta nativa conhecida. Diga ao modelo o que ele ganha a mais.",
+      "explanation_wrong": {
+        "B": "Esconde a diferença em vez de explicá-la.",
+        "C": "O Grep continua sendo o certo para buscas exatas.",
+        "D": "Desperdiça contexto e não é uma explicação utilizável."
+      },
+      "key_concept": "Ferramentas MCP bem descritas são adotadas.",
+      "memory_tip": "Se não divulgar, não será escolhida.",
+      "common_trap": "Culpar o modelo antes de ler a descrição."
+    }
   },
   {
     "id": "ccar-d2-020",
@@ -659,7 +1004,25 @@
     "references": [
       "https://modelcontextprotocol.io/specification/latest/server/resources",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Os agentes gastam muitas chamadas só para descobrir quais artigos de ajuda existem. Que recurso do MCP resolve melhor?",
+      "options": {
+        "A": "Definir um prompt MCP para cada artigo.",
+        "B": "Adicionar uma ferramenta que retorna o texto completo de todos os artigos.",
+        "C": "Expor o catálogo de artigos como resources do MCP.",
+        "D": "Aumentar o timeout da ferramenta."
+      },
+      "explanation_correct": "Resources são conteúdo endereçável que a aplicação pode expor, dando visibilidade sem chamadas exploratórias. Tools continuam para ações.",
+      "explanation_wrong": {
+        "A": "Prompts são modelos acionados pelo usuário, não um catálogo para o agente.",
+        "B": "Enche o contexto de conteúdo irrelevante.",
+        "D": "O problema não é a latência, e sim chamadas desnecessárias."
+      },
+      "key_concept": "Resources para catálogos, tools para ações.",
+      "memory_tip": "Resources são a prateleira; tools são as mãos.",
+      "common_trap": "Modelar tudo como ferramenta."
+    }
   },
   {
     "id": "ccar-d2-021",
@@ -692,7 +1055,25 @@
     "references": [
       "https://code.claude.com/docs/en/tools-reference",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Você precisa de todos os arquivos que chamam a função `chargeCard`. Que ferramenta nativa usar primeiro?",
+      "options": {
+        "A": "Write, para criar um arquivo de índice.",
+        "B": "Glob, com o padrão `**/chargeCard*`.",
+        "C": "Read, abrindo arquivo por arquivo.",
+        "D": "Grep, para buscar no conteúdo."
+      },
+      "explanation_correct": "Grep responde \"quais arquivos contêm isto?\"; Glob responde \"quais arquivos têm este nome?\".",
+      "explanation_wrong": {
+        "A": "Escrever não encontra nada.",
+        "B": "Glob compara caminhos e nomes, não o conteúdo.",
+        "C": "Consome contexto para o que uma busca faz direto."
+      },
+      "key_concept": "Grep para conteúdo, Glob para caminhos.",
+      "memory_tip": "Grep olha dentro; Glob olha a etiqueta.",
+      "common_trap": "Usar Glob para buscar código."
+    }
   },
   {
     "id": "ccar-d2-022",
@@ -725,6 +1106,24 @@
     "references": [
       "https://code.claude.com/docs/en/tools-reference",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um `Edit` falha porque a linha alvo aparece seis vezes e só uma deve mudar. Qual é o melhor próximo passo?",
+      "options": {
+        "A": "Apagar o arquivo e recriá-lo de memória.",
+        "B": "Usar `replace_all: true`.",
+        "C": "Incluir mais contexto ao redor para o trecho ficar único, ou ler e reescrever o arquivo se não houver âncora única.",
+        "D": "Repetir a mesma chamada algumas vezes."
+      },
+      "explanation_correct": "`Edit` exige correspondência única para não mudar o lugar errado. Amplie a âncora; Read + Write é o plano B.",
+      "explanation_wrong": {
+        "A": "Sem lê-lo, o conteúdo se perderia.",
+        "B": "Mudaria as seis ocorrências.",
+        "D": "A correspondência continua ambígua."
+      },
+      "key_concept": "Edit exige texto único.",
+      "memory_tip": "Não é único? Inclua os vizinhos.",
+      "common_trap": "Usar `replace_all` para calar o erro."
+    }
   }
 ]

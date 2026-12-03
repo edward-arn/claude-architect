@@ -1,0 +1,202 @@
+[
+  {
+    "domain": 1,
+    "front": "Qual `stop_reason` mantém o loop agêntico?",
+    "back": "`tool_use`: execute as ferramentas, anexe os blocos `tool_result`, chame de novo. `end_turn` encerra."
+  },
+  {
+    "domain": 1,
+    "front": "Subagentes herdam o histórico do coordenador?",
+    "back": "Não. Passe tudo o que precisam no prompt de delegação."
+  },
+  {
+    "domain": 1,
+    "front": "Nome da ferramenta que cria subagentes?",
+    "back": "`Agent` na documentação atual, `Task` no exam guide e em versões antigas."
+  },
+  {
+    "domain": 1,
+    "front": "Hook ou prompt para uma regra de negócio obrigatória?",
+    "back": "Hook ou portão programático. Prompts são probabilísticos."
+  },
+  {
+    "domain": 1,
+    "front": "`PreToolUse` vs `PostToolUse`?",
+    "back": "Pre: bloqueia ou altera a chamada. Post: transforma ou anota o resultado."
+  },
+  {
+    "domain": 1,
+    "front": "Como rodar subagentes em paralelo?",
+    "back": "Emita várias chamadas de subagente em uma única resposta do coordenador."
+  },
+  {
+    "domain": 1,
+    "front": "Prompt chaining vs decomposição dinâmica?",
+    "back": "Cadeia para passos previsíveis; adapte para investigação aberta."
+  },
+  {
+    "domain": 1,
+    "front": "Retomar ou começar de novo?",
+    "back": "Retome se o contexto ainda vale; sessão nova com resumo se os resultados envelheceram."
+  },
+  {
+    "domain": 2,
+    "front": "O que mais influencia a escolha de ferramenta?",
+    "back": "A descrição: o quê, quando, quando não, parâmetros, limites."
+  },
+  {
+    "domain": 2,
+    "front": "Valores de `tool_choice`?",
+    "back": "`auto` pode responder em texto, `any` precisa chamar uma, `tool` força uma, `none` proíbe."
+  },
+  {
+    "domain": 2,
+    "front": "Resultado vazio vs falha de acesso?",
+    "back": "Vazio é resposta bem-sucedida; falha precisa de `isError` e contexto."
+  },
+  {
+    "domain": 2,
+    "front": "Erro de protocolo MCP vs erro de execução?",
+    "back": "Protocolo: erro JSON-RPC. Execução: resultado com `isError: true` sobre o qual o modelo pode agir."
+  },
+  {
+    "domain": 2,
+    "front": "Configuração compartilhada de servidor MCP?",
+    "back": "`.mcp.json` na raiz do projeto, com `${VAR}` para segredos. Pessoal: `~/.claude.json`."
+  },
+  {
+    "domain": 2,
+    "front": "Resources vs tools no MCP?",
+    "back": "Resources expõem conteúdo/catálogos; tools executam ações."
+  },
+  {
+    "domain": 2,
+    "front": "Grep vs Glob?",
+    "back": "Grep busca no conteúdo; Glob compara caminhos."
+  },
+  {
+    "domain": 2,
+    "front": "`Edit` falha em texto não único. E então?",
+    "back": "Acrescente contexto para ficar único, ou Read + Write."
+  },
+  {
+    "domain": 3,
+    "front": "Onde ficam as instruções do time?",
+    "back": "`CLAUDE.md` do projeto ou `.claude/CLAUDE.md`, commitado. `~/.claude/CLAUDE.md` é pessoal."
+  },
+  {
+    "domain": 3,
+    "front": "Convenções por tipo de arquivo em várias pastas?",
+    "back": "`.claude/rules/` com globs em `paths`."
+  },
+  {
+    "domain": 3,
+    "front": "O que faz `context: fork`?",
+    "back": "Roda a skill em um subagente que não vê a conversa."
+  },
+  {
+    "domain": 3,
+    "front": "`allowed-tools` restringe uma skill?",
+    "back": "Documentação atual: não, pré-aprova; `disallowed-tools` remove. O exam guide descreve como restrição."
+  },
+  {
+    "domain": 3,
+    "front": "Quando usar plan mode?",
+    "back": "Muitos arquivos, decisões de arquitetura, várias abordagens válidas."
+  },
+  {
+    "domain": 3,
+    "front": "Flags para CI?",
+    "back": "`-p`, `--output-format json`, `--json-schema`, `--allowedTools`."
+  },
+  {
+    "domain": 3,
+    "front": "Que comando mostra os arquivos de memória carregados?",
+    "back": "`/memory`"
+  },
+  {
+    "domain": 3,
+    "front": "Quem deve revisar código gerado?",
+    "back": "Uma instância independente, sem o contexto de geração."
+  },
+  {
+    "domain": 4,
+    "front": "Correção para revisão imprecisa e vaga?",
+    "back": "Critérios categóricos explícitos, não \"seja conservador\"."
+  },
+  {
+    "domain": 4,
+    "front": "Correção mais eficaz para formato inconsistente?",
+    "back": "Alguns exemplos few-shot diversos."
+  },
+  {
+    "domain": 4,
+    "front": "O que esquemas não garantem?",
+    "back": "Correção semântica (somas, campo certo)."
+  },
+  {
+    "domain": 4,
+    "front": "Como evitar valores inventados?",
+    "back": "Campos anuláveis ou opcionais e permissão para dizer que não consta."
+  },
+  {
+    "domain": 4,
+    "front": "Quando repetir é inútil?",
+    "back": "Quando a informação não está na fonte."
+  },
+  {
+    "domain": 4,
+    "front": "Fatos principais do Message Batches?",
+    "back": "50% mais barato, até 24 h, resultados fora de ordem casados por `custom_id`."
+  },
+  {
+    "domain": 4,
+    "front": "Lote para checagem pré-merge?",
+    "back": "Não: há alguém bloqueado e não há garantia de latência."
+  },
+  {
+    "domain": 4,
+    "front": "Estratégia para revisão grande?",
+    "back": "Passadas por arquivo mais uma passada de integração entre arquivos."
+  },
+  {
+    "domain": 5,
+    "front": "Como proteger números da sumarização?",
+    "back": "Um bloco persistente de fatos do caso, fora do resumo."
+  },
+  {
+    "domain": 5,
+    "front": "Correção para \"lost in the middle\"?",
+    "back": "Principais achados primeiro, títulos de seção claros."
+  },
+  {
+    "domain": 5,
+    "front": "Gatilhos válidos de escalação?",
+    "back": "Pedido explícito por humano, lacuna ou exceção de política, falta de progresso."
+  },
+  {
+    "domain": 5,
+    "front": "Proxies de escalação pouco confiáveis?",
+    "back": "Sentimento e confiança autodeclarada."
+  },
+  {
+    "domain": 5,
+    "front": "O que contém o relato de falha de um subagente?",
+    "back": "Tipo de falha, o que foi tentado, resultados parciais, alternativas."
+  },
+  {
+    "domain": 5,
+    "front": "Como combater a degradação de contexto?",
+    "back": "Arquivos de scratchpad, subagentes, `/compact`, manifestos de estado."
+  },
+  {
+    "domain": 5,
+    "front": "97% de precisão: pode automatizar?",
+    "back": "Confira por tipo de documento e campo; mantenha amostragem estratificada."
+  },
+  {
+    "domain": 5,
+    "front": "Duas fontes discordam?",
+    "back": "Reporte ambas com atribuição e datas; não escolha em silêncio."
+  }
+]

@@ -1,0 +1,141 @@
+[
+  {
+    "domain": 1,
+    "sections": [
+      {
+        "title": "Loop agêntico",
+        "points": [
+          "Continue em `tool_use`, termine em `end_turn`.",
+          "Todos os blocos `tool_result` paralelos vão em uma mensagem do usuário, antes de qualquer texto.",
+          "`max_tokens` significa truncado; nunca execute chamada de ferramenta parcial.",
+          "Limites de iteração e orçamento são redes de segurança, não a saída normal."
+        ]
+      },
+      {
+        "title": "Orquestração",
+        "points": [
+          "Hub-and-spoke: o coordenador roteia tudo e trata erros.",
+          "Selecione subagentes pela complexidade; divida o escopo para evitar duplicação.",
+          "Instrua com objetivo, formato de saída, fontes e limites.",
+          "Passe o contexto explicitamente e mantenha afirmação e fonte juntas."
+        ]
+      },
+      {
+        "title": "Controle",
+        "points": [
+          "Garantias vêm de hooks e portões, não de prompts.",
+          "Repasse a humanos: ID, causa raiz, valores, ações feitas, recomendação.",
+          "Fork para comparar abordagens; sessão nova quando os resultados envelheceram."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 2,
+    "sections": [
+      {
+        "title": "Design de ferramentas",
+        "points": [
+          "Descreva propósito, entradas, exemplos, casos de borda e limites.",
+          "Use namespaces e renomeie para remover sobreposição; consolide passos que andam juntos; divida ferramentas com contratos divergentes.",
+          "Poucas ferramentas por agente; acrescente uma ferramenta restrita entre papéis para necessidades simples e frequentes."
+        ]
+      },
+      {
+        "title": "Erros",
+        "points": [
+          "Retorne categoria, indicador de repetição e mensagem legível.",
+          "Repita o transitório; corrija a entrada na validação; explique regras de negócio; escale permissão."
+        ]
+      },
+      {
+        "title": "MCP e ferramentas nativas",
+        "points": [
+          "Escopo de projeto `.mcp.json`; de usuário `~/.claude.json`; expansão `${VAR:-default}`.",
+          "Resources para catálogos, tools para ações.",
+          "Grep para conteúdo, Glob para caminhos, Read/Write para arquivos inteiros, Edit para texto único."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 3,
+    "sections": [
+      {
+        "title": "Memória",
+        "points": [
+          "Níveis de usuário, projeto e diretório; ancestrais carregam no início, subdiretórios sob demanda.",
+          "`@import` organiza, mas não economiza contexto.",
+          "Regras com `paths` carregam só quando arquivos correspondentes são tocados."
+        ]
+      },
+      {
+        "title": "Comandos, skills, plan mode",
+        "points": [
+          "`.claude/` no repo é compartilhado; `~/.claude/` é pessoal.",
+          "Skills incluem comandos customizados; `argument-hint`, `context: fork`, `allowed-tools`.",
+          "Planeje quando há incerteza de desenho; execute direto mudanças pequenas e claras.",
+          "Itere com exemplos, testes que falham ou o padrão de entrevista."
+        ]
+      },
+      {
+        "title": "CI/CD",
+        "points": [
+          "`claude -p` com `--output-format json --json-schema`.",
+          "Instância de revisão independente; passe achados anteriores; documente padrões de teste no `CLAUDE.md`."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 4,
+    "sections": [
+      {
+        "title": "Prompting",
+        "points": [
+          "Diga o que reportar e o que ignorar; defina severidade com exemplos.",
+          "Few-shot em casos ambíguos, mostrando o porquê.",
+          "Entradas longas: documentos primeiro, pergunta no fim."
+        ]
+      },
+      {
+        "title": "Saída estruturada",
+        "points": [
+          "Strict tool use ou `output_config.format` para conformidade com o esquema.",
+          "Campos anuláveis, `other` + detalhe, `unclear`.",
+          "Valide o sentido em código; repita com o erro específico; não repita para dado ausente."
+        ]
+      },
+      {
+        "title": "Lote e revisão",
+        "points": [
+          "50% de desconto, janela de 24 h, `custom_id`, sem loop de ferramenta do cliente no meio da requisição.",
+          "Espera até o envio + 24 h precisa caber no SLA.",
+          "Passadas por arquivo e de integração; verificador independente; confiança calibrada."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 5,
+    "sections": [
+      {
+        "title": "Contexto",
+        "points": [
+          "Fatos do caso fora dos resumos; enxugue saídas de ferramentas.",
+          "Conteúdo importante no início; títulos.",
+          "Scratchpads, subagentes, compactação, manifestos."
+        ]
+      },
+      {
+        "title": "Confiabilidade",
+        "points": [
+          "Escale por pedido, lacuna de política ou falta de progresso. Esclareça múltiplas correspondências.",
+          "Nunca esconda falha como sucesso vazio; nunca derrube tudo por uma falha.",
+          "Segmente a precisão; amostragem estratificada.",
+          "Mapeamento afirmação-fonte, datas, conflitos anotados."
+        ]
+      }
+    ]
+  }
+]

@@ -1,18 +1,18 @@
 {
   "domains": [
-    {"id": 1, "name": "Agentic Architecture & Orchestration", "weight": 27, "examQuestions": 16},
-    {"id": 2, "name": "Tool Design & MCP Integration", "weight": 18, "examQuestions": 11},
-    {"id": 3, "name": "Claude Code Configuration & Workflows", "weight": 20, "examQuestions": 12},
-    {"id": 4, "name": "Prompt Engineering & Structured Output", "weight": 20, "examQuestions": 12},
-    {"id": 5, "name": "Context Management & Reliability", "weight": 15, "examQuestions": 9}
+    {"id": 1, "name": "Agentic Architecture & Orchestration", "name_pt": "Arquitetura agêntica e orquestração", "weight": 27, "examQuestions": 16},
+    {"id": 2, "name": "Tool Design & MCP Integration", "name_pt": "Design de ferramentas e integração MCP", "weight": 18, "examQuestions": 11},
+    {"id": 3, "name": "Claude Code Configuration & Workflows", "name_pt": "Configuração e fluxos do Claude Code", "weight": 20, "examQuestions": 12},
+    {"id": 4, "name": "Prompt Engineering & Structured Output", "name_pt": "Engenharia de prompt e saída estruturada", "weight": 20, "examQuestions": 12},
+    {"id": 5, "name": "Context Management & Reliability", "name_pt": "Gestão de contexto e confiabilidade", "weight": 15, "examQuestions": 9}
   ],
   "scenarios": [
-    {"id": "support", "name": "Customer Support Resolution Agent", "context": "You are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through custom MCP tools, targeting high first-contact resolution while knowing when to escalate."},
-    {"id": "codegen", "name": "Code Generation with Claude Code", "context": "Your team uses Claude Code for code generation, refactoring, debugging and documentation, and is configuring it for shared team workflows."},
-    {"id": "research", "name": "Multi-Agent Research System", "context": "A coordinator agent delegates to specialized subagents that search the web, analyze documents, synthesize findings and write cited reports."},
-    {"id": "devprod", "name": "Developer Productivity with Claude", "context": "You are building Agent SDK tools that help engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks with built-in tools and MCP servers."},
-    {"id": "ci", "name": "Claude Code for Continuous Integration", "context": "Claude Code runs in your CI/CD pipeline to review pull requests, generate tests and post actionable feedback with few false positives."},
-    {"id": "extraction", "name": "Structured Data Extraction", "context": "A system extracts information from unstructured documents, validates it against JSON schemas and feeds downstream systems."}
+    {"id": "support", "name_pt": "Agente de resolução de suporte ao cliente", "context_pt": "Você está construindo um agente de suporte com o Claude Agent SDK. Ele trata devoluções, disputas de cobrança e problemas de conta por meio de ferramentas MCP próprias, buscando alta resolução no primeiro contato e sabendo quando escalar.", "name": "Customer Support Resolution Agent", "context": "You are building a customer support agent with the Claude Agent SDK. It handles returns, billing disputes and account issues through custom MCP tools, targeting high first-contact resolution while knowing when to escalate."},
+    {"id": "codegen", "name_pt": "Geração de código com Claude Code", "context_pt": "Seu time usa o Claude Code para gerar código, refatorar, depurar e documentar, e está configurando-o para fluxos compartilhados.", "name": "Code Generation with Claude Code", "context": "Your team uses Claude Code for code generation, refactoring, debugging and documentation, and is configuring it for shared team workflows."},
+    {"id": "research", "name_pt": "Sistema de pesquisa multiagente", "context_pt": "Um agente coordenador delega a subagentes especializados que buscam na web, analisam documentos, sintetizam achados e escrevem relatórios com citações.", "name": "Multi-Agent Research System", "context": "A coordinator agent delegates to specialized subagents that search the web, analyze documents, synthesize findings and write cited reports."},
+    {"id": "devprod", "name_pt": "Produtividade de desenvolvedores com Claude", "context_pt": "Você está criando ferramentas com o Agent SDK que ajudam engenheiros a explorar códigos desconhecidos, entender sistemas legados e automatizar tarefas repetitivas com ferramentas nativas e servidores MCP.", "name": "Developer Productivity with Claude", "context": "You are building Agent SDK tools that help engineers explore unfamiliar codebases, understand legacy systems and automate repetitive tasks with built-in tools and MCP servers."},
+    {"id": "ci", "name_pt": "Claude Code em integração contínua", "context_pt": "O Claude Code roda no seu pipeline de CI/CD para revisar pull requests, gerar testes e publicar feedback acionável com poucos falsos positivos.", "name": "Claude Code for Continuous Integration", "context": "Claude Code runs in your CI/CD pipeline to review pull requests, generate tests and post actionable feedback with few false positives."},
+    {"id": "extraction", "name_pt": "Extração de dados estruturados", "context_pt": "Um sistema extrai informações de documentos não estruturados, valida contra JSON Schemas e alimenta sistemas seguintes.", "name": "Structured Data Extraction", "context": "A system extracts information from unstructured documents, validates it against JSON schemas and feeds downstream systems."}
   ],
   "exam": {"questions": 60, "scenarios": 4, "minutes": 120, "passingScore": 720}
 }

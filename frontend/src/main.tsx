@@ -2,19 +2,25 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import Content from './Content';
+import { Lang, lang, setLang, t } from './i18n';
 
 type Group = { correct: number; total: number };
-type Solution = { correct: string[]; explanation_correct: string; explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string; references: string[] };
-type Question = { id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean; status: string; question: string; options: Record<string, string>; choose: number; selected: string[]; marked: boolean; isCorrect: boolean | null; solution: Solution | null };
+type Texts = { explanation_correct: string; explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string };
+type Solution = { pt: Texts; correct: string[]; explanation_correct: string; explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string; references: string[] };
+type Question = { pt: { question: string; options: Record<string, string> }; id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean; status: string; question: string; options: Record<string, string>; choose: number; selected: string[]; marked: boolean; isCorrect: boolean | null; solution: Solution | null };
 type Result = { correct: number; total: number; score: number; passed: boolean; byDomain: Record<string, Group>; byScenario: Record<string, Group> };
 type Mode = 'exam' | 'simulado' | 'study' | 'review';
 type Attempt = { id: number; mode: Mode; finished: boolean; result: Result | null; remainingSeconds: number | null; questions: Question[] };
-type Meta = { domains: { id: number; name: string; weight: number }[]; scenarios: { id: string; name: string; context: string }[]; exam: { questions: number; minutes: number; passingScore: number }; questions: { id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean }[] };
+type Meta = { domains: { id: number; name: string; name_pt: string; weight: number }[]; scenarios: { id: string; name: string; context: string; name_pt: string; context_pt: string }[]; exam: { questions: number; minutes: number; passingScore: number }; questions: { id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean }[] };
 type Overview = { domains: Record<string, Group>; wrong: number; open: { id: number; mode: Mode; size: number; answered: number }[]; history: { id: number; mode: Mode; startedAt: string; finishedAt: string | null; size: number; answered: number; correct: number; byDomain: Record<string, Group>; score: number | null; passed: boolean | null }[] };
-type Study = { flashcards: { domain: number; front: string; back: string }[]; cheatsheets: { domain: number; sections: { title: string; points: string[] }[] }[] };
+type StudySet = { flashcards: { domain: number; front: string; back: string }[]; cheatsheets: { domain: number; sections: { title: string; points: string[] }[] }[] };
+type Study = Record<Lang, StudySet>;
 type Page = { name: 'home' } | { name: 'practice' } | { name: 'content' } | { name: 'attempt'; attempt: Attempt } | { name: 'flashcards' } | { name: 'cheatsheet' };
 
-const MODE_LABEL: Record<Mode, string> = { exam: 'Prova', simulado: 'Simulado', study: 'Estudo', review: 'Revisão de erros' };
+const modeLabel = (mode: Mode) => ({ exam: t('Prova', 'Exam'), simulado: t('Simulado', 'Practice test'), study: t('Estudo', 'Study'), review: t('Revisão de erros', 'Mistake review') })[mode];
+const level = (d: string) => ({ easy: t('fácil', 'easy'), medium: t('média', 'medium'), hard: t('difícil', 'hard') } as Record<string, string>)[d] || d;
+const dName = (d: Meta['domains'][number]) => t(d.name_pt, d.name);
+const sName = (s: Meta['scenarios'][number]) => t(s.name_pt, s.name);
 
 const request = async (path: string, payload?: unknown, method = 'GET') => {
   const response = await fetch('/api/' + path, payload === undefined ? { method } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -32,19 +38,20 @@ function Bars({ rows }: { rows: { label: string; group?: Group }[] }) {
 
 function Explanation({ q, brief }: { q: Question; brief: boolean }) {
   const s = q.solution!;
+  const x: Texts = lang === 'pt' ? s.pt : s;
   const [full, setFull] = useState(!brief);
   return <aside className={'correction ' + (q.isCorrect ? 'correct' : 'wrong')} role="status">
-    <h3>{q.isCorrect ? '✓ Você acertou!' : q.selected.length ? '✕ Você errou!' : '✕ Não respondida'}</h3>
-    <p>Sua resposta: <b>{q.selected.join(', ') || '—'}</b> · Correta: <b>{s.correct.join(', ')}</b></p>
-    {q.status === 'needs_review' && <p className="warning">needs_review: as fontes divergem ou o ponto não foi confirmado integralmente. Confira as referências.</p>}
-    <section lang="en"><h4>Why the correct answer is right</h4><p>{rich(s.explanation_correct)}</p></section>
-    {full ? <section lang="en">
-      <h4>Why the other options are wrong</h4>{Object.entries(s.explanation_wrong).sort().map(([letter, text]) => <p key={letter} className={q.selected.includes(letter) ? 'chosen-wrong' : ''}><b>{letter}.</b> {rich(text)}</p>)}
-      <h4>Key concept</h4><p>{rich(s.key_concept)}</p>
-      <h4>Common trap</h4><p>{rich(s.common_trap)}</p>
-    </section> : <button className="text-button" onClick={() => setFull(true)}>Ver explicação completa</button>}
-    <section lang="en"><h4>Memory tip</h4><p>{rich(s.memory_tip)}</p></section>
-    <p className="sources">Referências: {s.references.map((url, i) => <a href={url} key={url} title={url} target="_blank" rel="noreferrer">[{i + 1}]</a>)}</p>
+    <h3>{q.isCorrect ? t('✓ Você acertou!', '✓ Correct!') : q.selected.length ? t('✕ Você errou!', '✕ Incorrect') : t('✕ Não respondida', '✕ Not answered')}</h3>
+    <p>{t('Sua resposta', 'Your answer')}: <b>{q.selected.join(', ') || '—'}</b> · {t('Correta', 'Correct')}: <b>{s.correct.join(', ')}</b></p>
+    {q.status === 'needs_review' && <p className="warning">needs_review: {t('as fontes divergem ou o ponto não foi confirmado integralmente. Confira as referências.', 'sources diverge or the point was not fully confirmed. Check the references.')}</p>}
+    <section><h4>{t('Por que a resposta certa está certa', 'Why the correct answer is right')}</h4><p>{rich(x.explanation_correct)}</p></section>
+    {full ? <section>
+      <h4>{t('Por que as outras estão erradas', 'Why the other options are wrong')}</h4>{Object.entries(x.explanation_wrong).sort().map(([letter, text]) => <p key={letter} className={q.selected.includes(letter) ? 'chosen-wrong' : ''}><b>{letter}.</b> {rich(text)}</p>)}
+      <h4>{t('Conceito-chave', 'Key concept')}</h4><p>{rich(x.key_concept)}</p>
+      <h4>{t('Pegadinha comum', 'Common trap')}</h4><p>{rich(x.common_trap)}</p>
+    </section> : <button className="text-button" onClick={() => setFull(true)}>{t('Ver explicação completa', 'Show full explanation')}</button>}
+    <section><h4>{t('Dica para memorizar', 'Memory tip')}</h4><p>{rich(x.memory_tip)}</p></section>
+    <p className="sources">{t('Referências', 'References')}: {s.references.map((url, i) => <a href={url} key={url} title={url} target="_blank" rel="noreferrer">[{i + 1}]</a>)}</p>
   </aside>;
 }
 
@@ -61,12 +68,13 @@ function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; ho
   const q = attempt.questions[index];
   const scenario = meta.scenarios.find(s => s.id === q.scenario)!;
   const answered = attempt.questions.filter(x => x.selected.length === x.choose).length;
-  const domainName = (id: string | number) => meta.domains.find(d => d.id === Number(id))?.name || String(id);
+  const domainName = (id: string | number) => { const d = meta.domains.find(d => d.id === Number(id)); return d ? dName(d) : String(id); };
+  const text = lang === 'pt' ? q.pt : q;
 
   const finish = useCallback(async (auto = false) => {
-    if (!auto && !window.confirm(`Encerrar agora? ${answered} de ${attempt.questions.length} respondidas.`)) return;
+    if (!auto && !window.confirm(t(`Encerrar agora? ${answered} de ${attempt.questions.length} respondidas.`, `Finish now? ${answered} of ${attempt.questions.length} answered.`))) return;
     try { setAttempt(await request(`attempts/${attempt.id}/finish`, {})); setShowResult(true); setIndex(0); window.scrollTo(0, 0); }
-    catch (error: any) { setNotice('Falha ao encerrar: ' + error.message); if (auto) setTimeout(() => finishRef.current(true), 5000); }
+    catch (error: any) { setNotice(t('Falha ao encerrar: ', 'Could not finish: ') + error.message); if (auto) setTimeout(() => finishRef.current(true), 5000); }
   }, [attempt.id, attempt.questions.length, answered]);
   const finishRef = useRef(finish);
   finishRef.current = finish;
@@ -88,7 +96,7 @@ function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; ho
     setBusy(true); setNotice('');
     try { setAttempt(await request(`attempts/${attempt.id}/answers`, { questionId: q.id, selected, marked })); }
     catch (error: any) {
-      setNotice('Falha ao salvar: ' + error.message);
+      setNotice(t('Falha ao salvar: ', 'Could not save: ') + error.message);
       request('attempts/' + attempt.id).then(a => { setAttempt(a); if (a.finished) setShowResult(true); }).catch(() => {});
     } finally { setBusy(false); }
   }
@@ -99,7 +107,7 @@ function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; ho
     if (q.choose === 1) next = [letter];
     else if (selected.includes(letter)) next = selected.filter(l => l !== letter);
     else if (selected.length < q.choose) next = [...selected, letter];
-    else { setNotice(`Marque no máximo ${q.choose}. Desmarque uma para trocar.`); return; }
+    else { setNotice(t(`Marque no máximo ${q.choose}. Desmarque uma para trocar.`, `Pick at most ${q.choose}. Unselect one to change.`)); return; }
     // Practice modes grade immediately, so multiple-response items wait for "Confirmar".
     if (!exam && q.choose > 1) setDraft(next); else save(next, q.marked);
   }
@@ -111,42 +119,42 @@ function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; ho
   if (showResult && attempt.result) {
     const r = attempt.result;
     return <>
-      <div className="question-top"><div><p className="eyebrow">{MODE_LABEL[attempt.mode].toUpperCase()} · RESULTADO</p><h1>{exam ? (r.passed ? 'Aprovado' : 'Reprovado') : 'Sessão encerrada'}</h1><span>{r.correct} de {r.total} corretas{exam && ` · corte ${meta.exam.passingScore}`}</span></div></div>
-      {exam && <div className={'score-card ' + (r.passed ? 'pass' : 'fail')}><strong>{r.score}</strong><span>de 1000 · estimativa linear (a Anthropic não publica a escala real)</span></div>}
-      <section className="card"><h2>Desempenho por domínio</h2><Bars rows={Object.entries(r.byDomain).sort().map(([id, group]) => ({ label: domainName(id), group }))} /></section>
-      <section className="card"><h2>Desempenho por cenário</h2><Bars rows={Object.entries(r.byScenario).map(([id, group]) => ({ label: meta.scenarios.find(s => s.id === id)?.name || id, group }))} /></section>
-      <div className="question-actions"><button className="primary" onClick={() => { setShowResult(false); go(0); }}>Revisar todas as questões</button><button onClick={home}>Voltar ao início</button></div>
+      <div className="question-top"><div><p className="eyebrow">{modeLabel(attempt.mode).toUpperCase()} · {t('RESULTADO', 'RESULT')}</p><h1>{exam ? (r.passed ? t('Aprovado', 'Passed') : t('Reprovado', 'Not passed')) : t('Sessão encerrada', 'Session finished')}</h1><span>{r.correct} {t('de', 'of')} {r.total} {t('corretas', 'correct')}{exam && ` · ${t('corte', 'passing')} ${meta.exam.passingScore}`}</span></div></div>
+      {exam && <div className={'score-card ' + (r.passed ? 'pass' : 'fail')}><strong>{r.score}</strong><span>{t('de 1000 · estimativa linear (a Anthropic não publica a escala real)', 'out of 1000 · linear estimate (Anthropic does not publish the real scale)')}</span></div>}
+      <section className="card"><h2>{t('Desempenho por domínio', 'Performance by domain')}</h2><Bars rows={Object.entries(r.byDomain).sort().map(([id, group]) => ({ label: domainName(id), group }))} /></section>
+      <section className="card"><h2>{t('Desempenho por cenário', 'Performance by scenario')}</h2><Bars rows={Object.entries(r.byScenario).map(([id, group]) => ({ label: sName(meta.scenarios.find(s => s.id === id)!), group }))} /></section>
+      <div className="question-actions"><button className="primary" onClick={() => { setShowResult(false); go(0); }}>{t('Revisar todas as questões', 'Review all questions')}</button><button onClick={home}>{t('Voltar ao início', 'Back')}</button></div>
     </>;
   }
 
   return <>
     <div className="question-top">
-      <div><p className="eyebrow">{MODE_LABEL[attempt.mode].toUpperCase()} · {domainName(q.domain).toUpperCase()}</p><h1>Questão {index + 1} <small>de {attempt.questions.length}</small></h1><span>{answered} respondidas · {q.difficulty}{q.high_yield && ' · high-yield'}</span></div>
+      <div><p className="eyebrow">{modeLabel(attempt.mode).toUpperCase()} · {domainName(q.domain).toUpperCase()}</p><h1>{t('Questão', 'Question')} {index + 1} <small>{t('de', 'of')} {attempt.questions.length}</small></h1><span>{answered} {t('respondidas', 'answered')} · {level(q.difficulty)}{q.high_yield && ' · high-yield'}</span></div>
       <div className="top-actions">{!attempt.finished && seconds !== null && <div className={'timer' + (seconds < 600 ? ' low' : '')} role="timer">{clock(seconds)}</div>}
-        {attempt.finished ? <button className="save-button" onClick={() => setShowResult(true)}>Ver resultado</button> : <button className="save-button" onClick={() => finish()}>{exam ? 'Encerrar prova' : 'Encerrar sessão'}</button>}</div>
+        {attempt.finished ? <button className="save-button" onClick={() => setShowResult(true)}>{t('Ver resultado', 'See result')}</button> : <button className="save-button" onClick={() => finish()}>{exam ? t('Encerrar prova', 'Finish exam') : t('Encerrar sessão', 'Finish session')}</button>}</div>
     </div>
     <div className="question-layout"><div>
       <article className="question-panel">
-        <details className="scenario" key={q.scenario} open><summary>Scenario: {scenario.name}</summary><p lang="en">{scenario.context}</p></details>
-        <p className="question-prose" lang="en">{rich(q.question)}</p>
-        {q.choose > 1 && <p className="choose">Select {q.choose} answers.</p>}
-        <div className="alternative-list" role="group" aria-label="Alternativas" lang="en">{Object.entries(q.options).sort().map(([letter, text]) => {
+        <details className="scenario" key={q.scenario} open><summary>{t('Cenário', 'Scenario')}: {sName(scenario)}</summary><p>{t(scenario.context_pt, scenario.context)}</p></details>
+        <p className="question-prose">{rich(text.question)}</p>
+        {q.choose > 1 && <p className="choose">{t(`Marque ${q.choose} respostas.`, `Select ${q.choose} answers.`)}</p>}
+        <div className="alternative-list" role="group" aria-label={t('Alternativas', 'Options')}>{Object.entries(text.options).sort().map(([letter, option]) => {
           const state = q.solution ? (q.solution.correct.includes(letter) ? ' right' : selected.includes(letter) ? ' missed' : '') : selected.includes(letter) ? ' selected' : '';
-          return <button className={'alternative' + state} key={letter} aria-pressed={selected.includes(letter)} onClick={() => pick(letter)} disabled={busy || locked}><span className="letter">{letter}</span><span>{rich(text)}</span></button>;
+          return <button className={'alternative' + state} key={letter} aria-pressed={selected.includes(letter)} onClick={() => pick(letter)} disabled={busy || locked}><span className="letter">{letter}</span><span>{rich(option)}</span></button>;
         })}</div>
-        {!exam && !locked && q.choose > 1 && <div className="question-actions"><button className="primary" disabled={draft.length !== q.choose || busy} onClick={() => save(draft, q.marked)}>Confirmar resposta</button></div>}
+        {!exam && !locked && q.choose > 1 && <div className="question-actions"><button className="primary" disabled={draft.length !== q.choose || busy} onClick={() => save(draft, q.marked)}>{t('Confirmar resposta', 'Confirm answer')}</button></div>}
         {q.solution && <Explanation key={q.id} q={q} brief={!exam && !!q.isCorrect} />}
-        {!attempt.finished && exam && <div className="question-actions"><button onClick={() => save(q.selected, !q.marked)} disabled={busy}>{q.marked ? '★ Marcada para revisão' : '☆ Marcar para revisão'}</button>{q.selected.length > 0 && <button onClick={() => save([], q.marked)} disabled={busy}>Limpar resposta</button>}</div>}
+        {!attempt.finished && exam && <div className="question-actions"><button onClick={() => save(q.selected, !q.marked)} disabled={busy}>{q.marked ? t('★ Marcada para revisão', '★ Marked for review') : t('☆ Marcar para revisão', '☆ Mark for review')}</button>{q.selected.length > 0 && <button onClick={() => save([], q.marked)} disabled={busy}>{t('Limpar resposta', 'Clear answer')}</button>}</div>}
       </article>
-      <nav className="bottom-nav"><button onClick={() => go(visible[position - 1].i)} disabled={position <= 0}>← Anterior</button><button className="primary" onClick={() => go(visible[position + 1].i)} disabled={position < 0 || position >= visible.length - 1}>Próxima →</button></nav>
+      <nav className="bottom-nav"><button onClick={() => go(visible[position - 1].i)} disabled={position <= 0}>{t('← Anterior', '← Previous')}</button><button className="primary" onClick={() => go(visible[position + 1].i)} disabled={position < 0 || position >= visible.length - 1}>{t('Próxima →', 'Next →')}</button></nav>
     </div>
-    <aside className="navigator"><div className="navigator-head"><b>Questões</b><small>{answered}/{attempt.questions.length}</small></div>
-      {attempt.finished && <label className="check"><input type="checkbox" checked={onlyWrong} onChange={e => { setOnlyWrong(e.target.checked); const first = attempt.questions.findIndex(x => !x.isCorrect); if (e.target.checked && first >= 0) go(first); }} /> Só as erradas</label>}
+    <aside className="navigator"><div className="navigator-head"><b>{t('Questões', 'Questions')}</b><small>{answered}/{attempt.questions.length}</small></div>
+      {attempt.finished && <label className="check"><input type="checkbox" checked={onlyWrong} onChange={e => { setOnlyWrong(e.target.checked); const first = attempt.questions.findIndex(x => !x.isCorrect); if (e.target.checked && first >= 0) go(first); }} /> {t('Só as erradas', 'Wrong only')}</label>}
       <div className="question-grid">{visible.map(({ x, i }) => {
         const state = i === index ? 'active' : x.solution ? (x.isCorrect ? 'answered' : 'wrong') : x.marked ? 'marked' : x.selected.length === x.choose ? 'answered' : '';
-        return <button className={state} key={x.id} aria-label={'Questão ' + (i + 1)} onClick={() => go(i)}>{x.marked && '★'}{i + 1}</button>;
+        return <button className={state} key={x.id} aria-label={t('Questão ', 'Question ') + (i + 1)} onClick={() => go(i)}>{x.marked && '★'}{i + 1}</button>;
       })}</div>
-      <div className="legend">{attempt.finished || !exam ? <span>verde: certa · vermelho: errada</span> : <><span>● Respondida</span><span>★ Revisão</span></>}</div>
+      <div className="legend">{attempt.finished || !exam ? <span>{t('verde: certa · vermelho: errada', 'green: right · red: wrong')}</span> : <><span>● {t('Respondida', 'Answered')}</span><span>★ {t('Revisão', 'Review')}</span></>}</div>
     </aside></div>
     {notice && <div className="toast" role="status">{notice}</div>}
   </>;
@@ -161,40 +169,40 @@ function Practice({ meta, overview, start, resume, remove }: { meta: Meta; overv
   // An exam in progress stays out of the history: it has no graded answers yet.
   const done = overview.history.filter(h => h.answered > 0 || (h.mode === 'exam' && h.finishedAt));
   const select = (key: 'domain' | 'scenario' | 'difficulty', label: string, options: [string, string][]) =>
-    <label className="field">{label}<select value={filters[key]} onChange={e => setFilters({ ...filters, [key]: e.target.value })}><option value="">Todos</option>{options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>;
+    <label className="field">{label}<select value={filters[key]} onChange={e => setFilters({ ...filters, [key]: e.target.value })}><option value="">{t('Todos', 'All')}</option>{options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>;
   const rate = (h: Overview['history'][number]) => percent({ correct: h.correct, total: h.mode === 'exam' ? h.size : h.answered }) ?? 0;
   return <>
-    <section className="dashboard-hero"><p className="eyebrow">SIMULADOS E PROVAS</p><h1>Continue sua preparação</h1><p>{meta.questions.length} questões originais em inglês · material não oficial</p></section>
-    <section className="metrics" aria-label="Resumo do desempenho">{[['Respostas', totals.total], ['Acertos', totals.correct], ['Aproveitamento', percent(totals) === null ? '—' : percent(totals) + '%'], ['Para revisar', overview.wrong], ['Provas feitas', exams.length], ['Melhor nota', exams.length ? Math.max(...exams.map(e => e.score!)) : '—']].map(([label, value]) => <div className="metric" key={label}><span>{label}</span><strong>{value}</strong></div>)}</section>
-    {overview.open.length > 0 && <section><h2>Em andamento</h2>{overview.open.slice(0, 4).map(a => <article className="day-card" key={a.id}><div className="day-icon">▶</div><div className="day-copy"><p>{MODE_LABEL[a.mode]} #{a.id}</p><h3>{a.answered} de {a.size} respondidas</h3></div><button onClick={() => remove(a.id)} aria-label={'Descartar sessão ' + a.id}>Descartar</button><button onClick={() => resume(a.id)}>Continuar →</button></article>)}</section>}
-    <section><h2>Modos</h2>
-      <article className="day-card"><div className="day-icon">1</div><div className="day-copy"><p>Modo Prova</p><h3>{meta.exam.questions} questões · 4 cenários · {meta.exam.minutes} min</h3><span>Sem feedback até o fim. Corte {meta.exam.passingScore}.</span></div><button className="primary" onClick={() => start({ mode: 'exam' })}>Iniciar →</button></article>
-      <article className="day-card"><div className="day-icon">2</div><div className="day-copy"><p>Modo Simulado</p><h3>Feedback imediato</h3><label className="inline">Questões <select value={size} onChange={e => setSize(Number(e.target.value))}>{[10, 20, 40, 60].map(n => <option key={n}>{n}</option>)}</select></label></div><button onClick={() => start({ mode: 'simulado', size })}>Iniciar →</button></article>
-      <article className="day-card"><div className="day-icon">3</div><div className="day-copy"><p>Revisão de erros</p><h3>{overview.wrong} questões para rever</h3><span>Saem da lista quando você acerta.</span></div><button disabled={!overview.wrong} onClick={() => start({ mode: 'review' })}>Revisar →</button></article>
+    <section className="dashboard-hero"><p className="eyebrow">{t('SIMULADOS E PROVAS', 'PRACTICE AND EXAMS')}</p><h1>{t('Continue sua preparação', 'Keep preparing')}</h1><p>{meta.questions.length} {t('questões originais · material não oficial', 'original questions · unofficial material')}</p></section>
+    <section className="metrics" aria-label={t('Resumo do desempenho', 'Performance summary')}>{[[t('Respostas', 'Answers'), totals.total], [t('Acertos', 'Correct'), totals.correct], [t('Aproveitamento', 'Accuracy'), percent(totals) === null ? '—' : percent(totals) + '%'], [t('Para revisar', 'To review'), overview.wrong], [t('Provas feitas', 'Exams taken'), exams.length], [t('Melhor nota', 'Best score'), exams.length ? Math.max(...exams.map(e => e.score!)) : '—']].map(([label, value]) => <div className="metric" key={label}><span>{label}</span><strong>{value}</strong></div>)}</section>
+    {overview.open.length > 0 && <section><h2>{t('Em andamento', 'In progress')}</h2>{overview.open.slice(0, 4).map(a => <article className="day-card" key={a.id}><div className="day-icon">▶</div><div className="day-copy"><p>{modeLabel(a.mode)} #{a.id}</p><h3>{a.answered} {t('de', 'of')} {a.size} {t('respondidas', 'answered')}</h3></div><button onClick={() => remove(a.id)} aria-label={t('Descartar sessão ', 'Discard session ') + a.id}>{t('Descartar', 'Discard')}</button><button onClick={() => resume(a.id)}>{t('Continuar →', 'Resume →')}</button></article>)}</section>}
+    <section><h2>{t('Modos', 'Modes')}</h2>
+      <article className="day-card"><div className="day-icon">1</div><div className="day-copy"><p>{t('Modo Prova', 'Exam mode')}</p><h3>{meta.exam.questions} {t('questões · 4 cenários', 'questions · 4 scenarios')} · {meta.exam.minutes} min</h3><span>{t('Sem feedback até o fim. Corte', 'No feedback until the end. Passing score')} {meta.exam.passingScore}.</span></div><button className="primary" onClick={() => start({ mode: 'exam' })}>{t('Iniciar →', 'Start →')}</button></article>
+      <article className="day-card"><div className="day-icon">2</div><div className="day-copy"><p>{t('Modo Simulado', 'Practice test')}</p><h3>{t('Feedback imediato', 'Immediate feedback')}</h3><label className="inline">{t('Questões', 'Questions')} <select value={size} onChange={e => setSize(Number(e.target.value))}>{[10, 20, 40, 60].map(n => <option key={n}>{n}</option>)}</select></label></div><button onClick={() => start({ mode: 'simulado', size })}>{t('Iniciar →', 'Start →')}</button></article>
+      <article className="day-card"><div className="day-icon">3</div><div className="day-copy"><p>{t('Revisão de erros', 'Mistake review')}</p><h3>{overview.wrong} {t('questões para rever', 'questions to review')}</h3><span>{t('Saem da lista quando você acerta.', 'They leave the list once you get them right.')}</span></div><button disabled={!overview.wrong} onClick={() => start({ mode: 'review' })}>{t('Revisar →', 'Review →')}</button></article>
     </section>
-    <section className="card"><h2>Modo Estudo</h2><div className="filters">
-      {select('domain', 'Domínio', meta.domains.map(d => [String(d.id), `${d.id}. ${d.name}`]))}
-      {select('scenario', 'Cenário', meta.scenarios.map(s => [s.id, s.name]))}
-      {select('difficulty', 'Dificuldade', [['easy', 'easy'], ['medium', 'medium'], ['hard', 'hard']])}
-    </div><label className="check"><input type="checkbox" checked={filters.highYield} onChange={e => setFilters({ ...filters, highYield: e.target.checked })} /> Só high-yield</label>
-      <div className="question-actions"><button className="primary" disabled={!matches} onClick={() => start({ mode: 'study', filters })}>Estudar {matches} questões →</button></div></section>
-    <section className="card"><h2>Acerto por domínio</h2><Bars rows={meta.domains.map(d => ({ label: `${d.name} (${d.weight}%)`, group: overview.domains[d.id] }))} /></section>
-    <section className="card"><h2>Evolução entre tentativas</h2>{!done.length ? <p>Nenhuma tentativa ainda.</p> : <div className="table-wrap"><table><thead><tr><th>#</th><th>Data</th><th>Modo</th><th>Respondidas</th><th>Acerto</th>{meta.domains.map(d => <th key={d.id} title={d.name}>D{d.id}</th>)}<th>Nota</th></tr></thead>
-      <tbody>{[...done].reverse().slice(0, 30).map(h => <tr key={h.id}><td>{h.id}</td><td>{new Date(h.startedAt).toLocaleDateString('pt-BR')}</td><td>{MODE_LABEL[h.mode]}</td><td>{h.answered}/{h.size}</td><td>{rate(h)}%</td>{meta.domains.map(d => <td key={d.id}>{percent(h.byDomain[d.id]) === null ? '—' : percent(h.byDomain[d.id]) + '%'}</td>)}<td>{h.score !== null ? `${h.score} ${h.passed ? '✓' : '✕'}` : '—'}</td></tr>)}</tbody></table></div>}</section>
+    <section className="card"><h2>{t('Modo Estudo', 'Study mode')}</h2><div className="filters">
+      {select('domain', t('Domínio', 'Domain'), meta.domains.map(d => [String(d.id), `${d.id}. ${dName(d)}`]))}
+      {select('scenario', t('Cenário', 'Scenario'), meta.scenarios.map(s => [s.id, sName(s)]))}
+      {select('difficulty', t('Dificuldade', 'Difficulty'), ['easy', 'medium', 'hard'].map(d => [d, level(d)] as [string, string]))}
+    </div><label className="check"><input type="checkbox" checked={filters.highYield} onChange={e => setFilters({ ...filters, highYield: e.target.checked })} /> {t('Só high-yield', 'High-yield only')}</label>
+      <div className="question-actions"><button className="primary" disabled={!matches} onClick={() => start({ mode: 'study', filters })}>{t(`Estudar ${matches} questões →`, `Study ${matches} questions →`)}</button></div></section>
+    <section className="card"><h2>{t('Acerto por domínio', 'Accuracy by domain')}</h2><Bars rows={meta.domains.map(d => ({ label: `${dName(d)} (${d.weight}%)`, group: overview.domains[d.id] }))} /></section>
+    <section className="card"><h2>{t('Evolução entre tentativas', 'Progress across attempts')}</h2>{!done.length ? <p>{t('Nenhuma tentativa ainda.', 'No attempts yet.')}</p> : <div className="table-wrap"><table><thead><tr><th>#</th><th>{t('Data', 'Date')}</th><th>{t('Modo', 'Mode')}</th><th>{t('Respondidas', 'Answered')}</th><th>{t('Acerto', 'Accuracy')}</th>{meta.domains.map(d => <th key={d.id} title={dName(d)}>D{d.id}</th>)}<th>{t('Nota', 'Score')}</th></tr></thead>
+      <tbody>{[...done].reverse().slice(0, 30).map(h => <tr key={h.id}><td>{h.id}</td><td>{new Date(h.startedAt).toLocaleDateString(t('pt-BR', 'en-US'))}</td><td>{modeLabel(h.mode)}</td><td>{h.answered}/{h.size}</td><td>{rate(h)}%</td>{meta.domains.map(d => <td key={d.id}>{percent(h.byDomain[d.id]) === null ? '—' : percent(h.byDomain[d.id]) + '%'}</td>)}<td>{h.score !== null ? `${h.score} ${h.passed ? '✓' : '✕'}` : '—'}</td></tr>)}</tbody></table></div>}</section>
   </>;
 }
 
 function Landing({ questions, go }: { questions: number; go: (page: Page) => void }) {
   return <>
-    <p className="eyebrow">BEM-VINDO</p><h1>O que você quer fazer agora?</h1>
+    <p className="eyebrow">{t('BEM-VINDO', 'WELCOME')}</p><h1>{t('O que você quer fazer agora?', 'What would you like to do?')}</h1>
     <div className="landing">
       <button onClick={() => go({ name: 'content' })}>
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true"><path d="M24 12C20 9 13 8 6 9v28c7-1 14 0 18 3 4-3 11-4 18-3V9c-7-1-14 0-18 3zM24 12v28M11 17h8M11 24h8M29 17h8M29 24h8" /></svg>
-        <strong>Conteúdos</strong><span>Os 5 domínios explicados com diagramas, exemplos, tabelas e pegadinhas. Cenários, glossário, flashcards e cheat sheets.</span><em>Estudar a teoria →</em>
+        <strong>{t('Conteúdos', 'Study guide')}</strong><span>{t('Os 5 domínios explicados com diagramas, exemplos, tabelas e pegadinhas. Cenários, glossário, flashcards e cheat sheets.', 'The 5 domains explained with diagrams, examples, tables and traps. Scenarios, glossary, flashcards and cheat sheets.')}</span><em>{t('Estudar a teoria →', 'Study the theory →')}</em>
       </button>
       <button onClick={() => go({ name: 'practice' })}>
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="16" /><path d="M24 17v10l7 5M19 5h10M24 5v6" /></svg>
-        <strong>Simulados e Provas</strong><span>{questions} questões: modo Prova cronometrado, Simulado, Estudo com filtros, revisão de erros e seu histórico.</span><em>Praticar →</em>
+        <strong>{t('Simulados e Provas', 'Practice and exams')}</strong><span>{questions} {t('questões: modo Prova cronometrado, Simulado, Estudo com filtros, revisão de erros e seu histórico.', 'questions: timed Exam mode, Practice test, filtered Study, mistake review and your history.')}</span><em>{t('Praticar →', 'Practice →')}</em>
       </button>
     </div>
   </>;
@@ -204,17 +212,17 @@ function Material({ kind, meta, data }: { kind: 'flashcards' | 'cheatsheet'; met
   const [domain, setDomain] = useState(1);
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const cards = data.flashcards.filter(c => c.domain === domain);
+  const cards = data[lang].flashcards.filter(c => c.domain === domain);
   const card = cards[i];
   const move = (n: number) => { setI(n); setFlipped(false); };
   return <>
     <p className="eyebrow">{kind === 'flashcards' ? 'FLASHCARDS' : 'CHEAT SHEET'}</p>
     <div className="domain-tabs">{meta.domains.map(d => <button key={d.id} className={d.id === domain ? 'primary' : ''} onClick={() => { setDomain(d.id); move(0); }}>D{d.id}</button>)}</div>
-    <h1>{meta.domains.find(d => d.id === domain)!.name}</h1>
+    <h1>{dName(meta.domains.find(d => d.id === domain)!)}</h1>
     {kind === 'flashcards' ? card && <>
-      <button className={'flashcard' + (flipped ? ' flipped' : '')} onClick={() => setFlipped(!flipped)} lang="en"><small>{i + 1} / {cards.length} · {flipped ? 'answer' : 'question'} (toque para virar)</small><span>{rich(flipped ? card.back : card.front)}</span></button>
-      <nav className="bottom-nav"><button disabled={i === 0} onClick={() => move(i - 1)}>← Anterior</button><button className="primary" disabled={i === cards.length - 1} onClick={() => move(i + 1)}>Próximo →</button></nav>
-    </> : data.cheatsheets.find(c => c.domain === domain)?.sections.map(s => <section className="card sheet" key={s.title} lang="en"><h2>{s.title}</h2><ul>{s.points.map(p => <li key={p}>{rich(p)}</li>)}</ul></section>)}
+      <button className={'flashcard' + (flipped ? ' flipped' : '')} onClick={() => setFlipped(!flipped)}><small>{i + 1} / {cards.length} · {flipped ? t('resposta', 'answer') : t('pergunta', 'question')} ({t('toque para virar', 'tap to flip')})</small><span>{rich(flipped ? card.back : card.front)}</span></button>
+      <nav className="bottom-nav"><button disabled={i === 0} onClick={() => move(i - 1)}>{t('← Anterior', '← Previous')}</button><button className="primary" disabled={i === cards.length - 1} onClick={() => move(i + 1)}>{t('Próximo →', 'Next →')}</button></nav>
+    </> : data[lang].cheatsheets.find(c => c.domain === domain)?.sections.map(s => <section className="card sheet" key={s.title}><h2>{s.title}</h2><ul>{s.points.map(p => <li key={p}>{rich(p)}</li>)}</ul></section>)}
   </>;
 }
 
@@ -225,6 +233,8 @@ function App() {
   const [page, setPage] = useState<Page>({ name: 'home' });
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [language, setLanguage] = useState(lang);
+  const choose = (next: Lang) => { setLang(next); setLanguage(next); };
   const fail = (error: Error) => setNotice(error.message);
   const refresh = () => request('overview').then(setOverview).catch(fail);
   useEffect(() => { request('meta').then(setMeta).catch(fail); request('study').then(setStudy).catch(fail); refresh(); }, []);
@@ -237,14 +247,16 @@ function App() {
   const home = () => go({ name: 'home' });
   const practice = () => { go({ name: 'practice' }); refresh(); };
   return <div className="app-shell">
-    <header className="site-header"><div className="brand"><span className="brand-mark">C</span><span>CCAR-F Study<small>Projeto independente, não oficial</small></span></div>{page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>Início</button><button className="text-button" onClick={() => go({ name: 'content' })}>Conteúdos</button><button className="text-button" onClick={practice}>Simulados e Provas</button></nav>}</header>
+    <header className="site-header"><div className="brand"><span className="brand-mark">C</span><span>CCAR-F Study<small>{t('Projeto independente, não oficial', 'Independent, unofficial project')}</small></span></div>
+      <div className="header-end">{page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>{t('Início', 'Home')}</button><button className="text-button" onClick={() => go({ name: 'content' })}>{t('Conteúdos', 'Study guide')}</button><button className="text-button" onClick={practice}>{t('Simulados e Provas', 'Practice and exams')}</button></nav>}
+        <div className="lang-switch" role="group" aria-label={t('Idioma', 'Language')}>{(['pt', 'en'] as const).map(l => <button key={l} className={language === l ? 'on' : ''} aria-pressed={language === l} title={l === 'pt' ? 'Português' : 'English'} onClick={() => choose(l)}>{l.toUpperCase()}</button>)}</div></div></header>
     <main>
-      {!meta || !overview ? <p>Carregando…</p>
+      {!meta || !overview ? <p>{t('Carregando…', 'Loading…')}</p>
         : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={practice} />
         : page.name === 'home' ? <Landing questions={meta.questions.length} go={next => next.name === 'practice' ? practice() : go(next)} />
         : page.name === 'content' ? <Content openMaterial={kind => go({ name: kind })} practice={practice} />
         : page.name === 'practice' ? <Practice meta={meta} overview={overview} start={body => open(() => request('attempts', body))} resume={id => open(() => request('attempts/' + id))}
-            remove={id => { if (window.confirm('Descartar esta sessão e suas respostas?')) request('attempts/' + id, undefined, 'DELETE').then(refresh).catch(fail); }} />
+            remove={id => { if (window.confirm(t('Descartar esta sessão e suas respostas?', 'Discard this session and its answers?'))) request('attempts/' + id, undefined, 'DELETE').then(refresh).catch(fail); }} />
         : study && <Material key={page.name} kind={page.name} meta={meta} data={study} />}
       {notice && <div className="toast" role="alert">{notice}</div>}
     </main>

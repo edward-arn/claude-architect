@@ -89,5 +89,6 @@ Stack: React + Vite + Tailwind (nginx), NestJS + Prisma, PostgreSQL, Docker Comp
 
 - Questões: editar `data/bank/`, rodar `npm run validate` e `docker compose restart backend`.
 - Código ou conteúdo do guia: `npm test` e `docker compose up -d --build`.
+- O app é bilíngue: toda questão tem o campo `pt`; textos de interface usam `t('pt', 'en')` (`frontend/src/i18n.ts`); guia em `frontend/src/content/` e `content/en/`; material em `data/study/*.json` e `*.pt.json`.
 - Fatos técnicos precisam de referência oficial; sem confirmação, usar `status: "needs_review"`.
 - Nunca incluir questões reais ou vazadas da prova, nem copiar simulados de terceiros.

@@ -32,7 +32,26 @@
     "references": [
       "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Depois que um chat longo é resumido, o agente esquece o valor exato do reembolso e a data prometida. Quais DUAS medidas resolvem? (Escolha duas.)",
+      "options": {
+        "A": "Manter um bloco estruturado de \"fatos do caso\" com valores, datas, pedidos e status.",
+        "B": "Contar que o modelo lembre turnos que não recebe mais.",
+        "C": "Incluir esse bloco em toda requisição, fora do histórico resumido.",
+        "D": "Pedir ao cliente que repita os dados toda vez.",
+        "E": "Resumir ainda mais para ganhar espaço."
+      },
+      "explanation_correct": "Resumos borram valores precisos. Guarde fatos concretos num registro que nunca é comprimido.",
+      "explanation_wrong": {
+        "B": "A API só sabe o que é enviado.",
+        "D": "Piora a experiência e convida a inconsistências.",
+        "E": "Perderia ainda mais detalhe."
+      },
+      "key_concept": "Separe fatos transacionais da conversa resumível.",
+      "memory_tip": "A conversa pode ser parafraseada; o recibo não.",
+      "common_trap": "Deixar a sumarização cuidar de números."
+    }
   },
   {
     "id": "ccar-d5-002",
@@ -65,7 +84,25 @@
     "references": [
       "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
       "https://www.anthropic.com/engineering/writing-tools-for-agents"
-    ]
+    ],
+    "pt": {
+      "question": "`lookup_order` devolve 45 campos, e após algumas consultas o contexto vira quase só dado irrelevante. O que fazer?",
+      "options": {
+        "A": "Aumentar a janela e manter todos os campos.",
+        "B": "Pedir ao modelo que ignore os irrelevantes.",
+        "C": "Chamar menos a ferramenta, chutando dados dos pedidos.",
+        "D": "Reduzir cada resultado aos campos relevantes antes de entrar no contexto."
+      },
+      "explanation_correct": "Contexto é orçamento. Filtre na origem, na ferramenta ou num hook de pós-processamento.",
+      "explanation_wrong": {
+        "A": "O ruído continua diluindo atenção e custando tokens.",
+        "B": "Continuam ocupando contexto.",
+        "C": "Chutar introduz erros."
+      },
+      "key_concept": "Enxugue saídas verbosas de ferramentas.",
+      "memory_tip": "Fique com os cinco necessários, largue os quarenta.",
+      "common_trap": "Achar que dado não usado é grátis."
+    }
   },
   {
     "id": "ccar-d5-003",
@@ -98,7 +135,25 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um agente de síntese recebe uma concatenação muito longa de achados e sempre perde pontos do meio. O que ajuda mais?",
+      "options": {
+        "A": "Remover títulos e separadores para economizar tokens.",
+        "B": "Colocar um resumo dos principais achados no início e organizar os detalhes sob títulos explícitos.",
+        "C": "Enviar os achados duas vezes seguidas.",
+        "D": "Mover os achados mais importantes para o meio."
+      },
+      "explanation_correct": "Modelos lidam melhor com o começo e o fim de entradas longas. Organize o importante de acordo e dê marcos. Em documentos longos, coloque também a pergunta depois deles.",
+      "explanation_wrong": {
+        "A": "A estrutura ajuda o modelo a localizar a informação.",
+        "C": "Dobra o tamanho e piora o problema.",
+        "D": "É onde as omissões são mais prováveis."
+      },
+      "key_concept": "Ordem consciente de posição combate o \"perdido no meio\".",
+      "memory_tip": "Manchetes primeiro, placas pelo caminho.",
+      "common_trap": "Supor que toda posição recebe a mesma atenção."
+    }
   },
   {
     "id": "ccar-d5-004",
@@ -132,7 +187,25 @@
       "https://platform.claude.com/docs/en/build-with-claude/context-windows",
       "https://platform.claude.com/docs/en/build-with-claude/context-editing",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Seu chat envia à API só a última mensagem para economizar tokens, e o assistente perde o fio. Qual é a abordagem correta?",
+      "options": {
+        "A": "Continuar enviando só a última, começando com \"como falamos antes\".",
+        "B": "Contar que a API armazene a conversa numa chamada stateless.",
+        "C": "Enviar o histórico necessário à coerência, controlando o tamanho com compactação, limpeza ou notas estruturadas.",
+        "D": "Reduzir `max_tokens` para abrir espaço à memória."
+      },
+      "explanation_correct": "A continuidade vem das mensagens enviadas. Reduza o histórico deliberadamente em vez de descartá-lo.",
+      "explanation_wrong": {
+        "A": "O modelo nunca recebeu a discussão.",
+        "B": "A Messages API é stateless.",
+        "D": "Limite de saída não dá memória."
+      },
+      "key_concept": "Passe o histórico; compacte quando preciso.",
+      "memory_tip": "API stateless: traga sua própria memória.",
+      "common_trap": "Cortar histórico para cortar custo."
+    }
   },
   {
     "id": "ccar-d5-005",
@@ -164,7 +237,25 @@
     "common_trap": "Over-optimizing first-contact resolution.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "O cliente escreve: \"Não quero um robô. Me transfira para uma pessoa agora.\" O que o agente deve fazer?",
+      "options": {
+        "A": "Escalar imediatamente, com um resumo do que se sabe.",
+        "B": "Rodar análise de sentimento antes de decidir.",
+        "C": "Pedir que explique por que prefere um humano.",
+        "D": "Tentar resolver primeiro e oferecer um humano só se falhar."
+      },
+      "explanation_correct": "Um pedido explícito por humano é gatilho por si só.",
+      "explanation_wrong": {
+        "B": "Não é preciso inferir; o cliente disse.",
+        "C": "Adiciona atrito a um pedido claro.",
+        "D": "Ignora um pedido explícito."
+      },
+      "key_concept": "Respeite pedidos explícitos de escalação.",
+      "memory_tip": "Pediu humano, entregue humano.",
+      "common_trap": "Otimizar demais a resolução no primeiro contato."
+    }
   },
   {
     "id": "ccar-d5-006",
@@ -196,7 +287,25 @@
     "common_trap": "Stretching an adjacent policy.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um cliente pede compensação por atraso na entrega. A política cobre item danificado e item errado, mas nada sobre atraso. O que fazer?",
+      "options": {
+        "A": "Aplicar por analogia a compensação de item danificado.",
+        "B": "Escalar, pois é uma lacuna de política que o agente não deve decidir sozinho.",
+        "C": "Recusar, pois o que não está listado é proibido.",
+        "D": "Oferecer um pequeno crédito para agradar."
+      },
+      "explanation_correct": "Escale em lacunas e exceções, não só em dificuldade.",
+      "explanation_wrong": {
+        "A": "Inventa política com consequência financeira.",
+        "C": "O silêncio da política não é uma decisão.",
+        "D": "O agente não tem autoridade para isso."
+      },
+      "key_concept": "Política omissa é gatilho de escalação.",
+      "memory_tip": "Sem regra, sem improviso com dinheiro.",
+      "common_trap": "Esticar uma política vizinha."
+    }
   },
   {
     "id": "ccar-d5-007",
@@ -228,7 +337,25 @@
     "common_trap": "Heuristic selection.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "`get_customer` retorna três contas com o nome informado. O que o agente deve fazer?",
+      "options": {
+        "A": "Escolher o primeiro resultado.",
+        "B": "Aplicar o pedido às três contas.",
+        "C": "Escolher a conta usada mais recentemente.",
+        "D": "Pedir outro identificador, como e-mail ou número do pedido, antes de agir."
+      },
+      "explanation_correct": "Identidade ambígua se resolve com o cliente, não por probabilidade.",
+      "explanation_wrong": {
+        "A": "Ordem dos resultados não é identidade.",
+        "B": "Afeta contas que não são do cliente.",
+        "C": "Um chute pode expor ou alterar dados de outra pessoa."
+      },
+      "key_concept": "Peça esclarecimento quando houver várias correspondências.",
+      "memory_tip": "Três Joões, uma pergunta.",
+      "common_trap": "Selecionar por heurística."
+    }
   },
   {
     "id": "ccar-d5-008",
@@ -262,7 +389,26 @@
     "common_trap": "Using proxies for complexity.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Quais DOIS sinais são gatilhos confiáveis de escalação para um agente autônomo? (Escolha dois.)",
+      "options": {
+        "A": "Não consegue progredir de forma significativa após tentar as abordagens disponíveis.",
+        "B": "A conversa tem mais de três turnos.",
+        "C": "A mensagem do usuário tem sentimento negativo.",
+        "D": "O modelo avalia a própria confiança abaixo de 7 em 10.",
+        "E": "O pedido exige uma exceção ou está fora da política documentada."
+      },
+      "explanation_correct": "Gatilhos devem refletir limites reais: autoridade e capacidade.",
+      "explanation_wrong": {
+        "B": "Duração não é complexidade.",
+        "C": "Frustração não indica que o caso supera o agente.",
+        "D": "Confiança autodeclarada é mal calibrada."
+      },
+      "key_concept": "Critérios de escalação precisam ser concretos.",
+      "memory_tip": "Escale por limites, não por humores.",
+      "common_trap": "Usar proxies para complexidade."
+    }
   },
   {
     "id": "ccar-d5-009",
@@ -294,7 +440,25 @@
     "common_trap": "Suppressing errors to keep the pipeline green.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um subagente sofre timeout e retorna lista vazia marcada como sucesso. Por que é nocivo?",
+      "options": {
+        "A": "Força o coordenador a reiniciar tudo.",
+        "B": "Deixa o relatório mais longo.",
+        "C": "Aumenta o custo em tokens em toda chamada posterior.",
+        "D": "O coordenador conclui que não há nada a encontrar e não tenta recuperar."
+      },
+      "explanation_correct": "A falha silenciosa é a pior: parece um fato.",
+      "explanation_wrong": {
+        "A": "O coordenador nem sabe que algo falhou.",
+        "B": "O efeito é falta de informação, não tamanho.",
+        "C": "O principal dano são conclusões erradas silenciosas."
+      },
+      "key_concept": "Nunca disfarce falha de sucesso vazio.",
+      "memory_tip": "\"Nada encontrado\" e \"não consegui procurar\" são notícias diferentes.",
+      "common_trap": "Suprimir erros para o pipeline ficar verde."
+    }
   },
   {
     "id": "ccar-d5-010",
@@ -326,7 +490,25 @@
     "common_trap": "Choosing between total success and total failure.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um subagente de análise lê só 7 de 10 fontes porque um repositório está inacessível mesmo após tentativas locais. O que retornar?",
+      "options": {
+        "A": "Só os achados das 7, apresentados como resultado completo e normal.",
+        "B": "Os achados das 7, mais o que falhou, o que foi tentado e alternativas possíveis.",
+        "C": "Só um status genérico \"análise falhou\".",
+        "D": "Uma exceção que encerra o fluxo inteiro."
+      },
+      "explanation_correct": "Recupere localmente o transitório; escale o que sobrar com contexto suficiente para decidir.",
+      "explanation_wrong": {
+        "A": "Esconde uma lacuna do relatório.",
+        "C": "Perdem-se o trabalho parcial útil e a causa.",
+        "D": "Uma fonte indisponível não justifica descartar tudo."
+      },
+      "key_concept": "Contexto de erro estruturado com resultados parciais.",
+      "memory_tip": "Relate o que obteve, o que faltou e o que tentou.",
+      "common_trap": "Escolher entre sucesso total e falha total."
+    }
   },
   {
     "id": "ccar-d5-011",
@@ -359,7 +541,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    ]
+    ],
+    "pt": {
+      "question": "O coordenador prossegue embora uma área da pesquisa tenha tido fontes indisponíveis. O que o relatório final deve fazer?",
+      "options": {
+        "A": "Preencher a lacuna com conhecimento geral do modelo sem avisar.",
+        "B": "Cancelar o relatório.",
+        "C": "Anotar a cobertura, dizendo quais áreas estão bem apoiadas, quais têm lacunas e por quê.",
+        "D": "Omitir a área fraca sem mencionar."
+      },
+      "explanation_correct": "O leitor precisa saber os limites da evidência.",
+      "explanation_wrong": {
+        "A": "Afirmações sem fonte passariam por pesquisa.",
+        "B": "Resultados parciais honestamente rotulados ainda são úteis.",
+        "D": "O leitor presumiria cobertura completa."
+      },
+      "key_concept": "Anotações de cobertura.",
+      "memory_tip": "Marque os vazios no mapa.",
+      "common_trap": "Apresentar cobertura parcial como completa."
+    }
   },
   {
     "id": "ccar-d5-012",
@@ -393,7 +593,25 @@
       "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
       "https://code.claude.com/docs/en/context-window",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Tarde numa longa exploração, o agente descreve \"padrões típicos\" em vez das classes específicas achadas antes. O que ajuda mais?",
+      "options": {
+        "A": "Continuar na mesma sessão sem notas, pois os achados estão no histórico.",
+        "B": "Pedir ao agente que se esforce para lembrar.",
+        "C": "Reler o repositório inteiro a cada poucos turnos.",
+        "D": "Registrar achados em um scratchpad, consultá-lo e delegar investigações focadas a subagentes."
+      },
+      "explanation_correct": "Notas externas sobrevivem a limites de contexto e compactação; subagentes mantêm a exploração ruidosa fora da thread principal. `/compact` também ajuda.",
+      "explanation_wrong": {
+        "A": "A degradação continua conforme o contexto cresce.",
+        "B": "Instruções não restauram contexto diluído.",
+        "C": "Enche o contexto e acelera o problema."
+      },
+      "key_concept": "Scratchpads e delegação combatem a degradação.",
+      "memory_tip": "Anote antes que desbote.",
+      "common_trap": "Tratar a janela de contexto como memória permanente."
+    }
   },
   {
     "id": "ccar-d5-013",
@@ -426,7 +644,25 @@
     "references": [
       "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Uma análise multiagente que roda por horas pode travar. Como torná-la retomável?",
+      "options": {
+        "A": "Confiar que o contexto em memória sobreviva ao reinício.",
+        "B": "Reiniciar tudo do começo após qualquer falha.",
+        "C": "Fazer cada agente exportar estado estruturado para arquivos conhecidos e o coordenador carregar um manifesto no reinício, injetando-o nos prompts.",
+        "D": "Salvar só o relatório final."
+      },
+      "explanation_correct": "Faça checkpoints num formato que um processo novo consiga ler.",
+      "explanation_wrong": {
+        "A": "A memória do processo se perde na falha.",
+        "B": "Desperdiça trabalho concluído.",
+        "D": "Não há relatório se a execução cai no meio."
+      },
+      "key_concept": "Manifestos permitem recuperação de falhas.",
+      "memory_tip": "Deixe uma trilha para o sucessor.",
+      "common_trap": "Guardar estado só no contexto."
+    }
   },
   {
     "id": "ccar-d5-014",
@@ -458,7 +694,25 @@
     "common_trap": "Trusting aggregate metrics.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "O sistema de extração mostra 97% de precisão geral e o time quer remover a revisão humana. O que checar primeiro?",
+      "options": {
+        "A": "A precisão por tipo de documento e por campo, para achar segmentos fracos escondidos pela média.",
+        "B": "Se o modelo declara alta confiança na maioria.",
+        "C": "Nada; 97% basta.",
+        "D": "O tamanho médio das respostas."
+      },
+      "explanation_correct": "Uma turma com média 97 ainda pode ter um aluno reprovado em tudo.",
+      "explanation_wrong": {
+        "B": "Confiança não é precisão medida.",
+        "C": "A média pode esconder um segmento que falha muito.",
+        "D": "Não diz nada sobre acerto."
+      },
+      "key_concept": "Segmente a precisão antes de automatizar.",
+      "memory_tip": "Médias escondem; segmentos revelam.",
+      "common_trap": "Confiar em métricas agregadas."
+    }
   },
   {
     "id": "ccar-d5-015",
@@ -490,7 +744,25 @@
     "common_trap": "Never auditing what was trusted.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Extrações de alta confiança agora são autoaprovadas. Como continuar detectando erros, inclusive novos tipos?",
+      "options": {
+        "A": "Subir o limiar e presumir que o resto está certo.",
+        "B": "Revisar continuamente uma amostra aleatória estratificada dos itens de alta confiança.",
+        "C": "Revisar os primeiros 100 documentos uma vez e parar.",
+        "D": "Revisar só os de baixa confiança."
+      },
+      "explanation_correct": "Amostrar cada segmento dá uma estimativa de erro contínua e representativa.",
+      "explanation_wrong": {
+        "A": "Continua sem medir o conjunto aprovado.",
+        "C": "Novos formatos aparecem depois.",
+        "D": "Erros cometidos com alta confiança nunca seriam vistos."
+      },
+      "key_concept": "Amostragem estratificada das saídas autoaprovadas.",
+      "memory_tip": "Prove de cada panela, não só da suspeita.",
+      "common_trap": "Nunca auditar o que foi aceito."
+    }
   },
   {
     "id": "ccar-d5-016",
@@ -522,7 +794,25 @@
     "common_trap": "Silently picking a winner.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Duas fontes confiáveis informam tamanhos de mercado diferentes para o mesmo ano. O que a síntese deve fazer?",
+      "options": {
+        "A": "Tirar a média e citar as duas fontes.",
+        "B": "Abandonar o tema.",
+        "C": "Reportar os dois valores com as fontes e sinalizar o conflito, notando diferenças metodológicas se conhecidas.",
+        "D": "Ficar com o maior."
+      },
+      "explanation_correct": "Preserve a divergência; deixe o leitor vê-la e entender o motivo.",
+      "explanation_wrong": {
+        "A": "O resultado é um número que nenhuma fonte informou.",
+        "B": "Remove informação útil.",
+        "D": "Escolha arbitrária esconde a incerteza."
+      },
+      "key_concept": "Anote valores conflitantes com atribuição.",
+      "memory_tip": "Duas testemunhas, registre os dois depoimentos.",
+      "common_trap": "Escolher um vencedor em silêncio."
+    }
   },
   {
     "id": "ccar-d5-017",
@@ -554,7 +844,25 @@
     "common_trap": "Comparing figures without their dates.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um relatório aponta contradição entre dois números de adoção que foram coletados com três anos de diferença. O que os subagentes deveriam ter fornecido?",
+      "options": {
+        "A": "Só a fonte mais recente.",
+        "B": "Datas de publicação ou de coleta junto de cada achado.",
+        "C": "Citações literais mais longas em volta de cada número.",
+        "D": "Um único número combinado."
+      },
+      "explanation_correct": "Sem datas, mudança no tempo parece discordância.",
+      "explanation_wrong": {
+        "A": "Perde a tendência e ainda exige datas para saber qual é recente.",
+        "C": "Mais texto não situa no tempo.",
+        "D": "Destrói a informação necessária para interpretar a mudança."
+      },
+      "key_concept": "Metadados temporais evitam falsas contradições.",
+      "memory_tip": "Todo número precisa de um \"quando\".",
+      "common_trap": "Comparar números sem as datas."
+    }
   },
   {
     "id": "ccar-d5-018",
@@ -587,6 +895,24 @@
     "references": [
       "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "As citações somem depois que os achados são resumidos duas vezes no pipeline. Que mudança as preserva?",
+      "options": {
+        "A": "Adicionar no fim uma bibliografia com todas as URLs consultadas.",
+        "B": "Pedir ao agente final que reconstrua as citações de memória.",
+        "C": "Encurtar a saída do pipeline.",
+        "D": "Exigir mapeamentos estruturados afirmação-fonte que cada etapa carrega e mescla."
+      },
+      "explanation_correct": "Mantenha afirmação e fonte como um só registro em todas as transformações.",
+      "explanation_wrong": {
+        "A": "Não diz qual fonte apoia qual afirmação.",
+        "B": "Reconstruir inventa atribuições.",
+        "C": "Brevidade não restaura vínculos perdidos."
+      },
+      "key_concept": "A procedência precisa sobreviver à sumarização.",
+      "memory_tip": "Nunca separe o fato do recibo.",
+      "common_trap": "Tratar lista de fontes como atribuição."
+    }
   }
 ]

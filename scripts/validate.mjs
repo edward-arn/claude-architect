@@ -38,6 +38,13 @@ for (const q of bank) {
   const expected = [...letters].filter(l => !correct.includes(l)).join('');
   if (Object.keys(q.explanation_wrong || {}).sort().join('') !== expected) fail(id, 'explanation_wrong must cover exactly the wrong options');
   if (Object.values(q.explanation_wrong || {}).some(v => !text(v))) fail(id, 'empty explanation_wrong');
+  // Portuguese version: same options and wrong-answer letters as the English one.
+  const keys = value => Object.keys(value || {}).sort().join('');
+  for (const field of ['question', 'explanation_correct', 'key_concept', 'memory_tip', 'common_trap']) if (!text(q.pt?.[field])) fail(id, `missing pt.${field}`);
+  for (const field of ['options', 'explanation_wrong']) {
+    if (keys(q.pt?.[field]) !== keys(q[field])) fail(id, `pt.${field} letters differ`);
+    if (Object.values(q.pt?.[field] || {}).some(v => !text(v))) fail(id, `empty pt.${field}`);
+  }
   if (!q.references?.length) fail(id, 'empty references');
   else for (const url of q.references) if (!OFFICIAL.test(url)) fail(id, 'non-official reference ' + url);
 }

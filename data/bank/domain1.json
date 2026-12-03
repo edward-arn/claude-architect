@@ -32,7 +32,26 @@
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "https://code.claude.com/docs/en/agent-sdk/agent-loop"
-    ]
+    ],
+    "pt": {
+      "question": "Seu agente de suporte é construído direto na Messages API. Quais DUAS regras devem conduzir o loop? (Escolha duas.)",
+      "options": {
+        "A": "Parar assim que o texto disser que a tarefa terminou.",
+        "B": "Executar exatamente cinco iterações em toda requisição.",
+        "C": "Enquanto `stop_reason` for `tool_use`, executar as ferramentas, anexar os resultados e chamar o modelo de novo.",
+        "D": "Quando `stop_reason` for `end_turn`, entregar a resposta ao cliente.",
+        "E": "Tratar qualquer resposta com um bloco de texto como resposta final."
+      },
+      "explanation_correct": "`stop_reason` é o sinal estruturado que a API fornece exatamente para essa decisão. `tool_use` significa \"preciso que você execute algo e me devolva\"; `end_turn` significa que o modelo encerrou o turno.",
+      "explanation_wrong": {
+        "A": "O texto não é um contrato; o modelo pode expressar a intenção de muitas formas.",
+        "B": "Um número fixo corta algumas tarefas cedo e desperdiça chamadas em outras.",
+        "E": "Uma resposta pode conter texto e um bloco `tool_use` juntos."
+      },
+      "key_concept": "O loop agêntico é guiado pelo `stop_reason`, não pela linguagem natural.",
+      "memory_tip": "Leia o semáforo (`stop_reason`), não a cara do motorista (o texto).",
+      "common_trap": "Tratar a presença de texto como \"o modelo terminou\"."
+    }
   },
   {
     "id": "ccar-d1-002",
@@ -65,7 +84,25 @@
     "references": [
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "https://code.claude.com/docs/en/agent-sdk/agent-loop"
-    ]
+    ],
+    "pt": {
+      "question": "Um agente que investiga falhas de build executa a ferramenta pedida e depois chama a API só com a mensagem original do usuário mais uma nota dizendo \"a ferramenta rodou\". O agente continua pedindo o mesmo arquivo. Qual é a correção?",
+      "options": {
+        "A": "Adicionar ao system prompt uma regra proibindo ler o mesmo arquivo duas vezes.",
+        "B": "Anexar ao histórico a mensagem do assistant com o bloco `tool_use` e depois uma mensagem `user` com o `tool_result` correspondente.",
+        "C": "Reduzir o número máximo de turnos para cortar antes os pedidos repetidos.",
+        "D": "Carregar no system prompt, antes do primeiro turno de cada investigação, o conteúdo dos arquivos com maior chance de serem necessários, para o agente não precisar pedi-los."
+      },
+      "explanation_correct": "A API é stateless. O modelo só conhece o que está nas mensagens enviadas, então cada iteração precisa levar o pedido de ferramenta e o resultado que o responde, ligados pelo id do tool use.",
+      "explanation_wrong": {
+        "A": "O agente repete o pedido porque não tem o resultado. Proibir torna a tarefa impossível.",
+        "C": "Isso esconde o sintoma. O modelo continua sem ver o conteúdo do arquivo.",
+        "D": "Não dá para saber de antemão quais arquivos serão necessários, e isso incha o contexto sem corrigir o protocolo de ferramentas."
+      },
+      "key_concept": "Resultados de ferramentas precisam entrar no histórico para o modelo raciocinar sobre o próximo passo.",
+      "memory_tip": "Sem memória entre chamadas: se não está em `messages`, não aconteceu.",
+      "common_trap": "Supor que o modelo lembra de uma chamada feita em uma requisição anterior."
+    }
   },
   {
     "id": "ccar-d1-003",
@@ -97,7 +134,25 @@
     "common_trap": "Handling only two stop reasons and letting the others fall into one of them.",
     "references": [
       "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
-    ]
+    ],
+    "pt": {
+      "question": "Seu loop de modificação de código recebe uma resposta com `stop_reason` igual a `max_tokens`, e o último bloco é um `tool_use` de escrita de arquivo com a entrada cortada. O que o loop deve fazer?",
+      "options": {
+        "A": "Tratar a chamada como incompleta: não executá-la e repetir a requisição com um `max_tokens` maior.",
+        "B": "Enviar um `tool_result` com `is_error: false` dizendo que a escrita deu certo, para a conversa ficar consistente e o modelo verificar o arquivo depois.",
+        "C": "Executar a ferramenta com a entrada parcial, já que o Claude pode corrigir o arquivo na próxima iteração.",
+        "D": "Tratar como `end_turn` e informar que a tarefa terminou."
+      },
+      "explanation_correct": "`max_tokens` significa que a saída foi truncada, não concluída. Um bloco `tool_use` incompleto não pode ser executado com segurança, e a correção documentada é repetir com limite maior.",
+      "explanation_wrong": {
+        "B": "Informar sucesso de algo que não aconteceu corrompe a visão que o modelo tem do sistema.",
+        "C": "Gravar um arquivo truncado pode destruir código que funciona. Entrada parcial não é um pedido válido.",
+        "D": "O turno não terminou naturalmente; foi cortado pelo limite de saída."
+      },
+      "key_concept": "Cada `stop_reason` precisa de seu tratamento; só `tool_use` significa \"execute a ferramenta\".",
+      "memory_tip": "Meio pedido não é pedido: peça de novo com mais espaço.",
+      "common_trap": "Tratar só dois valores de stop_reason e deixar os outros caírem em um deles."
+    }
   },
   {
     "id": "ccar-d1-004",
@@ -129,7 +184,25 @@
     "common_trap": "Using the cap as the primary stopping mechanism.",
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/agent-loop"
-    ]
+    ],
+    "pt": {
+      "question": "Um pipeline com o Agent SDK define `max_turns` para se proteger de loops descontrolados. Alguns jobs terminam com o subtipo de resultado `error_max_turns`. Como tratá-los?",
+      "options": {
+        "A": "Como execuções bem-sucedidas, pois atingir o limite significa que o agente teve iterações suficientes para reunir o necessário e produzir algo útil.",
+        "B": "Deixar `max_turns` bem pequeno e usá-lo como forma normal de o agente parar.",
+        "C": "Como execuções incompletas: detectar o subtipo, não consumir a saída como final e retomar, repetir ou encaminhar para revisão.",
+        "D": "Remover `max_turns` para que o subtipo nunca ocorra."
+      },
+      "explanation_correct": "Um limite de turnos é um disjuntor. Quando dispara, o status honesto é \"não terminou\", e os sistemas seguintes não devem tratar como extração concluída.",
+      "explanation_wrong": {
+        "A": "Só o subtipo `success` traz um resultado final. A execução limitada parou antes de concluir.",
+        "B": "O limite é uma proteção, não o caminho normal de término. O normal é o modelo terminar sem pedir mais ferramentas.",
+        "D": "O limite é uma rede de segurança útil. Removê-lo troca uma falha visível por custo sem teto."
+      },
+      "key_concept": "Limites de iteração são redes de segurança; verifique sempre o subtipo do resultado.",
+      "memory_tip": "Um fusível queimado não é uma roupa lavada.",
+      "common_trap": "Usar o limite como mecanismo principal de parada."
+    }
   },
   {
     "id": "ccar-d1-005",
@@ -161,7 +234,25 @@
     "common_trap": "Dropping failed calls.",
     "references": [
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
-    ]
+    ],
+    "pt": {
+      "question": "O Claude devolve três blocos `tool_use` em um turno. Seu loop os executa em paralelo e um falha. Como devolver os resultados?",
+      "options": {
+        "A": "Em três mensagens `user` separadas, uma por resultado, cada uma precedida de um texto explicando o que aconteceu na chamada.",
+        "B": "Em uma única mensagem `user` com um `tool_result` por `tool_use`, com `is_error: true` no que falhou.",
+        "C": "Abortar o turno e reiniciar a conversa do começo.",
+        "D": "Enviar só os dois resultados bem-sucedidos e descartar em silêncio o que falhou."
+      },
+      "explanation_correct": "A API casa cada pedido com um resultado. Devolver todos juntos, sinalizando a falha, dá ao modelo informação completa para decidir se repete ou prossegue.",
+      "explanation_wrong": {
+        "A": "Os resultados de um turno vão juntos na próxima mensagem do usuário, com os blocos `tool_result` antes de qualquer texto.",
+        "C": "Uma chamada com falha é recuperável. Informar o que falhou permite adaptar.",
+        "D": "Todo `tool_use` precisa de um `tool_result`; omitir um é erro de protocolo e esconde a falha."
+      },
+      "key_concept": "Resultados paralelos vão em uma só mensagem; falhas são reportadas, não omitidas.",
+      "memory_tip": "Toda pergunta recebe resposta, mesmo que seja \"falhou\".",
+      "common_trap": "Descartar chamadas que falharam."
+    }
   },
   {
     "id": "ccar-d1-006",
@@ -194,7 +285,25 @@
     "references": [
       "https://www.anthropic.com/engineering/multi-agent-research-system",
       "https://www.anthropic.com/engineering/building-effective-agents"
-    ]
+    ],
+    "pt": {
+      "question": "Seu coordenador sempre executa busca, análise de documentos, síntese e relatório, até para perguntas como \"Em que ano a norma foi publicada?\". Custo e latência estão altos. Qual é a melhor mudança?",
+      "options": {
+        "A": "Fazer o coordenador avaliar a complexidade e chamar só os subagentes necessários, com orientação explícita de quanto esforço aplicar.",
+        "B": "Trocar o coordenador por um script fixo que envia todas as perguntas só ao subagente de busca.",
+        "C": "Manter o pipeline completo, mas dar a cada subagente um `max_tokens` menor.",
+        "D": "Deixar os subagentes se chamarem diretamente, para cada um decidir, pelo que acabou de ver, se vale rodar a próxima etapa."
+      },
+      "explanation_correct": "O valor de um orquestrador é decidir qual trabalho vale a pena. Regras escritas de esforço (fato simples: um agente, poucas chamadas; pesquisa ampla: vários em paralelo) mantêm o gasto proporcional.",
+      "explanation_wrong": {
+        "B": "Perguntas complexas ainda precisam de análise e síntese; uma rota fixa é tão rígida quanto a atual.",
+        "C": "Cada etapa continua rodando. Truncar a saída prejudica perguntas difíceis sem remover trabalho desnecessário.",
+        "D": "Isso elimina a observabilidade e o controle central sem ensinar ninguém a pular etapas."
+      },
+      "key_concept": "Coordenadores selecionam subagentes dinamicamente em vez de sempre rodar o pipeline inteiro.",
+      "memory_tip": "Um bom gestor não reúne cinco pessoas para uma pergunta de sim ou não.",
+      "common_trap": "Achar que mais agentes sempre dão respostas melhores."
+    }
   },
   {
     "id": "ccar-d1-007",
@@ -227,7 +336,25 @@
     "references": [
       "https://www.anthropic.com/engineering/multi-agent-research-system",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Relatórios sobre temas amplos repetem as mesmas fontes: os três subagentes de busca recebem a mesma instrução, \"Pesquise o tema\". O que o coordenador deve fazer?",
+      "options": {
+        "A": "Rodar os três em sequência, cada um com a transcrição completa do anterior.",
+        "B": "Lançar mais subagentes com a mesma instrução, para a variação aleatória ampliar a cobertura.",
+        "C": "Manter a delegação e instruir o agente de síntese a remover duplicatas depois, dando peso aos achados repetidos.",
+        "D": "Dar a cada subagente um recorte distinto (subtema ou tipo de fonte), um objetivo, um formato de saída e limites claros."
+      },
+      "explanation_correct": "Delegação vaga é a causa clássica de trabalho duplicado e lacunas. Dividir o escopo antes é mais barato que limpar depois.",
+      "explanation_wrong": {
+        "A": "Sacrifica o paralelismo e enche os agentes seguintes de contexto só para dizer o que evitar.",
+        "B": "Multiplica duplicação e custo; cobertura ao acaso continua desigual.",
+        "C": "A deduplicação remove repetições, mas não recupera o que ninguém pesquisou."
+      },
+      "key_concept": "Delegar exige objetivo, formato de saída, orientação de ferramentas/fontes e limites.",
+      "memory_tip": "Divida o mapa antes de mandar os exploradores.",
+      "common_trap": "Corrigir a duplicação depois, em vez de na delegação."
+    }
   },
   {
     "id": "ccar-d1-008",
@@ -260,7 +387,25 @@
     "references": [
       "https://www.anthropic.com/engineering/building-effective-agents",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "A síntese às vezes revela aspectos faltando, mas o pipeline publica o relatório mesmo assim. Que desenho resolve isso?",
+      "options": {
+        "A": "O agente de síntese recebe todas as ferramentas web e continua buscando até ficar satisfeito.",
+        "B": "Rodar todos os subagentes uma segunda vez e juntar os dois conjuntos antes da síntese, pois execuções independentes tendem a cobrir o que a outra perdeu.",
+        "C": "O agente de relatório acrescenta um aviso de que a cobertura pode estar incompleta.",
+        "D": "O coordenador avalia a síntese em busca de lacunas, envia buscas pontuais aos subagentes e sintetiza de novo até a cobertura bastar, dentro de um orçamento."
+      },
+      "explanation_correct": "É um loop avaliador-otimizador com o coordenador como editor: ler o rascunho, achar o que falta, encomendar exatamente isso e revisar.",
+      "explanation_wrong": {
+        "A": "Superdimensiona um papel e tira do coordenador o controle de escopo e custo.",
+        "B": "Repetição cega custa o dobro e pode perder as mesmas lacunas.",
+        "C": "Um aviso genérico não identifica nem preenche lacunas."
+      },
+      "key_concept": "O refinamento iterativo é conduzido pelo coordenador.",
+      "memory_tip": "Editor, não fotocopiadora: peça a página que falta, não o livro inteiro.",
+      "common_trap": "Tratar a primeira síntese como final."
+    }
   },
   {
     "id": "ccar-d1-009",
@@ -293,7 +438,25 @@
     "references": [
       "https://www.anthropic.com/engineering/multi-agent-research-system",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Seu sistema de suporte tem subagentes de cobrança e de entrega que trocam mensagens diretamente, e as falhas são difíceis de rastrear. Que mudança de arquitetura ajuda mais?",
+      "options": {
+        "A": "Manter a comunicação direta, mas adicionar logs detalhados em cada subagente para reconstruir trocas com falha.",
+        "B": "Adotar hub-and-spoke: toda delegação, resultado e erro passa pelo coordenador.",
+        "C": "Juntar tudo em um agente com todas as ferramentas dos dois domínios.",
+        "D": "Dar a cada subagente as ferramentas do outro para não precisarem se comunicar."
+      },
+      "explanation_correct": "Com um hub, há um único lugar para observar, tratar erros de forma consistente e controlar o que cada trabalhador vê.",
+      "explanation_wrong": {
+        "A": "Logs ajudam um pouco, mas o tratamento de erros e o fluxo de informação continuam espalhados.",
+        "C": "Um agente com muitas ferramentas tende a escolher pior; o problema era o roteamento, não a especialização.",
+        "D": "Elimina a especialização e aumenta erros de escolha de ferramenta."
+      },
+      "key_concept": "Comunicação pelo coordenador dá observabilidade e controle consistente.",
+      "memory_tip": "O tráfego aéreo passa pela torre, não de avião para avião.",
+      "common_trap": "Deixar os subagentes formarem uma malha sem observação."
+    }
   },
   {
     "id": "ccar-d1-010",
@@ -325,7 +488,25 @@
     "common_trap": "Adding an orchestrator where a fixed pipeline would do.",
     "references": [
       "https://www.anthropic.com/engineering/building-effective-agents"
-    ]
+    ],
+    "pt": {
+      "question": "Quando um coordenador que atribui trabalho dinamicamente é melhor que uma divisão paralela fixa?",
+      "options": {
+        "A": "Quando toda requisição tem os mesmos três passos independentes.",
+        "B": "Sempre que a latência não importar, seja qual for a tarefa.",
+        "C": "Quando as subtarefas não podem ser conhecidas de antemão e dependem da entrada, como quais arquivos uma funcionalidade vai tocar.",
+        "D": "Só quando a tarefa precisa de uma única chamada ao modelo."
+      },
+      "explanation_correct": "Orchestrator-workers difere da paralelização simples porque o orquestrador decide as subtarefas em tempo de execução. Se você já as conhece, fixe-as no código.",
+      "explanation_wrong": {
+        "A": "Passos previsíveis pedem um workflow fixo, mais simples e barato.",
+        "B": "Tolerar latência, por si só, não justifica a complexidade de orquestração.",
+        "D": "Uma única chamada não precisa de orquestração."
+      },
+      "key_concept": "Use orchestrator-workers quando a estrutura das subtarefas é imprevisível.",
+      "memory_tip": "Cardápio conhecido: linha de montagem. Pedido desconhecido: chef.",
+      "common_trap": "Adicionar orquestrador onde um pipeline fixo bastaria."
+    }
   },
   {
     "id": "ccar-d1-011",
@@ -359,7 +540,26 @@
     "common_trap": "Assuming multi-agent is an upgrade for every task.",
     "references": [
       "https://www.anthropic.com/engineering/multi-agent-research-system"
-    ]
+    ],
+    "pt": {
+      "question": "Quais DUAS afirmações sobre um desenho de pesquisa multiagente são corretas? (Escolha duas.)",
+      "options": {
+        "A": "Serve para perguntas amplas com frentes independentes que podem ser exploradas em paralelo.",
+        "B": "Elimina a necessidade de escrever instruções detalhadas para cada trabalhador.",
+        "C": "Garante que todos os subagentes compartilhem uma memória do que cada um achou.",
+        "D": "É o melhor padrão para trabalho fortemente acoplado, em que cada passo depende do anterior.",
+        "E": "Consome bem mais tokens que um chat único, então o valor da tarefa precisa justificar."
+      },
+      "explanation_correct": "Multiagente brilha em exploração paralela e de alto valor, e paga isso em tokens e coordenação.",
+      "explanation_wrong": {
+        "B": "Trabalhadores precisam de instruções mais explícitas, pois começam sem o contexto do coordenador.",
+        "C": "Subagentes têm contexto isolado; só há compartilhamento pelo que é passado de um lado ao outro.",
+        "D": "Muitas dependências limitam o paralelismo e a coordenação passa a custar mais que o ganho."
+      },
+      "key_concept": "Pese o ganho de paralelismo contra o custo em tokens e a estrutura de dependências.",
+      "memory_tip": "Muitos batedores para um campo amplo; um alpinista para uma escada.",
+      "common_trap": "Achar que multiagente melhora qualquer tarefa."
+    }
   },
   {
     "id": "ccar-d1-012",
@@ -392,7 +592,25 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/subagents",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "O subagente de síntese responde \"Nenhum achado foi fornecido\", embora o subagente de busca tenha produzido ótimos resultados pouco antes. Qual é a causa?",
+      "options": {
+        "A": "O subagente de síntese precisa das mesmas ferramentas web da busca para ver os resultados dela.",
+        "B": "Os resultados expiraram na memória compartilhada antes de a síntese começar, então o coordenador precisa lançá-la mais cedo.",
+        "C": "Subagentes só herdam histórico quando rodam em paralelo.",
+        "D": "Subagentes não herdam o histórico do coordenador; os achados precisam ir explicitamente no prompt de síntese."
+      },
+      "explanation_correct": "Um subagente que não é fork começa com o próprio system prompt e o prompt de delegação. O que ele precisar deve viajar nesse prompt (ou em arquivos que possa ler).",
+      "explanation_wrong": {
+        "A": "Ferramentas não expõem a conversa de outro agente.",
+        "B": "Não existe memória compartilhada automática entre invocações de subagentes.",
+        "C": "A ordem de execução não muda o isolamento de contexto."
+      },
+      "key_concept": "Passagem explícita de contexto entre agentes.",
+      "memory_tip": "Um prestador novo só sabe o que está no briefing.",
+      "common_trap": "Supor que \"mesmo sistema\" significa \"mesma memória\"."
+    }
   },
   {
     "id": "ccar-d1-013",
@@ -425,7 +643,25 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/subagents",
       "https://www.anthropic.com/engineering/multi-agent-research-system"
-    ]
+    ],
+    "pt": {
+      "question": "Seu coordenador precisa lançar três análises de código independentes e hoje espera cada uma antes de pedir a próxima. Como reduzir a latência?",
+      "options": {
+        "A": "Fazer o coordenador emitir as três invocações de subagente em uma única resposta, para rodarem em paralelo.",
+        "B": "Aumentar o `max_tokens` do coordenador para cada análise terminar mais rápido.",
+        "C": "Rodar a segunda e a terceira só depois que a primeira achar algo, para gastar esforço apenas onde há evidência.",
+        "D": "Combinar as três análises em um prompt de subagente muito longo."
+      },
+      "explanation_correct": "Tarefas independentes devem ser pedidas juntas. Várias invocações em um turno podem rodar em paralelo; uma por turno as serializa por construção.",
+      "explanation_wrong": {
+        "B": "O limite de saída do coordenador não muda o agendamento sequencial.",
+        "C": "Isso muda o que é analisado e continua sequencial.",
+        "D": "Um agente passa a fazê-las uma após a outra e mistura os contextos."
+      },
+      "key_concept": "O paralelismo vem de várias chamadas de ferramenta na mesma resposta.",
+      "memory_tip": "Peça os três pratos de uma vez.",
+      "common_trap": "Lançar em turnos separados e chamar de paralelo."
+    }
   },
   {
     "id": "ccar-d1-014",
@@ -459,7 +695,25 @@
       "https://code.claude.com/docs/en/agent-sdk/subagents",
       "https://code.claude.com/docs/en/agent-sdk/permissions",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Em uma aplicação com o Agent SDK, o coordenador define subagentes com `AgentDefinition`, mas as chamadas à ferramenta de subagente são bloqueadas em uma execução não interativa com `permissionMode: \"dontAsk\"`. O que verificar?",
+      "options": {
+        "A": "Se os subagentes não têm `description`, para o coordenador escolhê-los livremente.",
+        "B": "Se cada subagente inclui o system prompt do coordenador na própria definição.",
+        "C": "Se a ferramenta de subagente (`Agent`, chamada `Task` no guia e em versões antigas) está no `allowedTools` do coordenador.",
+        "D": "Se cada definição de subagente inclui a ferramenta de subagente no campo `tools`."
+      },
+      "explanation_correct": "No modo `dontAsk`, tudo que não está pré-aprovado é negado. O pai precisa da ferramenta de criar subagentes em `allowedTools`. O guia a chama de `Task`; a documentação atual, de `Agent`: reconheça os dois.",
+      "explanation_wrong": {
+        "A": "`description` é obrigatória e é como o coordenador sabe quando usar cada um.",
+        "B": "O conteúdo do prompt não concede permissão para chamar a ferramenta.",
+        "D": "Isso trata do que um subagente pode chamar, e listar ali não pré-aprova a chamada do pai."
+      },
+      "key_concept": "O coordenador precisa ter a ferramenta de criação liberada para delegar.",
+      "memory_tip": "Task = Agent: mesma porta, placa nova.",
+      "common_trap": "Procurar o problema no subagente quando a permissão é do pai."
+    }
   },
   {
     "id": "ccar-d1-015",
@@ -492,7 +746,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://www.anthropic.com/engineering/multi-agent-research-system"
-    ]
+    ],
+    "pt": {
+      "question": "Um coordenador passa afirmações extraídas a um subagente verificador como um parágrafo longo, e os números de página se perdem. Qual é a melhor correção?",
+      "options": {
+        "A": "Passar a transcrição completa da etapa de extração.",
+        "B": "Passar registros estruturados que separem cada afirmação dos metadados, como documento, página e URL.",
+        "C": "Usar um modelo maior no coordenador para o resumo ficar mais detalhado e o agente seguinte inferir a origem.",
+        "D": "Pedir ao verificador que adivinhe a página pela redação de cada afirmação."
+      },
+      "explanation_correct": "A atribuição sobrevive aos repasses quando é um campo, não uma menção. Conteúdo estruturado com metadados mantém cada fato ligado à origem.",
+      "explanation_wrong": {
+        "A": "É verboso e ainda não garante o mapeamento afirmação-fonte.",
+        "C": "Capacidade não cria a estrutura que o formato não tem.",
+        "D": "Adivinhar a origem produz citações inventadas."
+      },
+      "key_concept": "Preserve a atribuição com contexto estruturado entre agentes.",
+      "memory_tip": "Etiquete a caixa antes de despachar.",
+      "common_trap": "Comprimir fatos e fontes em texto corrido."
+    }
   },
   {
     "id": "ccar-d1-016",
@@ -525,7 +797,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://www.anthropic.com/engineering/multi-agent-research-system"
-    ]
+    ],
+    "pt": {
+      "question": "O prompt do coordenador dá a cada subagente de busca um roteiro rígido: \"rode estas quatro consultas, abra os dois primeiros resultados de cada e pare\". A qualidade é ruim em temas desconhecidos. Qual é o melhor desenho de prompt?",
+      "options": {
+        "A": "Declarar o objetivo, os critérios de qualidade e os limites, e deixar o subagente adaptar as consultas ao que encontrar.",
+        "B": "Remover tudo menos o nome do tema, para cada subagente escolher objetivo, profundidade, fontes e parada.",
+        "C": "Acrescentar muito mais consultas exatas ao roteiro.",
+        "D": "Fazer o coordenador ler cada resultado e ditar a próxima consulta."
+      },
+      "explanation_correct": "Diga a um trabalhador capaz como é o sucesso, não cada tecla. Objetivos e critérios deixam espaço para seguir as evidências.",
+      "explanation_wrong": {
+        "B": "Sem objetivo e limites, o esforço fica disperso e se sobrepõe a outros agentes.",
+        "C": "Um roteiro maior continua cego ao que os resultados revelam.",
+        "D": "Transforma o subagente em ferramenta remota e carrega o contexto do coordenador."
+      },
+      "key_concept": "Delegue objetivos e critérios de qualidade, não procedimentos passo a passo.",
+      "memory_tip": "Dê o destino e as regras da estrada, não cada curva.",
+      "common_trap": "Confundir mais detalhe com passos mais rígidos."
+    }
   },
   {
     "id": "ccar-d1-017",
@@ -558,7 +848,25 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/hooks",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "A política diz que nenhum reembolso pode ser emitido antes de verificar a identidade. O system prompt já diz isso, mas a regra foi violada duas vezes no mês. O que dá garantia?",
+      "options": {
+        "A": "Reescrever a instrução em maiúsculas no topo do system prompt.",
+        "B": "Adicionar exemplos few-shot em que a verificação sempre vem primeiro.",
+        "C": "Um portão programático que rejeita `process_refund` até a verificação ter dado certo na sessão.",
+        "D": "Exigir que o modelo declare que verificou a identidade antes de poder, por instrução, chamar o reembolso."
+      },
+      "explanation_correct": "Quando o erro tem consequência financeira ou de segurança, a regra pertence ao código. Um portão não depende de o modelo escolher obedecer.",
+      "explanation_wrong": {
+        "A": "Ênfase pode reduzir a taxa de falha, mas não zerá-la.",
+        "B": "Exemplos influenciam de forma probabilística; não impõem.",
+        "D": "Autodeclaração não é verificação e pode estar errada."
+      },
+      "key_concept": "Imposição programática é determinística; prompts são probabilísticos.",
+      "memory_tip": "Porta trancada vence placa de \"não entre\".",
+      "common_trap": "Responder a uma exigência de garantia com um prompt mais forte."
+    }
   },
   {
     "id": "ccar-d1-018",
@@ -590,7 +898,25 @@
     "common_trap": "Dropping concerns after the first.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um cliente escreve uma mensagem com item danificado, cobrança duplicada e pedido de mudança de endereço. Qual é o melhor tratamento?",
+      "options": {
+        "A": "Escalar de imediato porque vários assuntos são complexos demais.",
+        "B": "Separar os assuntos, investigá-los (em paralelo quando independentes) com o contexto do cliente e responder com uma solução unificada.",
+        "C": "Tratar só o primeiro e pedir novas mensagens para os demais.",
+        "D": "Abrir três conversas isoladas, sem dados do cliente, e enviar três respostas separadas."
+      },
+      "explanation_correct": "Decompor, investigar e sintetizar. O cliente perguntou uma vez e deve receber uma resposta coerente.",
+      "explanation_wrong": {
+        "A": "Vários assuntos rotineiros não são lacuna de política nem impossibilidade de progresso.",
+        "C": "Reduz a resolução no primeiro contato e devolve o trabalho ao cliente.",
+        "D": "A verificação se repete e as respostas podem se contradizer."
+      },
+      "key_concept": "Pedidos múltiplos são decompostos e recombinados.",
+      "memory_tip": "Desfaça a mala, cuide de cada item, refaça uma vez.",
+      "common_trap": "Abandonar os assuntos depois do primeiro."
+    }
   },
   {
     "id": "ccar-d1-019",
@@ -622,7 +948,25 @@
     "common_trap": "Assuming the receiving human can read the conversation.",
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "O agente escala para um humano que não consegue ver o chat. O que deve acompanhar a escalação?",
+      "options": {
+        "A": "Apenas a última mensagem do cliente.",
+        "B": "Uma nota dizendo que o modelo não conseguiu resolver.",
+        "C": "Um link para os logs brutos da sessão, para o humano reconstruir tudo sem depender de resumo do modelo.",
+        "D": "Um resumo estruturado com ID do cliente, causa raiz, valores, ações já feitas e próximo passo recomendado."
+      },
+      "explanation_correct": "Um repasse é um briefing. Escreva para quem chega frio e precisa agir.",
+      "explanation_wrong": {
+        "A": "O humano teria de redescobrir tudo.",
+        "B": "Não traz informação acionável.",
+        "C": "O leitor pode não ter acesso, e logs brutos enterram os fatos principais."
+      },
+      "key_concept": "Protocolos estruturados de repasse para escalação no meio do processo.",
+      "memory_tip": "Escreva como uma passagem de turno.",
+      "common_trap": "Supor que o humano pode ler a conversa."
+    }
   },
   {
     "id": "ccar-d1-020",
@@ -655,7 +999,25 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/hooks",
       "https://code.claude.com/docs/en/hooks"
-    ]
+    ],
+    "pt": {
+      "question": "Seu agente de CI nunca pode rodar o script de deploy sem que a ferramenta de testes tenha reportado sucesso para o mesmo commit. Qual desenho é mais confiável?",
+      "options": {
+        "A": "O prompt explica que publicar código não testado é perigoso e pede para conferir.",
+        "B": "O sistema registra o sucesso dos testes por commit e um hook pré-ferramenta nega o deploy quando o registro não existe.",
+        "C": "A descrição da ferramenta de deploy diz \"use apenas após os testes passarem\".",
+        "D": "Um segundo modelo revisa a transcrição depois de cada execução e reporta violações ao time."
+      },
+      "explanation_correct": "Pré-condições de ações irreversíveis devem ser checadas por código contra fatos registrados, no momento da chamada.",
+      "explanation_wrong": {
+        "A": "Explicar o motivo ajuda, mas a obediência continua não determinística.",
+        "C": "Descrições orientam a escolha; não bloqueiam execução.",
+        "D": "Detectar depois do deploy é tarde demais."
+      },
+      "key_concept": "Portões de pré-requisito bloqueiam ferramentas até as condições serem atendidas.",
+      "memory_tip": "Confira o ingresso na porta, não depois do show.",
+      "common_trap": "Auditar em vez de impedir."
+    }
   },
   {
     "id": "ccar-d1-021",
@@ -690,7 +1052,26 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/hooks",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um agente de extração grava registros no banco de produção. Quais DOIS controles dão proteção determinística contra gravar registros não validados? (Escolha dois.)",
+      "options": {
+        "A": "Exemplos few-shot mostrando a validação antes de cada gravação.",
+        "B": "Pedir ao modelo que avalie a própria confiança e grave só quando confiante.",
+        "C": "A ferramenta de gravação valida o registro contra o esquema e as regras de negócio e recusa entrada inválida com erro descritivo.",
+        "D": "Uma frase no system prompt dizendo que sempre se deve validar antes.",
+        "E": "Um hook pré-ferramenta nega a gravação se a validação daquele documento não passou."
+      },
+      "explanation_correct": "As duas opções corretas vivem em código que roda independentemente do que o modelo decidir.",
+      "explanation_wrong": {
+        "A": "Exemplos moldam o comportamento, mas não impõem nada.",
+        "B": "Confiança autoavaliada não é calibrada nem é validação.",
+        "D": "É orientação que o modelo pode não seguir."
+      },
+      "key_concept": "Imponha invariantes em ferramentas e hooks.",
+      "memory_tip": "Se o código diz não, o modelo não convence ninguém.",
+      "common_trap": "Contar técnicas de prompt como controles."
+    }
   },
   {
     "id": "ccar-d1-022",
@@ -723,7 +1104,25 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/permissions",
       "https://code.claude.com/docs/en/agent-sdk/hooks"
-    ]
+    ],
+    "pt": {
+      "question": "Qual requisito justifica imposição programática em vez de uma instrução no prompt?",
+      "options": {
+        "A": "O agente deve preferir respostas concisas.",
+        "B": "Mensagens de commit normalmente devem citar o módulo alterado.",
+        "C": "Explicações geradas devem ter tom amigável.",
+        "D": "Credenciais do banco de produção nunca podem ser lidas pelo agente."
+      },
+      "explanation_correct": "Pergunte: o que acontece se falhar uma vez? Se for incidente de segurança ou dinheiro, use código.",
+      "explanation_wrong": {
+        "A": "Preferências de estilo cabem em instruções.",
+        "B": "\"Normalmente\" indica convenção flexível, adequada a orientação.",
+        "C": "Tom é preferência em que variação ocasional é aceitável."
+      },
+      "key_concept": "Ajuste a força do controle ao risco do negócio.",
+      "memory_tip": "Preferências no prompt; proibições no código.",
+      "common_trap": "Criar hooks para estilo e prompts para segurança."
+    }
   },
   {
     "id": "ccar-d1-023",
@@ -756,7 +1155,25 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/hooks",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Três ferramentas MCP devolvem datas como timestamp Unix, ISO 8601 e \"DD/MM/AA\". O agente às vezes erra o prazo de devolução. Qual é a solução mais robusta?",
+      "options": {
+        "A": "Um hook `PostToolUse` que normaliza todas as datas das saídas antes de o modelo vê-las.",
+        "B": "Um hook `PreToolUse` que reescreve as datas.",
+        "C": "Pedir ao cliente que confirme cada data.",
+        "D": "Uma seção no system prompt explicando os três formatos com exemplos de conversão."
+      },
+      "explanation_correct": "Normalização é mecânica, então faça em código entre a ferramenta e o modelo. O modelo passa a raciocinar sobre um formato só.",
+      "explanation_wrong": {
+        "B": "Antes da execução a saída ainda não existe.",
+        "C": "Joga um problema de dados no usuário e piora a resolução.",
+        "D": "O modelo teria de refazer a conversão toda vez e pode errar."
+      },
+      "key_concept": "`PostToolUse` transforma resultados antes de o modelo processá-los.",
+      "memory_tip": "Traduza na fronteira, não na cabeça do modelo.",
+      "common_trap": "Usar o modelo como conversor de formatos."
+    }
   },
   {
     "id": "ccar-d1-024",
@@ -788,7 +1205,25 @@
     "common_trap": "Checking after an irreversible action.",
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/hooks"
-    ]
+    ],
+    "pt": {
+      "question": "Reembolsos acima de US$ 500 exigem um humano. Que mecanismo bloqueia a chamada antes de executar?",
+      "options": {
+        "A": "Uma linha na descrição da ferramenta informando o limite.",
+        "B": "Um hook `Stop` que revisa a sessão no final.",
+        "C": "Um hook `PreToolUse` na ferramenta de reembolso que devolve negação com motivo apontando para a escalação.",
+        "D": "Um hook `PostToolUse` que confere o valor retornado e avisa um supervisor se passar do limite."
+      },
+      "explanation_correct": "`PreToolUse` fica entre o pedido do modelo e a execução. Negar com motivo também ensina o que fazer.",
+      "explanation_wrong": {
+        "A": "Texto descritivo não intercepta nada.",
+        "B": "Roda depois que as ações já foram feitas.",
+        "D": "A essa altura o dinheiro já saiu."
+      },
+      "key_concept": "Intercepte chamadas de saída para impor conformidade.",
+      "memory_tip": "Pre = prevenir. Post = processar.",
+      "common_trap": "Checar depois de uma ação irreversível."
+    }
   },
   {
     "id": "ccar-d1-025",
@@ -820,7 +1255,25 @@
     "common_trap": "Assuming a partial update is merged.",
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/hooks"
-    ]
+    ],
+    "pt": {
+      "question": "Um hook `PreToolUse` deveria acrescentar um timeout a um comando. Ele devolve `updatedInput` só com o campo `timeout`, e a ferramenta falha por falta do comando. Por quê?",
+      "options": {
+        "A": "O matcher precisa ser removido para as mudanças se mesclarem.",
+        "B": "`updatedInput` substitui a entrada inteira, então os campos inalterados também precisam ir.",
+        "C": "Mudanças de entrada exigem um hook `PostToolUse`.",
+        "D": "Hooks não podem alterar entradas, só permitir ou negar, e o campo foi descartado."
+      },
+      "explanation_correct": "É substituição, não remendo. Copie a entrada original e acrescente sua mudança.",
+      "explanation_wrong": {
+        "A": "O matcher seleciona quais ferramentas disparam o hook; não controla mesclagem.",
+        "C": "Hooks Post rodam depois da execução, tarde demais.",
+        "D": "Alterar a entrada é uma saída de hook suportada."
+      },
+      "key_concept": "`updatedInput` precisa ser um objeto de entrada completo.",
+      "memory_tip": "Você entrega um formulário novo, não um post-it.",
+      "common_trap": "Supor que uma atualização parcial é mesclada."
+    }
   },
   {
     "id": "ccar-d1-026",
@@ -853,7 +1306,25 @@
     "references": [
       "https://code.claude.com/docs/en/hooks",
       "https://code.claude.com/docs/en/agent-sdk/hooks"
-    ]
+    ],
+    "pt": {
+      "question": "Após cada edição de arquivo, o time quer que o formatador rode sem depender de o Claude lembrar. O que configurar?",
+      "options": {
+        "A": "Um slash command que o desenvolvedor digita após cada sessão.",
+        "B": "Uma regra por caminho descrevendo o estilo de formatação.",
+        "C": "Uma instrução no CLAUDE.md: \"sempre rode o formatador após editar\".",
+        "D": "Um hook `PostToolUse` ligado às ferramentas de edição que executa o formatador."
+      },
+      "explanation_correct": "Hooks rodam automaticamente nos eventos correspondentes, o que transforma convenção em garantia.",
+      "explanation_wrong": {
+        "A": "Depende de um humano lembrar.",
+        "B": "Adiciona contexto sobre estilo, mas não executa nada.",
+        "C": "Instruções são seguidas quase sempre, não garantidamente."
+      },
+      "key_concept": "Use hooks para ações que precisam sempre acontecer.",
+      "memory_tip": "\"Sempre\" é trabalho de hook.",
+      "common_trap": "Esperar que arquivos de memória executem comandos."
+    }
   },
   {
     "id": "ccar-d1-027",
@@ -886,7 +1357,25 @@
     "references": [
       "https://www.anthropic.com/engineering/building-effective-agents",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Todo pull request precisa das mesmas verificações: problemas por arquivo, fluxo de dados entre arquivos e um resumo. Que decomposição serve?",
+      "options": {
+        "A": "Prompt chaining: passadas fixas e sequenciais, cada uma alimentando a próxima.",
+        "B": "Um prompt pedindo todas as verificações em todos os arquivos de uma vez.",
+        "C": "Três revisões completas idênticas com voto majoritário.",
+        "D": "Um orquestrador dinâmico que inventa um plano novo a cada PR."
+      },
+      "explanation_correct": "Trabalho previsível e com várias facetas é o caso clássico de cadeia: chamadas focadas com saídas intermediárias inspecionáveis.",
+      "explanation_wrong": {
+        "B": "A atenção se dilui e a profundidade fica desigual.",
+        "C": "O voto repete a mesma tarefa sobrecarregada e pode descartar achados reais.",
+        "D": "Os passos já são conhecidos; planejar dinamicamente só adiciona variância e custo."
+      },
+      "key_concept": "Pipelines fixos para tarefas previsíveis.",
+      "memory_tip": "Mesma receita sempre? Escreva-a.",
+      "common_trap": "Escolher flexibilidade agêntica onde não é necessária."
+    }
   },
   {
     "id": "ccar-d1-028",
@@ -919,7 +1408,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://www.anthropic.com/engineering/building-effective-agents"
-    ]
+    ],
+    "pt": {
+      "question": "Um engenheiro pede ao agente para \"adicionar testes úteis a este grande serviço legado\", sem mais detalhes. Qual é a melhor abordagem?",
+      "options": {
+        "A": "Gerar um arquivo de teste por arquivo fonte em ordem alfabética.",
+        "B": "Primeiro mapear a estrutura e achar as áreas de maior impacto, depois montar um plano priorizado, revisado conforme surgirem dependências.",
+        "C": "Ler todos os arquivos no início para conhecer as dependências e escrever a suíte inteira em uma resposta.",
+        "D": "Definir de antemão a lista completa de testes pelos nomes das pastas e segui-la sem mudar."
+      },
+      "explanation_correct": "Trabalho aberto pede decomposição adaptativa: levantar, priorizar, agir e atualizar o plano a cada descoberta.",
+      "explanation_wrong": {
+        "A": "Gasta esforço por igual sem considerar risco e ignora dependências.",
+        "C": "Esgota o contexto e dá cobertura rasa.",
+        "D": "Um plano feito sem olhar o código não reflete o que existe."
+      },
+      "key_concept": "Decomposição dinâmica para investigação aberta.",
+      "memory_tip": "Explore primeiro; deixe o mapa a lápis.",
+      "common_trap": "Aplicar pipeline fixo a território desconhecido."
+    }
   },
   {
     "id": "ccar-d1-029",
@@ -951,7 +1458,25 @@
     "common_trap": "Cramming all types into one prompt.",
     "references": [
       "https://www.anthropic.com/engineering/building-effective-agents"
-    ]
+    ],
+    "pt": {
+      "question": "Contratos precisam primeiro ser classificados, e só então roda a extração específica do tipo. Que padrão é esse?",
+      "options": {
+        "A": "Voting: rodar a mesma extração várias vezes e ficar com o resultado mais comum.",
+        "B": "Sectioning: rodar em paralelo todas as extrações específicas em todo contrato.",
+        "C": "Um prompt universal descrevendo todos os tipos de contrato.",
+        "D": "Routing: classificar a entrada e enviá-la a um prompt especializado."
+      },
+      "explanation_correct": "O roteamento permite que cada categoria tenha instruções e esquema próprios.",
+      "explanation_wrong": {
+        "A": "Voting aumenta a confiança em uma tarefa; não especializa por tipo.",
+        "B": "A maior parte desse trabalho seria irrelevante para o documento.",
+        "C": "Instruções de tipos diferentes competem e pioram a precisão."
+      },
+      "key_concept": "Routing separa preocupações por tipo de entrada.",
+      "memory_tip": "Primeiro a triagem, depois o especialista.",
+      "common_trap": "Enfiar todos os tipos em um prompt."
+    }
   },
   {
     "id": "ccar-d1-030",
@@ -983,7 +1508,25 @@
     "common_trap": "Parallelizing dependent steps.",
     "references": [
       "https://www.anthropic.com/engineering/building-effective-agents"
-    ]
+    ],
+    "pt": {
+      "question": "A tarefa é: redigir a especificação de uma API, conferir contra as convenções da empresa e gerar o código só se passar. Qual é o melhor desenho?",
+      "options": {
+        "A": "Uma cadeia com um portão programático entre a conferência e a geração de código.",
+        "B": "Gerar o código primeiro e derivar a especificação dele.",
+        "C": "Uma única chamada pedindo os três, confiando que o modelo pare se reprovar.",
+        "D": "Chamadas paralelas que redigem, conferem e geram ao mesmo tempo."
+      },
+      "explanation_correct": "O encadeamento troca um pouco de latência por precisão e permite ao código verificar resultados intermediários.",
+      "explanation_wrong": {
+        "B": "Inverte a exigência de que o código siga uma especificação aprovada.",
+        "C": "O portão fica implícito e não verificável.",
+        "D": "Os passos seguintes dependem da saída anterior."
+      },
+      "key_concept": "Cadeias de prompts podem ter portões programáticos.",
+      "memory_tip": "Inspecione a peça antes de parafusar.",
+      "common_trap": "Paralelizar passos dependentes."
+    }
   },
   {
     "id": "ccar-d1-031",
@@ -1016,7 +1559,25 @@
     "references": [
       "https://code.claude.com/docs/en/sessions",
       "https://code.claude.com/docs/en/cli-reference"
-    ]
+    ],
+    "pt": {
+      "question": "Ontem você fez uma investigação em uma sessão chamada `auth-audit`. Nada no código mudou. Como continuar?",
+      "options": {
+        "A": "Rodar `claude --continue auth-audit` para selecioná-la pelo nome.",
+        "B": "Abrir uma sessão nova e digitar `auth-audit` como primeira mensagem.",
+        "C": "Rodar `claude --resume auth-audit`.",
+        "D": "Rodar apenas `claude --fork-session`."
+      },
+      "explanation_correct": "`--resume` aceita nome ou ID de sessão. Com o código igual, o contexto anterior continua válido.",
+      "explanation_wrong": {
+        "A": "`--continue` pega a conversa mais recente da pasta; não seleciona por nome.",
+        "B": "Uma sessão nova não tem o histórico.",
+        "D": "Fork só faz sentido junto com retomar ou continuar uma sessão."
+      },
+      "key_concept": "Retomada de sessão nomeada.",
+      "memory_tip": "Resume = pelo nome; continue = a última.",
+      "common_trap": "Confundir `--continue` com `--resume`."
+    }
   },
   {
     "id": "ccar-d1-032",
@@ -1049,7 +1610,25 @@
     "references": [
       "https://code.claude.com/docs/en/agent-sdk/sessions",
       "https://code.claude.com/docs/en/sessions"
-    ]
+    ],
+    "pt": {
+      "question": "Depois de analisar um módulo, você quer testar duas estratégias de refatoração sem que uma contamine a outra. O que usar?",
+      "options": {
+        "A": "Abrir duas sessões vazias e deixar cada uma reler e reanalisar o módulo do zero.",
+        "B": "Usar `/compact` entre as duas estratégias.",
+        "C": "Pedir as duas estratégias alternadamente na mesma sessão.",
+        "D": "Fazer fork da sessão para cada estratégia partir da mesma análise."
+      },
+      "explanation_correct": "Um fork copia a conversa para um novo ID de sessão, deixando o original intacto. Atenção: ramifica a conversa, não os arquivos em disco.",
+      "explanation_wrong": {
+        "A": "Funciona, mas repete a análise cara e os pontos de partida podem diferir.",
+        "B": "A compactação resume o mesmo histórico; não isola ramos.",
+        "C": "Decisões de uma estratégia vazam para a outra."
+      },
+      "key_concept": "`fork_session` / `--fork-session` para exploração divergente.",
+      "memory_tip": "É um branch do git para a conversa (não para os arquivos).",
+      "common_trap": "Esperar que o fork isole alterações em arquivos."
+    }
   },
   {
     "id": "ccar-d1-033",
@@ -1082,6 +1661,24 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://code.claude.com/docs/en/agent-sdk/sessions"
-    ]
+    ],
+    "pt": {
+      "question": "Uma sessão da semana passada tem muitas leituras de arquivos. Desde então houve uma grande refatoração. Qual é a forma mais confiável de continuar?",
+      "options": {
+        "A": "Começar uma sessão nova com um resumo estruturado dos achados ainda válidos e reler as áreas alteradas.",
+        "B": "Retomar a antiga e pedir que o agente use o bom senso para ignorar o que possa estar desatualizado.",
+        "C": "Retomar a antiga sem mencionar a refatoração.",
+        "D": "Fazer fork da antiga, pois o fork atualiza os resultados das ferramentas."
+      },
+      "explanation_correct": "Resultados antigos são desinformação com cara de certeza. Leve as conclusões que ainda valem e reconstrua os fatos. Se só poucos arquivos tivessem mudado, retomar e citá-los seria razoável.",
+      "explanation_wrong": {
+        "B": "Ele não sabe o que envelheceu sem ser informado do que mudou.",
+        "C": "O modelo raciocinaria sobre conteúdo antigo como se fosse atual.",
+        "D": "O fork copia o histórico exatamente, inclusive o desatualizado."
+      },
+      "key_concept": "Escolha entre retomar ou recomeçar com resumo conforme o quanto o contexto envelheceu.",
+      "memory_tip": "Mapa velho, cidade nova: leve as anotações e redesenhe o mapa.",
+      "common_trap": "Retomar por padrão depois de grandes mudanças."
+    }
   }
 ]

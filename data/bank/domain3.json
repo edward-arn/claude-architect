@@ -30,7 +30,25 @@
     "references": [
       "https://code.claude.com/docs/en/memory",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "O Claude Code de um colega novo não segue as convenções de teste do time, embora o seu siga. As convenções estão no seu `~/.claude/CLAUDE.md`. Qual é a correção?",
+      "options": {
+        "A": "Adicionar as convenções ao perfil do shell.",
+        "B": "Movê-las para o `CLAUDE.md` do projeto (ou `.claude/CLAUDE.md`) e commitar.",
+        "C": "Renomear seu arquivo para `CLAUDE.local.md`.",
+        "D": "Pedir ao colega que rode `/compact`."
+      },
+      "explanation_correct": "A memória de usuário vale só para você e não é versionada com o projeto. Regras compartilhadas precisam estar no repositório.",
+      "explanation_wrong": {
+        "A": "O Claude Code não lê convenções de projeto dali.",
+        "C": "Arquivos locais são feitos para ficar pessoais.",
+        "D": "Compactação resume a conversa; não entrega um arquivo que a pessoa não tem."
+      },
+      "key_concept": "Hierarquia do CLAUDE.md: usuário é pessoal, projeto é compartilhado.",
+      "memory_tip": "Se o time precisa, o git precisa.",
+      "common_trap": "Supor que suas configurações globais viajam com o repo."
+    }
   },
   {
     "id": "ccar-d3-002",
@@ -62,7 +80,25 @@
     "common_trap": "Believing `@import` reduces tokens.",
     "references": [
       "https://code.claude.com/docs/en/memory"
-    ]
+    ],
+    "pt": {
+      "question": "O `CLAUDE.md` da raiz de um monorepo ficou muito longo, misturando API, testes e deploy. Qual é uma boa reestruturação?",
+      "options": {
+        "A": "Mover cada tema para um arquivo e fazer `@import` de todos na raiz, para o conteúdo não ocupar contexto até ser necessário.",
+        "B": "Converter o arquivo inteiro em uma skill chamada manualmente.",
+        "C": "Apagar metade da orientação ao acaso até caber.",
+        "D": "Dividir em arquivos focados em `.claude/rules/` (com `paths` quando a regra for de uma área), deixando na raiz só o universal."
+      },
+      "explanation_correct": "Organize por tema e carregue regras de área só quando relevantes. A documentação sugere arquivos de memória concisos (menos de cerca de 200 linhas).",
+      "explanation_wrong": {
+        "A": "Imports organizam, mas o conteúdo importado continua sendo carregado: o custo de contexto não muda.",
+        "B": "Padrões universais deixariam de valer sem alguém lembrar de chamar.",
+        "C": "Perder orientação arbitrariamente piora o comportamento."
+      },
+      "key_concept": "Regras modulares em vez de um CLAUDE.md monolítico.",
+      "memory_tip": "Import arruma o armário; regra por caminho alivia o peso.",
+      "common_trap": "Achar que `@import` reduz tokens."
+    }
   },
   {
     "id": "ccar-d3-003",
@@ -95,7 +131,25 @@
     "references": [
       "https://code.claude.com/docs/en/memory",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "O Claude se comporta diferente em duas sessões e você suspeita de arquivos de memória diferentes. O que usar para conferir?",
+      "options": {
+        "A": "`claude --fork-session`.",
+        "B": "O comando `/clear`.",
+        "C": "O comando `/memory`.",
+        "D": "`git log` no repositório."
+      },
+      "explanation_correct": "`/memory` lista os arquivos de memória em jogo para você conferir e abrir.",
+      "explanation_wrong": {
+        "A": "Fork copia a conversa; não lista memórias.",
+        "B": "Esvazia a conversa e não diz nada sobre os arquivos carregados.",
+        "D": "O histórico não mostra o que a sessão carregou, inclusive arquivos do usuário."
+      },
+      "key_concept": "Diagnostique a configuração com `/memory`.",
+      "memory_tip": "Antes de depurar o comportamento, veja o que foi dito a ele.",
+      "common_trap": "Adivinhar quais arquivos estão ativos."
+    }
   },
   {
     "id": "ccar-d3-004",
@@ -127,7 +181,25 @@
     "common_trap": "Expecting all nested files to be preloaded.",
     "references": [
       "https://code.claude.com/docs/en/memory"
-    ]
+    ],
+    "pt": {
+      "question": "Um pacote do monorepo tem `packages/billing/CLAUDE.md`. Quando essas instruções entram no contexto numa sessão iniciada na raiz?",
+      "options": {
+        "A": "Sob demanda, quando o Claude lê ou edita arquivos nesse subdiretório.",
+        "B": "Na inicialização, junto com todos os CLAUDE.md do repositório.",
+        "C": "Só depois de rodar `/memory` naquele pacote.",
+        "D": "Nunca, a menos que o arquivo da raiz o importe."
+      },
+      "explanation_correct": "Os ancestrais carregam no início; os descendentes, sob demanda. Assim instruções de pacotes não relacionados ficam fora do contexto.",
+      "explanation_wrong": {
+        "B": "Só o diretório de trabalho e os ancestrais carregam no início.",
+        "C": "`/memory` serve para inspecionar e editar, não para ativar.",
+        "D": "Arquivos de subdiretório são detectados automaticamente quando relevantes."
+      },
+      "key_concept": "Ordem de carregamento dos CLAUDE.md.",
+      "memory_tip": "Árvore acima no início, árvore abaixo sob demanda.",
+      "common_trap": "Esperar que todos os arquivos aninhados sejam pré-carregados."
+    }
   },
   {
     "id": "ccar-d3-005",
@@ -160,7 +232,25 @@
     "references": [
       "https://code.claude.com/docs/en/memory",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Vários pacotes compartilham um padrão de segurança, mas cada um precisa só de alguns dos outros padrões. Como evitar copiar e colar?",
+      "options": {
+        "A": "Copiar os padrões como comentários no topo de cada arquivo fonte.",
+        "B": "Colocar todos no arquivo de usuário de cada desenvolvedor.",
+        "C": "Copiar todos os padrões no arquivo de cada pacote.",
+        "D": "Manter cada padrão em um arquivo e fazer cada `CLAUDE.md` de pacote usar `@import` dos relevantes."
+      },
+      "explanation_correct": "Imports `@caminho` dão uma fonte única com inclusão seletiva. Os caminhos são relativos ao arquivo que importa.",
+      "explanation_wrong": {
+        "A": "O Claude só os veria se por acaso lesse esses arquivos.",
+        "B": "Não é compartilhado nem específico por pacote.",
+        "C": "Duplicatas divergem e adicionam conteúdo irrelevante."
+      },
+      "key_concept": "`@import` para configuração modular e seletiva.",
+      "memory_tip": "Escreva uma vez, inclua onde precisar.",
+      "common_trap": "Duplicar orientação entre pacotes."
+    }
   },
   {
     "id": "ccar-d3-006",
@@ -192,7 +282,25 @@
     "common_trap": "Committing personal workflows.",
     "references": [
       "https://code.claude.com/docs/en/skills"
-    ]
+    ],
+    "pt": {
+      "question": "Você quer um comando pessoal que formata suas notas de daily, disponível em todos os projetos e não compartilhado. Onde fica a skill?",
+      "options": {
+        "A": "No `CLAUDE.md` do projeto.",
+        "B": "Em `~/.claude/skills/`.",
+        "C": "Em `.claude/skills/` no repositório do time.",
+        "D": "No `.mcp.json`."
+      },
+      "explanation_correct": "Diretório home significa pessoal e em todos os projetos; repositório significa time.",
+      "explanation_wrong": {
+        "A": "É contexto compartilhado e sempre carregado, não um comando pessoal.",
+        "C": "Seria compartilhada com todos que clonarem.",
+        "D": "Configura servidores MCP."
+      },
+      "key_concept": "Skills pessoais versus de projeto.",
+      "memory_tip": "`~` é meu, `.claude` no repo é nosso.",
+      "common_trap": "Commitar fluxos pessoais."
+    }
   },
   {
     "id": "ccar-d3-007",
@@ -225,7 +333,25 @@
     "references": [
       "https://code.claude.com/docs/en/skills",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Uma skill que mapeia um módulo desconhecido imprime milhares de linhas de exploração, e o resto da sessão piora. Que mudança ajuda mais?",
+      "options": {
+        "A": "Adicionar `context: fork` ao frontmatter para ela rodar em um subagente e devolver um resumo.",
+        "B": "Mover as instruções para o `CLAUDE.md`, para o Claude já conhecer o procedimento.",
+        "C": "Renomear a skill para ser chamada menos vezes.",
+        "D": "Adicionar `argument-hint` ao frontmatter."
+      },
+      "explanation_correct": "Uma skill em fork faz o trabalho ruidoso em contexto separado. Como ela não vê a conversa, as instruções precisam ser autossuficientes.",
+      "explanation_wrong": {
+        "B": "Carregariam em toda sessão e continuariam rodando no contexto principal.",
+        "C": "A saída continua poluindo o contexto quando roda.",
+        "D": "Só melhora a dica de autocompletar dos argumentos."
+      },
+      "key_concept": "`context: fork` isola skills verbosas.",
+      "memory_tip": "Faça a bagunça em outra sala.",
+      "common_trap": "Esperar que a skill em fork conheça o histórico do chat."
+    }
   },
   {
     "id": "ccar-d3-008",
@@ -258,7 +384,25 @@
     "references": [
       "https://code.claude.com/docs/en/skills",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Uma skill não pode conseguir modificar arquivos enquanto roda. Um colega colocou `allowed-tools: Read, Grep` no frontmatter. Segundo a documentação atual do Claude Code, o que é verdade?",
+      "options": {
+        "A": "A disponibilidade de ferramentas só se controla editando o system prompt.",
+        "B": "`allowed-tools` remove toda ferramenta não listada enquanto a skill está ativa, então já está garantido.",
+        "C": "`allowed-tools` apenas pré-aprova essas ferramentas; para tirar as de escrita é preciso `disallowed-tools` (ou regras deny).",
+        "D": "`argument-hint: read-only` impõe execução somente leitura."
+      },
+      "explanation_correct": "A documentação atual diz que `allowed-tools` concede permissão sem restringir. O exam guide v1.0 o apresenta como forma de restringir; se um item usar esse enquadramento, `allowed-tools` é o conceito esperado.",
+      "explanation_wrong": {
+        "A": "Prompts não controlam disponibilidade.",
+        "B": "A documentação atual diz que não restringe. O guia descreve como restrição: conheça os dois.",
+        "D": "É apenas uma dica mostrada ao usuário."
+      },
+      "key_concept": "Pré-aprovar é diferente de restringir.",
+      "memory_tip": "Allowed é um passe, não uma cerca.",
+      "common_trap": "Tratar lista de permitidos como sandbox."
+    }
   },
   {
     "id": "ccar-d3-009",
@@ -292,7 +436,25 @@
       "https://code.claude.com/docs/en/skills",
       "https://code.claude.com/docs/en/memory",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Como o time deve decidir entre colocar orientação no `CLAUDE.md` ou numa skill?",
+      "options": {
+        "A": "Skills para padrões universais, disponíveis sob demanda, e `CLAUDE.md` para fluxos raros, para nunca serem esquecidos.",
+        "B": "`CLAUDE.md` para padrões de toda tarefa; skill para um fluxo específico carregado sob demanda.",
+        "C": "Sempre `CLAUDE.md`, pois skills foram descontinuadas.",
+        "D": "Sempre skills, pois o `CLAUDE.md` nunca é carregado automaticamente."
+      },
+      "explanation_correct": "Pense no manual sobre a mesa versus o que se tira da estante quando precisa.",
+      "explanation_wrong": {
+        "A": "É o inverso: fluxos raros custariam contexto em toda sessão.",
+        "C": "Skills são atuais e hoje incorporam os comandos customizados.",
+        "D": "A memória de projeto é carregada automaticamente."
+      },
+      "key_concept": "Padrões sempre carregados versus fluxos sob demanda.",
+      "memory_tip": "Todo dia: CLAUDE.md. Alguns dias: skill.",
+      "common_trap": "Enfiar procedimentos na memória sempre carregada."
+    }
   },
   {
     "id": "ccar-d3-010",
@@ -325,7 +487,25 @@
     "references": [
       "https://code.claude.com/docs/en/memory",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Scripts de migração ficam em pastas `db/migrations/` dentro de vários serviços. As regras deles só devem carregar quando esses arquivos forem tocados. O que criar?",
+      "options": {
+        "A": "Um arquivo em `.claude/rules/` cujo frontmatter `paths` use o glob `**/db/migrations/**`.",
+        "B": "Uma seção no `CLAUDE.md` da raiz.",
+        "C": "Um arquivo de regra sem `paths`.",
+        "D": "Uma cópia de `CLAUDE.md` em cada pasta de migrations."
+      },
+      "explanation_correct": "Regras com glob acompanham o tipo ou local do arquivo onde aparecer e só custam contexto quando relevantes.",
+      "explanation_wrong": {
+        "B": "Carrega em toda sessão, mesmo sem migração.",
+        "C": "Regras sem `paths` carregam no início em qualquer tarefa.",
+        "D": "Duplicação que precisa ser sincronizada entre serviços."
+      },
+      "key_concept": "Regras por caminho com padrões glob.",
+      "memory_tip": "Uma regra, muitas pastas, carregada ao tocar.",
+      "common_trap": "Usar arquivos por diretório para convenções transversais."
+    }
   },
   {
     "id": "ccar-d3-011",
@@ -357,7 +537,25 @@
     "common_trap": "Expecting an unscoped rule to be conditional.",
     "references": [
       "https://code.claude.com/docs/en/memory"
-    ]
+    ],
+    "pt": {
+      "question": "O que acontece com uma regra em `.claude/rules/` sem o campo `paths`?",
+      "options": {
+        "A": "É ignorada até receber `paths`.",
+        "B": "Aplica-se só a arquivos Markdown.",
+        "C": "Carrega na inicialização de toda sessão do projeto.",
+        "D": "Só carrega quando chamada como slash command."
+      },
+      "explanation_correct": "É o `paths` que torna a regra condicional. Sem ele, é orientação geral.",
+      "explanation_wrong": {
+        "A": "Regras sem escopo são válidas e sempre carregadas.",
+        "B": "Não há filtro de arquivo implícito.",
+        "D": "Regras não são comandos."
+      },
+      "key_concept": "Regras com e sem escopo.",
+      "memory_tip": "Sem paths, sem filtro.",
+      "common_trap": "Esperar que uma regra sem escopo seja condicional."
+    }
   },
   {
     "id": "ccar-d3-012",
@@ -389,7 +587,25 @@
     "common_trap": "Expecting semantic activation.",
     "references": [
       "https://code.claude.com/docs/en/memory"
-    ]
+    ],
+    "pt": {
+      "question": "Uma regra com `paths: [\"infra/**/*.tf\"]` parece ausente quando alguém faz uma pergunta geral sobre infraestrutura sem abrir arquivo. Por quê?",
+      "options": {
+        "A": "Regras só carregam no CI.",
+        "B": "Globs não podem usar `**` em arquivos de regra.",
+        "C": "Regras só valem dentro de skills com `context: fork`.",
+        "D": "Regras por caminho ativam quando o Claude trabalha com um arquivo correspondente, não pelo assunto da pergunta."
+      },
+      "explanation_correct": "O gatilho é o acesso a arquivos. Para conhecimento necessário sempre, use memória sem escopo.",
+      "explanation_wrong": {
+        "A": "Carregam em sessões interativas também.",
+        "B": "Globs recursivos são suportados.",
+        "C": "Essa é uma configuração de skill."
+      },
+      "key_concept": "O carregamento condicional depende de arquivos correspondentes.",
+      "memory_tip": "Sem arquivo que case, sem regra.",
+      "common_trap": "Esperar ativação semântica."
+    }
   },
   {
     "id": "ccar-d3-013",
@@ -423,7 +639,25 @@
       "https://code.claude.com/docs/en/permission-modes",
       "https://code.claude.com/docs/en/best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um stack trace aponta uma checagem de nulo faltando em uma função. Que abordagem serve?",
+      "options": {
+        "A": "Lançar vários subagentes paralelos para propor desenhos.",
+        "B": "Plan mode com revisão completa de arquitetura antes.",
+        "C": "Execução direta: fazer a correção pequena e delimitada e rodar o teste.",
+        "D": "Reescrever o módulo para evitar todo erro de nulo."
+      },
+      "explanation_correct": "Ajuste a cerimônia à incerteza. Mudanças claras e locais vão direto para a execução.",
+      "explanation_wrong": {
+        "A": "Muito mais máquina que uma linha exige.",
+        "B": "Escopo e solução já são claros; planejar só adiciona custo.",
+        "D": "Amplia o escopo além do pedido."
+      },
+      "key_concept": "Execução direta para mudanças simples.",
+      "memory_tip": "Se o diff cabe em uma frase, faça.",
+      "common_trap": "Planejar tudo por padrão."
+    }
   },
   {
     "id": "ccar-d3-014",
@@ -456,7 +690,25 @@
     "references": [
       "https://code.claude.com/docs/en/permission-modes",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Você precisa migrar para uma nova biblioteca de logging usada em mais de 40 arquivos, com duas estratégias viáveis. O que fazer primeiro?",
+      "options": {
+        "A": "Pedir a reescrita dos 40 arquivos em um prompt, sem explorar.",
+        "B": "Usar plan mode para explorar o uso e desenhar a abordagem, depois executar o plano aprovado.",
+        "C": "Ficar em plan mode também durante a implementação.",
+        "D": "Começar a editar um a um e decidir a estratégia quando surgirem problemas."
+      },
+      "explanation_correct": "O plan mode deixa o Claude pesquisar e propor sem alterar arquivos. Com o desenho aprovado, a execução é direta.",
+      "explanation_wrong": {
+        "A": "A escolha se basearia em suposições sobre código não lido.",
+        "C": "O plan mode bloqueia edições até a aprovação.",
+        "D": "Mudar de rumo no meio significa retrabalho em muitos arquivos."
+      },
+      "key_concept": "Planeje trabalho com muitos arquivos e várias abordagens; depois execute.",
+      "memory_tip": "Meça duas vezes em 40 tábuas, corte uma.",
+      "common_trap": "Esperar a complexidade aparecer quando o enunciado já a declara."
+    }
   },
   {
     "id": "ccar-d3-015",
@@ -489,7 +741,25 @@
     "references": [
       "https://code.claude.com/docs/en/sub-agents",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Em uma tarefa de várias fases, a descoberta gera listagens enormes que enchem o contexto principal. O que ajuda mais?",
+      "options": {
+        "A": "Delegar a descoberta ao subagente Explore e manter só o resumo na conversa principal.",
+        "B": "Trocar por um system prompt bem menor.",
+        "C": "Rodar a descoberta duas vezes para não perder nada.",
+        "D": "Desabilitar a busca de arquivos."
+      },
+      "explanation_correct": "Um subagente absorve a busca verbosa no próprio contexto e devolve as conclusões.",
+      "explanation_wrong": {
+        "B": "O volume vem da exploração, não do system prompt.",
+        "C": "Dobra o ruído.",
+        "D": "A tarefa ainda precisa de descoberta."
+      },
+      "key_concept": "O subagente Explore isola descoberta verbosa.",
+      "memory_tip": "Mande um batedor, receba um relatório.",
+      "common_trap": "Fazer toda a exploração na thread principal."
+    }
   },
   {
     "id": "ccar-d3-016",
@@ -524,7 +794,26 @@
     "references": [
       "https://code.claude.com/docs/en/permission-modes",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Quais DUAS tarefas mais justificam começar em plan mode? (Escolha duas.)",
+      "options": {
+        "A": "Atualizar um número de versão em um arquivo.",
+        "B": "Corrigir um erro de digitação numa mensagem.",
+        "C": "Adicionar uma validação em uma única função.",
+        "D": "Dividir um módulo compartilhado em dois serviços com limites ainda indefinidos.",
+        "E": "Escolher entre dois desenhos de cache que exigem infraestruturas diferentes e aplicar no código todo."
+      },
+      "explanation_correct": "Plan mode compensa com decisões de arquitetura, várias abordagens válidas ou muitos arquivos.",
+      "explanation_wrong": {
+        "A": "Não há decisão de desenho.",
+        "B": "Trivial e totalmente especificado.",
+        "C": "Bem delimitado e de baixo risco."
+      },
+      "key_concept": "Sinais de complexidade para plan mode.",
+      "memory_tip": "Bifurcações pedem mapa.",
+      "common_trap": "Julgar pela importância da tarefa em vez da incerteza."
+    }
   },
   {
     "id": "ccar-d3-017",
@@ -557,7 +846,25 @@
     "references": [
       "https://code.claude.com/docs/en/best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Você descreveu uma transformação de dados em texto duas vezes e o Claude interpretou diferente em cada uma. Qual é o melhor próximo passo?",
+      "options": {
+        "A": "Dar dois ou três exemplos concretos de entrada e saída esperada, incluindo um caso de borda.",
+        "B": "Pedir cinco variações e escolher a mais próxima.",
+        "C": "Repetir a descrição em maiúsculas.",
+        "D": "Baixar a expectativa e corrigir à mão."
+      },
+      "explanation_correct": "Exemplos fixam o sentido que o texto deixa aberto.",
+      "explanation_wrong": {
+        "B": "Amostra interpretações sem esclarecer o requisito.",
+        "C": "Ênfase não remove ambiguidade.",
+        "D": "O requisito continua obscuro na próxima execução."
+      },
+      "key_concept": "Exemplos de entrada/saída resolvem ambiguidade.",
+      "memory_tip": "Mostre, não só conte.",
+      "common_trap": "Reescrever o texto indefinidamente."
+    }
   },
   {
     "id": "ccar-d3-018",
@@ -590,7 +897,25 @@
     "references": [
       "https://code.claude.com/docs/en/best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Antes de implementar uma camada de cache num domínio que você conhece pouco, como levantar considerações que possam faltar?",
+      "options": {
+        "A": "Pedir o menor código possível.",
+        "B": "Pedir que o Claude entreviste você sobre requisitos e casos de borda antes de escrever a especificação.",
+        "C": "Pedir a implementação já e corrigir em produção.",
+        "D": "Fornecer só a assinatura da função."
+      },
+      "explanation_correct": "O padrão de entrevista faz o Claude perguntar sobre invalidação, falhas e trade-offs; depois você constrói a partir da especificação em sessão nova.",
+      "explanation_wrong": {
+        "A": "Brevidade não revela requisitos.",
+        "C": "Descobre lacunas da forma mais cara.",
+        "D": "Não abre espaço para discutir invalidação ou falhas."
+      },
+      "key_concept": "Padrão de entrevista.",
+      "memory_tip": "Perguntas primeiro, código depois.",
+      "common_trap": "Supor que você já conhece todas as perguntas."
+    }
   },
   {
     "id": "ccar-d3-019",
@@ -623,7 +948,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://code.claude.com/docs/en/best-practices"
-    ]
+    ],
+    "pt": {
+      "question": "Sua revisão do código gerado achou quatro problemas: dois interagem (o tratamento de erro muda a lógica de retry) e dois são cosméticos e independentes. Como dar o feedback?",
+      "options": {
+        "A": "Enviar os quatro em mensagens separadas, um de cada vez.",
+        "B": "Dizer só \"não está certo, tente de novo\".",
+        "C": "Descrever juntos os dois que interagem, em uma mensagem detalhada, e tratar os independentes à parte.",
+        "D": "Sempre colocar os quatro em uma única mensagem, relacionados ou não."
+      },
+      "explanation_correct": "Problemas acoplados precisam ser resolvidos como um desenho; os independentes podem ser iterados e verificados um a um.",
+      "explanation_wrong": {
+        "A": "Corrigir um isolado pode quebrar ou desfazer o outro.",
+        "B": "Sem sinal específico para agir.",
+        "D": "Mudanças não relacionadas num pedido dificultam a verificação."
+      },
+      "key_concept": "Agrupe correções que interagem; sequencie as independentes.",
+      "memory_tip": "Fios embaraçados se puxam juntos.",
+      "common_trap": "Uma única regra para todo feedback."
+    }
   },
   {
     "id": "ccar-d3-020",
@@ -658,7 +1001,26 @@
     "references": [
       "https://code.claude.com/docs/en/headless",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "Um passo do pipeline que roda `claude \"summarize the diff\"` nunca termina, e também precisa rodar `git diff` sem perguntar. Quais DUAS mudanças ajudam? (Escolha duas.)",
+      "options": {
+        "A": "Adicionar `--verbose` para acompanhar a espera.",
+        "B": "Adicionar `--continue`.",
+        "C": "Aumentar o timeout do job.",
+        "D": "Rodar com `-p` (`--print`) para execução não interativa.",
+        "E": "Pré-aprovar o comando com `--allowedTools \"Bash(git diff *)\"`."
+      },
+      "explanation_correct": "Sem `-p`, o Claude Code abre uma sessão interativa. No CI não há quem digite.",
+      "explanation_wrong": {
+        "A": "Log não sai do modo interativo.",
+        "B": "Retomar conversa não torna a execução não interativa.",
+        "C": "A sessão interativa espera entrada para sempre."
+      },
+      "key_concept": "`-p` para execuções não interativas.",
+      "memory_tip": "Sem humano, sem caixa de prompt: `-p`.",
+      "common_trap": "Tratar travamento como problema de desempenho."
+    }
   },
   {
     "id": "ccar-d3-021",
@@ -693,7 +1055,26 @@
     "references": [
       "https://code.claude.com/docs/en/headless",
       "https://code.claude.com/docs/en/cli-reference"
-    ]
+    ],
+    "pt": {
+      "question": "O pipeline precisa postar cada achado como comentário inline com arquivo, linha e severidade. Quais DUAS escolhas dão saída confiável de analisar? (Escolha duas.)",
+      "options": {
+        "A": "Pedir \"JSON por favor\" no prompt e extrair com expressões regulares.",
+        "B": "Rodar o Claude Code com `-p` e `--output-format json`.",
+        "C": "Usar sessão interativa e copiar o resultado.",
+        "D": "Converter um relatório Markdown com outro script.",
+        "E": "Passar `--json-schema` e ler o campo `structured_output`."
+      },
+      "explanation_correct": "A CLI valida a saída final contra seu esquema, o que dá um contrato ao pipeline.",
+      "explanation_wrong": {
+        "A": "Texto livre varia e quebra o parsing.",
+        "C": "Não há com quem interagir.",
+        "D": "Converter texto sem restrição é frágil."
+      },
+      "key_concept": "`--output-format json` com `--json-schema` no CI.",
+      "memory_tip": "Máquinas leem esquemas, não prosa.",
+      "common_trap": "Fazer parsing de prosa em automação."
+    }
   },
   {
     "id": "ccar-d3-022",
@@ -726,7 +1107,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://code.claude.com/docs/en/github-actions"
-    ]
+    ],
+    "pt": {
+      "question": "Cada commit novo num PR dispara uma revisão que repete comentários já postados. Qual é a melhor correção?",
+      "options": {
+        "A": "Apagar todos os comentários anteriores antes de cada execução.",
+        "B": "Revisar só o primeiro commit de cada PR.",
+        "C": "Adicionar \"nunca repita um comentário\" ao prompt, sem passar os comentários anteriores.",
+        "D": "Incluir os achados anteriores no contexto e pedir só problemas novos ou ainda não resolvidos."
+      },
+      "explanation_correct": "Cada execução no CI é uma sessão nova; dê a ela a memória necessária.",
+      "explanation_wrong": {
+        "A": "Perde o histórico da discussão e não muda o que é reportado.",
+        "B": "Problemas introduzidos depois passariam.",
+        "C": "Ele não evita repetir o que não vê."
+      },
+      "key_concept": "Passe os achados anteriores para evitar comentários duplicados.",
+      "memory_tip": "Revisor novo precisa das anotações antigas.",
+      "common_trap": "Esperar memória entre execuções de CI."
+    }
   },
   {
     "id": "ccar-d3-023",
@@ -759,7 +1158,25 @@
     "references": [
       "https://code.claude.com/docs/en/best-practices",
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
-    ]
+    ],
+    "pt": {
+      "question": "A mesma sessão que escreveu a funcionalidade é pedida para revisá-la e raramente acha problemas. Qual é o melhor desenho?",
+      "options": {
+        "A": "Ativar mais raciocínio na mesma sessão.",
+        "B": "Pedir à mesma sessão que seja \"muito crítica\".",
+        "C": "Revisar com uma instância independente que recebe o diff e os critérios, mas não o raciocínio de geração.",
+        "D": "Pedir que a sessão explique cada decisão e depois revise contra a própria explicação."
+      },
+      "explanation_correct": "Autores revisam mal o próprio trabalho. Um contexto novo questiona o que o autor deu como certo.",
+      "explanation_wrong": {
+        "A": "Raciocinar mais no mesmo enquadramento tende a confirmá-lo.",
+        "B": "Continua carregando as suposições que justificaram as escolhas.",
+        "D": "Explicar reforça a justificativa original."
+      },
+      "key_concept": "Isolamento de contexto para revisão.",
+      "memory_tip": "Olhos novos, contexto novo.",
+      "common_trap": "Confiar na autorrevisão."
+    }
   },
   {
     "id": "ccar-d3-024",
@@ -794,6 +1211,25 @@
     "references": [
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
       "https://code.claude.com/docs/en/best-practices"
-    ]
+    ],
+    "pt": {
+      "question": "Testes gerados no CI costumam duplicar os existentes e ignorar as fixtures do projeto. Quais DUAS mudanças ajudam? (Escolha duas.)",
+      "options": {
+        "A": "Fornecer os arquivos de teste existentes no contexto.",
+        "B": "Rodar sem memória de projeto para evitar viés.",
+        "C": "Pedir o dobro de testes para alguns serem novos.",
+        "D": "Remover os testes existentes antes de gerar.",
+        "E": "Documentar no `CLAUDE.md` os padrões de teste, as fixtures e o que torna um teste valioso."
+      },
+      "explanation_correct": "O modelo só consegue evitar e reutilizar o que conhece.",
+      "explanation_wrong": {
+        "B": "Ele passa a saber ainda menos das convenções.",
+        "C": "Mais volume, mais duplicatas para revisar.",
+        "D": "Destrói cobertura para esconder o problema."
+      },
+      "key_concept": "Contexto do projeto melhora a geração de testes no CI.",
+      "memory_tip": "Mostre o que existe; explique o que quer.",
+      "common_trap": "Resolver qualidade aumentando quantidade."
+    }
   }
 ]
