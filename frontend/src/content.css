@@ -100,3 +100,8 @@
 .lang-switch{display:flex;border:1px solid var(--accent);border-radius:999px;overflow:hidden}
 .lang-switch button{border:0;border-radius:0;background:transparent;padding:6px 12px;min-height:36px;font-weight:700;font-size:.8rem;color:var(--accent)}
 .lang-switch button.on{background:var(--accent);color:#fff}
+/* The header grows to fit the navigation and language switch on narrow screens. */
+.site-header{height:auto;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;row-gap:4px}
+.brand{flex-shrink:0}
+.header-end{flex:1;min-width:0}
+@media(max-width:600px){.header-end{flex-basis:100%;justify-content:space-between}.header-nav{justify-content:flex-start;order:2;flex-basis:100%}.lang-switch{order:1;margin-left:auto}}
