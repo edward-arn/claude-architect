@@ -11,3 +11,14 @@ test('study guide covers all task statements', () => {
   assert.deepEqual(found, TOPICS.map(t => `${t.id} ${t.priority}`));
   }
 });
+
+test('every topic has a concept text in both languages', async () => {
+  for (const lang of ['', 'en/']) {
+    const { default: concepts } = await import(`../frontend/src/content/${lang}concepts.ts`);
+    assert.equal(Object.keys(concepts).length, 30);
+    for (let d = 1; d <= 5; d++) {
+      const { default: domain } = await import(`../frontend/src/content/${lang}d${d}.ts`);
+      for (const topic of domain.topics) assert.equal(concepts[topic.id]?.filter(Boolean).length, 3, `${lang}${topic.id}`);
+    }
+  }
+});

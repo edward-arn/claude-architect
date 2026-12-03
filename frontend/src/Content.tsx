@@ -49,10 +49,13 @@ function WeightChart() {
 const STORAGE = 'ccarf-studied';
 const readStudied = (): string[] => { try { return JSON.parse(localStorage.getItem(STORAGE) || '[]'); } catch { return []; } };
 
-function TopicCard({ topic, done, toggle }: { topic: Topic; done: boolean; toggle: () => void }) {
+function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [string, string, string]; done: boolean; toggle: () => void }) {
   return <article className={'card topic' + (done ? ' done' : '')}>
     <header><span className="topic-id">{topic.id}</span><div><h2>{topic.title}</h2><span className={'badge ' + topic.priority}>{priority()[topic.priority]}</span></div></header>
     <p className="summary">{rich(topic.summary)}</p>
+    <section className="concept"><h3>{t('Entenda o conceito', 'Understand the concept')}</h3>
+      {[t('O que é e por quê', 'What it is and why'), t('Quando usar (e quando não)', 'When to use it (and when not)'), t('No dia a dia', 'In everyday life')].map((title, i) => <p key={title}><b>{title}</b>{rich(concept[i])}</p>)}
+    </section>
     <Blocks blocks={topic.blocks} />
     <button className={'mark' + (done ? ' primary' : '')} aria-pressed={done} onClick={toggle}>{done ? t('✓ Estudado', '✓ Studied') : t('Marcar como estudado', 'Mark as studied')}</button>
   </article>;
@@ -66,7 +69,7 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
   const [menu, setMenu] = useState(false);
   const [studied, setStudied] = useState(readStudied);
   const [query, setQuery] = useState('');
-  const { domains, overview, scenarios, glossary } = guide[lang];
+  const { domains, concepts, overview, scenarios, glossary } = guide[lang];
   const NAMES = names();
   const topics = domains.flatMap(d => d.topics);
   const toggle = (id: string) => setStudied(old => {
@@ -110,7 +113,7 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
         {domain && topic && <>
           <p className="crumb">{t('Domínio', 'Domain')} {domain.domain} · {NAMES[domain.domain - 1]} · {WEIGHTS[domain.domain - 1]}%</p>
           {topic === domain.topics[0] && <section className="domain-hero" style={{ borderColor: COLORS[domain.domain - 1] }}><p>{domain.intro}</p><p className="mantra">“{domain.mantra}”</p></section>}
-          <TopicCard key={topic.id} topic={topic} done={studied.includes(topic.id)} toggle={() => toggle(topic.id)} />
+          <TopicCard key={topic.id} topic={topic} concept={concepts[topic.id]} done={studied.includes(topic.id)} toggle={() => toggle(topic.id)} />
         </>}
 
         {page === 'scenarios' && <div className="scenario-grid">{scenarios.map((s, i) => <section className="card topic" key={s.name}><p className="eyebrow">{t('CENÁRIO', 'SCENARIO')} {i + 1}</p><h2>{s.name}</h2><p>{s.story}</p><p><b>{t('Ferramentas', 'Tools')}:</b> {rich(s.tools)}</p><p>{s.domains.map(d => <button className="badge link" key={d} onClick={() => open(domains[d - 1].topics[0].id)}>D{d} · {NAMES[d - 1]}</button>)}</p><b>{t('Foque em', 'Focus on')}:</b><ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul></section>)}</div>}

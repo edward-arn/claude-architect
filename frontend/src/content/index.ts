@@ -8,10 +8,12 @@ import e2 from './en/d2';
 import e3 from './en/d3';
 import e4 from './en/d4';
 import e5 from './en/d5';
+import conceptsPt from './concepts';
+import conceptsEn from './en/concepts';
 import * as extraPt from './extra';
 import * as extraEn from './en/extra';
 
 export const guide = {
-  pt: { domains: [d1, d2, d3, d4, d5], ...extraPt },
-  en: { domains: [e1, e2, e3, e4, e5], ...extraEn },
+  pt: { domains: [d1, d2, d3, d4, d5], concepts: conceptsPt, ...extraPt },
+  en: { domains: [e1, e2, e3, e4, e5], concepts: conceptsEn, ...extraEn },
 };

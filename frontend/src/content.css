@@ -138,3 +138,8 @@
   .side.open~.guide-body{display:none}
 }
 @media(max-width:500px){.pager{grid-template-columns:1fr}.pager .next{grid-column:auto}}
+
+.concept{margin:0 0 18px}
+.concept h3{margin:0 0 8px}
+.concept p{margin:0 0 12px;line-height:1.7;max-width:72ch}
+.concept b{display:block;font-size:12px;color:var(--accent-hover)}
