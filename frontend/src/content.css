@@ -9,16 +9,10 @@
 
 .study-progress{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-muted)}
 .study-progress .mini-track{width:220px}
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:12px 0;margin-top:10px;border-bottom:1px solid var(--border)}
-.tabs button{flex:none;border:1px solid var(--border-strong);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px}
-.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .domain-hero{border-left:5px solid;border-radius:var(--radius-sm);background:var(--surface-soft);padding:16px 20px;margin-top:18px}
 .domain-hero p{margin:0 0 6px;line-height:1.6}
 .mantra{font-family:var(--serif);font-style:italic;font-size:18px}
-.topic-index{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.topic-index button{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-sm);padding:8px 12px;font-size:13px;text-align:left}
-
-.topic{padding:22px 24px;line-height:1.65;scroll-margin-top:76px}
+.topic{padding:22px 24px;line-height:1.65}
 .topic.done{border-color:var(--ok-border)}
 .topic header{display:flex;gap:14px;align-items:flex-start}
 .topic header h2{margin:0 0 6px}
@@ -105,3 +99,42 @@
 .brand{flex-shrink:0}
 .header-end{flex:1;min-width:0}
 @media(max-width:600px){.header-end{flex-basis:100%;justify-content:space-between}.header-nav{justify-content:flex-start;order:2;flex-basis:100%}.lang-switch{order:1;margin-left:auto}}
+
+/* Study guide: side menu + one page at a time. */
+.guide{display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.guide-body>:first-child{margin-top:0}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px}
+.side>*{flex:none}
+.side button{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:var(--radius-sm);background:none;text-align:left;padding:8px 10px;font-size:13.5px;line-height:1.35}
+.side button:hover{background:var(--surface-soft)}
+.side-item,.side-head{font-weight:600}
+.side button.on{background:var(--accent-soft);color:var(--accent-hover);font-weight:700}
+.side-head i{font-style:normal;width:12px;color:var(--text-muted)}
+.side-head span{flex:1;border-left:3px solid var(--domain);padding-left:8px}
+.side-head small{display:block;font-weight:400;font-size:11.5px;color:var(--text-muted)}
+.side-head.active{background:var(--surface-soft)}
+.side ul{list-style:none;margin:2px 0 6px 20px;padding:0 0 0 6px;border-left:1px solid var(--border-strong)}
+.side li b{font-size:12px;color:var(--text-muted);min-width:24px}
+.side li span{flex:1}
+.side li em{font-style:normal;font-weight:700;color:var(--ok)}
+.side-extra{border-top:1px solid var(--border);margin-top:6px;padding-top:6px}
+.side-extra button{color:var(--accent-hover)}
+.side-toggle{display:none}
+.crumb{font-size:12px;font-weight:700;color:var(--text-muted);margin:0 0 10px}
+.guide-body .domain-hero{margin-top:0}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pager button{border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);text-align:left;padding:12px 16px;font-weight:600}
+.pager button:hover{border-color:var(--accent)}
+.pager small{display:block;font-weight:700;color:var(--accent-hover)}
+.pager .next{grid-column:2;text-align:right}
+@media(max-width:900px){
+  .guide{grid-template-columns:minmax(0,1fr);gap:10px}
+  .side-toggle{display:flex;align-items:center;gap:12px;position:sticky;top:8px;z-index:6;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--surface);padding:8px 14px;font-weight:700;text-align:left;min-width:0}
+  .side-toggle>span{flex:none;color:var(--accent-hover)}
+  .side-toggle small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;color:var(--text-muted)}
+  .side{display:none;position:static;max-height:none}
+  .side.open{display:flex}
+  .side button{min-height:44px}
+  .side.open~.guide-body{display:none}
+}
+@media(max-width:500px){.pager{grid-template-columns:1fr}.pager .next{grid-column:auto}}
