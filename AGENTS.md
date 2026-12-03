@@ -1,0 +1,93 @@
+# AGENTS.md
+
+Instruções para agentes de IA (Claude Code e outros) que forem instalar, rodar ou alterar este projeto. Converse com a pessoa em português.
+
+## O que é
+
+App local de estudo para a certificação Claude Certified Architect – Foundations (CCAR-F): guia de conteúdos, 122 questões, simulados e prova cronometrada. Material **não oficial**, sem questões reais da prova.
+
+## Instalar e rodar
+
+Objetivo: app respondendo em http://localhost:3090.
+
+**Regra de permissão:** antes de instalar qualquer programa, alterar o firewall, habilitar recurso do sistema (WSL, virtualização) ou reiniciar a máquina, **explique o que será feito e peça autorização**. Sem um "sim", não faça. Nunca apague volumes (`docker compose down -v`) sem pedido explícito: isso destrói o histórico de estudo.
+
+### 1. Verificar pré-requisitos
+
+Só dois são necessários para usar o app: **Git** e **Docker com Compose v2**. Node, npm e PostgreSQL **não** precisam ser instalados (rodam em contêineres).
+
+```
+git --version
+docker --version
+docker compose version
+docker info
+```
+
+- `docker info` com erro e Docker instalado: o Docker não está aberto. Peça para abrir o Docker Desktop (ou inicie, com permissão) e espere ficar pronto.
+- Node 22.18+ é **opcional**, apenas para `npm run validate` e `npm test`.
+
+### 2. Instalar o que faltar (somente com permissão)
+
+| Sistema | Git | Docker |
+|---|---|---|
+| Windows | `winget install --id Git.Git -e` | `winget install --id Docker.DockerDesktop -e` |
+| macOS (Homebrew) | `brew install git` | `brew install --cask docker` |
+| Linux | gerenciador da distribuição | seguir https://docs.docker.com/engine/install/ (inclui o plugin compose) |
+
+- No Windows, o Docker Desktop precisa do WSL 2 (`wsl --install`, como administrador) e costuma exigir reinicialização. Avise antes.
+- Depois de instalar, a pessoa precisa abrir o Docker Desktop uma vez e aceitar os termos; o Docker Desktop tem regras de licença para uso em empresas grandes. Pode ser necessário abrir um terminal novo.
+
+### 3. Subir
+
+Na raiz do projeto:
+
+```
+docker compose up -d --build
+```
+
+A primeira vez baixa imagens e pacotes (precisa de internet, alguns minutos). `.env` é opcional: copie `.env.example` apenas para mudar porta ou senha. Defina a senha **antes** da primeira subida.
+
+### 4. Conferir (não declare sucesso sem isto)
+
+```
+docker compose ps
+curl http://localhost:3090/api/health
+```
+
+Esperado: `postgres`, `backend` e `frontend` saudáveis e `{"ok":true,"questions":122}` (o número cresce se alguém adicionar questões). No PowerShell use `curl.exe` ou `Invoke-RestMethod`. Os serviços podem levar até um minuto.
+
+### 5. Entregar
+
+Informe a URL local e, se a pessoa quiser usar tablet ou celular, o endereço `http://IP_DA_MAQUINA:3090` (Windows: `ipconfig`, adaptador Wi-Fi; macOS: `ipconfig getifaddr en0`; Linux: `hostname -I`). Se não abrir no outro aparelho, ofereça liberar a porta (peça permissão; ver README).
+
+## Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| `port is already allocated` | Criar `.env` com `APP_PORT=3190` (ou outra livre) e subir de novo |
+| `Cannot connect to the Docker daemon` | Abrir o Docker Desktop / iniciar o serviço |
+| Serviço não fica saudável | `docker compose logs backend frontend` |
+| Erro de senha do banco após editar `.env` | O volume guarda a senha antiga; volte à anterior. Apagar o volume só com autorização |
+| Falha de download no build | Verificar internet, proxy ou VPN e repetir |
+
+## Mapa do projeto
+
+| Caminho | Conteúdo |
+|---|---|
+| `frontend/src/main.tsx` | Telas de início, simulados, prova e resultado |
+| `frontend/src/Content.tsx`, `frontend/src/content/` | Guia de estudo |
+| `backend/src/main.ts`, `backend/src/exam.ts` | API; sorteio da prova e nota |
+| `backend/prisma/schema.prisma` | Tentativas e respostas (PostgreSQL) |
+| `data/bank/*.json` | Questões (schema no README) |
+| `data/study/`, `data/meta.json` | Flashcards, cheat sheets, domínios e cenários |
+| `scripts/` | Validador e priorização de temas |
+| `docs/` | Fontes e temas high-yield |
+
+Stack: React + Vite + Tailwind (nginx), NestJS + Prisma, PostgreSQL, Docker Compose.
+
+## Ao alterar o projeto
+
+- Questões: editar `data/bank/`, rodar `npm run validate` e `docker compose restart backend`.
+- Código ou conteúdo do guia: `npm test` e `docker compose up -d --build`.
+- Fatos técnicos precisam de referência oficial; sem confirmação, usar `status: "needs_review"`.
+- Nunca incluir questões reais ou vazadas da prova, nem copiar simulados de terceiros.

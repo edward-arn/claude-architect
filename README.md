@@ -4,6 +4,8 @@ App de estudo para a certificação **Claude Certified Architect – Foundations
 
 > **Aviso:** projeto independente, **não oficial** e sem vínculo com a Anthropic. As questões são originais, escritas a partir de documentação pública, e **não contêm questões reais da prova**. A nota exibida é uma estimativa.
 
+> Recebeu este repositório? Comece pelo [INSTALL.md](INSTALL.md): o Claude Code instala tudo para você.
+
 ## Instalar e subir
 
 Requisito: Docker Desktop aberto. Na pasta do projeto:
