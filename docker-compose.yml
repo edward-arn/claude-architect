@@ -1,0 +1,41 @@
+name: claude-architect
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ccarf
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ccarf_local}
+      POSTGRES_DB: ccarf
+    volumes:
+      - ccarf_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ccarf"]
+      interval: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://ccarf:${DB_PASSWORD:-ccarf_local}@postgres:5432/ccarf?schema=public
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      retries: 10
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3090}:80"
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/"]
+      interval: 10s
+      retries: 10
+volumes:
+  ccarf_pg:

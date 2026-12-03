@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model Attempt {
+  id Int @id @default(autoincrement())
+  mode String
+  questionIds Json
+  scenarios Json
+  startedAt DateTime @default(now())
+  deadline DateTime?
+  finishedAt DateTime?
+  result Json?
+  answers AttemptAnswer[]
+}
+model AttemptAnswer {
+  id Int @id @default(autoincrement())
+  attemptId Int
+  questionId String
+  selected Json
+  markedForReview Boolean @default(false)
+  correct Boolean?
+  updatedAt DateTime @updatedAt
+  attempt Attempt @relation(fields:[attemptId],references:[id],onDelete:Cascade)
+  @@unique([attemptId,questionId])
+}
