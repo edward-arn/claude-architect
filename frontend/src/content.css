@@ -151,3 +151,11 @@
 .quiz{margin:22px 0;border:1px solid var(--accent);border-radius:12px;padding:0 14px}
 .quiz>summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:48px}
 .quiz[open]{padding-bottom:14px}.quiz-count{color:var(--text-muted);font-size:13px}
+.lab-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;scroll-margin-top:70px}
+.lab-tabs button,.lab-nav button{min-height:44px;padding:8px 16px;border:1px solid var(--accent);border-radius:10px}.lab-nav button:disabled{opacity:.4}.lab-nav .primary{background:var(--accent);color:#fff}.lab-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.lab-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}
+.lab-steps button{width:44px;height:44px;border-radius:50%;padding:0;border:1px solid var(--text-muted)}
+.lab-steps button.past{border-color:var(--accent);color:var(--accent)}.lab-steps button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.lab-count{color:var(--text-muted);font-size:13px;margin:0}
+.lab-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}.lab-nav .primary{margin-left:auto}
+.lab-trouble{margin-top:12px}.lab-trouble>summary{cursor:pointer;font-weight:700;min-height:32px}

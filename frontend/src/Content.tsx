@@ -4,7 +4,7 @@ import { lang, t } from './i18n';
 import type { Block, Topic } from './content/types';
 import { videos, type Video } from './content/videos';
 import Quiz from './Quiz';
-import { lab } from './content/lab';
+import Lab from './Lab';
 import './content.css';
 
 const rich = (text: string) => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -139,7 +139,7 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
 
         {page === 'scenarios' && <div className="scenario-grid">{scenarios.map((s, i) => <section className="card topic" key={s.name}><p className="eyebrow">{t('CENÁRIO', 'SCENARIO')} {i + 1}</p><h2>{s.name}</h2><p>{s.story}</p><p><b>{t('Ferramentas', 'Tools')}:</b> {rich(s.tools)}</p><p>{s.domains.map(d => <button className="badge link" key={d} onClick={() => open(domains[d - 1].topics[0].id)}>D{d} · {NAMES[d - 1]}</button>)}</p><b>{t('Foque em', 'Focus on')}:</b><ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul></section>)}</div>}
 
-        {page === 'lab' && lab(lang).map(section => <section className="card topic" key={section.title}><h2>{section.title}</h2><Blocks blocks={section.blocks} /></section>)}
+        {page === 'lab' && <Lab render={blocks => <Blocks blocks={blocks} />} />}
 
         {page === 'glossary' && <section className="card topic"><label className="field">{t('Buscar termo', 'Search term')}<input type="search" value={query} onChange={e => setQuery(e.target.value)} /></label><dl className="glossary">{glossary.filter(([term, text]) => (term + ' ' + text).toLowerCase().includes(query.toLowerCase())).map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{rich(text)}</dd></div>)}</dl></section>}
 
