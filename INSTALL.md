@@ -4,8 +4,7 @@ App de estudo para a certificação **Claude Certified Architect – Foundations
 
 ## Com o Claude Code (recomendado)
 
-1. Peça ao dono do repositório para adicionar você como colaborador (o repositório é privado) e aceite o convite no GitHub.
-2. Clone e abra o Claude Code na pasta:
+1. Clone e abra o Claude Code na pasta:
 
    ```
    git clone https://github.com/edward-arn/claude-architect.git
@@ -13,7 +12,7 @@ App de estudo para a certificação **Claude Certified Architect – Foundations
    claude
    ```
 
-3. Escreva:
+2. Escreva:
 
    > Rode o agente instalador e deixe o projeto funcionando nesta máquina.
 
