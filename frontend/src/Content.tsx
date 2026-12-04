@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { guide } from './content';
 import { lang, t } from './i18n';
 import type { Block, Topic } from './content/types';
+import { videos, type Video } from './content/videos';
 import './content.css';
 
 const rich = (text: string) => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -46,6 +47,17 @@ function WeightChart() {
   </div></section>;
 }
 
+/** The player is only requested from YouTube after the click. */
+function VideoCard({ video }: { video: Video }) {
+  const [open, setOpen] = useState(false);
+  const captions = lang === 'pt' ? '&hl=pt-BR&cc_load_policy=1&cc_lang_pref=pt' : '';
+  return <div className="video">
+    <button aria-expanded={open} onClick={() => setOpen(!open)}><i aria-hidden="true">{open ? '✕' : '▶'}</i><span>{video.title}<small>{video.channel} · {video.min} min · {t('áudio em inglês', 'in English')}</small></span></button>
+    {video.note && <p>{t(...video.note)}</p>}
+    {open && <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0${captions}`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
+  </div>;
+}
+
 const STORAGE = 'ccarf-studied';
 const readStudied = (): string[] => { try { return JSON.parse(localStorage.getItem(STORAGE) || '[]'); } catch { return []; } };
 
@@ -57,6 +69,10 @@ function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [s
       {[t('O que é e por quê', 'What it is and why'), t('Quando usar (e quando não)', 'When to use it (and when not)'), t('No dia a dia', 'In everyday life')].map((title, i) => <p key={title}><b>{title}</b>{rich(concept[i])}</p>)}
     </section>
     <Blocks blocks={topic.blocks} />
+    {videos[topic.id] && <section className="videos"><h3>{t('Depois de ler, assista', 'After reading, watch')}</h3>
+      <p>{t('Vídeos complementares, não são material oficial da prova. Precisam de internet.', 'Complementary videos, not official exam material. They need internet access.')}</p>
+      {videos[topic.id].map(video => <VideoCard key={video.id} video={video} />)}
+    </section>}
     <button className={'mark' + (done ? ' primary' : '')} aria-pressed={done} onClick={toggle}>{done ? t('✓ Estudado', '✓ Studied') : t('Marcar como estudado', 'Mark as studied')}</button>
   </article>;
 }

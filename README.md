@@ -16,7 +16,7 @@ docker compose up -d --build
 
 Abra http://localhost:3090. A porta 3090 evita conflito com o simulador do ENEM (3080).
 
-- A primeira execução precisa de internet (baixa imagens e pacotes). Depois funciona offline: `docker compose up -d`. Só os links de referência precisam de internet.
+- A primeira execução precisa de internet (baixa imagens e pacotes). Depois funciona offline: `docker compose up -d`. Só os links de referência e os vídeos do guia (incorporados do YouTube) precisam de internet.
 - Parar: `docker compose down`. O histórico fica no volume `ccarf_pg`. `docker compose down -v` **apaga** o histórico.
 - Opcional: copie `.env.example` para `.env` para mudar porta ou senha.
 - Backup do histórico: abra http://localhost:3090/api/export e salve o JSON.
@@ -38,7 +38,7 @@ Para remover: `Remove-NetFirewallRule -DisplayName "CCAR-F Study 3090"`. O app n
 
 Dois blocos: **Conteúdos** e **Simulados e Provas**.
 
-**Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
+**Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. Em parte dos tópicos há vídeos complementares em inglês (canais Anthropic, Claude e AI Engineer), que **não são material oficial da prova**; a lista fica em `frontend/src/content/videos.ts`. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
 
 ## Idiomas
 

@@ -144,3 +144,7 @@
 .concept p{margin:0 0 12px;line-height:1.7;max-width:72ch}
 .concept b{display:block;font-size:12px;color:var(--accent-hover)}
 .badge.source{margin:0 6px 4px 0;font-weight:600;color:var(--text-muted)}
+.videos{margin:22px 0}.videos>p,.video>p{color:var(--text-muted);font-size:13px}
+.video{margin-top:10px}.video>button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:48px}
+.video>button i{font-style:normal;color:var(--accent)}.video>button small{display:block;color:var(--text-muted);font-weight:400}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px}

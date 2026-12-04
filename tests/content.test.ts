@@ -22,3 +22,11 @@ test('every topic has a concept text in both languages', async () => {
     }
   }
 });
+
+test('videos point to existing topics', async () => {
+  const { videos } = await import('../frontend/src/content/videos.ts');
+  for (const [topic, list] of Object.entries(videos)) {
+    assert.ok(TOPICS.some(t => t.id === topic), topic);
+    for (const video of list) assert.match(video.id, /^[\w-]{11}$/);
+  }
+});
