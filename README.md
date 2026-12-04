@@ -1,38 +1,52 @@
 # CCAR-F Study
 
-App de estudo para a certificação **Claude Certified Architect – Foundations (CCAR-F)**, rodando na sua máquina e acessível pelo tablet.
+App de estudo para a certificação **Claude Certified Architect – Foundations (CCAR-F)**, que roda no seu próprio computador (Windows, macOS ou Linux) e pode ser acessado também por tablet ou celular.
 
 > **Aviso:** projeto independente, **não oficial** e sem vínculo com a Anthropic. As questões são originais, escritas a partir de documentação pública, e **não contêm questões reais da prova**. A nota exibida é uma estimativa.
 
-> Recebeu este repositório? Comece pelo [INSTALL.md](INSTALL.md): o Claude Code instala tudo para você.
+> Primeira vez aqui? Siga o [INSTALL.md](INSTALL.md): ele cobre os pré-requisitos e a instalação com o Claude Code ou manual. Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Instalar e subir
 
-Requisito: Docker Desktop aberto. Na pasta do projeto:
+Requisito: Docker com Compose v2 (Docker Desktop no Windows e no macOS; Docker Engine com o plugin Compose no Linux). Com o Docker aberto, na pasta do projeto:
 
-```powershell
+```sh
 docker compose up -d --build
 ```
 
-Abra http://localhost:3090. A porta 3090 evita conflito com o simulador do ENEM (3080).
+Abra http://localhost:3090.
 
 - A primeira execução precisa de internet (baixa imagens e pacotes). Depois funciona offline: `docker compose up -d`. Só os links de referência e os vídeos do guia (incorporados do YouTube) precisam de internet.
 - Parar: `docker compose down`. O histórico fica no volume `ccarf_pg`. `docker compose down -v` **apaga** o histórico.
-- Opcional: copie `.env.example` para `.env` para mudar porta ou senha.
+- Opcional: copie `.env.example` para `.env` para mudar a porta ou a senha do banco. Defina a senha antes da primeira subida.
 - Backup do histórico: abra http://localhost:3090/api/export e salve o JSON.
 
-## Acessar pelo tablet
+Cada pessoa roda a própria cópia, com o próprio histórico. **O app não tem login**: quem alcançar o endereço pode ver e apagar o histórico. Use apenas em redes de confiança e não o publique na internet.
 
-1. PC e tablet na mesma rede Wi-Fi.
-2. Descubra o IP do PC com `ipconfig` e procure "Endereço IPv4" no adaptador **Wi-Fi** (ignore WSL, vEthernet e Tailscale).
-3. No tablet, abra `http://SEU_IP:3090`.
-4. Se não abrir, libere a porta no firewall (PowerShell **como administrador**, rede marcada como *Privada*):
+## Acessar por tablet ou celular
 
-```powershell
-New-NetFirewallRule -DisplayName "CCAR-F Study 3090" -Direction Inbound -Protocol TCP -LocalPort 3090 -Action Allow -Profile Private
-```
+1. Computador e aparelho na mesma rede Wi-Fi.
+2. Descubra o IP do computador na rede local:
 
-Para remover: `Remove-NetFirewallRule -DisplayName "CCAR-F Study 3090"`. O app não tem login: não o exponha em redes públicas.
+   | Sistema | Comando |
+   |---|---|
+   | Windows | `ipconfig`: "Endereço IPv4" do adaptador **Wi-Fi** (ignore WSL e vEthernet) |
+   | macOS | `ipconfig getifaddr en0` |
+   | Linux | `hostname -I` (use o primeiro endereço da sua rede local) |
+
+3. No aparelho, abra `http://SEU_IP:3090` (troque a porta se mudou `APP_PORT`).
+4. Se não abrir, verifique o firewall:
+
+   - **Windows** (PowerShell como administrador, com a rede marcada como *Privada*):
+
+     ```powershell
+     New-NetFirewallRule -DisplayName "CCAR-F Study 3090" -Direction Inbound -Protocol TCP -LocalPort 3090 -Action Allow -Profile Private
+     ```
+
+     Para remover: `Remove-NetFirewallRule -DisplayName "CCAR-F Study 3090"`.
+
+   - **macOS:** em Ajustes do Sistema → Rede → Firewall, permita conexões de entrada para o Docker.
+   - **Linux:** com `firewalld` ou `ufw`, libere a porta 3090/TCP somente para a rede local. Portas publicadas pelo Docker podem ignorar as regras do `ufw`, então não conte com ele para bloquear o acesso.
 
 ## Tela inicial
 
@@ -40,9 +54,11 @@ Dois blocos: **Conteúdos** e **Simulados e Provas**.
 
 **Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. No fim de cada tópico, **Vamos testar seus conhecimentos?** sorteia 3 questões do banco sobre o tema, com feedback imediato; não entram no histórico. Em parte dos tópicos há vídeos complementares em inglês (canais Anthropic, Claude e AI Engineer), que **não são material oficial da prova**; a lista fica em `frontend/src/content/videos.ts`. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
 
-## Idiomas
+## Laboratório
 
 O menu do guia tem também o **Laboratório**: passo a passo para montar três agentes (atendimento, revisor de código e extrator de notas) com o Claude Agent SDK em Python, numa pasta do seu computador e com o seu próprio login. O código completo está em [labs/](labs/). Rodar os agentes consome o seu plano ou créditos.
+
+## Idiomas
 
 O botão **PT / EN** no cabeçalho troca o idioma de interface, guia, questões, explicações, cenários, flashcards e cheat sheets. A escolha fica salva no navegador de cada aparelho (padrão: português). Termos técnicos e código ficam em inglês. O inglês é o texto original das questões; o português é tradução. **A prova real é em inglês**: antes de fazê-la, treine em EN.
 
@@ -61,7 +77,7 @@ Detalhes:
 - A nota é linear (`100 + 900 × acertos / 60`; passa com 42 de 60). A escala real da Anthropic não é publicada.
 - Itens de múltipla resposta só contam se você marcar exatamente as duas corretas.
 - O cronômetro é controlado pelo servidor e continua mesmo se a página for fechada.
-- O progresso fica no PostgreSQL, então PC e tablet veem o mesmo histórico.
+- O progresso fica no PostgreSQL, então todos os aparelhos que acessam o mesmo computador veem o mesmo histórico.
 
 ## Questões
 
@@ -99,12 +115,12 @@ Detalhes:
 
 Depois:
 
-```powershell
+```sh
 npm run validate          # schema, distribuição, referências, needs_review
 docker compose restart backend
 ```
 
-`npm test` testa o sorteio da prova e o cálculo da nota. `npm run topics` regenera [docs/high-yield-topics.md](docs/high-yield-topics.md). Não precisa de `npm install` (só Node 22.18+).
+`npm test` testa o sorteio da prova e o cálculo da nota. `npm run topics` regenera [docs/high-yield-topics.md](docs/high-yield-topics.md). Esses três comandos exigem Node 22.18+, mas não precisam de `npm install`.
 
 ## Priorização high-yield
 
@@ -127,7 +143,6 @@ Regra: a oficial prevalece. Onde o guia e a documentação atual (ambos oficiais
 | Tema | Fonte A | Fonte B | Decisão |
 |---|---|---|---|
 | Pesos | Guia: 27/18/20/20/15 | Um post no dev.to: 25/20/20/20/15 | Guia |
-| Formato | Guia: múltipla escolha **e múltipla resposta** | Pedido original: 1 correta | Incluídas 14 de múltipla resposta (decisão sua) |
 | Subagentes | Guia: ferramenta `Task` | Docs: renomeada para `Agent` | Citar os dois |
 | `allowed-tools` | Guia: restringe | Docs: só pré-aprova; `disallowed-tools` remove | Seguir docs e avisar. Na prova, reconheça o enquadramento do guia |
 | Comandos | Guia: `.claude/commands/` | Docs: comandos foram incorporados às skills (o diretório ainda funciona) | Ambos válidos |
@@ -135,7 +150,6 @@ Regra: a oficial prevalece. Onde o guia e a documentação atual (ambos oficiais
 | Exemplos few-shot | Guia: 2–4 | Docs: 3–5 | Nenhuma questão cobra o número |
 | Validade | Guia: 12 meses | Udacity: 6 meses | Guia |
 | Taxa | Guia: US$ 125 | Um relato: grátis para parceiros | Guia |
-| Escopo | Pedido original: pesquisar prompt caching e rate limits | Guia: fora do escopo (caching só quanto a existir) | Sem questões sobre isso |
 
 ## Limitações
 
@@ -145,10 +159,12 @@ Regra: a oficial prevalece. Onde o guia e a documentação atual (ambos oficiais
 - Alguns conceitos coincidem com os das questões de exemplo do guia, com texto próprio. Acertá-las não mede sozinho a prontidão.
 - Os distratores tendem a ser mais fáceis que os de uma prova real. Não trate a nota daqui como previsão.
 
-## Decisões do projeto
+## Stack
 
-- **Stack e execução:** as mesmas do `enem-2026` (React, Vite, NestJS, Prisma, PostgreSQL, nginx, Docker Compose). O `enem-2026` não foi alterado.
-- **Visual:** tema próprio inspirado no estilo do Claude (creme, terracota, títulos serifados), com fontes do sistema, sem logo ou marca da Anthropic.
-- **Banco em JSON:** lido pelo backend na inicialização; o PostgreSQL guarda só tentativas e respostas.
-- **Cenários:** todos têm questões de vários domínios, para que qualquer sorteio de 4 preencha os pesos.
-- **Respostas do usuário (fase 0):** uso prático mas com foco em conceitos de prova; pesquisa aprofundada; dificuldade ~20/50/30; flashcards e cheat sheets; reforço em todas as áreas; progresso no servidor.
+React, Vite e Tailwind (servidos por nginx), NestJS, Prisma, PostgreSQL e Docker Compose. O banco de questões fica em JSON, lido pelo backend na inicialização; o PostgreSQL guarda só tentativas e respostas.
+
+O visual é próprio, inspirado no estilo do Claude, sem logo ou marca da Anthropic.
+
+## Licença
+
+[MIT](LICENSE).
