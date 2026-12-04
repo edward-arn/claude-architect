@@ -61,7 +61,7 @@ function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [s
   </article>;
 }
 
-/** A page is 'overview', 'scenarios', 'glossary' or a topic id such as '1.3'. */
+/** A page is 'overview', 'scenarios', 'glossary', 'tips' or a topic id such as '1.3'. */
 type Page = string;
 
 export default function Content({ openMaterial, practice }: { openMaterial: (kind: 'flashcards' | 'cheatsheet') => void; practice: () => void }) {
@@ -69,7 +69,7 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
   const [menu, setMenu] = useState(false);
   const [studied, setStudied] = useState(readStudied);
   const [query, setQuery] = useState('');
-  const { domains, concepts, overview, scenarios, glossary } = guide[lang];
+  const { domains, concepts, overview, scenarios, glossary, tips } = guide[lang];
   const NAMES = names();
   const topics = domains.flatMap(d => d.topics);
   const toggle = (id: string) => setStudied(old => {
@@ -81,9 +81,9 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
   const setPageKeepingMenu = (next: Page) => { setPage(next); window.scrollTo(0, 0); };
   const domain = domains.find(d => d.topics.some(topic => topic.id === page));
   const topic = domain?.topics.find(x => x.id === page);
-  const labels: Record<string, string> = { overview: t('Visão geral', 'Overview'), scenarios: t('Cenários', 'Scenarios'), glossary: t('Glossário', 'Glossary') };
+  const labels: Record<string, string> = { overview: t('Visão geral', 'Overview'), scenarios: t('Cenários', 'Scenarios'), glossary: t('Glossário', 'Glossary'), tips: t('Dicas de quem fez', 'Exam-taker tips') };
   const label = (key: Page) => labels[key] ?? `${key} ${topics.find(x => x.id === key)?.title}`;
-  const order: Page[] = ['overview', ...topics.map(x => x.id), 'scenarios', 'glossary'];
+  const order: Page[] = ['overview', ...topics.map(x => x.id), 'scenarios', 'glossary', 'tips'];
   const at = order.indexOf(page);
   const item = (key: Page) => <button className={'side-item' + (page === key ? ' on' : '')} aria-current={page === key ? 'page' : undefined} onClick={() => open(key)}>{labels[key]}</button>;
   return <>
@@ -104,6 +104,7 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
           </div>; })}
         {item('scenarios')}
         {item('glossary')}
+        {item('tips')}
         <div className="side-extra"><button onClick={() => openMaterial('flashcards')}>Flashcards</button><button onClick={() => openMaterial('cheatsheet')}>Cheat sheets</button><button onClick={practice}>{t('Simulados e Provas →', 'Practice and exams →')}</button></div>
       </nav>
 
@@ -119,6 +120,12 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
         {page === 'scenarios' && <div className="scenario-grid">{scenarios.map((s, i) => <section className="card topic" key={s.name}><p className="eyebrow">{t('CENÁRIO', 'SCENARIO')} {i + 1}</p><h2>{s.name}</h2><p>{s.story}</p><p><b>{t('Ferramentas', 'Tools')}:</b> {rich(s.tools)}</p><p>{s.domains.map(d => <button className="badge link" key={d} onClick={() => open(domains[d - 1].topics[0].id)}>D{d} · {NAMES[d - 1]}</button>)}</p><b>{t('Foque em', 'Focus on')}:</b><ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul></section>)}</div>}
 
         {page === 'glossary' && <section className="card topic"><label className="field">{t('Buscar termo', 'Search term')}<input type="search" value={query} onChange={e => setQuery(e.target.value)} /></label><dl className="glossary">{glossary.filter(([term, text]) => (term + ' ' + text).toLowerCase().includes(query.toLowerCase())).map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{rich(text)}</dd></div>)}</dl></section>}
+
+        {page === 'tips' && <>
+          <aside className="callout note"><p>{rich(tips.note)}</p></aside>
+          {tips.items.map((tip, i) => <section className="card topic" key={tip.title}><h2>{i + 1}. {tip.title}</h2><p>{rich(tip.text)}</p><p>{tip.sources.map(name => <span className="badge source" key={name}>{name}</span>)}</p></section>)}
+          <section className="card topic"><h2>{t('Fontes', 'Sources')}</h2><ul>{tips.links.map(([name, url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{name}</a></li>)}</ul></section>
+        </>}
 
         <nav className="pager" aria-label={t('Anterior e próximo', 'Previous and next')}>
           {at > 0 && <button onClick={() => open(order[at - 1])}><small>{t('← Anterior', '← Previous')}</small>{label(order[at - 1])}</button>}
