@@ -1,34 +1,57 @@
-# Como instalar (para quem recebeu este repositório)
+# Como instalar
 
-App de estudo para a certificação **Claude Certified Architect – Foundations (CCAR-F)**: conteúdo ilustrado, questões, simulados e prova cronometrada, tudo rodando no seu computador. Material não oficial.
+App de estudo para a certificação **Claude Certified Architect – Foundations (CCAR-F)**: conteúdo ilustrado, questões, simulados e prova cronometrada, tudo rodando no seu computador (Windows, macOS ou Linux). Material não oficial.
+
+## Pré-requisitos
+
+| Sistema | O que instalar |
+|---|---|
+| Windows | [Git](https://git-scm.com/downloads) e [Docker Desktop](https://www.docker.com/products/docker-desktop/) (usa WSL 2) |
+| macOS | [Git](https://git-scm.com/downloads) e [Docker Desktop](https://www.docker.com/products/docker-desktop/) |
+| Linux | Git e [Docker Engine](https://docs.docker.com/engine/install/) com o plugin Compose |
+
+Sem Git, baixe pelo botão **Code → Download ZIP** no GitHub, extraia e abra um terminal na pasta.
+
+## Baixar
+
+No terminal (PowerShell no Windows):
+
+```sh
+git clone https://github.com/edward-arn/claude-architect.git
+cd claude-architect
+```
 
 ## Com o Claude Code (recomendado)
 
-1. Clone e abra o Claude Code na pasta:
+Com o [Claude Code](https://code.claude.com/docs/en/setup) instalado, abra-o na pasta do projeto:
 
-   ```
-   git clone https://github.com/edward-arn/claude-architect.git
-   cd claude-architect
-   claude
-   ```
+```sh
+claude
+```
 
-2. Escreva:
+E escreva:
 
-   > Rode o agente instalador e deixe o projeto funcionando nesta máquina.
+> Rode o agente instalador e deixe o projeto funcionando nesta máquina.
 
-O agente verifica o que existe, **pede sua permissão** antes de instalar qualquer coisa, sobe o app e confere se respondeu. Depois é só abrir http://localhost:3090.
-
-Se você ainda não tem Git, baixe o repositório pelo botão **Code → Download ZIP** no GitHub.
+O agente verifica o que existe, **pede sua permissão** antes de instalar qualquer coisa, sobe o app e confere se respondeu.
 
 ## Manualmente
 
-Pré-requisitos: [Git](https://git-scm.com/downloads) e [Docker Desktop](https://www.docker.com/products/docker-desktop/) (no Linux, Docker Engine com o plugin Compose). Com o Docker aberto, na pasta do projeto:
+Com o Docker aberto, na pasta do projeto:
 
-```
+```sh
 docker compose up -d --build
 ```
 
-Abra http://localhost:3090.
+Abra http://localhost:3090. A primeira vez leva alguns minutos e precisa de internet.
+
+## Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| `Cannot connect to the Docker daemon` | Abra o Docker Desktop ou inicie o serviço do Docker |
+| `permission denied` no socket do Docker (Linux) | Rode com `sudo` ou siga os [passos pós-instalação](https://docs.docker.com/engine/install/linux-postinstall/) |
+| `port is already allocated` | Copie `.env.example` para `.env`, mude `APP_PORT` e suba de novo |
 
 ## Dia a dia
 
@@ -39,4 +62,4 @@ Abra http://localhost:3090.
 | Atualizar | `git pull` e depois `docker compose up -d --build` |
 | Ver erros | `docker compose logs backend frontend` |
 
-Seu histórico de provas fica só na sua máquina. Para usar no tablet e resolver problemas, veja o [README](README.md) e o [AGENTS.md](AGENTS.md).
+Seu histórico de provas fica só na sua máquina. Para acessar por tablet ou celular, veja o [README](README.md#acessar-por-tablet-ou-celular). Outros problemas estão no [AGENTS.md](AGENTS.md#problemas-comuns).
