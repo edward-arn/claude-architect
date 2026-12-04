@@ -31,6 +31,14 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
     return { en: set(''), pt: set('.pt') };
   }
 
+  /** Quick check at the end of a guide topic: answers go along and nothing is stored. */
+  @Get('quiz/:topic') quiz(@Param('topic') topic: string) {
+    return bank.filter(q => q.topic === topic && q.status === 'ok').map(q => {
+      const scenario = meta.scenarios.find((s: any) => s.id === q.scenario);
+      return { ...publicQuestion(q), solution: solution(q), context: { name: scenario.name, name_pt: scenario.name_pt, context: scenario.context, context_pt: scenario.context_pt } };
+    });
+  }
+
   /** Questions whose most recent graded answer is wrong. */
   private async wrongIds() {
     const rows = await this.db.attemptAnswer.findMany({ where: { correct: { not: null } }, orderBy: { updatedAt: 'asc' } });

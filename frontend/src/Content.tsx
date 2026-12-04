@@ -3,6 +3,7 @@ import { guide } from './content';
 import { lang, t } from './i18n';
 import type { Block, Topic } from './content/types';
 import { videos, type Video } from './content/videos';
+import Quiz from './Quiz';
 import './content.css';
 
 const rich = (text: string) => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -73,6 +74,7 @@ function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [s
       <p>{t('Vídeos complementares, não são material oficial da prova. Precisam de internet.', 'Complementary videos, not official exam material. They need internet access.')}</p>
       {videos[topic.id].map(video => <VideoCard key={video.id} video={video} />)}
     </section>}
+    <Quiz topic={topic.id} />
     <button className={'mark' + (done ? ' primary' : '')} aria-pressed={done} onClick={toggle}>{done ? t('✓ Estudado', '✓ Studied') : t('Marcar como estudado', 'Mark as studied')}</button>
   </article>;
 }

@@ -38,7 +38,7 @@ Para remover: `Remove-NetFirewallRule -DisplayName "CCAR-F Study 3090"`. O app n
 
 Dois blocos: **Conteúdos** e **Simulados e Provas**.
 
-**Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. Em parte dos tópicos há vídeos complementares em inglês (canais Anthropic, Claude e AI Engineer), que **não são material oficial da prova**; a lista fica em `frontend/src/content/videos.ts`. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
+**Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. No fim de cada tópico, **Vamos testar seus conhecimentos?** sorteia 3 questões do banco sobre o tema, com feedback imediato; não entram no histórico. Em parte dos tópicos há vídeos complementares em inglês (canais Anthropic, Claude e AI Engineer), que **não são material oficial da prova**; a lista fica em `frontend/src/content/videos.ts`. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
 
 ## Idiomas
 

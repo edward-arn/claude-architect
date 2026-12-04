@@ -2,12 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import Content from './Content';
+import { Explanation, Question, rich } from './Explanation';
 import { Lang, lang, setLang, t } from './i18n';
 
 type Group = { correct: number; total: number };
-type Texts = { explanation_correct: string; explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string };
-type Solution = { pt: Texts; correct: string[]; explanation_correct: string; explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string; references: string[] };
-type Question = { pt: { question: string; options: Record<string, string> }; id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean; status: string; question: string; options: Record<string, string>; choose: number; selected: string[]; marked: boolean; isCorrect: boolean | null; solution: Solution | null };
 type Result = { correct: number; total: number; score: number; passed: boolean; byDomain: Record<string, Group>; byScenario: Record<string, Group> };
 type Mode = 'exam' | 'simulado' | 'study' | 'review';
 type Attempt = { id: number; mode: Mode; finished: boolean; result: Result | null; remainingSeconds: number | null; questions: Question[] };
@@ -29,30 +27,8 @@ const request = async (path: string, payload?: unknown, method = 'GET') => {
 };
 const percent = (g?: Group) => g && g.total ? Math.round(g.correct / g.total * 100) : null;
 const clock = (s: number) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
-/** Renders `code` spans written with backticks; the bank uses no other markup. */
-const rich = (text: string) => text.split(/(`[^`]+`)/g).map((part, i) => part.startsWith('`') && part.endsWith('`') ? <code key={i}>{part.slice(1, -1)}</code> : part);
-
 function Bars({ rows }: { rows: { label: string; group?: Group }[] }) {
   return <>{rows.map(r => <div className="bar-row" key={r.label}><span>{r.label}</span><div className="mini-track"><div style={{ width: (percent(r.group) || 0) + '%' }} /></div><b>{percent(r.group) === null ? '—' : `${percent(r.group)}% (${r.group!.correct}/${r.group!.total})`}</b></div>)}</>;
-}
-
-function Explanation({ q, brief }: { q: Question; brief: boolean }) {
-  const s = q.solution!;
-  const x: Texts = lang === 'pt' ? s.pt : s;
-  const [full, setFull] = useState(!brief);
-  return <aside className={'correction ' + (q.isCorrect ? 'correct' : 'wrong')} role="status">
-    <h3>{q.isCorrect ? t('✓ Você acertou!', '✓ Correct!') : q.selected.length ? t('✕ Você errou!', '✕ Incorrect') : t('✕ Não respondida', '✕ Not answered')}</h3>
-    <p>{t('Sua resposta', 'Your answer')}: <b>{q.selected.join(', ') || '—'}</b> · {t('Correta', 'Correct')}: <b>{s.correct.join(', ')}</b></p>
-    {q.status === 'needs_review' && <p className="warning">needs_review: {t('as fontes divergem ou o ponto não foi confirmado integralmente. Confira as referências.', 'sources diverge or the point was not fully confirmed. Check the references.')}</p>}
-    <section><h4>{t('Por que a resposta certa está certa', 'Why the correct answer is right')}</h4><p>{rich(x.explanation_correct)}</p></section>
-    {full ? <section>
-      <h4>{t('Por que as outras estão erradas', 'Why the other options are wrong')}</h4>{Object.entries(x.explanation_wrong).sort().map(([letter, text]) => <p key={letter} className={q.selected.includes(letter) ? 'chosen-wrong' : ''}><b>{letter}.</b> {rich(text)}</p>)}
-      <h4>{t('Conceito-chave', 'Key concept')}</h4><p>{rich(x.key_concept)}</p>
-      <h4>{t('Pegadinha comum', 'Common trap')}</h4><p>{rich(x.common_trap)}</p>
-    </section> : <button className="text-button" onClick={() => setFull(true)}>{t('Ver explicação completa', 'Show full explanation')}</button>}
-    <section><h4>{t('Dica para memorizar', 'Memory tip')}</h4><p>{rich(x.memory_tip)}</p></section>
-    <p className="sources">{t('Referências', 'References')}: {s.references.map((url, i) => <a href={url} key={url} title={url} target="_blank" rel="noreferrer">[{i + 1}]</a>)}</p>
-  </aside>;
 }
 
 function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; home: () => void }) {
