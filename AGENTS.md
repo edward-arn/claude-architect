@@ -79,6 +79,7 @@ Informe a URL local e, se a pessoa quiser usar tablet ou celular, o endereço `h
 | `backend/src/main.ts`, `backend/src/exam.ts` | API; sorteio da prova e nota |
 | `backend/prisma/schema.prisma` | Tentativas e respostas (PostgreSQL) |
 | `data/bank/*.json` | Questões (schema no README) |
+| `labs/` | Agentes do Laboratório (Python). Após editar, regenere `frontend/src/content/labCode.ts`; `npm test` compara. Nunca rode com a conta da pessoa sem pedido |
 | `data/study/`, `data/meta.json` | Flashcards, cheat sheets, domínios e cenários |
 | `scripts/` | Validador e priorização de temas |
 | `docs/` | Fontes e temas high-yield |

@@ -4,6 +4,7 @@ import { lang, t } from './i18n';
 import type { Block, Topic } from './content/types';
 import { videos, type Video } from './content/videos';
 import Quiz from './Quiz';
+import { lab } from './content/lab';
 import './content.css';
 
 const rich = (text: string) => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
@@ -79,7 +80,7 @@ function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [s
   </article>;
 }
 
-/** A page is 'overview', 'scenarios', 'glossary', 'tips' or a topic id such as '1.3'. */
+/** A page is 'overview', 'scenarios', 'lab', 'glossary', 'tips' or a topic id such as '1.3'. */
 type Page = string;
 
 export default function Content({ openMaterial, practice }: { openMaterial: (kind: 'flashcards' | 'cheatsheet') => void; practice: () => void }) {
@@ -99,9 +100,9 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
   const setPageKeepingMenu = (next: Page) => { setPage(next); window.scrollTo(0, 0); };
   const domain = domains.find(d => d.topics.some(topic => topic.id === page));
   const topic = domain?.topics.find(x => x.id === page);
-  const labels: Record<string, string> = { overview: t('Visão geral', 'Overview'), scenarios: t('Cenários', 'Scenarios'), glossary: t('Glossário', 'Glossary'), tips: t('Dicas de quem fez', 'Exam-taker tips') };
+  const labels: Record<string, string> = { overview: t('Visão geral', 'Overview'), scenarios: t('Cenários', 'Scenarios'), lab: t('Laboratório', 'Lab'), glossary: t('Glossário', 'Glossary'), tips: t('Dicas de quem fez', 'Exam-taker tips') };
   const label = (key: Page) => labels[key] ?? `${key} ${topics.find(x => x.id === key)?.title}`;
-  const order: Page[] = ['overview', ...topics.map(x => x.id), 'scenarios', 'glossary', 'tips'];
+  const order: Page[] = ['overview', ...topics.map(x => x.id), 'scenarios', 'lab', 'glossary', 'tips'];
   const at = order.indexOf(page);
   const item = (key: Page) => <button className={'side-item' + (page === key ? ' on' : '')} aria-current={page === key ? 'page' : undefined} onClick={() => open(key)}>{labels[key]}</button>;
   return <>
@@ -121,6 +122,7 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
             {active && <ul>{d.topics.map(x => <li key={x.id}><button className={page === x.id ? 'on' : ''} aria-current={page === x.id ? 'page' : undefined} onClick={() => open(x.id)}><b>{x.id}</b><span>{x.title}</span>{studied.includes(x.id) && <em aria-label={t('estudado', 'studied')}>✓</em>}</button></li>)}</ul>}
           </div>; })}
         {item('scenarios')}
+        {item('lab')}
         {item('glossary')}
         {item('tips')}
         <div className="side-extra"><button onClick={() => openMaterial('flashcards')}>Flashcards</button><button onClick={() => openMaterial('cheatsheet')}>Cheat sheets</button><button onClick={practice}>{t('Simulados e Provas →', 'Practice and exams →')}</button></div>
@@ -136,6 +138,8 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
         </>}
 
         {page === 'scenarios' && <div className="scenario-grid">{scenarios.map((s, i) => <section className="card topic" key={s.name}><p className="eyebrow">{t('CENÁRIO', 'SCENARIO')} {i + 1}</p><h2>{s.name}</h2><p>{s.story}</p><p><b>{t('Ferramentas', 'Tools')}:</b> {rich(s.tools)}</p><p>{s.domains.map(d => <button className="badge link" key={d} onClick={() => open(domains[d - 1].topics[0].id)}>D{d} · {NAMES[d - 1]}</button>)}</p><b>{t('Foque em', 'Focus on')}:</b><ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul></section>)}</div>}
+
+        {page === 'lab' && lab(lang).map(section => <section className="card topic" key={section.title}><h2>{section.title}</h2><Blocks blocks={section.blocks} /></section>)}
 
         {page === 'glossary' && <section className="card topic"><label className="field">{t('Buscar termo', 'Search term')}<input type="search" value={query} onChange={e => setQuery(e.target.value)} /></label><dl className="glossary">{glossary.filter(([term, text]) => (term + ' ' + text).toLowerCase().includes(query.toLowerCase())).map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{rich(text)}</dd></div>)}</dl></section>}
 

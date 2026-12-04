@@ -42,6 +42,8 @@ Dois blocos: **Conteúdos** e **Simulados e Provas**.
 
 ## Idiomas
 
+O menu do guia tem também o **Laboratório**: passo a passo para montar três agentes (atendimento, revisor de código e extrator de notas) com o Claude Agent SDK em Python, numa pasta do seu computador e com o seu próprio login. O código completo está em [labs/](labs/). Rodar os agentes consome o seu plano ou créditos.
+
 O botão **PT / EN** no cabeçalho troca o idioma de interface, guia, questões, explicações, cenários, flashcards e cheat sheets. A escolha fica salva no navegador de cada aparelho (padrão: português). Termos técnicos e código ficam em inglês. O inglês é o texto original das questões; o português é tradução. **A prova real é em inglês**: antes de fazê-la, treine em EN.
 
 ## Modos

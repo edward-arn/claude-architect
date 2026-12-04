@@ -30,3 +30,10 @@ test('videos point to existing topics', async () => {
     for (const video of list) assert.match(video.id, /^[\w-]{11}$/);
   }
 });
+
+test('lab page shows the same code as labs/', async () => {
+  const { labCode } = await import('../frontend/src/content/labCode.ts');
+  for (const { file, parts } of Object.values(labCode)) {
+    assert.equal(parts.join(''), readFileSync(new URL(`../labs/${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), file);
+  }
+});
