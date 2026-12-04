@@ -30,7 +30,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(
 .site-header{height:64px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(20px,calc((100vw - 1140px)/2))}
 .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:18px;line-height:1.1}
 .brand small{display:block;font-family:var(--sans);color:var(--text-muted);font-size:11px;margin-top:3px}
-.brand-mark{display:grid;place-items:center;background:var(--accent);color:#fff;width:34px;height:34px;border-radius:10px;font-size:19px}
+.brand-mark{width:34px;height:34px;border-radius:10px}
 .text-button{border:0;background:none;color:var(--accent-hover);padding:8px;font-size:14px;font-weight:600}
 main{max-width:1140px;margin:auto;padding:28px 20px 64px}
 .eyebrow{font-size:11px;letter-spacing:.09em;color:var(--accent-hover);font-weight:700;margin-bottom:6px}

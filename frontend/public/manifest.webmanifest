@@ -1,0 +1,13 @@
+{
+  "name": "CCAR-F Study",
+  "short_name": "CCAR-F",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#c6613f",
+  "theme_color": "#c6613f",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

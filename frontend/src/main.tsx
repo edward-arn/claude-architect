@@ -247,7 +247,7 @@ function App() {
   const home = () => go({ name: 'home' });
   const practice = () => { go({ name: 'practice' }); refresh(); };
   return <div className="app-shell">
-    <header className="site-header"><div className="brand"><span className="brand-mark">C</span><span>CCAR-F Study<small>{t('Projeto independente, não oficial', 'Independent, unofficial project')}</small></span></div>
+    <header className="site-header"><div className="brand"><img className="brand-mark" src="/icon.svg" alt="" width="34" height="34" /><span>CCAR-F Study<small>{t('Projeto independente, não oficial', 'Independent, unofficial project')}</small></span></div>
       <div className="header-end">{page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>{t('Início', 'Home')}</button><button className="text-button" onClick={() => go({ name: 'content' })}>{t('Conteúdos', 'Study guide')}</button><button className="text-button" onClick={practice}>{t('Simulados e Provas', 'Practice and exams')}</button></nav>}
         <div className="lang-switch" role="group" aria-label={t('Idioma', 'Language')}>{(['pt', 'en'] as const).map(l => <button key={l} className={language === l ? 'on' : ''} aria-pressed={language === l} title={l === 'pt' ? 'Português' : 'English'} onClick={() => choose(l)}>{l.toUpperCase()}</button>)}</div></div></header>
     <main>
