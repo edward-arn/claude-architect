@@ -36,6 +36,12 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
     return user;
   }
 
+  /** Names offered on the entry screen. */
+  @Get('users') async users() {
+    const users = await this.db.user.findMany({ select: { id: true, name: true } });
+    return users.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  }
+
   /** Finds the user by name, creating it on first use. */
   @Post('session') async session(@Body() body: any) {
     const name = typeof body?.name === 'string' ? body.name.normalize('NFC').trim().replace(/\s+/g, ' ') : '';

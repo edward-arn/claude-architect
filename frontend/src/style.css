@@ -140,6 +140,9 @@ button.primary:hover:enabled{background:var(--accent-hover)}
 
 .login{max-width:460px;margin:24px auto}
 .login p{color:var(--text-muted);line-height:1.55}
+.user-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-bottom:18px;max-height:45vh;overflow:auto;padding:3px}
+.user-list button{border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);font-weight:600;padding:10px 12px;overflow-wrap:anywhere}
+.user-list button:hover:enabled{border-color:var(--accent);background:var(--accent-soft)}
 .login input{border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:10px;min-height:44px;font:inherit;font-size:16px;color:var(--text);background:var(--surface)}
 .who{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;min-width:0;overflow-wrap:anywhere}
 .priorities{padding-left:20px;margin:0}

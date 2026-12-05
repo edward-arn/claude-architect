@@ -21,7 +21,7 @@ Abra http://localhost:3090.
 - Opcional: copie `.env.example` para `.env` para mudar a porta ou a senha do banco. Defina a senha antes da primeira subida.
 - Backup: abra http://localhost:3090/api/export e salve o JSON (usuários, tentativas e questões).
 
-Várias pessoas podem usar a mesma cópia, cada uma identificada pelo nome (veja [Usuários e feedback](#usuários-e-feedback)). **Não há senha**: quem alcançar o endereço pode entrar com qualquer nome, ver e apagar o histórico dele, e `/api/export` mostra o de todos. Use apenas em redes de confiança e não o publique na internet.
+Várias pessoas podem usar a mesma cópia, cada uma identificada pelo nome (veja [Usuários e feedback](#usuários-e-feedback)). **Não há senha**: quem alcançar o endereço vê os nomes cadastrados, pode entrar com qualquer um, ver e apagar o histórico dele, e `/api/export` mostra o de todos. Use apenas em redes de confiança e não o publique na internet.
 
 ## Acessar por tablet ou celular
 
@@ -50,7 +50,7 @@ Várias pessoas podem usar a mesma cópia, cada uma identificada pelo nome (veja
 
 ## Usuários e feedback
 
-Ao abrir o app, digite seu nome. Se ele não existir, é criado na hora; maiúsculas e espaços extras são ignorados. O navegador lembra quem entrou, e **Trocar usuário** no cabeçalho sai. Cada nome tem o próprio histórico, temas estudados e feedback, guardados no PostgreSQL do Docker, então valem em qualquer aparelho.
+Ao abrir o app, toque no seu nome na lista (em ordem alfabética) ou digite um novo, que é criado na hora; maiúsculas e espaços extras são ignorados. O navegador lembra quem entrou, e **Trocar usuário** no cabeçalho volta à lista. Não há exclusão de usuários pelo app. Cada nome tem o próprio histórico, temas estudados e feedback, guardados no PostgreSQL do Docker, então valem em qualquer aparelho.
 
 **Meu feedback** usa as respostas de Prova, Simulado, Estudo e Revisão de erros. Questões em branco e o mini-teste do guia não contam.
 
