@@ -19,9 +19,9 @@ Abra http://localhost:3090.
 - A primeira execução precisa de internet (baixa imagens e pacotes). Depois funciona offline: `docker compose up -d`. Só os links de referência e os vídeos do guia (incorporados do YouTube) precisam de internet.
 - Parar: `docker compose down`. O histórico fica no volume `ccarf_pg`. `docker compose down -v` **apaga** o histórico.
 - Opcional: copie `.env.example` para `.env` para mudar a porta ou a senha do banco. Defina a senha antes da primeira subida.
-- Backup do histórico: abra http://localhost:3090/api/export e salve o JSON.
+- Backup: abra http://localhost:3090/api/export e salve o JSON (usuários, tentativas e questões).
 
-Cada pessoa roda a própria cópia, com o próprio histórico. **O app não tem login**: quem alcançar o endereço pode ver e apagar o histórico. Use apenas em redes de confiança e não o publique na internet.
+Várias pessoas podem usar a mesma cópia, cada uma identificada pelo nome (veja [Usuários e feedback](#usuários-e-feedback)). **Não há senha**: quem alcançar o endereço pode entrar com qualquer nome, ver e apagar o histórico dele, e `/api/export` mostra o de todos. Use apenas em redes de confiança e não o publique na internet.
 
 ## Acessar por tablet ou celular
 
@@ -48,11 +48,23 @@ Cada pessoa roda a própria cópia, com o próprio histórico. **O app não tem 
    - **macOS:** em Ajustes do Sistema → Rede → Firewall, permita conexões de entrada para o Docker.
    - **Linux:** com `firewalld` ou `ufw`, libere a porta 3090/TCP somente para a rede local. Portas publicadas pelo Docker podem ignorar as regras do `ufw`, então não conte com ele para bloquear o acesso.
 
+## Usuários e feedback
+
+Ao abrir o app, digite seu nome. Se ele não existir, é criado na hora; maiúsculas e espaços extras são ignorados. O navegador lembra quem entrou, e **Trocar usuário** no cabeçalho sai. Cada nome tem o próprio histórico, temas estudados e feedback, guardados no PostgreSQL do Docker, então valem em qualquer aparelho.
+
+**Meu feedback** usa as respostas de Prova, Simulado, Estudo e Revisão de erros. Questões em branco e o mini-teste do guia não contam.
+
+- Um domínio fica como **estudar** abaixo de 69% de acerto (equivalente ao corte 720), **reforçar** de 69% a 84% e **bom** a partir de 85%. Com menos de 5 respostas ele não é avaliado.
+- As áreas aparecem na ordem: primeiro as abaixo do corte; dentro de cada grupo, pelo peso do domínio na prova vezes a taxa de erro.
+- Para cada tópico fraco, mostra as questões erradas, o conceito-chave, a pegadinha e um atalho para o guia.
+
+Sessões gravadas antes da criação dos usuários continuam no banco, mas não aparecem para ninguém. **Descartar** uma sessão em andamento apaga também as respostas dela.
+
 ## Tela inicial
 
-Dois blocos: **Conteúdos** e **Simulados e Provas**.
+Três blocos: **Conteúdos**, **Simulados e Provas** e **Meu feedback**.
 
-**Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. No fim de cada tópico, **Vamos testar seus conhecimentos?** sorteia 3 questões do banco sobre o tema, com feedback imediato; não entram no histórico. Em parte dos tópicos há vídeos complementares em inglês (canais Anthropic, Claude e AI Engineer), que **não são material oficial da prova**; a lista fica em `frontend/src/content/videos.ts`. A marcação "estudado" fica salva **no navegador de cada aparelho** (diferente do histórico das provas). Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
+**Conteúdos** é o guia de estudo, em português ou inglês: abas por domínio, os 30 objetivos do exam guide com diagramas, tabelas, exemplos de código, "evite/prefira", pegadinhas e prioridade; além de visão geral com gráfico de pesos, os 6 cenários, glossário, flashcards e cheat sheets. No fim de cada tópico, **Vamos testar seus conhecimentos?** sorteia 3 questões do banco sobre o tema, com feedback imediato; não entram no histórico. Em parte dos tópicos há vídeos complementares em inglês (canais Anthropic, Claude e AI Engineer), que **não são material oficial da prova**; a lista fica em `frontend/src/content/videos.ts`. A marcação "estudado" fica salva no banco, por usuário. Os textos ficam em `frontend/src/content/` (inglês em `en/`); após editar, rode `docker compose up -d --build`.
 
 ## Laboratório
 
@@ -77,13 +89,27 @@ Detalhes:
 - A nota é linear (`100 + 900 × acertos / 60`; passa com 42 de 60). A escala real da Anthropic não é publicada.
 - Itens de múltipla resposta só contam se você marcar exatamente as duas corretas.
 - O cronômetro é controlado pelo servidor e continua mesmo se a página for fechada.
-- O progresso fica no PostgreSQL, então todos os aparelhos que acessam o mesmo computador veem o mesmo histórico.
+- O progresso fica no PostgreSQL, então o mesmo nome vê o mesmo histórico em qualquer aparelho.
 
 ## Questões
 
-182 questões em `data/bank/domain1.json` … `domain5.json`.
+A fonte oficial é a tabela `Question` do PostgreSQL. Ao iniciar, o backend insere nela as questões de `data/bank/domain1.json` … `domain5.json` (182 hoje) cujo `id` ainda não existe, e **nunca sobrescreve** as que já estão lá.
 
-### Adicionar ou editar
+### Corrigir uma questão existente
+
+Altere direto no banco; vale na próxima requisição, sem reiniciar:
+
+```sh
+docker compose exec postgres psql -U ccarf -d ccarf
+```
+
+```sql
+UPDATE "Question" SET "memoryTip" = 'novo texto', "updatedAt" = now() WHERE id = 'ccar-d1-001';
+```
+
+Os textos em português ficam na coluna `pt` (JSON). Editar o JSON de uma questão já carregada não muda o app. Para que outras instalações recebam a correção, é preciso aplicá-la no banco de cada uma.
+
+### Adicionar novas
 
 ```json
 {
@@ -116,7 +142,7 @@ Detalhes:
 Depois:
 
 ```sh
-npm run validate          # schema, distribuição, referências, needs_review
+npm run validate          # schema, distribuição, referências, needs_review (valida o JSON, não o banco)
 docker compose restart backend
 ```
 
@@ -161,7 +187,7 @@ Regra: a oficial prevalece. Onde o guia e a documentação atual (ambos oficiais
 
 ## Stack
 
-React, Vite e Tailwind (servidos por nginx), NestJS, Prisma, PostgreSQL e Docker Compose. O banco de questões fica em JSON, lido pelo backend na inicialização; o PostgreSQL guarda só tentativas e respostas.
+React, Vite e Tailwind (servidos por nginx), NestJS, Prisma, PostgreSQL e Docker Compose. O PostgreSQL guarda questões, usuários, temas estudados, tentativas e respostas; os JSON de `data/bank/` servem de carga de questões novas.
 
 O visual é próprio, inspirado no estilo do Claude, sem logo ou marca da Anthropic.
 
