@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { request } from './api';
 import { guide } from './content';
 import { lang, t } from './i18n';
 import type { Block, Topic } from './content/types';
@@ -60,9 +61,6 @@ function VideoCard({ video }: { video: Video }) {
   </div>;
 }
 
-const STORAGE = 'ccarf-studied';
-const readStudied = (): string[] => { try { return JSON.parse(localStorage.getItem(STORAGE) || '[]'); } catch { return []; } };
-
 function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [string, string, string]; done: boolean; toggle: () => void }) {
   return <article className={'card topic' + (done ? ' done' : '')}>
     <header><span className="topic-id">{topic.id}</span><div><h2>{topic.title}</h2><span className={'badge ' + topic.priority}>{priority()[topic.priority]}</span></div></header>
@@ -83,19 +81,27 @@ function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [s
 /** A page is 'overview', 'scenarios', 'lab', 'glossary', 'tips' or a topic id such as '1.3'. */
 type Page = string;
 
-export default function Content({ openMaterial, practice }: { openMaterial: (kind: 'flashcards' | 'cheatsheet') => void; practice: () => void }) {
-  const [page, setPage] = useState<Page>('overview');
+export default function Content({ start, openMaterial, practice }: { start?: string; openMaterial: (kind: 'flashcards' | 'cheatsheet') => void; practice: () => void }) {
+  const [page, setPage] = useState<Page>(start || 'overview');
   const [menu, setMenu] = useState(false);
-  const [studied, setStudied] = useState(readStudied);
+  const [studied, setStudied] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState('');
   const [query, setQuery] = useState('');
   const { domains, concepts, overview, scenarios, glossary, tips } = guide[lang];
   const NAMES = names();
   const topics = domains.flatMap(d => d.topics);
-  const toggle = (id: string) => setStudied(old => {
-    const next = old.includes(id) ? old.filter(x => x !== id) : [...old, id];
-    try { localStorage.setItem(STORAGE, JSON.stringify(next)); } catch { /* private mode: keep in memory */ }
-    return next;
-  });
+  const load = () => { request('studied').then((list: string[]) => { setStudied(list); setLoaded(true); setFailed(''); })
+    .catch((error: Error) => setFailed(t('Não foi possível carregar seu progresso: ', 'Could not load your progress: ') + error.message)); };
+  useEffect(load, []);
+  // Shown at once; undone if the server did not record it.
+  async function toggle(id: string) {
+    const mark = !studied.includes(id);
+    const apply = (on: boolean) => setStudied(old => on ? [...old.filter(x => x !== id), id] : old.filter(x => x !== id));
+    apply(mark); setFailed('');
+    try { await request('studied', { topic: id, studied: mark }); }
+    catch (error: any) { apply(!mark); setFailed(t('Não foi possível salvar: ', 'Could not save: ') + error.message); }
+  }
   const open = (next: Page) => { setPage(next); setMenu(false); window.scrollTo(0, 0); };
   const setPageKeepingMenu = (next: Page) => { setPage(next); window.scrollTo(0, 0); };
   const domain = domains.find(d => d.topics.some(topic => topic.id === page));
@@ -108,7 +114,8 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
   return <>
     <p className="eyebrow">{t('CONTEÚDOS', 'STUDY GUIDE')}</p>
     <h1>{t('Guia de estudo CCAR-F', 'CCAR-F study guide')}</h1>
-    <div className="study-progress"><div className="mini-track"><div style={{ width: studied.length / topics.length * 100 + '%' }} /></div><span>{t(`${studied.length} de ${topics.length} temas estudados (neste aparelho)`, `${studied.length} of ${topics.length} topics studied (on this device)`)}</span></div>
+    <div className="study-progress"><div className="mini-track"><div style={{ width: studied.length / topics.length * 100 + '%' }} /></div><span>{loaded ? t(`${studied.length} de ${topics.length} temas estudados`, `${studied.length} of ${topics.length} topics studied`) : t('Carregando seu progresso…', 'Loading your progress…')}</span></div>
+    {failed && <p className="warning" role="alert">{failed} {!loaded && <button className="text-button" onClick={load}>{t('Tentar de novo', 'Try again')}</button>}</p>}
 
     <div className="guide">
       <button className="side-toggle" aria-expanded={menu} aria-controls="guide-menu" onClick={() => setMenu(!menu)}><span>{menu ? '✕' : '☰'} {t('Menu', 'Menu')}</span><small>{label(page)}</small></button>
@@ -134,7 +141,7 @@ export default function Content({ openMaterial, practice }: { openMaterial: (kin
         {domain && topic && <>
           <p className="crumb">{t('Domínio', 'Domain')} {domain.domain} · {NAMES[domain.domain - 1]} · {WEIGHTS[domain.domain - 1]}%</p>
           {topic === domain.topics[0] && <section className="domain-hero" style={{ borderColor: COLORS[domain.domain - 1] }}><p>{domain.intro}</p><p className="mantra">“{domain.mantra}”</p></section>}
-          <TopicCard key={topic.id} topic={topic} concept={concepts[topic.id]} done={studied.includes(topic.id)} toggle={() => toggle(topic.id)} />
+          <TopicCard key={topic.id} topic={topic} concept={concepts[topic.id]} done={studied.includes(topic.id)} toggle={() => { if (loaded) toggle(topic.id); }} />
         </>}
 
         {page === 'scenarios' && <div className="scenario-grid">{scenarios.map((s, i) => <section className="card topic" key={s.name}><p className="eyebrow">{t('CENÁRIO', 'SCENARIO')} {i + 1}</p><h2>{s.name}</h2><p>{s.story}</p><p><b>{t('Ferramentas', 'Tools')}:</b> {rich(s.tools)}</p><p>{s.domains.map(d => <button className="badge link" key={d} onClick={() => open(domains[d - 1].topics[0].id)}>D{d} · {NAMES[d - 1]}</button>)}</p><b>{t('Foque em', 'Focus on')}:</b><ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul></section>)}</div>}

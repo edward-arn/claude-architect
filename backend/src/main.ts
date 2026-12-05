@@ -1,16 +1,18 @@
 import 'reflect-metadata';
-import { Module, Controller, Get, Post, Delete, Body, Param, Injectable, HttpException } from '@nestjs/common';
+import { Module, Controller, Get, Post, Delete, Body, Param, Headers, Injectable, HttpException } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { PrismaClient } from '@prisma/client';
 import { readFileSync, readdirSync } from 'fs';
 import { Question, buildExam, grade, isCorrect, shuffle } from './exam';
+import { fromRow, toRow } from './bank';
+import { buildFeedback } from './feedback';
 
 const DATA = process.env.DATA_DIR || '/app/data';
 const readJson = (file: string) => JSON.parse(readFileSync(`${DATA}/${file}`, 'utf8'));
 const meta = readJson('meta.json');
-// The bank lives in versioned JSON files; restart the backend after editing them.
-const bank: Question[] = readdirSync(`${DATA}/bank`).filter(f => f.endsWith('.json')).sort().flatMap(f => readJson('bank/' + f));
-const byId = new Map(bank.map(q => [q.id, q]));
+/** JSON files that feed the database. Ids already there are never overwritten. */
+const files = (): Question[] => readdirSync(`${DATA}/bank`).filter(f => f.endsWith('.json')).sort().flatMap(f => readJson('bank/' + f));
+type Bank = Map<string, Question>;
 
 @Injectable() class Db extends PrismaClient {}
 
@@ -20,10 +22,59 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
 @Controller() class Api {
   constructor(private db: Db) {}
 
-  @Get('health') health() { return { ok: true, questions: bank.length }; }
+  /** Read on each request, so that corrections made in the database show up at once. */
+  private async bank(): Promise<Bank> {
+    const rows = await this.db.question.findMany({ orderBy: { id: 'asc' } });
+    return new Map(rows.map(r => [r.id, fromRow(r)]));
+  }
 
-  @Get('meta') meta() {
-    return { ...meta, questions: bank.map(q => ({ id: q.id, domain: q.domain, scenario: q.scenario, difficulty: q.difficulty, high_yield: q.high_yield })) };
+  /** No password by design: the browser says who it is. */
+  private async user(raw: unknown) {
+    const id = Number(raw);
+    const user = Number.isInteger(id) && id > 0 && id < 2 ** 31 ? await this.db.user.findUnique({ where: { id } }) : null;
+    if (!user) throw new HttpException('Atualize a página e entre com seu nome. / Reload the page and sign in.', 401);
+    return user;
+  }
+
+  /** Finds the user by name, creating it on first use. */
+  @Post('session') async session(@Body() body: any) {
+    const name = typeof body?.name === 'string' ? body.name.normalize('NFC').trim().replace(/\s+/g, ' ') : '';
+    if (!name || name.length > 40) throw new HttpException('Invalid name', 400);
+    const nameKey = name.toLocaleLowerCase('pt-BR');
+    const existing = await this.db.user.findUnique({ where: { nameKey } });
+    const user = existing ?? await this.db.user.upsert({ where: { nameKey }, create: { name, nameKey }, update: {} });
+    return { id: user.id, name: user.name, created: !existing };
+  }
+
+  private async studiedTopics(userId: number) {
+    return (await this.db.studiedTopic.findMany({ where: { userId } })).map(r => r.topic);
+  }
+
+  @Get('studied') async studied(@Headers('x-user-id') uid: string) {
+    return this.studiedTopics((await this.user(uid)).id);
+  }
+
+  @Post('studied') async setStudied(@Headers('x-user-id') uid: string, @Body() body: any) {
+    const { id: userId } = await this.user(uid);
+    const topic = body?.topic;
+    if (typeof topic !== 'string' || !/^[1-5]\.\d{1,2}$/.test(topic)) throw new HttpException('Invalid topic', 400);
+    if (body.studied) await this.db.studiedTopic.upsert({ where: { userId_topic: { userId, topic } }, create: { userId, topic }, update: {} });
+    else await this.db.studiedTopic.deleteMany({ where: { userId, topic } });
+    return { ok: true };
+  }
+
+  @Get('feedback') async feedback(@Headers('x-user-id') uid: string) {
+    const { id: userId } = await this.user(uid);
+    await this.closeExpired(userId);
+    const rows = await this.db.attemptAnswer.findMany({ where: { correct: { not: null }, attempt: { userId } }, orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }] });
+    const answers = rows.map(r => ({ questionId: r.questionId, correct: !!r.correct }));
+    return { ...buildFeedback([...(await this.bank()).values()], meta.domains, answers, meta.exam.passingScore), studied: await this.studiedTopics(userId) };
+  }
+
+  @Get('health') async health() { return { ok: true, questions: await this.db.question.count() }; }
+
+  @Get('meta') async meta() {
+    return { ...meta, questions: [...(await this.bank()).values()].map(q => ({ id: q.id, domain: q.domain, scenario: q.scenario, difficulty: q.difficulty, high_yield: q.high_yield })) };
   }
 
   @Get('study') study() {
@@ -32,23 +83,25 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
   }
 
   /** Quick check at the end of a guide topic: answers go along and nothing is stored. */
-  @Get('quiz/:topic') quiz(@Param('topic') topic: string) {
-    return bank.filter(q => q.topic === topic && q.status === 'ok').map(q => {
+  @Get('quiz/:topic') async quiz(@Param('topic') topic: string) {
+    return [...(await this.bank()).values()].filter(q => q.topic === topic && q.status === 'ok').map(q => {
       const scenario = meta.scenarios.find((s: any) => s.id === q.scenario);
       return { ...publicQuestion(q), solution: solution(q), context: { name: scenario.name, name_pt: scenario.name_pt, context: scenario.context, context_pt: scenario.context_pt } };
     });
   }
 
   /** Questions whose most recent graded answer is wrong. */
-  private async wrongIds() {
-    const rows = await this.db.attemptAnswer.findMany({ where: { correct: { not: null } }, orderBy: { updatedAt: 'asc' } });
+  private async wrongIds(userId: number, byId: Bank) {
+    const rows = await this.db.attemptAnswer.findMany({ where: { correct: { not: null }, attempt: { userId } }, orderBy: { updatedAt: 'asc' } });
     const latest = new Map(rows.map(r => [r.questionId, r.correct]));
     return [...latest].filter(([id, ok]) => !ok && byId.has(id)).map(([id]) => id);
   }
 
-  @Get('overview') async overview() {
-    await this.closeExpired();
-    const attempts = await this.db.attempt.findMany({ orderBy: { id: 'asc' }, include: { answers: true } });
+  @Get('overview') async overview(@Headers('x-user-id') uid: string) {
+    const { id: userId } = await this.user(uid);
+    await this.closeExpired(userId);
+    const byId = await this.bank();
+    const attempts = await this.db.attempt.findMany({ where: { userId }, orderBy: { id: 'asc' }, include: { answers: true } });
     const domains: Record<string, { correct: number; total: number }> = {};
     const history = attempts.map(a => {
       const graded = a.answers.filter(r => r.correct !== null && byId.has(r.questionId));
@@ -63,10 +116,13 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
         answered: graded.length, correct: graded.filter(r => r.correct).length, byDomain: result?.byDomain || byDomain, score: result?.score ?? null, passed: result?.passed ?? null };
     });
     const open = attempts.filter(a => !a.finishedAt).reverse().map(a => ({ id: a.id, mode: a.mode, size: (a.questionIds as string[]).length, answered: a.answers.filter(r => (r.selected as string[]).length).length }));
-    return { domains, history, open, wrong: (await this.wrongIds()).length };
+    return { domains, history, open, wrong: (await this.wrongIds(userId, byId)).length };
   }
 
-  @Post('attempts') async create(@Body() body: any) {
+  @Post('attempts') async create(@Headers('x-user-id') uid: string, @Body() body: any) {
+    const { id: userId } = await this.user(uid);
+    const byId = await this.bank();
+    const bank = [...byId.values()];
     const mode = body?.mode;
     const f = body?.filters || {};
     let ids: string[] = [];
@@ -84,12 +140,20 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
       ids = shuffle(bank.filter(q => (!f.domain || q.domain === Number(f.domain)) && (!f.scenario || q.scenario === f.scenario) &&
         (!f.difficulty || q.difficulty === f.difficulty) && (!f.highYield || q.high_yield))).map(q => q.id);
     } else if (mode === 'review') {
-      ids = shuffle(await this.wrongIds());
+      ids = shuffle(await this.wrongIds(userId, byId));
     } else throw new HttpException('Invalid mode', 400);
     if (!ids.length) throw new HttpException('No questions match', 400);
     const deadline = mode === 'exam' ? new Date(Date.now() + meta.exam.minutes * 60_000) : null;
-    const attempt = await this.db.attempt.create({ data: { mode, questionIds: ids, scenarios, deadline } });
+    const attempt = await this.db.attempt.create({ data: { userId, mode, questionIds: ids, scenarios, deadline } });
     return this.view(attempt.id);
+  }
+
+  /** Attempt that belongs to the user asking for it. */
+  private async own(uid: unknown, raw: string) {
+    const { id } = await this.user(uid);
+    const attempt = await this.load(raw);
+    if (attempt.userId !== id) throw new HttpException('Attempt not found', 404);
+    return attempt;
   }
 
   private async load(raw: string | number) {
@@ -100,14 +164,15 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
     return attempt;
   }
 
-  private async closeExpired() {
-    const expired = await this.db.attempt.findMany({ where: { finishedAt: null, deadline: { lt: new Date() } } });
+  private async closeExpired(userId: number) {
+    const expired = await this.db.attempt.findMany({ where: { userId, finishedAt: null, deadline: { lt: new Date() } } });
     for (const a of expired) await this.close(a.id);
   }
 
   private async close(id: number) {
     const attempt = await this.load(id);
     if (attempt.finishedAt) return;
+    const byId = await this.bank();
     const questions = (attempt.questionIds as string[]).map(q => byId.get(q)).filter(Boolean) as Question[];
     const answers = Object.fromEntries(attempt.answers.map(r => [r.questionId, r.selected as string[]]));
     if (attempt.mode === 'exam') {
@@ -124,6 +189,7 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
   private async view(id: number) {
     let attempt = await this.load(id);
     if (!attempt.finishedAt && attempt.deadline && attempt.deadline < new Date()) { await this.close(id); attempt = await this.load(id); }
+    const byId = await this.bank();
     const rows = new Map(attempt.answers.map(r => [r.questionId, r]));
     const finished = !!attempt.finishedAt;
     const questions = (attempt.questionIds as string[]).filter(q => byId.has(q)).map(qid => {
@@ -139,10 +205,11 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
       remainingSeconds: attempt.deadline && !finished ? Math.max(0, Math.round((attempt.deadline.getTime() - Date.now()) / 1000)) : null, questions };
   }
 
-  @Get('attempts/:id') get(@Param('id') id: string) { return this.view(Number(id)); }
+  @Get('attempts/:id') async get(@Headers('x-user-id') uid: string, @Param('id') id: string) { return this.view((await this.own(uid, id)).id); }
 
-  @Post('attempts/:id/answers') async answer(@Param('id') raw: string, @Body() body: any) {
-    const attempt = await this.load(raw);
+  @Post('attempts/:id/answers') async answer(@Headers('x-user-id') uid: string, @Param('id') raw: string, @Body() body: any) {
+    const attempt = await this.own(uid, raw);
+    const byId = await this.bank();
     const q = byId.get(body?.questionId);
     if (!q || !(attempt.questionIds as string[]).includes(q.id)) throw new HttpException('Invalid question', 400);
     const selected: string[] = Array.isArray(body.selected) ? [...new Set<string>(body.selected)].sort() : [];
@@ -159,24 +226,37 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
     return this.view(attempt.id);
   }
 
-  @Post('attempts/:id/finish') async finish(@Param('id') raw: string) {
-    const attempt = await this.load(raw);
+  @Post('attempts/:id/finish') async finish(@Headers('x-user-id') uid: string, @Param('id') raw: string) {
+    const attempt = await this.own(uid, raw);
     await this.close(attempt.id);
     return this.view(attempt.id);
   }
 
-  @Delete('attempts/:id') async remove(@Param('id') raw: string) {
-    const attempt = await this.load(raw);
+  @Delete('attempts/:id') async remove(@Headers('x-user-id') uid: string, @Param('id') raw: string) {
+    const attempt = await this.own(uid, raw);
     await this.db.attempt.delete({ where: { id: attempt.id } });
     return { ok: true };
   }
 
-  @Get('export') async export() { return this.db.attempt.findMany({ include: { answers: true } }); }
+  /** Full backup, including the questions, since the database is their source of truth. */
+  @Get('export') async export() {
+    return {
+      users: await this.db.user.findMany({ include: { studied: true } }),
+      attempts: await this.db.attempt.findMany({ include: { answers: true } }),
+      questions: [...(await this.bank()).values()],
+    };
+  }
 }
 @Module({ controllers: [Api], providers: [Db] }) class App {}
+/** Inserts the questions of data/bank that the database does not have yet. */
+async function seed(db: PrismaClient) {
+  const { count } = await db.question.createMany({ data: files().map(q => toRow(q) as any), skipDuplicates: true });
+  console.log(`Questions added from data/bank: ${count}`);
+}
 async function main() {
   const app = await NestFactory.create(App);
   app.setGlobalPrefix('api');
+  await seed(app.get(Db));
   await app.listen(3000, '0.0.0.0');
 }
 main();
