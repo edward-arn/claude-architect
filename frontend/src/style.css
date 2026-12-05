@@ -138,9 +138,19 @@ button.primary:hover:enabled{background:var(--accent-hover)}
 @media(max-width:850px){.question-layout{grid-template-columns:1fr}.navigator{position:static}.question-grid{grid-template-columns:repeat(10,1fr);max-height:none}.metrics{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){main{padding:18px 14px 52px}.site-header{padding:0 14px}h1{font-size:23px}.question-panel{padding:15px}.question-prose{font-size:17px}.metrics{grid-template-columns:repeat(2,1fr)}.day-card{flex-wrap:wrap}.filters{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr 100px}.bar-row .mini-track{grid-column:1/-1;order:3}.question-grid{grid-template-columns:repeat(6,1fr)}}
 
-.login{max-width:460px;margin:24px auto}
-.login p{color:var(--text-muted);line-height:1.55}
-.login input{border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:10px;min-height:44px;font:inherit;font-size:16px;color:var(--text);background:var(--surface)}
+.login{text-align:center;padding-top:16px}
+.login h1{font-size:clamp(28px,5vw,42px);margin-bottom:30px}
+.profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-bottom:18px}
+.profile{width:116px;padding:0;border:0;background:none;color:var(--text-muted);font-size:15px}
+.profile i{display:grid;place-items:center;width:116px;height:116px;border:3px solid transparent;border-radius:var(--radius);color:#fff;font:normal 600 46px var(--serif);margin-bottom:10px;transition:transform .15s,border-color .15s}
+.profile span{display:block;overflow-wrap:anywhere}
+.profile:hover:enabled,.profile:focus-visible{color:var(--text)}
+.profile:hover:enabled i,.profile:focus-visible i{transform:scale(1.07);border-color:var(--accent)}
+.new-student{max-width:420px;margin:16px auto;text-align:left}
+.new-student input{border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:10px;min-height:46px;width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg)}
+.new-student .question-actions{margin-top:14px}
+.new-student .enter{margin-left:auto}
+@media(max-width:480px){.profiles{gap:16px}.profile,.profile i{width:96px}.profile i{height:96px;font-size:38px}}
 .who{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;min-width:0;overflow-wrap:anywhere}
 .priorities{padding-left:20px;margin:0}
 .priorities li{margin-bottom:14px;line-height:1.55}

@@ -206,6 +206,7 @@ function Material({ kind, meta, data }: { kind: 'flashcards' | 'cheatsheet'; met
 
 function App() {
   const [user, setUser] = useState<User | null>(remembered);
+  const [switching, setSwitching] = useState(false);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [study, setStudy] = useState<Study | null>(null);
@@ -225,17 +226,20 @@ function App() {
     try { go({ name: 'attempt', attempt: await action() }); } catch (error: any) { fail(error); } finally { setBusy(false); }
   };
   const home = () => go({ name: 'home' });
-  const signOut = () => { forget(); setUser(null); setOverview(null); home(); };
+  const signOut = () => { forget(); setUser(null); setSwitching(false); setOverview(null); home(); };
+  // Whoever is signed in stays so until another name is picked.
+  const switchUser = () => { home(); setSwitching(true); };
+  const signedIn = user && !switching;
   // The API answers 401 when the remembered user no longer exists.
   useEffect(() => { window.addEventListener('ccarf-signout', signOut); return () => window.removeEventListener('ccarf-signout', signOut); }, []);
   const practice = () => { go({ name: 'practice' }); refresh(); };
   return <div className="app-shell">
     <header className="site-header"><div className="brand"><img className="brand-mark" src="/icon.svg" alt="" width="34" height="34" /><span>CCAR-F Study<small>{t('Projeto independente, não oficial', 'Independent, unofficial project')}</small></span></div>
-      <div className="header-end">{user && page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>{t('Início', 'Home')}</button><button className="text-button" onClick={() => go({ name: 'content' })}>{t('Conteúdos', 'Study guide')}</button><button className="text-button" onClick={practice}>{t('Simulados e Provas', 'Practice and exams')}</button><button className="text-button" onClick={() => go({ name: 'feedback' })}>{t('Meu feedback', 'My feedback')}</button></nav>}
-        {user && <div className="who"><span>{user.name}</span><button className="text-button" onClick={signOut}>{t('Trocar usuário', 'Switch user')}</button></div>}
+      <div className="header-end">{signedIn && page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>{t('Início', 'Home')}</button><button className="text-button" onClick={() => go({ name: 'content' })}>{t('Conteúdos', 'Study guide')}</button><button className="text-button" onClick={practice}>{t('Simulados e Provas', 'Practice and exams')}</button><button className="text-button" onClick={() => go({ name: 'feedback' })}>{t('Meu feedback', 'My feedback')}</button></nav>}
+        {signedIn && <div className="who"><span>{user.name}</span><button className="text-button" onClick={switchUser}>{t('Trocar usuário', 'Switch user')}</button></div>}
         <div className="lang-switch" role="group" aria-label={t('Idioma', 'Language')}>{(['pt', 'en'] as const).map(l => <button key={l} className={language === l ? 'on' : ''} aria-pressed={language === l} title={l === 'pt' ? 'Português' : 'English'} onClick={() => choose(l)}>{l.toUpperCase()}</button>)}</div></div></header>
     <main>
-      {!user ? <Login enter={next => { home(); setUser(next); }} />
+      {!signedIn ? <Login enter={next => { home(); setOverview(null); setSwitching(false); setUser(next); }} back={user ? () => setSwitching(false) : undefined} />
         : !meta || !overview ? <p>{t('Carregando…', 'Loading…')}</p>
         : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={practice} />
         : page.name === 'home' ? <Landing name={user.name} questions={meta.questions.length} go={next => next.name === 'practice' ? practice() : go(next)} />
