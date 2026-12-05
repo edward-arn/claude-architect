@@ -14,8 +14,10 @@ import { tips as tipsPt } from './tips';
 import { tips as tipsEn } from './en/tips';
 import * as extraPt from './extra';
 import * as extraEn from './en/extra';
+import practicePt from './practice';
+import practiceEn from './en/practice';
 
 export const guide = {
-  pt: { domains: [d1, d2, d3, d4, d5], concepts: conceptsPt, tips: tipsPt, ...extraPt },
-  en: { domains: [e1, e2, e3, e4, e5], concepts: conceptsEn, tips: tipsEn, ...extraEn },
+  pt: { domains: [d1, d2, d3, d4, d5], concepts: conceptsPt, practice: practicePt, tips: tipsPt, ...extraPt },
+  en: { domains: [e1, e2, e3, e4, e5], concepts: conceptsEn, practice: practiceEn, tips: tipsEn, ...extraEn },
 };

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { request } from './api';
 import { guide } from './content';
 import { lang, t } from './i18n';
@@ -19,6 +19,53 @@ const COLORS = ['#c6613f', '#7a6a9b', '#4d7a8c', '#6b8043', '#b08a2e'];
 const names = () => lang === 'pt' ? ['Arquitetura agêntica', 'Ferramentas e MCP', 'Claude Code', 'Prompt e saída estruturada', 'Contexto e confiabilidade']
   : ['Agentic architecture', 'Tools and MCP', 'Claude Code', 'Prompting and structured output', 'Context and reliability'];
 
+/** Opens another page of the guide; used by 'see also' links. */
+const OpenPage = createContext<(page: string) => void>(() => {});
+
+const CODE_KEY = 'ccarf-code-lang';
+const storedCode = () => { try { return localStorage.getItem(CODE_KEY) || ''; } catch { return ''; } };
+
+/** Language tabs. The last choice is kept, so every block opens in the language the student prefers. */
+function Tabs({ labels, children }: { labels: string[]; children: (index: number) => React.ReactNode }) {
+  const [chosen, setChosen] = useState(storedCode);
+  const index = Math.max(0, labels.indexOf(chosen));
+  const pick = (label: string) => { setChosen(label); try { localStorage.setItem(CODE_KEY, label); } catch { /* private mode */ } };
+  if (labels.length < 2) return <>{children(0)}</>;
+  return <>
+    <div className="code-tabs" role="tablist">{labels.map((label, i) => <button key={label} role="tab" aria-selected={i === index} className={i === index ? 'on' : ''} onClick={() => pick(label)}>{label}</button>)}</div>
+    <div role="tabpanel">{children(index)}</div>
+  </>;
+}
+
+const Pre = ({ code }: { code: string }) => <pre><code>{code}</code></pre>;
+
+function Scenario({ s }: { s: Extract<Block, { scenario: unknown }>['scenario'] }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const letters = 'ABCDEF';
+  const done = picked !== null;
+  return <section className="scenario">
+    <b className="scenario-label">🎯 {t('Questão comentada', 'Worked question')}</b>
+    <p>{rich(s.setup)}</p>
+    <p className="scenario-question">{rich(s.question)}</p>
+    <ol className="scenario-options">{s.options.map((o, i) => {
+      const state = !done ? '' : i === s.answer ? ' right' : i === picked ? ' wrong' : ' other';
+      return <li key={i} className={state}>
+        <button disabled={done} aria-pressed={picked === i} onClick={() => setPicked(i)}><span>{letters[i]}</span><div>{rich(o.text)}</div></button>
+        {done && <p className="why"><b>{i === s.answer ? t('✓ Correta. ', '✓ Correct. ') : t('✕ Errada. ', '✕ Wrong. ')}</b>{rich(o.why)}</p>}
+      </li>;
+    })}</ol>
+    {done && <p className="scenario-result" role="status">{picked === s.answer ? t('Você acertou.', 'You got it right.') : t(`Resposta: ${letters[s.answer]}. Leia por que as outras falham.`, `Answer: ${letters[s.answer]}. Read why the others fail.`)} <button className="text-button" onClick={() => setPicked(null)}>{t('Tentar de novo', 'Try again')}</button></p>}
+    {!done && <p className="scenario-hint">{t('Escolha uma alternativa para ver a explicação de todas.', 'Pick an option to see the explanation for all of them.')}</p>}
+  </section>;
+}
+
+function See({ ids }: { ids: string[] }) {
+  const open = useContext(OpenPage);
+  const { domains } = guide[lang];
+  const title = (id: string) => domains.flatMap(d => d.topics).find(x => x.id === id)?.title ?? id;
+  return <p className="see"><b>{t('Ligado a', 'Related')}:</b> {ids.map(id => <button key={id} className="badge link" onClick={() => open(id)}>{id} · {title(id)}</button>)}</p>;
+}
+
 function View({ block }: { block: Block }) {
   if ('p' in block) return <p>{rich(block.p)}</p>;
   if ('h' in block) return <h4>{block.h}</h4>;
@@ -34,6 +81,15 @@ function View({ block }: { block: Block }) {
   if ('tree' in block) return <figure className="diagram"><figcaption>{block.title}</figcaption><div className="tree">{block.tree.map(([when, then]) => <div key={when}><span>{rich(when)}</span><i aria-hidden="true">→</i><b>{rich(then)}</b></div>)}</div></figure>;
   if ('versus' in block) return <div className="versus"><div className="bad"><b>✕ {t('Evite', 'Avoid')}</b><ul>{block.versus.bad.map(i => <li key={i}>{rich(i)}</li>)}</ul></div><div className="good"><b>✓ {t('Prefira', 'Prefer')}</b><ul>{block.versus.good.map(i => <li key={i}>{rich(i)}</li>)}</ul></div></div>;
   if ('example' in block) return <aside className="callout example"><b>🎯 {t('Como cai na prova', 'How it shows up on the exam')}</b><p><em>{t('Situação', 'Situation')}:</em> {rich(block.example.situation)}</p><p><em>{t('Resposta', 'Answer')}:</em> {rich(block.example.answer)}</p><p><em>{t('Por quê', 'Why')}:</em> {rich(block.example.why)}</p></aside>;
+  if ('tabs' in block) return <figure className="code"><figcaption>{block.title}</figcaption><Tabs labels={block.tabs.map(x => x.label)}>{i => <Pre code={block.tabs[i].code} />}</Tabs></figure>;
+  if ('diff' in block) return <figure className="code diff"><figcaption>{block.title}</figcaption><Tabs labels={block.diff.variants.map(x => x.label)}>{i => <>
+    <p className="diff-label bad">✕ {t('Antes', 'Before')}</p><Pre code={block.diff.variants[i].bad} />
+    <p className="diff-label good">✓ {t('Depois', 'After')}</p><Pre code={block.diff.variants[i].good} />
+  </>}</Tabs>{block.diff.note && <p className="diff-note">{rich(block.diff.note)}</p>}</figure>;
+  if ('trace' in block) return <figure className="diagram trace"><figcaption>{block.title}</figcaption><ol>{block.trace.map((step, i) => <li key={i}><span>{i + 1}</span><div><b>{step.who}</b><pre><code>{step.body}</code></pre>{step.note && <p>{rich(step.note)}</p>}</div></li>)}</ol></figure>;
+  if ('scenario' in block) return <Scenario s={block.scenario} />;
+  if ('check' in block) return <details className="check"><summary>🤔 {rich(block.check.q)}</summary><p>{rich(block.check.a)}</p></details>;
+  if ('see' in block) return <See ids={block.see} />;
   return null;
 }
 const Blocks = ({ blocks }: { blocks: Block[] }) => <>{blocks.map((b, i) => <View key={i} block={b} />)}</>;
@@ -61,7 +117,7 @@ function VideoCard({ video }: { video: Video }) {
   </div>;
 }
 
-function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [string, string, string]; done: boolean; toggle: () => void }) {
+function TopicCard({ topic, concept, practice, done, toggle }: { topic: Topic; concept: [string, string, string]; practice: Block[]; done: boolean; toggle: () => void }) {
   return <article className={'card topic' + (done ? ' done' : '')}>
     <header><span className="topic-id">{topic.id}</span><div><h2>{topic.title}</h2><span className={'badge ' + topic.priority}>{priority()[topic.priority]}</span></div></header>
     <p className="summary">{rich(topic.summary)}</p>
@@ -72,6 +128,10 @@ function TopicCard({ topic, concept, done, toggle }: { topic: Topic; concept: [s
     {videos[topic.id] && <section className="videos"><h3>{t('Depois de ler, assista', 'After reading, watch')}</h3>
       <p>{t('Vídeos complementares, não são material oficial da prova. Precisam de internet.', 'Complementary videos, not official exam material. They need internet access.')}</p>
       {videos[topic.id].map(video => <VideoCard key={video.id} video={video} />)}
+    </section>}
+    {practice.length > 0 && <section className="practice"><h3>{t('Pratique como na prova', 'Practice like the exam')}</h3>
+      <p>{t('Situações inéditas no estilo da prova. Pense antes de escolher: as alternativas erradas costumam funcionar, mas não são as mais confiáveis.', 'New exam-style situations. Think before you pick: the wrong options usually work, but they are not the most reliable.')}</p>
+      <Blocks blocks={practice} />
     </section>}
     <Quiz topic={topic.id} />
     <button className={'mark' + (done ? ' primary' : '')} aria-pressed={done} onClick={toggle}>{done ? t('✓ Estudado', '✓ Studied') : t('Marcar como estudado', 'Mark as studied')}</button>
@@ -88,7 +148,7 @@ export default function Content({ start, openMaterial, practice }: { start?: str
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState('');
   const [query, setQuery] = useState('');
-  const { domains, concepts, overview, scenarios, glossary, tips } = guide[lang];
+  const { domains, concepts, practice: worked, overview, scenarios, glossary, tips } = guide[lang];
   const NAMES = names();
   const topics = domains.flatMap(d => d.topics);
   const load = () => { request('studied').then((list: string[]) => { setStudied(list); setLoaded(true); setFailed(''); })
@@ -117,6 +177,7 @@ export default function Content({ start, openMaterial, practice }: { start?: str
     <div className="study-progress"><div className="mini-track"><div style={{ width: studied.length / topics.length * 100 + '%' }} /></div><span>{loaded ? t(`${studied.length} de ${topics.length} temas estudados`, `${studied.length} of ${topics.length} topics studied`) : t('Carregando seu progresso…', 'Loading your progress…')}</span></div>
     {failed && <p className="warning" role="alert">{failed} {!loaded && <button className="text-button" onClick={load}>{t('Tentar de novo', 'Try again')}</button>}</p>}
 
+    <OpenPage.Provider value={open}>
     <div className="guide">
       <button className="side-toggle" aria-expanded={menu} aria-controls="guide-menu" onClick={() => setMenu(!menu)}><span>{menu ? '✕' : '☰'} {t('Menu', 'Menu')}</span><small>{label(page)}</small></button>
       <nav id="guide-menu" className={'side' + (menu ? ' open' : '')} aria-label={t('Seções do conteúdo', 'Guide sections')}>
@@ -141,7 +202,7 @@ export default function Content({ start, openMaterial, practice }: { start?: str
         {domain && topic && <>
           <p className="crumb">{t('Domínio', 'Domain')} {domain.domain} · {NAMES[domain.domain - 1]} · {WEIGHTS[domain.domain - 1]}%</p>
           {topic === domain.topics[0] && <section className="domain-hero" style={{ borderColor: COLORS[domain.domain - 1] }}><p>{domain.intro}</p><p className="mantra">“{domain.mantra}”</p></section>}
-          <TopicCard key={topic.id} topic={topic} concept={concepts[topic.id]} done={studied.includes(topic.id)} toggle={() => { if (loaded) toggle(topic.id); }} />
+          <TopicCard key={topic.id} topic={topic} concept={concepts[topic.id]} practice={worked[topic.id] ?? []} done={studied.includes(topic.id)} toggle={() => { if (loaded) toggle(topic.id); }} />
         </>}
 
         {page === 'scenarios' && <div className="scenario-grid">{scenarios.map((s, i) => <section className="card topic" key={s.name}><p className="eyebrow">{t('CENÁRIO', 'SCENARIO')} {i + 1}</p><h2>{s.name}</h2><p>{s.story}</p><p><b>{t('Ferramentas', 'Tools')}:</b> {rich(s.tools)}</p><p>{s.domains.map(d => <button className="badge link" key={d} onClick={() => open(domains[d - 1].topics[0].id)}>D{d} · {NAMES[d - 1]}</button>)}</p><b>{t('Foque em', 'Focus on')}:</b><ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul></section>)}</div>}
@@ -162,5 +223,6 @@ export default function Content({ start, openMaterial, practice }: { start?: str
         </nav>
       </div>
     </div>
+    </OpenPage.Provider>
   </>;
 }

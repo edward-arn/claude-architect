@@ -75,7 +75,7 @@ Informe a URL local e, se a pessoa quiser usar tablet ou celular, o endereço `h
 | Caminho | Conteúdo |
 |---|---|
 | `frontend/src/main.tsx` | Telas de início, simulados, prova e resultado |
-| `frontend/src/Content.tsx`, `frontend/src/content/` | Guia de estudo |
+| `frontend/src/Content.tsx`, `frontend/src/content/` | Guia de estudo. Questões comentadas, reflexões e temas ligados ficam em `content/practice/` (e `content/en/practice/`) |
 | `backend/src/main.ts`, `backend/src/exam.ts` | API; sorteio da prova e nota |
 | `backend/prisma/schema.prisma` | Usuários, temas estudados, questões, tentativas e respostas (PostgreSQL) |
 | `backend/src/feedback.ts` | Regras do feedback de estudo |

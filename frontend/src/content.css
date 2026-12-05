@@ -160,3 +160,44 @@
 .lab-count{color:var(--text-muted);font-size:13px;margin:0}
 .lab-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}.lab-nav .primary{margin-left:auto}
 .lab-trouble{margin-top:12px}.lab-trouble>summary{cursor:pointer;font-weight:700;min-height:32px}
+
+/* Code tabs, before/after, transcripts, worked questions and reflection checks. */
+.code-tabs{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.code-tabs button{border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);padding:3px 12px;min-height:32px;font-size:12px;font-weight:700}
+.code-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.diff .diff-label{margin:10px 0 4px;font-size:12px;font-weight:700}
+.diff .diff-label.bad{color:var(--bad,#b3261e)}
+.diff .diff-label.good{color:var(--ok)}
+.diff pre{border-left:4px solid transparent}
+.diff .diff-label.bad+pre{border-left-color:var(--bad-border)}
+.diff .diff-label.good+pre{border-left-color:var(--ok-border)}
+.diff-note{margin:8px 0 0;font-size:14px}
+.trace ol{list-style:none;margin:0;padding:0!important}
+.trace li{display:flex;gap:12px;margin:0 0 12px!important}
+.trace li>span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700}
+.trace li>div{flex:1;min-width:0}
+.trace li b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+.trace pre{margin:4px 0;background:#1f1e1b;color:#f4f1e8;border-radius:var(--radius-sm);padding:10px 12px;overflow-x:auto;font-size:12px;line-height:1.5}
+.trace pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.trace li p{margin:2px 0 0;font-size:13.5px}
+.practice{margin-top:26px;padding-top:6px;border-top:2px solid var(--accent-soft)}
+.practice>p{color:var(--text-muted);font-size:14px}
+.scenario{border:1px solid var(--border-strong);border-radius:var(--radius);padding:14px 16px;margin:14px 0;background:var(--surface-soft)}
+.scenario-label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-hover)}
+.scenario-question{font-weight:700}
+.scenario-options{list-style:none;margin:0;padding:0!important}
+.scenario-options li{margin:0 0 8px!important}
+.scenario-options button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);padding:9px 12px;font:inherit;line-height:1.5}
+.scenario-options button:not(:disabled):hover{border-color:var(--accent);background:var(--accent-soft)}
+.scenario-options button>span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--border-strong);font-size:12px;font-weight:700}
+.scenario-options button:disabled{cursor:default;color:inherit}
+.scenario-options li.right button{border-color:var(--ok-border);background:var(--ok-soft)}
+.scenario-options li.wrong button{border-color:var(--bad-border);background:var(--bad-soft)}
+.scenario-options li.other button{opacity:.8}
+.scenario-options .why{margin:4px 0 0 34px;font-size:14px}
+.scenario-result{font-weight:700}
+.scenario-hint{font-size:13px;color:var(--text-muted)}
+.check{border:1px dashed var(--border-strong);border-radius:var(--radius-sm);padding:10px 14px;margin:12px 0;background:var(--surface)}
+.check summary{cursor:pointer;font-weight:700}
+.check p{margin:8px 0 0}
+.see{margin-top:14px}

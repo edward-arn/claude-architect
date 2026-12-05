@@ -10,7 +10,6 @@ const content: DomainContent = {
       { code: 'proj/\n├── CLAUDE.md              # loads at start\n├── .claude/\n│   └── rules/\n│       ├── testing.md\n│       └── api-conventions.md\n└── packages/billing/\n    └── CLAUDE.md          # loads on demand', title: 'A project layout' },
       { code: '# CLAUDE.md\nSee @README.md for the overview.\n@docs/testing-standards.md\n@docs/security.md', title: 'Importing with @' },
       { list: ['`@import` **organizes** but saves no context: the content is loaded.', 'Large file: split it into `.claude/rules/`.', '`/memory` shows which files were loaded: use it to diagnose.'] },
-      { example: { situation: 'A new teammate does not get the conventions that work for you.', answer: 'Move them from your user file to the project file and commit.', why: 'User memory is not shared.' } },
     ] },
     { id: '3.2', title: 'Commands and skills', priority: 'high', summary: 'Reusable workflows, invoked when needed.', blocks: [
       { table: [['Location', 'Reach'], ['`.claude/commands/` and `.claude/skills/`', 'Project (shared through git)'], ['`~/.claude/commands/` and `~/.claude/skills/`', 'Personal']] },

@@ -10,7 +10,6 @@ const content: DomainContent = {
       { code: 'proj/\n├── CLAUDE.md              # carrega no início\n├── .claude/\n│   └── rules/\n│       ├── testing.md\n│       └── api-conventions.md\n└── packages/billing/\n    └── CLAUDE.md          # carrega sob demanda', title: 'Estrutura de um projeto' },
       { code: '# CLAUDE.md\nVeja @README.md para a visão geral.\n@docs/padroes-de-teste.md\n@docs/seguranca.md', title: 'Importar com @' },
       { list: ['`@import` **organiza**, mas não economiza contexto: o conteúdo é carregado.', 'Arquivo grande: divida em `.claude/rules/`.', '`/memory` mostra quais arquivos foram carregados: use para diagnosticar.'] },
-      { example: { situation: 'Colega novo não recebe as convenções que funcionam para você.', answer: 'Mover do arquivo de usuário para o de projeto e commitar.', why: 'Memória de usuário não é compartilhada.' } },
     ] },
     { id: '3.2', title: 'Comandos e skills', priority: 'high', summary: 'Fluxos reutilizáveis, chamados quando preciso.', blocks: [
       { table: [['Local', 'Alcance'], ['`.claude/commands/` e `.claude/skills/`', 'Projeto (compartilhado via git)'], ['`~/.claude/commands/` e `~/.claude/skills/`', 'Pessoal']] },
