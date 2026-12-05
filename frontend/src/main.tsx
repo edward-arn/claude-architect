@@ -2,6 +2,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import Content from './Content';
+import Feedback from './Feedback';
+import Login from './Login';
+import { User, forget, remembered, request } from './api';
 import { Explanation, Question, rich } from './Explanation';
 import { Lang, lang, setLang, t } from './i18n';
 
@@ -13,18 +16,13 @@ type Meta = { domains: { id: number; name: string; name_pt: string; weight: numb
 type Overview = { domains: Record<string, Group>; wrong: number; open: { id: number; mode: Mode; size: number; answered: number }[]; history: { id: number; mode: Mode; startedAt: string; finishedAt: string | null; size: number; answered: number; correct: number; byDomain: Record<string, Group>; score: number | null; passed: boolean | null }[] };
 type StudySet = { flashcards: { domain: number; front: string; back: string }[]; cheatsheets: { domain: number; sections: { title: string; points: string[] }[] }[] };
 type Study = Record<Lang, StudySet>;
-type Page = { name: 'home' } | { name: 'practice' } | { name: 'content' } | { name: 'attempt'; attempt: Attempt } | { name: 'flashcards' } | { name: 'cheatsheet' };
+type Page = { name: 'home' } | { name: 'practice' } | { name: 'content'; topic?: string } | { name: 'feedback' } | { name: 'attempt'; attempt: Attempt } | { name: 'flashcards' } | { name: 'cheatsheet' };
 
 const modeLabel = (mode: Mode) => ({ exam: t('Prova', 'Exam'), simulado: t('Simulado', 'Practice test'), study: t('Estudo', 'Study'), review: t('Revisão de erros', 'Mistake review') })[mode];
 const level = (d: string) => ({ easy: t('fácil', 'easy'), medium: t('média', 'medium'), hard: t('difícil', 'hard') } as Record<string, string>)[d] || d;
 const dName = (d: Meta['domains'][number]) => t(d.name_pt, d.name);
 const sName = (s: Meta['scenarios'][number]) => t(s.name_pt, s.name);
 
-const request = async (path: string, payload?: unknown, method = 'GET') => {
-  const response = await fetch('/api/' + path, payload === undefined ? { method } : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-  if (!response.ok) throw Error((await response.json().catch(() => null))?.message || response.statusText);
-  return response.json();
-};
 const percent = (g?: Group) => g && g.total ? Math.round(g.correct / g.total * 100) : null;
 const clock = (s: number) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
 function Bars({ rows }: { rows: { label: string; group?: Group }[] }) {
@@ -168,9 +166,9 @@ function Practice({ meta, overview, start, resume, remove }: { meta: Meta; overv
   </>;
 }
 
-function Landing({ questions, go }: { questions: number; go: (page: Page) => void }) {
+function Landing({ name, questions, go }: { name: string; questions: number; go: (page: Page) => void }) {
   return <>
-    <p className="eyebrow">{t('BEM-VINDO', 'WELCOME')}</p><h1>{t('O que você quer fazer agora?', 'What would you like to do?')}</h1>
+    <p className="eyebrow">{t('BEM-VINDO', 'WELCOME')}, {name.toUpperCase()}</p><h1>{t('O que você quer fazer agora?', 'What would you like to do?')}</h1>
     <div className="landing">
       <button onClick={() => go({ name: 'content' })}>
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true"><path d="M24 12C20 9 13 8 6 9v28c7-1 14 0 18 3 4-3 11-4 18-3V9c-7-1-14 0-18 3zM24 12v28M11 17h8M11 24h8M29 17h8M29 24h8" /></svg>
@@ -179,6 +177,10 @@ function Landing({ questions, go }: { questions: number; go: (page: Page) => voi
       <button onClick={() => go({ name: 'practice' })}>
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="16" /><path d="M24 17v10l7 5M19 5h10M24 5v6" /></svg>
         <strong>{t('Simulados e Provas', 'Practice and exams')}</strong><span>{questions} {t('questões: modo Prova cronometrado, Simulado, Estudo com filtros, revisão de erros e seu histórico.', 'questions: timed Exam mode, Practice test, filtered Study, mistake review and your history.')}</span><em>{t('Praticar →', 'Practice →')}</em>
+      </button>
+      <button onClick={() => go({ name: 'feedback' })}>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true"><path d="M7 41h34M12 41V27M24 41V9M36 41V19" /></svg>
+        <strong>{t('Meu feedback', 'My feedback')}</strong><span>{t('Em quais áreas você precisa melhorar, por quê, e o que estudar primeiro, com base nas suas respostas.', 'Which areas you need to improve, why, and what to study first, based on your answers.')}</span><em>{t('Ver feedback →', 'See feedback →')}</em>
       </button>
     </div>
   </>;
@@ -203,6 +205,7 @@ function Material({ kind, meta, data }: { kind: 'flashcards' | 'cheatsheet'; met
 }
 
 function App() {
+  const [user, setUser] = useState<User | null>(remembered);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [study, setStudy] = useState<Study | null>(null);
@@ -213,7 +216,8 @@ function App() {
   const choose = (next: Lang) => { setLang(next); setLanguage(next); };
   const fail = (error: Error) => setNotice(error.message);
   const refresh = () => request('overview').then(setOverview).catch(fail);
-  useEffect(() => { request('meta').then(setMeta).catch(fail); request('study').then(setStudy).catch(fail); refresh(); }, []);
+  useEffect(() => { request('meta').then(setMeta).catch(fail); request('study').then(setStudy).catch(fail); }, []);
+  useEffect(() => { if (user) refresh(); }, [user]);
   const go = (next: Page) => { setPage(next); setNotice(''); window.scrollTo(0, 0); };
   const open = async (action: () => Promise<Attempt>) => {
     if (busy) return;
@@ -221,16 +225,22 @@ function App() {
     try { go({ name: 'attempt', attempt: await action() }); } catch (error: any) { fail(error); } finally { setBusy(false); }
   };
   const home = () => go({ name: 'home' });
+  const signOut = () => { forget(); setUser(null); setOverview(null); home(); };
+  // The API answers 401 when the remembered user no longer exists.
+  useEffect(() => { window.addEventListener('ccarf-signout', signOut); return () => window.removeEventListener('ccarf-signout', signOut); }, []);
   const practice = () => { go({ name: 'practice' }); refresh(); };
   return <div className="app-shell">
     <header className="site-header"><div className="brand"><img className="brand-mark" src="/icon.svg" alt="" width="34" height="34" /><span>CCAR-F Study<small>{t('Projeto independente, não oficial', 'Independent, unofficial project')}</small></span></div>
-      <div className="header-end">{page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>{t('Início', 'Home')}</button><button className="text-button" onClick={() => go({ name: 'content' })}>{t('Conteúdos', 'Study guide')}</button><button className="text-button" onClick={practice}>{t('Simulados e Provas', 'Practice and exams')}</button></nav>}
+      <div className="header-end">{user && page.name !== 'home' && <nav className="header-nav"><button className="text-button" onClick={home}>{t('Início', 'Home')}</button><button className="text-button" onClick={() => go({ name: 'content' })}>{t('Conteúdos', 'Study guide')}</button><button className="text-button" onClick={practice}>{t('Simulados e Provas', 'Practice and exams')}</button><button className="text-button" onClick={() => go({ name: 'feedback' })}>{t('Meu feedback', 'My feedback')}</button></nav>}
+        {user && <div className="who"><span>{user.name}</span><button className="text-button" onClick={signOut}>{t('Trocar usuário', 'Switch user')}</button></div>}
         <div className="lang-switch" role="group" aria-label={t('Idioma', 'Language')}>{(['pt', 'en'] as const).map(l => <button key={l} className={language === l ? 'on' : ''} aria-pressed={language === l} title={l === 'pt' ? 'Português' : 'English'} onClick={() => choose(l)}>{l.toUpperCase()}</button>)}</div></div></header>
     <main>
-      {!meta || !overview ? <p>{t('Carregando…', 'Loading…')}</p>
+      {!user ? <Login enter={next => { home(); setUser(next); }} />
+        : !meta || !overview ? <p>{t('Carregando…', 'Loading…')}</p>
         : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={practice} />
-        : page.name === 'home' ? <Landing questions={meta.questions.length} go={next => next.name === 'practice' ? practice() : go(next)} />
-        : page.name === 'content' ? <Content openMaterial={kind => go({ name: kind })} practice={practice} />
+        : page.name === 'home' ? <Landing name={user.name} questions={meta.questions.length} go={next => next.name === 'practice' ? practice() : go(next)} />
+        : page.name === 'content' ? <Content start={page.topic} openMaterial={kind => go({ name: kind })} practice={practice} />
+        : page.name === 'feedback' ? <Feedback domains={meta.domains} openTopic={topic => go({ name: 'content', topic })} practice={practice} review={() => open(() => request('attempts', { mode: 'review' }))} />
         : page.name === 'practice' ? <Practice meta={meta} overview={overview} start={body => open(() => request('attempts', body))} resume={id => open(() => request('attempts/' + id))}
             remove={id => { if (window.confirm(t('Descartar esta sessão e suas respostas?', 'Discard this session and its answers?'))) request('attempts/' + id, undefined, 'DELETE').then(refresh).catch(fail); }} />
         : study && <Material key={page.name} kind={page.name} meta={meta} data={study} />}

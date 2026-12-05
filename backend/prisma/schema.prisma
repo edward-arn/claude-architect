@@ -5,8 +5,50 @@ datasource db {
   provider = "postgresql"
   url = env("DATABASE_URL")
 }
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  // Lower-cased, single-spaced name: "Ana  Maria" and "ana maria" are the same person.
+  nameKey String @unique
+  createdAt DateTime @default(now())
+  attempts Attempt[]
+  studied StudiedTopic[]
+}
+model StudiedTopic {
+  userId Int
+  topic String
+  studiedAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@id([userId,topic])
+}
+// Source of truth for the questions. data/bank/*.json only adds ids that are not here yet.
+model Question {
+  id String @id
+  domain Int
+  topic String
+  scenario String
+  difficulty String
+  priority String
+  highYield Boolean
+  status String
+  question String
+  options Json
+  correct Json
+  explanationCorrect String
+  explanationWrong Json
+  keyConcept String
+  memoryTip String
+  commonTrap String
+  references Json
+  pt Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
 model Attempt {
   id Int @id @default(autoincrement())
+  // Null only for sessions recorded before users existed; nobody sees those.
+  userId Int?
+  user User? @relation(fields:[userId],references:[id],onDelete:Cascade)
   mode String
   questionIds Json
   scenarios Json
@@ -15,7 +57,10 @@ model Attempt {
   finishedAt DateTime?
   result Json?
   answers AttemptAnswer[]
+  @@index([userId])
 }
+// One row per question answered in a session. No foreign key to Question, so that older
+// databases can be upgraded before the questions are loaded.
 model AttemptAnswer {
   id Int @id @default(autoincrement())
   attemptId Int

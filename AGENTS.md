@@ -77,8 +77,9 @@ Informe a URL local e, se a pessoa quiser usar tablet ou celular, o endereço `h
 | `frontend/src/main.tsx` | Telas de início, simulados, prova e resultado |
 | `frontend/src/Content.tsx`, `frontend/src/content/` | Guia de estudo |
 | `backend/src/main.ts`, `backend/src/exam.ts` | API; sorteio da prova e nota |
-| `backend/prisma/schema.prisma` | Tentativas e respostas (PostgreSQL) |
-| `data/bank/*.json` | Questões (schema no README) |
+| `backend/prisma/schema.prisma` | Usuários, temas estudados, questões, tentativas e respostas (PostgreSQL) |
+| `backend/src/feedback.ts` | Regras do feedback de estudo |
+| `data/bank/*.json` | Carga de questões novas (schema no README). A fonte oficial é a tabela `Question` |
 | `labs/` | Agentes do Laboratório (Python). Após editar, regenere `frontend/src/content/labCode.ts`; `npm test` compara. Nunca rode com a conta da pessoa sem pedido |
 | `data/study/`, `data/meta.json` | Flashcards, cheat sheets, domínios e cenários |
 | `scripts/` | Validador e priorização de temas |
@@ -88,7 +89,8 @@ Stack: React + Vite + Tailwind (nginx), NestJS + Prisma, PostgreSQL, Docker Comp
 
 ## Ao alterar o projeto
 
-- Questões: editar `data/bank/`, rodar `npm run validate` e `docker compose restart backend`.
+- Questões novas: adicionar em `data/bank/` com `id` inédito, rodar `npm run validate` e `docker compose restart backend`.
+- Correção de questão existente: `UPDATE` na tabela `Question` (o JSON não sobrescreve o banco). Peça autorização antes de alterar dados.
 - Código ou conteúdo do guia: `npm test` e `docker compose up -d --build`.
 - O app é bilíngue: toda questão tem o campo `pt`; textos de interface usam `t('pt', 'en')` (`frontend/src/i18n.ts`); guia em `frontend/src/content/` e `content/en/`; material em `data/study/*.json` e `*.pt.json`.
 - Fatos técnicos precisam de referência oficial; sem confirmação, usar `status: "needs_review"`.
