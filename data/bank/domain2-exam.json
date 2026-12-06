@@ -1,0 +1,619 @@
+[
+  {
+    "id": "ccar-d2-034",
+    "domain": 2,
+    "topic": "2.1",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The support agent’s `search_kb` tool is described as “Searches the knowledge base.” The agent passes the customer’s whole message as the query, often 80 words, and gets poor matches. What is the best first change?",
+    "options": {
+      "A": "Describe the expected query: a few key terms, with examples of good and poor queries.",
+      "B": "Truncate the query in the tool to its first ten words, whatever the customer wrote.",
+      "C": "Add a second search tool, so the agent can retry with another engine when results are poor.",
+      "D": "Lower the number of results returned, so the poor matches take less room in context."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The model fills parameters from the description. Saying what a good query looks like, with examples, is the most direct fix for how the parameter is used.",
+    "explanation_wrong": {
+      "B": "Cutting blindly can keep the noise and drop the key terms.",
+      "C": "Another engine gets the same poor query.",
+      "D": "Fewer poor results are still poor results."
+    },
+    "key_concept": "Parameter descriptions shape how the model fills arguments.",
+    "memory_tip": "Show the model what a good argument looks like.",
+    "common_trap": "Patching inputs instead of describing them.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    ],
+    "pt": {
+      "question": "A ferramenta `search_kb` do agente de suporte é descrita como “Busca na base de conhecimento.” O agente passa a mensagem inteira do cliente como consulta, muitas vezes com 80 palavras, e recebe resultados ruins. Qual a melhor primeira mudança?",
+      "options": {
+        "A": "Descrever a consulta esperada: poucos termos-chave, com exemplos de consultas boas e ruins.",
+        "B": "Cortar a consulta na ferramenta para as dez primeiras palavras, seja o que for que o cliente escreveu.",
+        "C": "Criar uma segunda ferramenta de busca, para o agente tentar outro mecanismo quando vier pouco resultado.",
+        "D": "Reduzir o número de resultados devolvidos, para os resultados ruins ocuparem menos contexto."
+      },
+      "explanation_correct": "O modelo preenche os parâmetros pela descrição. Dizer como é uma boa consulta, com exemplos, é a correção mais direta de como o parâmetro é usado.",
+      "explanation_wrong": {
+        "B": "Cortar às cegas pode manter o ruído e perder os termos-chave.",
+        "C": "Outro mecanismo recebe a mesma consulta ruim.",
+        "D": "Menos resultados ruins continuam ruins."
+      },
+      "key_concept": "Descrições de parâmetros moldam como o modelo preenche argumentos.",
+      "memory_tip": "Mostre ao modelo como é um bom argumento.",
+      "common_trap": "Remendar entradas em vez de descrevê-las."
+    }
+  },
+  {
+    "id": "ccar-d2-035",
+    "domain": 2,
+    "topic": "2.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 2. The team added a hook that blocks `process_refund` above $500. When it blocks a $650 refund, the agent receives a generic “Tool call failed” and tries the call again twice. What should the agent receive instead?",
+    "options": {
+      "A": "A success result with `refunded: 0`, so the agent moves on without retrying the call.",
+      "B": "The same generic message, plus an instruction in the system prompt not to retry it.",
+      "C": "An error saying it is a non-retryable policy block, that approval is needed, and how to escalate.",
+      "D": "A transient error with a retry delay, so the agent waits until the hook allows the refund call again."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A blocked action needs a structured reason: category, whether retrying helps, and the next step. That turns a retry loop into a correct escalation.",
+    "explanation_wrong": {
+      "A": "It disguises a block as success.",
+      "B": "The agent still cannot tell what happened or what to do.",
+      "D": "The block is permanent; waiting changes nothing."
+    },
+    "key_concept": "Blocked actions return actionable, non-retryable errors.",
+    "memory_tip": "Say why it failed and what to do next.",
+    "common_trap": "Generic failure messages that invite retries.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/tools",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "case": "support-refund",
+    "pt": {
+      "question": "Caso, parte 2. O time criou um hook que bloqueia `process_refund` acima de US$ 500. Quando ele bloqueia um reembolso de US$ 650, o agente recebe um genérico “Falha na chamada” e tenta de novo duas vezes. O que o agente deveria receber?",
+      "options": {
+        "A": "Um resultado de sucesso com `refunded: 0`, para o agente seguir sem repetir a chamada.",
+        "B": "A mesma mensagem genérica, mais uma instrução no system prompt para não repetir.",
+        "C": "Um erro dizendo que é bloqueio de política sem nova tentativa, que precisa de aprovação e como escalar.",
+        "D": "Um erro transitório com tempo de espera, para o agente aguardar até o hook liberar a chamada."
+      },
+      "explanation_correct": "Uma ação bloqueada precisa de um motivo estruturado: categoria, se repetir ajuda e o próximo passo. Isso troca o laço de repetição por um escalonamento correto.",
+      "explanation_wrong": {
+        "A": "Disfarça um bloqueio de sucesso.",
+        "B": "O agente continua sem saber o que houve ou o que fazer.",
+        "D": "O bloqueio é permanente; esperar não muda nada."
+      },
+      "key_concept": "Ações bloqueadas devolvem erros acionáveis e sem nova tentativa.",
+      "memory_tip": "Diga por que falhou e o que fazer depois.",
+      "common_trap": "Mensagens genéricas que convidam a repetir."
+    }
+  },
+  {
+    "id": "ccar-d2-036",
+    "domain": 2,
+    "topic": "2.2",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The search subagent’s web API returns HTTP 429 (rate limited) with a `Retry-After: 20` header. How should the tool report this so the subagent can recover?",
+    "options": {
+      "A": "As an empty result list, since no results were returned.",
+      "B": "As a transient, retryable error that says to wait 20 seconds.",
+      "C": "As a permanent error, so the subagent stops using the tool.",
+      "D": "As a success with a warning hidden in the result metadata."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A rate limit is temporary. Marking it retryable, with the wait time, lets the subagent retry locally instead of concluding there are no results.",
+    "explanation_wrong": {
+      "A": "It turns a failure into a false “nothing found”.",
+      "C": "The limit lifts in seconds.",
+      "D": "The agent may treat the call as a real success."
+    },
+    "key_concept": "Transient errors are retryable and say when.",
+    "memory_tip": "429 means wait, not empty.",
+    "common_trap": "Reporting a failure as an empty result.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/tools",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "A API web do subagente de busca devolve HTTP 429 (limite de taxa) com o cabeçalho `Retry-After: 20`. Como a ferramenta deve informar isso para o subagente se recuperar?",
+      "options": {
+        "A": "Como lista vazia de resultados, já que nada voltou.",
+        "B": "Como erro transitório, que permite nova tentativa, dizendo para esperar 20 segundos.",
+        "C": "Como erro permanente, para o subagente parar de usar a ferramenta.",
+        "D": "Como sucesso, com um aviso escondido nos metadados do resultado."
+      },
+      "explanation_correct": "Limite de taxa é temporário. Marcá-lo como repetível, com o tempo de espera, deixa o subagente tentar de novo localmente em vez de concluir que não há resultados.",
+      "explanation_wrong": {
+        "A": "Transforma falha num falso “nada encontrado”.",
+        "C": "O limite cai em segundos.",
+        "D": "O agente pode tratar a chamada como sucesso real."
+      },
+      "key_concept": "Erros transitórios permitem nova tentativa e dizem quando.",
+      "memory_tip": "429 significa espere, não vazio.",
+      "common_trap": "Informar falha como resultado vazio."
+    }
+  },
+  {
+    "id": "ccar-d2-037",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The CI review job should only read code and post comments, but in one run it edited a file to “fix” a finding, and the commit reached the PR. The job runs `claude -p` with default tools. What is the most reliable change?",
+    "options": {
+      "A": "Add “do not modify files” at the top of the review prompt, in capitals and in bold type.",
+      "B": "Pre-approve `Read` and `Grep` with `--allowedTools`, so the reviewer prefers those.",
+      "C": "Have a later step revert any file changes that the review job makes in the checkout.",
+      "D": "Run the job with `--disallowedTools` for `Edit` and `Write`, so they are not available."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Removing tools a role does not need is the reliable control. `--disallowedTools` takes them out of the job, which a prompt or pre-approval cannot do.",
+    "explanation_wrong": {
+      "A": "The capability is still there.",
+      "B": "Pre-approval does not remove the other tools.",
+      "C": "It cleans up after the fact and can miss commits."
+    },
+    "key_concept": "Give each role the tools it needs, and deny the rest.",
+    "memory_tip": "Reviewer reads; it does not write.",
+    "common_trap": "Confusing pre-approval with restriction.",
+    "references": [
+      "https://code.claude.com/docs/en/cli-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O job de revisão do CI deveria só ler código e publicar comentários, mas numa execução editou um arquivo para “corrigir” um achado, e o commit chegou ao PR. O job roda `claude -p` com as ferramentas padrão. Qual a mudança mais confiável?",
+      "options": {
+        "A": "Acrescentar “não altere arquivos” no topo do prompt de revisão, em maiúsculas e negrito.",
+        "B": "Pré-aprovar `Read` e `Grep` com `--allowedTools`, para o revisor preferir essas ferramentas.",
+        "C": "Ter uma etapa seguinte que desfaz qualquer mudança de arquivo feita pelo job na cópia local.",
+        "D": "Rodar o job com `--disallowedTools` para `Edit` e `Write`, para elas ficarem indisponíveis."
+      },
+      "explanation_correct": "Tirar as ferramentas de que o papel não precisa é o controle confiável. `--disallowedTools` as remove do job, o que prompt ou pré-aprovação não fazem.",
+      "explanation_wrong": {
+        "A": "A capacidade continua lá.",
+        "B": "Pré-aprovar não remove as outras ferramentas.",
+        "C": "Limpa depois do fato e pode deixar passar commits."
+      },
+      "key_concept": "Dê a cada papel as ferramentas que ele precisa e negue o resto.",
+      "memory_tip": "Revisor lê; não escreve.",
+      "common_trap": "Confundir pré-aprovação com restrição."
+    }
+  },
+  {
+    "id": "ccar-d2-038",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "extraction",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A dedicated nightly feed contains invoices only, and the pipeline defines a single `extract_invoice` tool. The parser needs that tool called on each request. On a model that supports it, which `tool_choice` fits?",
+    "options": {
+      "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`",
+      "B": "`{\"type\": \"auto\"}`, the default with tools",
+      "C": "`{\"type\": \"none\"}`, with the schema in the prompt",
+      "D": "No `tool_choice`, with a note asking for the tool"
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "When the type is known and one specific tool must run, forcing that tool by name ensures the structured call.",
+    "explanation_wrong": {
+      "B": "The model may answer in text.",
+      "C": "It forbids tool calls.",
+      "D": "That is the same as `auto`."
+    },
+    "key_concept": "Known type, one tool: force it by name.",
+    "memory_tip": "auto may, any must, tool by name must that one.",
+    "common_trap": "Mixing up auto, any and forced selection.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um feed noturno dedicado contém só faturas, e o pipeline define uma única ferramenta `extract_invoice`. O parser precisa dessa ferramenta chamada em todo pedido. Num modelo que suporta, qual `tool_choice` serve?",
+      "options": {
+        "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`",
+        "B": "`{\"type\": \"auto\"}`, o padrão com ferramentas",
+        "C": "`{\"type\": \"none\"}`, com o schema no prompt",
+        "D": "Sem `tool_choice`, com uma nota pedindo a ferramenta"
+      },
+      "explanation_correct": "Quando o tipo é conhecido e uma ferramenta específica precisa rodar, forçá-la pelo nome assegura a chamada estruturada.",
+      "explanation_wrong": {
+        "B": "O modelo pode responder em texto.",
+        "C": "Proíbe chamadas de ferramenta.",
+        "D": "É o mesmo que `auto`."
+      },
+      "key_concept": "Tipo conhecido, uma ferramenta: force pelo nome.",
+      "memory_tip": "auto pode, any deve, tool pelo nome deve aquela.",
+      "common_trap": "Confundir auto, any e escolha forçada."
+    }
+  },
+  {
+    "id": "ccar-d2-039",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You configured an internal deployment MCP server on your machine, and now the whole platform team should get it automatically when they clone the repository. Which TWO steps achieve this? (Choose two.)",
+    "options": {
+      "A": "Copy your `~/.claude.json` into the repository root.",
+      "B": "Add the server with `claude mcp add --scope project`.",
+      "C": "Add the server with `claude mcp add --scope user`.",
+      "D": "Describe the server URL in the project `CLAUDE.md`.",
+      "E": "Commit the resulting `.mcp.json` to the repository."
+    },
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation_correct": "Project scope writes the server to `.mcp.json` at the project root; committing that file shares it with everyone who clones.",
+    "explanation_wrong": {
+      "A": "It holds personal settings and is not read as project config.",
+      "C": "User scope stays on your machine.",
+      "D": "Memory files do not register servers."
+    },
+    "key_concept": "Project-scoped MCP servers live in a committed `.mcp.json`.",
+    "memory_tip": "Team server: project scope, then commit.",
+    "common_trap": "Configuring shared servers at user scope.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Você configurou um servidor MCP interno de deploy na sua máquina, e agora todo o time de plataforma deve recebê-lo automaticamente ao clonar o repositório. Quais DUAS etapas fazem isso? (Escolha duas.)",
+      "options": {
+        "A": "Copiar seu `~/.claude.json` para a raiz do repositório.",
+        "B": "Adicionar o servidor com `claude mcp add --scope project`.",
+        "C": "Adicionar o servidor com `claude mcp add --scope user`.",
+        "D": "Descrever a URL do servidor no `CLAUDE.md` do projeto.",
+        "E": "Versionar no repositório o `.mcp.json` gerado."
+      },
+      "explanation_correct": "O escopo de projeto grava o servidor no `.mcp.json` da raiz; versionar esse arquivo compartilha com todos que clonam.",
+      "explanation_wrong": {
+        "A": "Guarda configurações pessoais e não é lido como configuração do projeto.",
+        "C": "Escopo de usuário fica na sua máquina.",
+        "D": "Arquivos de memória não registram servidores."
+      },
+      "key_concept": "Servidores MCP de projeto ficam num `.mcp.json` versionado.",
+      "memory_tip": "Servidor do time: escopo de projeto, depois commit.",
+      "common_trap": "Configurar servidor compartilhado no escopo de usuário."
+    }
+  },
+  {
+    "id": "ccar-d2-040",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After pulling a commit that adds a server to `.mcp.json`, a developer sees Claude Code ask whether to approve that server before using it. She thinks the configuration is broken. What is happening?",
+    "options": {
+      "A": "The file has a syntax error, and Claude Code is falling back to manual setup.",
+      "B": "The server failed its health check, and the prompt asks whether to retry the connection.",
+      "C": "Project-scoped servers from `.mcp.json` need each user’s approval, for security.",
+      "D": "Servers in `.mcp.json` must be copied to user scope before they can be used."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Claude Code asks for approval before using project-scoped servers from `.mcp.json`, since a cloned repository could otherwise run servers without the user’s consent.",
+    "explanation_wrong": {
+      "A": "A syntax error would not produce an approval prompt.",
+      "B": "Approval is not a health check.",
+      "D": "Project servers are used directly once approved."
+    },
+    "key_concept": "Project MCP servers require per-user approval.",
+    "memory_tip": "Cloned config, your consent.",
+    "common_trap": "Treating the approval prompt as an error.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp"
+    ],
+    "pt": {
+      "question": "Depois de puxar um commit que acrescenta um servidor ao `.mcp.json`, uma desenvolvedora vê o Claude Code perguntar se aprova esse servidor antes de usá-lo. Ela acha que a configuração quebrou. O que está acontecendo?",
+      "options": {
+        "A": "O arquivo tem erro de sintaxe, e o Claude Code está caindo para configuração manual.",
+        "B": "O servidor falhou na checagem de saúde, e a pergunta é se deve tentar de novo.",
+        "C": "Servidores de projeto vindos do `.mcp.json` precisam da aprovação de cada usuário, por segurança.",
+        "D": "Servidores do `.mcp.json` precisam ser copiados para o escopo de usuário antes do uso."
+      },
+      "explanation_correct": "O Claude Code pede aprovação antes de usar servidores de projeto do `.mcp.json`, porque senão um repositório clonado poderia rodar servidores sem o consentimento do usuário.",
+      "explanation_wrong": {
+        "A": "Erro de sintaxe não geraria pedido de aprovação.",
+        "B": "Aprovação não é checagem de saúde.",
+        "D": "Servidores de projeto são usados direto depois de aprovados."
+      },
+      "key_concept": "Servidores MCP de projeto exigem aprovação de cada usuário.",
+      "memory_tip": "Configuração clonada, seu consentimento.",
+      "common_trap": "Tratar o pedido de aprovação como erro."
+    }
+  },
+  {
+    "id": "ccar-d2-041",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The support agent connects to two MCP servers: one for orders and one for the help center. A developer asks whether the agent can use tools from both in the same conversation. What is correct?",
+    "options": {
+      "A": "No; one server is active per conversation, chosen at startup.",
+      "B": "Yes, but after merging both into a single MCP server.",
+      "C": "No; the agent must switch servers with a dedicated command.",
+      "D": "Yes; tools from the connected servers are available together."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Tools from all connected MCP servers are discovered and offered to the agent at the same time.",
+    "explanation_wrong": {
+      "A": "Several servers can be active at once.",
+      "B": "Merging is not required.",
+      "C": "There is no server switching step."
+    },
+    "key_concept": "Connected MCP servers’ tools are available together.",
+    "memory_tip": "Many servers, one toolbox.",
+    "common_trap": "Thinking only one MCP server works at a time.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O agente de suporte se conecta a dois servidores MCP: um de pedidos e um da central de ajuda. Um desenvolvedor pergunta se o agente pode usar ferramentas dos dois na mesma conversa. O que é correto?",
+      "options": {
+        "A": "Não; um servidor fica ativo por conversa, escolhido no início.",
+        "B": "Sim, mas depois de juntar os dois num único servidor MCP.",
+        "C": "Não; o agente precisa trocar de servidor com um comando próprio.",
+        "D": "Sim; as ferramentas dos servidores conectados ficam disponíveis juntas."
+      },
+      "explanation_correct": "As ferramentas de todos os servidores MCP conectados são descobertas e oferecidas ao agente ao mesmo tempo.",
+      "explanation_wrong": {
+        "A": "Vários servidores podem ficar ativos ao mesmo tempo.",
+        "B": "Juntar não é necessário.",
+        "C": "Não existe etapa de troca de servidor."
+      },
+      "key_concept": "Ferramentas de servidores MCP conectados ficam disponíveis juntas.",
+      "memory_tip": "Vários servidores, uma caixa de ferramentas.",
+      "common_trap": "Achar que só um servidor MCP funciona por vez."
+    }
+  },
+  {
+    "id": "ccar-d2-042",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You need to change one function in a 2,000-line file of the monorepo, and the function signature appears once in the file. Which built-in tool approach fits best?",
+    "options": {
+      "A": "`Write`, sending the whole file again with the change applied.",
+      "B": "`Read` the area, then `Edit` with a unique match of the function.",
+      "C": "`Bash` with `sed`, replacing each line that mentions the function.",
+      "D": "`Glob`, then `Write` a new file with the changed function."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "`Edit` replaces a unique string in place, which is safer and cheaper than rewriting a large file. Reading first gives the exact text to match.",
+    "explanation_wrong": {
+      "A": "It risks losing content and costs many tokens.",
+      "C": "It can change other lines that mention the name.",
+      "D": "It creates a new file instead of changing this one."
+    },
+    "key_concept": "Edit for targeted changes; Write for new files or full rewrites.",
+    "memory_tip": "Small change, Edit; whole file, Write.",
+    "common_trap": "Rewriting a large file for a small change.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Você precisa mudar uma função num arquivo de 2.000 linhas do monorepo, e a assinatura dela aparece uma vez no arquivo. Qual uso de ferramentas nativas serve melhor?",
+      "options": {
+        "A": "`Write`, enviando o arquivo inteiro de novo com a mudança.",
+        "B": "`Read` na região e depois `Edit` com um trecho único da função.",
+        "C": "`Bash` com `sed`, trocando cada linha que menciona a função.",
+        "D": "`Glob` e depois `Write` de um arquivo novo com a função alterada."
+      },
+      "explanation_correct": "`Edit` troca um trecho único no lugar, o que é mais seguro e barato que reescrever um arquivo grande. Ler antes dá o texto exato a casar.",
+      "explanation_wrong": {
+        "A": "Arrisca perder conteúdo e gasta muitos tokens.",
+        "C": "Pode mudar outras linhas que citam o nome.",
+        "D": "Cria outro arquivo em vez de mudar este."
+      },
+      "key_concept": "Edit para mudanças pontuais; Write para arquivos novos ou reescritas.",
+      "memory_tip": "Mudança pequena, Edit; arquivo inteiro, Write.",
+      "common_trap": "Reescrever um arquivo grande por uma mudança pequena."
+    }
+  },
+  {
+    "id": "ccar-d2-043",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Before changing the signature of `calculateTax`, you need to know every caller across the monorepo’s 3,000 files and how each one uses the return value. What is the most efficient approach with built-in tools?",
+    "options": {
+      "A": "`Grep` for the function name to find callers, then `Read` those files around the calls.",
+      "B": "`Read` the files of each package in turn, noting the calls as they appear in the code.",
+      "C": "`Glob` for files named after the function, then `Read` the matches to find the callers inside them.",
+      "D": "Ask Claude to list the likely callers from memory, then `Read` the files it suggests."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Search contents first, then read only the matching files: an incremental approach that keeps context small and finds the real callers.",
+    "explanation_wrong": {
+      "B": "Reading thousands of files floods the context.",
+      "C": "Callers rarely share the function’s name in their file names.",
+      "D": "Guesses miss real callers."
+    },
+    "key_concept": "Grep to locate, Read to understand.",
+    "memory_tip": "Search narrow, then read deep.",
+    "common_trap": "Reading the codebase up front.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Antes de mudar a assinatura de `calculateTax`, você precisa saber cada ponto de chamada nos 3.000 arquivos do monorepo e como cada um usa o retorno. Qual a abordagem mais eficiente com as ferramentas nativas?",
+      "options": {
+        "A": "`Grep` pelo nome da função para achar quem chama, depois `Read` nesses arquivos perto das chamadas.",
+        "B": "`Read` nos arquivos de cada pacote em sequência, anotando as chamadas conforme aparecem.",
+        "C": "`Glob` por arquivos com o nome da função, depois `Read` nos resultados para achar quem chama.",
+        "D": "Pedir ao Claude que liste de memória os prováveis chamadores, depois `Read` nos que ele sugerir."
+      },
+      "explanation_correct": "Buscar no conteúdo primeiro e depois ler só os arquivos encontrados: uma abordagem incremental que mantém o contexto pequeno e acha os chamadores reais.",
+      "explanation_wrong": {
+        "B": "Ler milhares de arquivos inunda o contexto.",
+        "C": "Quem chama raramente tem o nome da função no nome do arquivo.",
+        "D": "Palpites perdem chamadores reais."
+      },
+      "key_concept": "Grep para localizar, Read para entender.",
+      "memory_tip": "Busque estreito, depois leia fundo.",
+      "common_trap": "Ler o código inteiro de antemão."
+    }
+  },
+  {
+    "id": "ccar-d2-044",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "ci",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A CI agent must run the project’s test suite with `npm test` and read the failures. Which built-in tool runs the command?",
+    "options": {
+      "A": "`Read`, opening `package.json`",
+      "B": "`Grep`, searching for “test”",
+      "C": "`Bash`, running `npm test`",
+      "D": "`Glob`, matching `**/*.test.*`"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "`Bash` runs shell commands such as test suites and returns their output.",
+    "explanation_wrong": {
+      "A": "Reading the script does not run it.",
+      "B": "Searching text does not execute anything.",
+      "D": "Listing test files does not run them."
+    },
+    "key_concept": "Bash executes commands; the other tools read or search.",
+    "memory_tip": "Run it? Bash.",
+    "common_trap": "Confusing search tools with execution.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference"
+    ],
+    "pt": {
+      "question": "Um agente de CI precisa rodar a suíte de testes do projeto com `npm test` e ler as falhas. Qual ferramenta nativa executa o comando?",
+      "options": {
+        "A": "`Read`, abrindo o `package.json`",
+        "B": "`Grep`, buscando “test”",
+        "C": "`Bash`, rodando `npm test`",
+        "D": "`Glob`, casando `**/*.test.*`"
+      },
+      "explanation_correct": "`Bash` executa comandos de shell, como suítes de teste, e devolve a saída.",
+      "explanation_wrong": {
+        "A": "Ler o script não o executa.",
+        "B": "Buscar texto não executa nada.",
+        "D": "Listar arquivos de teste não os roda."
+      },
+      "key_concept": "Bash executa comandos; as outras ferramentas leem ou buscam.",
+      "memory_tip": "Executar? Bash.",
+      "common_trap": "Confundir busca com execução."
+    }
+  },
+  {
+    "id": "ccar-d2-045",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A CI agent must explain why a build step fails in an unfamiliar 400-file service. Its first attempt read 60 files in a row and ran out of context. Which TWO practices make the exploration efficient? (Choose two.)",
+    "options": {
+      "A": "Grep for the failing symbol or error text to find the entry points.",
+      "B": "Read the files of the service up front, so no detail is missed.",
+      "C": "Use Glob with the error text to find the files that contain it.",
+      "D": "Follow imports from those entry points, reading files as needed.",
+      "E": "Write an index file of the service before reading anything."
+    },
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation_correct": "Build understanding incrementally: locate entry points with content search, then trace the flow through imports, reading only what matters.",
+    "explanation_wrong": {
+      "B": "It repeats the failure that exhausted the context.",
+      "C": "Glob matches paths, not file contents.",
+      "E": "It spends effort before knowing what matters."
+    },
+    "key_concept": "Explore incrementally: search, then trace.",
+    "memory_tip": "Find the door, then follow the hallway.",
+    "common_trap": "Reading everything up front.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um agente de CI precisa explicar por que uma etapa de build falha num serviço desconhecido de 400 arquivos. A primeira tentativa leu 60 arquivos em sequência e ficou sem contexto. Quais DUAS práticas tornam a exploração eficiente? (Escolha duas.)",
+      "options": {
+        "A": "Usar Grep pelo símbolo ou texto do erro para achar os pontos de entrada.",
+        "B": "Ler os arquivos do serviço de antemão, para nenhum detalhe escapar.",
+        "C": "Usar Glob com o texto do erro para achar os arquivos que o contêm.",
+        "D": "Seguir os imports a partir desses pontos, lendo arquivos conforme preciso.",
+        "E": "Escrever um arquivo-índice do serviço antes de ler qualquer coisa."
+      },
+      "explanation_correct": "Construa o entendimento aos poucos: localize os pontos de entrada com busca no conteúdo e siga o fluxo pelos imports, lendo só o que importa.",
+      "explanation_wrong": {
+        "B": "Repete a falha que esgotou o contexto.",
+        "C": "Glob casa caminhos, não conteúdo.",
+        "E": "Gasta esforço antes de saber o que importa."
+      },
+      "key_concept": "Explore aos poucos: busque, depois siga o fluxo.",
+      "memory_tip": "Ache a porta, depois siga o corredor.",
+      "common_trap": "Ler tudo de antemão."
+    }
+  }
+]

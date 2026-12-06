@@ -4,7 +4,7 @@ Instruções para agentes de IA (Claude Code e outros) que forem instalar, rodar
 
 ## O que é
 
-App local de estudo para a certificação Claude Certified Architect – Foundations (CCAR-F): guia de conteúdos, 182 questões, simulados e prova cronometrada. Material **não oficial**, sem questões reais da prova.
+App local de estudo para a certificação Claude Certified Architect – Foundations (CCAR-F): guia de conteúdos, 250 questões no estilo da prova, simulados e prova cronometrada. Material **não oficial**, sem questões reais da prova.
 
 ## Instalar e rodar
 
@@ -54,7 +54,7 @@ docker compose ps
 curl http://localhost:3090/api/health
 ```
 
-Esperado: `postgres`, `backend` e `frontend` saudáveis e `{"ok":true,"questions":182}` (o número cresce se alguém adicionar questões). No PowerShell use `curl.exe` ou `Invoke-RestMethod`. Os serviços podem levar até um minuto.
+Esperado: `postgres`, `backend` e `frontend` saudáveis e `{"ok":true,"questions":250}` (o número cresce se alguém adicionar questões). No PowerShell use `curl.exe` ou `Invoke-RestMethod`. Os serviços podem levar até um minuto.
 
 ### 5. Entregar
 
@@ -82,7 +82,7 @@ Informe a URL local e, se a pessoa quiser usar tablet ou celular, o endereço `h
 | `data/bank/*.json` | Carga de questões novas (schema no README). A fonte oficial é a tabela `Question` |
 | `labs/` | Agentes do Laboratório (Python). Após editar, regenere `frontend/src/content/labCode.ts`; `npm test` compara. Nunca rode com a conta da pessoa sem pedido |
 | `data/study/`, `data/meta.json` | Flashcards, cheat sheets, domínios e cenários |
-| `scripts/` | Validador e priorização de temas |
+| `scripts/` | Validador, detector de pistas nas opções (`quality.mjs`), sincronização de questões com o banco (`sync-questions.mjs`), reescrita em lote mantendo as letras (`apply-rewrites.py`) e priorização de temas |
 | `docs/` | Fontes e temas high-yield |
 
 Stack: React + Vite + Tailwind (nginx), NestJS + Prisma, PostgreSQL, Docker Compose.
@@ -90,7 +90,8 @@ Stack: React + Vite + Tailwind (nginx), NestJS + Prisma, PostgreSQL, Docker Comp
 ## Ao alterar o projeto
 
 - Questões novas: adicionar em `data/bank/` com `id` inédito, rodar `npm run validate` e `docker compose restart backend`.
-- Correção de questão existente: `UPDATE` na tabela `Question` (o JSON não sobrescreve o banco). Peça autorização antes de alterar dados.
+- Correção de questão existente: editar o JSON, `npm run validate` e `node scripts/sync-questions.mjs | docker compose exec -T postgres psql -U ccarf -d ccarf -v ON_ERROR_STOP=1` (o JSON sozinho não sobrescreve o banco). Peça autorização antes de alterar dados. Não troque a letra correta de questão já respondida.
+- Estilo de prova: enunciado concreto no cenário, opções de tamanho parecido, sem palavras absolutas só nas erradas. O validador falha se as pistas passarem dos limites.
 - Código ou conteúdo do guia: `npm test` e `docker compose up -d --build`.
 - O app é bilíngue: toda questão tem o campo `pt`; textos de interface usam `t('pt', 'en')` (`frontend/src/i18n.ts`); guia em `frontend/src/content/` e `content/en/`; material em `data/study/*.json` e `*.pt.json`.
 - Fatos técnicos precisam de referência oficial; sem confirmação, usar `status: "needs_review"`.

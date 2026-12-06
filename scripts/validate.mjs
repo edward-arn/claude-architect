@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { TOPICS } from './topics.mjs';
+import { report } from './quality.mjs';
 
 const root = new URL('../data/', import.meta.url);
 const read = file => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
@@ -80,6 +81,11 @@ console.log('By priority:', count('priority'));
 console.log(`High-yield: ${highYield} (${share(highYield).toFixed(1)}%)`);
 console.log('Multiple response:', bank.filter(q => q.correct.length > 1).length);
 console.log('Correct letters:', bank.flatMap(q => q.correct).reduce((acc, l) => (acc[l] = (acc[l] || 0) + 1, acc), {}));
+// Tells that let someone answer by the form of the options instead of the content.
+const quality = report(bank);
+console.log('Tells:', Object.fromEntries(Object.entries(quality.rates).map(([k, v]) => [k, (v * 100).toFixed(0) + '%'])));
+if (process.argv.includes('--tells')) for (const [id, list] of Object.entries(quality.flagged)) console.log(`  ${id}: ${list.join(', ')}`);
+for (const failure of quality.failures) fail('quality', failure + ' (run with --tells for the list)');
 const review = bank.filter(q => q.status === 'needs_review');
 console.log(`needs_review (${review.length}): ${review.map(q => q.id).join(', ') || 'none'}`);
 if (errors.length) { console.error(`\nFAILED with ${errors.length} error(s):\n` + errors.join('\n')); process.exit(1); }

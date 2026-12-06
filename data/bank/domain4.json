@@ -8,12 +8,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "An automated reviewer reports too many trivial issues. Which instruction is most likely to improve precision?",
+    "question": "The CI review bot posts about 25 comments per pull request, most of them trivial, and developers have started to skim past it. Which prompt instruction is most likely to improve precision?",
     "options": {
-      "A": "\"Be conservative.\"",
-      "B": "\"Be careful and only report findings you are highly confident about, leaving out anything you consider doubtful or unimportant.\"",
-      "C": "\"Be a world-class reviewer.\"",
-      "D": "Define which categories to report (bugs, security) and which to skip (style, local conventions), with examples."
+      "A": "“Be conservative in what you report, and keep the number of comments per pull request low.”",
+      "B": "“Report findings you are highly confident about, and leave out what seems doubtful or minor.”",
+      "C": "“You are a world-class senior reviewer with years of experience in this codebase.”",
+      "D": "Define which categories to report (bugs, security) and which to skip (style), with examples."
     },
     "correct": [
       "D"
@@ -32,12 +32,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um revisor automático reporta problemas triviais demais. Qual instrução tem mais chance de melhorar a precisão?",
+      "question": "O bot de revisão do CI publica cerca de 25 comentários por pull request, a maioria trivial, e os desenvolvedores passaram a ignorá-lo. Qual instrução no prompt tem mais chance de melhorar a precisão?",
       "options": {
-        "A": "\"Seja conservador.\"",
-        "B": "\"Tenha cuidado e reporte só o que tiver muita confiança, omitindo o duvidoso ou sem importância.\"",
-        "C": "\"Você é um revisor de classe mundial.\"",
-        "D": "Definir quais categorias reportar (bugs, segurança) e quais ignorar (estilo, convenções locais), com exemplos."
+        "A": "“Seja conservador no que reporta e mantenha baixo o número de comentários por pull request.”",
+        "B": "“Reporte achados de que você tem alta confiança e deixe de fora o que parecer duvidoso ou menor.”",
+        "C": "“Você é um revisor sênior de nível mundial, com anos de experiência neste código.”",
+        "D": "Definir que categorias reportar (bugs, segurança) e quais pular (estilo), com exemplos."
       },
       "explanation_correct": "Precisão vem de critérios categóricos que o modelo consegue aplicar, não de adjetivos.",
       "explanation_wrong": {
@@ -61,10 +61,10 @@
     "status": "ok",
     "question": "One category of findings (naming suggestions) has a very high false positive rate, and developers now ignore the whole bot, including security findings. What is the best immediate action?",
     "options": {
-      "A": "Temporarily disable the noisy category while improving its criteria.",
-      "B": "Add a disclaimer saying some findings may be wrong.",
-      "C": "Lower the severity of all findings.",
-      "D": "Keep all categories enabled so that no issue is lost, and ask developers to read each comment carefully before deciding whether to dismiss it."
+      "A": "Temporarily disable the noisy category while its criteria are being improved.",
+      "B": "Add a disclaimer to each comment saying that some findings may be wrong.",
+      "C": "Lower the severity of the findings across categories, to reduce their weight.",
+      "D": "Keep the categories enabled so no issue is lost, and ask developers to read each comment."
     },
     "correct": [
       "A"
@@ -84,10 +84,10 @@
     "pt": {
       "question": "Uma categoria (sugestões de nomes) tem altíssima taxa de falsos positivos, e os devs agora ignoram o bot inteiro, inclusive achados de segurança. Qual é a melhor ação imediata?",
       "options": {
-        "A": "Desativar temporariamente a categoria ruidosa enquanto melhora seus critérios.",
-        "B": "Adicionar aviso de que alguns achados podem estar errados.",
-        "C": "Baixar a severidade de todos os achados.",
-        "D": "Manter tudo ativo e pedir que leiam cada comentário antes de descartar."
+        "A": "Desativar temporariamente a categoria ruidosa enquanto os critérios dela são melhorados.",
+        "B": "Acrescentar a cada comentário um aviso dizendo que alguns achados podem estar errados.",
+        "C": "Baixar a severidade dos achados em todas as categorias, para reduzir o peso deles.",
+        "D": "Manter as categorias ativas para nenhum problema escapar e pedir que leiam cada comentário."
       },
       "explanation_correct": "Falsos positivos numa categoria envenenam a confiança nas outras. Tire o ruído primeiro e reintroduza quando estiver preciso.",
       "explanation_wrong": {
@@ -109,12 +109,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "A comment checker flags many harmless comments. Which criterion is the best replacement for \"check that comments are accurate\"?",
+    "question": "A comment checker in the monorepo flags hundreds of harmless comments, such as short TODO notes and slightly outdated wording. Which criterion is the best replacement for “check that comments are accurate”?",
     "options": {
-      "A": "\"Check very carefully that comments are accurate.\"",
-      "B": "\"Flag a comment only when the behavior it claims contradicts what the code actually does.\"",
-      "C": "\"Flag any comment that could be improved in accuracy, clarity or completeness, explaining how you would rewrite it.\"",
-      "D": "\"Flag comments at your discretion.\""
+      "A": "“Check very carefully, line by line, that each of the comments in the code is accurate.”",
+      "B": "“Flag a comment when the behavior it claims contradicts what the code actually does.”",
+      "C": "“Flag comments that could be clearer or more complete, and say how you would rewrite them.”",
+      "D": "“Flag comments at your discretion, using your judgment about what matters here.”"
     },
     "correct": [
       "B"
@@ -133,12 +133,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     ],
     "pt": {
-      "question": "Um verificador de comentários marca muitos comentários inofensivos. Qual critério substitui melhor \"verifique se os comentários estão corretos\"?",
+      "question": "Um verificador de comentários no monorepo aponta centenas de comentários inofensivos, como TODOs curtos e redação um pouco desatualizada. Qual critério melhor substitui “verifique se os comentários estão corretos”?",
       "options": {
-        "A": "\"Verifique com muito cuidado se os comentários estão corretos.\"",
-        "B": "\"Marque um comentário só quando o comportamento que ele afirma contradiz o que o código faz.\"",
-        "C": "\"Marque qualquer comentário que possa melhorar em precisão, clareza ou completude.\"",
-        "D": "\"Marque comentários a seu critério.\""
+        "A": "“Verifique com muito cuidado, linha a linha, se cada comentário do código está correto.”",
+        "B": "“Aponte um comentário quando o comportamento que ele afirma contradiz o que o código faz.”",
+        "C": "“Aponte comentários que poderiam ser mais claros ou completos, e diga como os reescreveria.”",
+        "D": "“Aponte comentários a seu critério, usando seu julgamento sobre o que importa aqui.”"
       },
       "explanation_correct": "Uma condição testável diz ao modelo exatamente quando falar.",
       "explanation_wrong": {
@@ -160,12 +160,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "Severity labels vary between runs for similar issues. What helps most?",
+    "question": "An internal code-health agent labels findings as low, medium or high. For the same kind of issue, the labels vary between runs, and on-call engineers no longer trust the high ones. What helps most?",
     "options": {
-      "A": "Run the review twice and average the severity.",
-      "B": "Ask for severity as a number from 1 to 100.",
+      "A": "Run the analysis twice for each change and keep the average of the two severity labels.",
+      "B": "Ask for severity as a number from 1 to 100, so small differences become visible.",
       "C": "Define each severity level with explicit criteria and a concrete code example.",
-      "D": "Remove severity entirely from the output."
+      "D": "Remove severity from the output and let the engineers judge each finding themselves."
     },
     "correct": [
       "C"
@@ -184,12 +184,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     ],
     "pt": {
-      "question": "Os rótulos de severidade variam entre execuções para problemas parecidos. O que ajuda mais?",
+      "question": "Um agente interno de saúde do código classifica os achados como baixa, média ou alta severidade. Para o mesmo tipo de problema, os rótulos variam entre execuções, e o plantão não confia mais nos de alta. O que ajuda mais?",
       "options": {
-        "A": "Rodar duas vezes e tirar a média.",
-        "B": "Pedir severidade de 1 a 100.",
-        "C": "Definir cada nível com critérios explícitos e um exemplo concreto de código.",
-        "D": "Remover a severidade da saída."
+        "A": "Rodar a análise duas vezes para cada mudança e ficar com a média dos dois rótulos.",
+        "B": "Pedir a severidade como número de 1 a 100, para as pequenas diferenças aparecerem.",
+        "C": "Definir cada nível de severidade com critérios explícitos e um exemplo concreto de código.",
+        "D": "Tirar a severidade da saída e deixar que os engenheiros julguem cada achado."
       },
       "explanation_correct": "Âncoras fazem a escala: exemplos mostram onde fica cada fronteira.",
       "explanation_wrong": {
@@ -211,12 +211,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Detailed instructions about reply format still produce inconsistent results. What is the most effective addition?",
+    "question": "The support agent’s instructions describe the reply format in detail (greeting, summary, next step, closing), yet replies still vary in structure. What is the most effective addition?",
     "options": {
-      "A": "A stronger penalty sentence.",
-      "B": "A longer list of adjectives describing good replies.",
-      "C": "A few diverse, well-chosen examples of the desired input and output, clearly delimited.",
-      "D": "Thirty nearly identical examples."
+      "A": "A sentence warning that replies outside the format will be rejected by the system.",
+      "B": "A longer list of adjectives describing what a good support reply looks like.",
+      "C": "A few diverse, well-chosen input and output examples, clearly delimited.",
+      "D": "Thirty nearly identical examples of the same refund request and its reply."
     },
     "correct": [
       "C"
@@ -235,12 +235,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Instruções detalhadas de formato ainda geram resultados inconsistentes. Qual é o acréscimo mais eficaz?",
+      "question": "As instruções do agente de suporte descrevem em detalhe o formato da resposta (saudação, resumo, próximo passo, despedida), mas as respostas ainda variam de estrutura. Qual o acréscimo mais eficaz?",
       "options": {
-        "A": "Uma frase de penalidade mais forte.",
-        "B": "Uma lista maior de adjetivos sobre boas respostas.",
-        "C": "Alguns exemplos diversos e bem escolhidos de entrada e saída, claramente delimitados.",
-        "D": "Trinta exemplos quase idênticos."
+        "A": "Uma frase avisando que respostas fora do formato serão recusadas pelo sistema.",
+        "B": "Uma lista maior de adjetivos descrevendo como é uma boa resposta de suporte.",
+        "C": "Alguns exemplos variados e bem escolhidos de entrada e saída, claramente delimitados.",
+        "D": "Trinta exemplos quase idênticos do mesmo pedido de reembolso e sua resposta."
       },
       "explanation_correct": "Exemplos são o jeito mais direto de mostrar formato e julgamento. A documentação recomenda alguns poucos, envoltos em tags.",
       "explanation_wrong": {
@@ -262,12 +262,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Your agent handles clear cases well but is inconsistent when a request could be a return or a warranty claim. What kind of examples should you add?",
+    "question": "Your support agent handles clear cases well, but it is inconsistent when a request could be either a return or a warranty claim, such as a 40-day-old blender that stopped working. What kind of examples should you add?",
     "options": {
-      "A": "A few ambiguous cases showing the chosen action and why it beat the plausible alternative.",
-      "B": "A keyword table mapping words to actions.",
-      "C": "Many examples that each show only the final action, so the model learns the right outcome without being biased by a rationale.",
-      "D": "Many clear-cut return examples."
+      "A": "A few ambiguous cases showing the chosen action and why it beat the other option.",
+      "B": "A keyword table that maps words such as “broken” or “return” to the right action.",
+      "C": "Many examples that show the final action without a rationale, to avoid biasing it.",
+      "D": "Many clear-cut return examples, so the model sees the policy applied often."
     },
     "correct": [
       "A"
@@ -286,12 +286,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     ],
     "pt": {
-      "question": "Seu agente lida bem com casos claros, mas é inconsistente quando o pedido pode ser devolução ou garantia. Que tipo de exemplo adicionar?",
+      "question": "Seu agente de suporte lida bem com casos claros, mas é inconsistente quando um pedido pode ser devolução ou garantia, como um liquidificador comprado há 40 dias que parou de funcionar. Que tipo de exemplo acrescentar?",
       "options": {
-        "A": "Alguns casos ambíguos mostrando a ação escolhida e por que venceu a alternativa plausível.",
-        "B": "Uma tabela de palavras-chave para ações.",
-        "C": "Muitos exemplos mostrando só a ação final, para não enviesar com justificativa.",
-        "D": "Muitos exemplos de devolução óbvia."
+        "A": "Alguns casos ambíguos mostrando a ação escolhida e por que ela venceu a outra opção.",
+        "B": "Uma tabela de palavras-chave que liga termos como “quebrado” ou “devolver” a ações.",
+        "C": "Muitos exemplos que mostram a ação final sem justificativa, para evitar viés.",
+        "D": "Muitos exemplos claros de devolução, para o modelo ver a política aplicada várias vezes."
       },
       "explanation_correct": "Mostrar o raciocínio nos casos limítrofes ensina um julgamento que se transfere a casos novos.",
       "explanation_wrong": {
@@ -313,12 +313,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Extraction returns `null` for the methodology field in papers that embed it inside other sections instead of having a \"Methods\" heading. What should you add?",
+    "question": "The extraction returns `null` for the methodology field in papers that describe it inside other sections, such as the introduction, instead of under a “Methods” heading. What should you add?",
     "options": {
-      "A": "A rule that the field may never be null.",
-      "B": "A retry until a value appears.",
-      "C": "A requirement that documents be reformatted by their authors.",
-      "D": "Examples showing correct extraction from documents with different structures."
+      "A": "A rule in the prompt saying that the methodology field must not be null.",
+      "B": "An automatic retry for each document until a methodology value appears.",
+      "C": "A requirement that authors reformat their papers with a “Methods” heading.",
+      "D": "Examples showing correct extraction from documents with other structures."
     },
     "correct": [
       "D"
@@ -337,12 +337,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     ],
     "pt": {
-      "question": "A extração devolve `null` no campo de metodologia em artigos que a inserem em outras seções, sem título \"Métodos\". O que adicionar?",
+      "question": "A extração devolve `null` para o campo de metodologia em artigos que a descrevem dentro de outras seções, como a introdução, em vez de sob um título “Métodos”. O que acrescentar?",
       "options": {
-        "A": "Uma regra de que o campo nunca pode ser nulo.",
-        "B": "Repetir até aparecer um valor.",
-        "C": "Exigir que os autores reformatem os documentos.",
-        "D": "Exemplos mostrando a extração correta em documentos de estruturas diferentes."
+        "A": "Uma regra no prompt dizendo que o campo de metodologia não pode ser nulo.",
+        "B": "Uma repetição automática para cada documento até aparecer um valor de metodologia.",
+        "C": "Uma exigência de que os autores reformatem os artigos com um título “Métodos”.",
+        "D": "Exemplos mostrando a extração correta em documentos com outras estruturas."
       },
       "explanation_correct": "Few-shot com layouts variados mostra onde a informação pode se esconder.",
       "explanation_wrong": {
@@ -364,12 +364,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Which few-shot design best reduces false positives in code review while still generalizing?",
+    "question": "The CI review bot flags the team’s repository-pattern wrappers as “unnecessary indirection”, though they are an agreed convention, and it also misses real leaks. Which few-shot design best reduces false positives while still generalizing?",
     "options": {
-      "A": "Examples of excellent code from other languages.",
-      "B": "Pairs contrasting an acceptable local pattern with a genuine defect that looks similar, with a short reason for each.",
-      "C": "A single perfect review copied in full.",
-      "D": "A large collection made only of real defects, as many as possible, so that the model has seen every kind of problem it is expected to report."
+      "A": "Examples of well-written code from other languages and frameworks, to set a high bar.",
+      "B": "Pairs contrasting an accepted local pattern with a similar genuine defect, with a reason each.",
+      "C": "A single complete review of a past pull request, copied in full as the model to follow.",
+      "D": "A large set of real defects from past pull requests, so the model has seen many kinds of problems."
     },
     "correct": [
       "B"
@@ -388,12 +388,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     ],
     "pt": {
-      "question": "Que desenho de few-shot reduz mais os falsos positivos em revisão de código e ainda generaliza?",
+      "question": "O bot de revisão do CI aponta os wrappers de repository pattern do time como “indireção desnecessária”, embora sejam uma convenção acordada, e ainda deixa passar vazamentos reais. Qual desenho de few-shot reduz melhor os falsos positivos e ainda generaliza?",
       "options": {
-        "A": "Exemplos de código excelente em outras linguagens.",
-        "B": "Pares contrastando um padrão local aceitável com um defeito real parecido, com uma razão curta para cada.",
-        "C": "Uma única revisão perfeita copiada inteira.",
-        "D": "Uma coleção grande só de defeitos reais."
+        "A": "Exemplos de código bem escrito em outras linguagens e frameworks, para elevar o padrão.",
+        "B": "Pares que contrastam um padrão local aceito com um defeito real parecido, com um motivo para cada.",
+        "C": "Uma única revisão completa de um PR antigo, copiada inteira como modelo a seguir.",
+        "D": "Um conjunto grande de defeitos reais de PRs antigos, para o modelo ter visto muitos problemas."
       },
       "explanation_correct": "O que precisa ser aprendido é a fronteira entre o correto e o defeituoso: mostre os dois lados.",
       "explanation_wrong": {
@@ -415,12 +415,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Downstream code occasionally fails to parse JSON requested through plain prompt instructions. What is the most reliable fix?",
+    "question": "An internal tool asks Claude, through prompt instructions, to return JSON with the fields of a deployment plan. About 2% of responses fail to parse in the downstream script. What is the most reliable fix?",
     "options": {
-      "A": "Add \"return valid JSON only\" in capitals.",
+      "A": "Add “return valid JSON and nothing else” to the prompt, in capitals.",
       "B": "Enforce the shape with a JSON schema, via strict tool use or structured outputs.",
-      "C": "Strip everything before the first brace with a script.",
-      "D": "Ask the model to double-check its JSON."
+      "C": "Strip the text before the first brace and after the last one with a small script.",
+      "D": "Ask the model to re-read and double-check its JSON before it answers."
     },
     "correct": [
       "B"
@@ -439,12 +439,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
     ],
     "pt": {
-      "question": "O código seguinte às vezes falha ao ler o JSON pedido só por instrução no prompt. Qual é a correção mais confiável?",
+      "question": "Uma ferramenta interna pede ao Claude, por instruções no prompt, que devolva JSON com os campos de um plano de deploy. Cerca de 2% das respostas não são lidas pelo script seguinte. Qual a correção mais confiável?",
       "options": {
-        "A": "Escrever \"retorne só JSON válido\" em maiúsculas.",
-        "B": "Impor o formato com JSON schema, via strict tool use ou structured outputs.",
-        "C": "Cortar com script tudo antes da primeira chave.",
-        "D": "Pedir ao modelo que confira o JSON."
+        "A": "Acrescentar ao prompt “devolva JSON válido e nada mais”, em maiúsculas.",
+        "B": "Impor o formato com um JSON schema, via strict tool use ou structured outputs.",
+        "C": "Remover com um script o texto antes da primeira chave e depois da última.",
+        "D": "Pedir ao modelo que releia e confira o JSON antes de responder."
       },
       "explanation_correct": "A geração restrita por esquema elimina erros de sintaxe na origem. Recusas e truncamento por `max_tokens` ainda podem quebrar a conformidade.",
       "explanation_wrong": {
@@ -466,12 +466,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Invoices pass schema validation, but sometimes the line items do not add up to the total. What is true?",
+    "question": "In the nightly run, invoices pass schema validation, but in about 3% of them the line items do not add up to the stated total. A developer says the schema must be broken. What is true?",
     "options": {
-      "A": "Schemas guarantee structure, not meaning; add semantic validation such as recomputing the total.",
-      "B": "The output limit is too low: with a larger `max_tokens` the model has room to verify the arithmetic and the schema will then ensure the totals match.",
-      "C": "Making all fields required fixes the sums.",
-      "D": "The schema is broken; strict mode would make sums correct."
+      "A": "Schemas enforce structure, not meaning; add semantic checks such as recomputing the total.",
+      "B": "The output limit is too low; a larger `max_tokens` leaves room to verify the arithmetic of each invoice.",
+      "C": "Some fields are optional; making the amount fields required makes the sums consistent.",
+      "D": "The schema is not strict; with `strict: true` the totals would match the line items."
     },
     "correct": [
       "A"
@@ -490,12 +490,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Notas passam na validação de esquema, mas às vezes os itens não somam o total. O que é verdade?",
+      "question": "Na execução noturna, as faturas passam na validação de schema, mas em cerca de 3% delas os itens não somam o total informado. Um desenvolvedor diz que o schema deve estar errado. O que é verdade?",
       "options": {
-        "A": "Esquemas garantem estrutura, não significado; adicione validação semântica, como recalcular o total.",
-        "B": "O limite de saída está baixo: com `max_tokens` maior, o modelo confere a conta e o esquema garante a igualdade.",
-        "C": "Tornar todos os campos obrigatórios corrige as somas.",
-        "D": "O esquema está quebrado; o modo strict acertaria as somas."
+        "A": "Schemas impõem estrutura, não significado; acrescente checagens semânticas, como recalcular o total.",
+        "B": "O limite de saída está baixo; um `max_tokens` maior dá espaço para conferir as contas.",
+        "C": "Alguns campos são opcionais; tornar os campos de valor obrigatórios deixa as somas consistentes.",
+        "D": "O schema não está em modo estrito; com `strict: true` os totais bateriam com os itens."
       },
       "explanation_correct": "Um formulário com cada coisa no seu campo ainda pode ter números errados. Confira o sentido em código.",
       "explanation_wrong": {
@@ -517,12 +517,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Some contracts have no termination date, yet the output always contains a plausible one. What schema change addresses this?",
+    "question": "Some contracts in the extraction pipeline have no termination date, yet each output contains a plausible one, usually one year after signing. The `termination_date` field is required. What schema change addresses this?",
     "options": {
-      "A": "Add more date examples.",
-      "B": "Keep it required and add a stricter date format.",
-      "C": "Remove validation of that field, so that the pipeline stops rejecting documents and whatever the model returns is passed downstream for later checking.",
-      "D": "Make the field nullable (or optional) and instruct the model to use null when the document does not state it."
+      "A": "Add more date examples to the prompt, covering the formats used in contracts.",
+      "B": "Keep the field required and add a stricter date format to the schema.",
+      "C": "Remove validation of that field, so whatever the model returns goes downstream for later checks.",
+      "D": "Make the field nullable and instruct the model to use null when the document does not state it."
     },
     "correct": [
       "D"
@@ -541,12 +541,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Alguns contratos não têm data de término, mas a saída sempre traz uma plausível. Que mudança de esquema resolve?",
+      "question": "Alguns contratos do pipeline de extração não têm data de término, mas toda saída traz uma data plausível, em geral um ano após a assinatura. O campo `termination_date` é obrigatório. Que mudança de schema resolve?",
       "options": {
-        "A": "Adicionar mais exemplos de datas.",
-        "B": "Manter obrigatória e exigir formato mais estrito.",
-        "C": "Remover a validação desse campo e repassar o que o modelo devolver.",
-        "D": "Tornar o campo anulável (ou opcional) e instruir a usar null quando o documento não informar."
+        "A": "Acrescentar mais exemplos de datas ao prompt, cobrindo os formatos usados em contratos.",
+        "B": "Manter o campo obrigatório e acrescentar um formato de data mais rígido ao schema.",
+        "C": "Tirar a validação do campo, para o que o modelo devolver seguir adiante para conferência.",
+        "D": "Tornar o campo anulável e instruir o modelo a usar null quando o documento não informar."
       },
       "explanation_correct": "Campos obrigatórios pressionam o modelo a preencher. Dê a \"não consta\" uma representação legítima.",
       "explanation_wrong": {
@@ -568,12 +568,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A `category` enum cannot list every document type, and unusual ones are forced into the wrong value. What is the best schema design?",
+    "question": "In the research system, a `category` enum lists 12 source types. Unusual sources, such as patents and court filings, are forced into “report” or “article”, and the synthesis weighs them wrongly. What is the best schema design?",
     "options": {
-      "A": "Add hundreds of enum values.",
-      "B": "Replace the enum with an unconstrained string, so the model can describe any document type in whatever words it considers most accurate.",
-      "C": "Add an `\"other\"` value with a free-text detail field, and an `\"unclear\"` value for ambiguous cases.",
-      "D": "Reject any document that does not match."
+      "A": "Add a few hundred enum values, so each source type the team can think of has its own.",
+      "B": "Replace the enum with a free string, so the model describes each source in its own precise words.",
+      "C": "Add an `\"other\"` value with a free-text detail field, and `\"unclear\"` for ambiguous cases.",
+      "D": "Reject the sources that do not fit one of the 12 types and leave them out of the report."
     },
     "correct": [
       "C"
@@ -592,12 +592,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
     ],
     "pt": {
-      "question": "Um enum `category` não consegue listar todos os tipos de documento, e os incomuns são forçados ao valor errado. Qual é o melhor desenho?",
+      "question": "No sistema de pesquisa, um enum `category` lista 12 tipos de fonte. Fontes incomuns, como patentes e processos judiciais, são forçadas em “relatório” ou “artigo”, e a síntese dá peso errado a elas. Qual o melhor desenho de schema?",
       "options": {
-        "A": "Adicionar centenas de valores.",
-        "B": "Trocar o enum por string livre.",
-        "C": "Adicionar `\"other\"` com um campo de detalhe em texto, e `\"unclear\"` para casos ambíguos.",
-        "D": "Rejeitar documentos que não casem."
+        "A": "Acrescentar algumas centenas de valores ao enum, para cada tipo imaginável ter o seu.",
+        "B": "Trocar o enum por um texto livre, para o modelo descrever cada fonte com suas palavras.",
+        "C": "Acrescentar um valor `\"other\"` com um campo de detalhe livre, e `\"unclear\"` para casos ambíguos.",
+        "D": "Recusar as fontes que não cabem nos 12 tipos e deixá-las fora do relatório."
       },
       "explanation_correct": "Mantenha o vocabulário controlado, com uma saída de emergência que preserva informação.",
       "explanation_wrong": {
@@ -619,12 +619,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "needs_review",
-    "question": "On a model that rejects forced `tool_choice`, you still need a response that conforms to your JSON schema. What should you use?",
+    "question": "An internal tool runs on a model that rejects a forced `tool_choice`, and the response still has to conform to your JSON schema so a script can apply it. What should you use?",
     "options": {
-      "A": "A higher temperature.",
-      "B": "An assistant prefill containing an opening brace.",
-      "C": "Structured outputs with `output_config.format` of type `json_schema`.",
-      "D": "`tool_choice: {\"type\": \"none\"}`."
+      "A": "A lower temperature, so the model reproduces the schema from the prompt.",
+      "B": "An assistant prefill containing an opening brace for the JSON object.",
+      "C": "Structured outputs, with `output_config.format` of type `json_schema`.",
+      "D": "`tool_choice: {\"type\": \"none\"}` with the schema pasted in the prompt."
     },
     "correct": [
       "C"
@@ -643,12 +643,12 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
     ],
     "pt": {
-      "question": "Em um modelo que rejeita `tool_choice` forçado, você ainda precisa de resposta conforme seu JSON schema. O que usar?",
+      "question": "Uma ferramenta interna roda num modelo que recusa `tool_choice` forçado, e a resposta ainda precisa seguir seu JSON schema para um script aplicá-la. O que usar?",
       "options": {
-        "A": "Temperatura mais alta.",
-        "B": "Prefill do assistant com uma chave de abertura.",
-        "C": "Structured outputs com `output_config.format` do tipo `json_schema`.",
-        "D": "`tool_choice: {\"type\": \"none\"}`."
+        "A": "Uma temperatura menor, para o modelo reproduzir o schema do prompt.",
+        "B": "Um prefill do assistente começando com a chave de abertura do objeto JSON.",
+        "C": "Structured outputs, com `output_config.format` do tipo `json_schema`.",
+        "D": "`tool_choice: {\"type\": \"none\"}` com o schema colado no prompt."
       },
       "explanation_correct": "As saídas JSON restringem a resposta direta sem precisar forçar ferramenta. Isso evoluiu depois do exam guide, que enfatiza `tool_use`.",
       "explanation_wrong": {
@@ -670,13 +670,13 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A record fails validation because a date is in the wrong format. Besides the original document, which TWO items should the retry request include? (Choose two.)",
+    "question": "A receipt record fails validation because `purchase_date` came back as “3rd of May” instead of ISO format. Besides the original document, which TWO items should the retry request include? (Choose two.)",
     "options": {
-      "A": "The failed extraction.",
-      "B": "Only a generic \"try again\" message.",
-      "C": "An instruction to drop the date field if unsure.",
-      "D": "An unrelated document to reset the context.",
-      "E": "The specific validation error."
+      "A": "The failed extraction that came back from the first attempt.",
+      "B": "A short “try again” message, with no further details.",
+      "C": "An instruction to drop the date field when the model is unsure.",
+      "D": "An unrelated receipt, to reset the context of the request.",
+      "E": "The specific validation error, naming the field and the format."
     },
     "correct": [
       "A",
@@ -695,13 +695,13 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um registro falha na validação por data em formato errado. Além do documento original, quais DOIS itens a nova tentativa deve incluir? (Escolha dois.)",
+      "question": "Um registro de recibo falha na validação porque `purchase_date` voltou como “3 de maio” em vez do formato ISO. Além do documento original, quais DOIS itens o pedido de nova tentativa deve incluir? (Escolha dois.)",
       "options": {
-        "A": "A extração que falhou.",
-        "B": "Apenas um \"tente de novo\".",
-        "C": "Instrução para descartar a data se houver dúvida.",
-        "D": "Um documento sem relação para reiniciar o contexto.",
-        "E": "O erro específico de validação."
+        "A": "A extração que falhou, devolvida na primeira tentativa.",
+        "B": "Uma mensagem curta de “tente de novo”, sem mais detalhes.",
+        "C": "Uma instrução para tirar o campo de data quando o modelo estiver em dúvida.",
+        "D": "Um recibo sem relação, para reiniciar o contexto do pedido.",
+        "E": "O erro de validação específico, dizendo o campo e o formato."
       },
       "explanation_correct": "O feedback transforma repetição cega em correção.",
       "explanation_wrong": {
@@ -725,10 +725,10 @@
     "status": "ok",
     "question": "After three retries a required reference number is still missing. The document says \"see attached annex\", and the annex was not provided. What should the system do?",
     "options": {
-      "A": "Keep retrying with stronger wording.",
-      "B": "Stop retrying, mark the field as unavailable and route to obtain the annex or human review.",
-      "C": "Accept the model's best inference for the reference number, based on the other identifiers present in the document, and continue processing.",
-      "D": "Make the schema stricter."
+      "A": "Keep retrying with stronger wording that stresses that the field is required.",
+      "B": "Stop retrying, mark the field unavailable and route it for the annex or human review.",
+      "C": "Accept the model’s best inference from the other identifiers in the document and go on.",
+      "D": "Make the schema stricter, with a pattern that the reference number has to match."
     },
     "correct": [
       "B"
@@ -749,10 +749,10 @@
     "pt": {
       "question": "Após três tentativas, falta um número de referência obrigatório. O documento diz \"ver anexo\", e o anexo não foi fornecido. O que o sistema deve fazer?",
       "options": {
-        "A": "Continuar repetindo com redação mais forte.",
-        "B": "Parar, marcar o campo como indisponível e encaminhar para obter o anexo ou para revisão humana.",
-        "C": "Aceitar a melhor inferência do modelo e seguir.",
-        "D": "Tornar o esquema mais estrito."
+        "A": "Continuar tentando com uma redação mais forte, reforçando que o campo é obrigatório.",
+        "B": "Parar de tentar, marcar o campo como indisponível e encaminhar para obter o anexo ou revisão humana.",
+        "C": "Aceitar a melhor inferência do modelo a partir dos outros identificadores e seguir.",
+        "D": "Deixar o schema mais rígido, com um padrão que o número de referência precise seguir."
       },
       "explanation_correct": "Retries corrigem erros de formato e estrutura. Não corrigem informação ausente.",
       "explanation_wrong": {
@@ -774,12 +774,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Developers often dismiss certain review findings, but you cannot tell which code patterns cause them. What should you add to the structured output?",
+    "question": "Developers dismiss about 40% of the CI review findings, but you cannot tell which code patterns trigger the dismissed ones. Each finding today has `file`, `line`, `severity` and `message`. What should you add to the structured output?",
     "options": {
-      "A": "The model's name and version only.",
-      "B": "A random identifier per finding.",
-      "C": "A longer free-text justification only.",
-      "D": "A `detected_pattern` field on each finding, analyzed against dismissals."
+      "A": "The model name and version that produced the review, on each finding.",
+      "B": "A random unique identifier for each finding, to track it over time.",
+      "C": "A longer free-text justification under each finding’s message.",
+      "D": "A `detected_pattern` field per finding, analyzed against dismissals."
     },
     "correct": [
       "D"
@@ -797,11 +797,11 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Devs descartam com frequência certos achados, mas você não sabe quais padrões de código os causam. O que adicionar à saída estruturada?",
+      "question": "Os desenvolvedores descartam cerca de 40% dos achados da revisão do CI, mas você não consegue dizer que padrões de código geram os descartados. Hoje cada achado tem `file`, `line`, `severity` e `message`. O que acrescentar à saída estruturada?",
       "options": {
-        "A": "Só o nome e a versão do modelo.",
-        "B": "Um identificador aleatório por achado.",
-        "C": "Apenas uma justificativa longa em texto.",
+        "A": "O nome e a versão do modelo que fez a revisão, em cada achado.",
+        "B": "Um identificador único aleatório para cada achado, para acompanhá-lo.",
+        "C": "Uma justificativa em texto livre mais longa abaixo da mensagem de cada achado.",
         "D": "Um campo `detected_pattern` em cada achado, analisado contra os descartes."
       },
       "explanation_correct": "Um rótulo consistente torna os descartes mensuráveis, para corrigir primeiro o pior gatilho.",
@@ -824,12 +824,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Source invoices sometimes contain arithmetic mistakes of their own. Which TWO schema fields help surface them? (Choose two.)",
+    "question": "Some supplier invoices in the nightly run contain arithmetic mistakes of their own, and finance wants to see them rather than have them fixed silently. Which TWO schema fields help surface them? (Choose two.)",
     "options": {
-      "A": "A single `total` that the model silently corrects.",
-      "B": "A `looks_fine` field that is always true.",
-      "C": "`calculated_total` computed from the line items, next to `stated_total` copied from the document.",
-      "D": "Removal of line items to keep records short.",
+      "A": "A single `total` field, which the model corrects when the sum is off.",
+      "B": "A `looks_fine` boolean that the model sets after reading the invoice.",
+      "C": "`calculated_total` from the line items, next to `stated_total` from the document.",
+      "D": "Removal of the line items from the record, to keep each record short.",
       "E": "A boolean `conflict_detected` for inconsistent source data."
     },
     "correct": [
@@ -849,13 +849,13 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Notas de origem às vezes têm erros de aritmética. Quais DOIS campos do esquema ajudam a expô-los? (Escolha dois.)",
+      "question": "Algumas faturas de fornecedores na execução noturna trazem erros de conta próprios, e o financeiro quer vê-los em vez de tê-los corrigidos em silêncio. Quais DOIS campos de schema ajudam a revelá-los? (Escolha dois.)",
       "options": {
-        "A": "Um único `total` que o modelo corrige em silêncio.",
-        "B": "Um campo `looks_fine` sempre verdadeiro.",
-        "C": "`calculated_total` calculado dos itens, ao lado de `stated_total` copiado do documento.",
-        "D": "Remover os itens para encurtar os registros.",
-        "E": "Um booleano `conflict_detected` para dados inconsistentes."
+        "A": "Um único campo `total`, que o modelo corrige quando a soma não bate.",
+        "B": "Um booleano `looks_fine` que o modelo define depois de ler a fatura.",
+        "C": "`calculated_total` calculado a partir dos itens, ao lado de `stated_total` copiado do documento.",
+        "D": "Tirar os itens do registro, para manter cada registro curto.",
+        "E": "Um booleano `conflict_detected` para dados de origem inconsistentes."
       },
       "explanation_correct": "Guarde o que o documento diz e o que os dados implicam, e sinalize a divergência.",
       "explanation_wrong": {
@@ -877,12 +877,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "You must process 50,000 archived documents; results are needed within a few days and cost matters. Which API fits?",
+    "question": "Your research team must summarize 50,000 archived reports for a literature review. Results are needed within a few days, and cost matters. Which API fits?",
     "options": {
-      "A": "One request containing all 50,000 documents.",
-      "B": "The Message Batches API.",
-      "C": "Streaming requests.",
-      "D": "Synchronous Messages requests in a loop at standard price."
+      "A": "One request containing the 50,000 reports, to use a single call.",
+      "B": "The Message Batches API, with one request per report.",
+      "C": "Streaming requests, so each summary arrives as it is written.",
+      "D": "Synchronous Messages requests in a loop, at standard price."
     },
     "correct": [
       "B"
@@ -900,12 +900,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
     ],
     "pt": {
-      "question": "É preciso processar 50.000 documentos arquivados; os resultados são necessários em alguns dias e o custo importa. Que API serve?",
+      "question": "Seu time de pesquisa precisa resumir 50.000 relatórios arquivados para uma revisão de literatura. Os resultados são necessários em alguns dias, e o custo importa. Qual API serve?",
       "options": {
-        "A": "Uma requisição com os 50.000 documentos.",
-        "B": "A Message Batches API.",
-        "C": "Requisições com streaming.",
-        "D": "Requisições síncronas em loop ao preço normal."
+        "A": "Um único pedido com os 50.000 relatórios, para usar uma chamada.",
+        "B": "A Message Batches API, com um pedido por relatório.",
+        "C": "Pedidos com streaming, para cada resumo chegar enquanto é escrito.",
+        "D": "Pedidos síncronos à Messages API em laço, a preço normal."
       },
       "explanation_correct": "Lotes custam 50% menos em troca de processamento assíncrono que pode levar até 24 horas.",
       "explanation_wrong": {
@@ -929,10 +929,10 @@
     "status": "ok",
     "question": "A developer is waiting for a pre-merge check, and a manager proposes the batch API for savings because \"it usually finishes within an hour\". How do you respond?",
     "options": {
-      "A": "Switch, because results are guaranteed within an hour.",
-      "B": "Switch, and poll every few seconds.",
-      "C": "Switch both workflows and cancel the batch to fall back to a synchronous call whenever it has not finished within a few minutes.",
-      "D": "Keep the blocking check synchronous; batch processing has no latency guarantee that suits it."
+      "A": "Switch, because batch results come back within an hour, so the check can wait for them.",
+      "B": "Switch, and poll the batch status every few seconds so results are picked up quickly.",
+      "C": "Switch, and cancel the batch for a synchronous call when it is not done in a few minutes.",
+      "D": "Keep the blocking check synchronous; batches have no latency guarantee that suits it."
     },
     "correct": [
       "D"
@@ -953,10 +953,10 @@
     "pt": {
       "question": "Um dev espera a checagem pré-merge, e um gerente propõe a batch API para economizar porque \"costuma terminar em uma hora\". Como responder?",
       "options": {
-        "A": "Mudar, pois há garantia de resultado em uma hora.",
-        "B": "Mudar e consultar a cada poucos segundos.",
-        "C": "Mudar os dois fluxos e cancelar o lote para cair em chamada síncrona se demorar alguns minutos.",
-        "D": "Manter a checagem bloqueante síncrona; lotes não têm garantia de latência adequada."
+        "A": "Trocar, porque os resultados do batch voltam em até uma hora, e a checagem pode esperar.",
+        "B": "Trocar e consultar o estado do batch a cada poucos segundos, para pegar o resultado rápido.",
+        "C": "Trocar e cancelar o batch para uma chamada síncrona quando não terminar em poucos minutos.",
+        "D": "Manter síncrona a checagem que bloqueia; batches não têm garantia de latência que sirva."
       },
       "explanation_correct": "\"Geralmente rápido\" não é SLA. Escolha a API conforme haja alguém esperando.",
       "explanation_wrong": {
@@ -978,12 +978,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A batch returns results in an order different from the submitted requests. How do you match them?",
+    "question": "Overnight, your team submits 3,000 requests to the Message Batches API to generate docstrings for legacy modules. The results file lists them in a different order from the submission. How do you match each result to its module?",
     "options": {
-      "A": "By the `custom_id` set on each request.",
-      "B": "By asking Claude to sort them.",
-      "C": "By comparing output lengths.",
-      "D": "By position in the results file."
+      "A": "By the `custom_id` set on each request, such as the module path.",
+      "B": "By asking Claude to sort the results back into submission order.",
+      "C": "By comparing each output length with the size of each module.",
+      "D": "By the position of each result in the results file."
     },
     "correct": [
       "A"
@@ -1001,12 +1001,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
     ],
     "pt": {
-      "question": "Um lote devolve resultados em ordem diferente da enviada. Como casá-los?",
+      "question": "Durante a noite, seu time envia 3.000 pedidos à Message Batches API para gerar docstrings de módulos legados. O arquivo de resultados os lista numa ordem diferente da do envio. Como associar cada resultado ao seu módulo?",
       "options": {
-        "A": "Pelo `custom_id` definido em cada requisição.",
-        "B": "Pedindo ao Claude que ordene.",
-        "C": "Comparando o tamanho das saídas.",
-        "D": "Pela posição no arquivo de resultados."
+        "A": "Pelo `custom_id` definido em cada pedido, como o caminho do módulo.",
+        "B": "Pedindo ao Claude que reordene os resultados na ordem de envio.",
+        "C": "Comparando o tamanho de cada saída com o tamanho de cada módulo.",
+        "D": "Pela posição de cada resultado no arquivo de resultados."
       },
       "explanation_correct": "`custom_id` é a chave de correlação. Use-o também para reenviar só as falhas.",
       "explanation_wrong": {
@@ -1028,11 +1028,11 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Documents arrive continuously and each must be processed within 30 hours of arrival. Batches can take up to 24 hours. Which submission schedule is safe?",
+    "question": "In the extraction pipeline, documents arrive continuously and each must be processed within 30 hours of arrival. A batch can take up to 24 hours to finish. Which submission schedule is safe?",
     "options": {
-      "A": "Submit one batch per day.",
-      "B": "Accumulate documents until there are 10,000 of them and then submit one large batch, because larger batches make the best use of the 24-hour window.",
-      "C": "Submit every 12 hours.",
+      "A": "Submit one batch per day, at the end of the business day.",
+      "B": "Accumulate 10,000 documents and then submit one large batch, to fill the window.",
+      "C": "Submit a batch every 12 hours, at midnight and at noon.",
       "D": "Submit a batch every 4 hours, leaving margin within the 30-hour limit."
     },
     "correct": [
@@ -1052,12 +1052,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Documentos chegam continuamente e cada um precisa ser processado em até 30 horas. Lotes podem levar 24 horas. Que agendamento é seguro?",
+      "question": "No pipeline de extração, os documentos chegam continuamente e cada um precisa ser processado em até 30 horas após a chegada. Um batch pode levar até 24 horas para terminar. Qual cronograma de envio é seguro?",
       "options": {
-        "A": "Um lote por dia.",
-        "B": "Acumular até 10.000 e enviar um lote grande.",
-        "C": "Enviar a cada 12 horas.",
-        "D": "Enviar um lote a cada 4 horas, deixando folga no limite de 30."
+        "A": "Enviar um batch por dia, no fim do expediente.",
+        "B": "Acumular 10.000 documentos e então enviar um batch grande, para aproveitar a janela.",
+        "C": "Enviar um batch a cada 12 horas, à meia-noite e ao meio-dia.",
+        "D": "Enviar um batch a cada 4 horas, deixando margem dentro do limite de 30 horas."
       },
       "explanation_correct": "Pior caso = espera até o envio + processamento. Com 24 h de processamento, a espera deve ficar abaixo de 6 h; 4 dá folga. Requisições expiradas ainda precisam de plano.",
       "explanation_wrong": {
@@ -1079,12 +1079,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Which workflow is a poor fit for a single batch request?",
+    "question": "Your research team wants to move several of its workloads to the Message Batches API to get the 50% discount. Which workflow is a poor fit for a single batch request?",
     "options": {
-      "A": "One where Claude must call your client-side tool, wait for the result and continue reasoning.",
-      "B": "Classifying a backlog of tickets.",
-      "C": "Summarizing thousands of independent articles overnight.",
-      "D": "A weekly audit of stored documents."
+      "A": "One where Claude must call your client-side tool, wait for it and keep reasoning.",
+      "B": "Classifying a backlog of 20,000 support tickets by topic for the quarterly research report.",
+      "C": "Summarizing thousands of independent articles overnight for the next morning.",
+      "D": "A weekly audit of stored source documents for missing citation metadata."
     },
     "correct": [
       "A"
@@ -1103,12 +1103,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Que fluxo se encaixa mal em uma única requisição de lote?",
+      "question": "Seu time de pesquisa quer levar várias de suas cargas de trabalho para a Message Batches API para ter o desconto de 50%. Qual fluxo não combina com um único pedido em batch?",
       "options": {
-        "A": "Um em que o Claude chama sua ferramenta do lado do cliente, espera o resultado e continua raciocinando.",
-        "B": "Classificar um acúmulo de chamados.",
-        "C": "Resumir milhares de artigos independentes durante a noite.",
-        "D": "Uma auditoria semanal de documentos."
+        "A": "Um em que o Claude precisa chamar sua ferramenta do lado cliente, esperar e continuar raciocinando.",
+        "B": "Classificar por assunto um acúmulo de 20.000 tickets de suporte para um relatório trimestral.",
+        "C": "Resumir milhares de artigos independentes durante a noite para a manhã seguinte.",
+        "D": "Uma auditoria semanal de documentos de fonte guardados, buscando metadados de citação faltando."
       },
       "explanation_correct": "Cada entrada do lote é uma requisição assíncrona: seu código não está no loop para executar ferramentas no meio. Definições de ferramentas e server tools são suportadas, mas um loop de vários turnos exige novas requisições.",
       "explanation_wrong": {
@@ -1130,12 +1130,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A single review of a 20-file change gives deep comments on some files and misses obvious bugs in others. What is the best restructuring?",
+    "question": "A single review pass of a 20-file pull request gives deep comments on the first files and misses obvious bugs in the last ones, including an unchecked null in a 15-line helper. What is the best restructuring?",
     "options": {
-      "A": "Review only the largest files.",
-      "B": "Use a model with a larger context window and keep one pass.",
+      "A": "Review the largest files of each pull request, where most of the bugs are likely to be found.",
+      "B": "Use a model with a larger context window and keep the review as a single pass.",
       "C": "Review each file in its own pass, then run a separate cross-file integration pass.",
-      "D": "Ask the single pass to \"treat all files equally\"."
+      "D": "Ask the single pass to give the same attention to each file in the change."
     },
     "correct": [
       "C"
@@ -1154,12 +1154,12 @@
       "https://www.anthropic.com/engineering/building-effective-agents"
     ],
     "pt": {
-      "question": "Uma revisão única de 20 arquivos dá comentários profundos em alguns e perde bugs óbvios em outros. Qual é a melhor reestruturação?",
+      "question": "Uma única passada de revisão num pull request de 20 arquivos faz comentários profundos nos primeiros e deixa passar bugs óbvios nos últimos, inclusive um nulo sem checagem num helper de 15 linhas. Qual a melhor reestruturação?",
       "options": {
-        "A": "Revisar só os maiores arquivos.",
-        "B": "Usar um modelo com janela maior e manter uma passada.",
-        "C": "Revisar cada arquivo em sua própria passada e depois rodar uma passada de integração entre arquivos.",
-        "D": "Pedir à passada única que \"trate todos os arquivos igualmente\"."
+        "A": "Revisar os maiores arquivos de cada pull request, onde é provável estar a maioria dos bugs.",
+        "B": "Usar um modelo com janela de contexto maior e manter a revisão numa única passada.",
+        "C": "Revisar cada arquivo numa passada própria e depois rodar uma passada de integração entre arquivos.",
+        "D": "Pedir à passada única que dê a mesma atenção a cada arquivo da mudança."
       },
       "explanation_correct": "Passadas focadas dão atenção total a cada arquivo; a de integração procura o que só aparece entre arquivos.",
       "explanation_wrong": {
@@ -1181,12 +1181,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "You want to route only doubtful automated decisions to a second check. Which design is reasonable?",
+    "question": "The support agent approves or denies return requests automatically. You want to send the doubtful decisions, about 1 in 10, to a second check before the customer is told. Which design is reasonable?",
     "options": {
-      "A": "Trust the first pass whenever it states that it is certain, and send to a second check only the decisions where it explicitly says it has doubts.",
-      "B": "A verification pass that reports confidence per finding, with thresholds calibrated against labeled examples.",
-      "C": "Sending every decision to three identical runs and accepting any answer.",
-      "D": "Using response length as the confidence measure."
+      "A": "Trust the first pass when it says it is certain, and send on the cases where it voices some doubt.",
+      "B": "A verification pass that gives confidence per decision, with thresholds set on labeled cases.",
+      "C": "Send each decision to three identical runs and accept the first answer that comes back.",
+      "D": "Use the length of the agent’s reasoning as the measure of how doubtful a decision is."
     },
     "correct": [
       "B"
@@ -1204,12 +1204,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Você quer mandar só decisões automáticas duvidosas para uma segunda checagem. Qual desenho é razoável?",
+      "question": "O agente de suporte aprova ou nega pedidos de devolução automaticamente. Você quer mandar as decisões duvidosas, cerca de 1 em 10, para uma segunda checagem antes de avisar o cliente. Qual desenho é razoável?",
       "options": {
-        "A": "Confiar na primeira passada sempre que ela disser ter certeza.",
-        "B": "Uma passada de verificação que informa confiança por achado, com limiares calibrados em exemplos rotulados.",
-        "C": "Mandar toda decisão para três execuções idênticas e aceitar qualquer resposta.",
-        "D": "Usar o tamanho da resposta como medida de confiança."
+        "A": "Confiar na primeira passada quando ela se diz certa e mandar os casos em que ela expressa dúvida.",
+        "B": "Uma passada de verificação que dá confiança por decisão, com limiares calibrados em casos rotulados.",
+        "C": "Mandar cada decisão para três execuções idênticas e aceitar a primeira resposta que voltar.",
+        "D": "Usar o tamanho do raciocínio do agente como medida de quão duvidosa é a decisão."
       },
       "explanation_correct": "Confiança só serve para rotear depois de medida a relação com a precisão real.",
       "explanation_wrong": {
@@ -1231,12 +1231,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Why use a second, independent Claude instance to review generated code?",
+    "question": "In the monorepo, one Claude session generates changes and a second, independent instance reviews them before merge. Why use the second instance?",
     "options": {
-      "A": "It lacks the generator's reasoning context, so it is more likely to question its assumptions.",
-      "B": "It guarantees that no bugs remain.",
-      "C": "It shares the generator's memory, so it can judge each line against the intentions that led to it being written.",
-      "D": "It runs the code faster."
+      "A": "It lacks the generator’s reasoning context, so it is more likely to question its assumptions.",
+      "B": "It ensures that no bugs remain, so human review of the change can be skipped.",
+      "C": "It shares the generator’s memory, so it judges each line against the original intent.",
+      "D": "It runs the generated code faster, which makes the test suite finish sooner."
     },
     "correct": [
       "A"
@@ -1255,12 +1255,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Por que usar uma segunda instância independente do Claude para revisar código gerado?",
+      "question": "No monorepo, uma sessão do Claude gera as mudanças e uma segunda instância, independente, as revisa antes do merge. Por que usar a segunda instância?",
       "options": {
-        "A": "Ela não tem o contexto de raciocínio do gerador, então tende mais a questionar as suposições.",
-        "B": "Garante que não sobrem bugs.",
-        "C": "Compartilha a memória do gerador e julga cada linha pelas intenções.",
-        "D": "Executa o código mais rápido."
+        "A": "Ela não tem o contexto de raciocínio de quem gerou, então tende mais a questionar as premissas.",
+        "B": "Ela assegura que não restam bugs, então a revisão humana da mudança pode ser dispensada.",
+        "C": "Ela compartilha a memória de quem gerou, então julga cada linha pela intenção original.",
+        "D": "Ela executa o código gerado mais rápido, o que faz a suíte de testes terminar antes."
       },
       "explanation_correct": "A independência é o ponto: julgue o artefato, não as intenções por trás.",
       "explanation_wrong": {
@@ -1284,10 +1284,10 @@
     "status": "ok",
     "question": "An automated reviewer was told to \"only report high-confidence issues\", yet developers still get many style nitpicks, and a real null dereference was skipped. What is the best change?",
     "options": {
-      "A": "Raise the bar to \"only report very high-confidence issues\" and to stay silent whenever there is any doubt at all.",
-      "B": "Limit the review to five comments per pull request.",
-      "C": "Filter out findings whose self-reported confidence is under 0.9.",
-      "D": "Replace the confidence wording with explicit categories to report and to skip, with examples of each severity."
+      "A": "Raise the bar to “report very high-confidence issues” and stay silent when in doubt.",
+      "B": "Limit the review to five comments per pull request, ranked by severity.",
+      "C": "Filter out the findings whose self-reported confidence is under 0.9.",
+      "D": "Replace the confidence wording with categories to report and to skip, with examples."
     },
     "correct": [
       "D"
@@ -1307,10 +1307,10 @@
     "pt": {
       "question": "Um revisor automático foi instruído a \"reportar só problemas de alta confiança\", mas ainda chegam muitas implicâncias de estilo, e uma desreferência nula real foi ignorada. Qual a melhor mudança?",
       "options": {
-        "A": "Subir para \"só confiança muito alta\" e calar sempre que houver qualquer dúvida.",
-        "B": "Limitar a cinco comentários por PR.",
-        "C": "Filtrar achados com confiança autodeclarada abaixo de 0,9.",
-        "D": "Trocar o texto sobre confiança por categorias explícitas a reportar e ignorar, com exemplos de cada severidade."
+        "A": "Subir a régua para “reporte problemas de altíssima confiança” e ficar calado na dúvida.",
+        "B": "Limitar a revisão a cinco comentários por pull request, ordenados por severidade.",
+        "C": "Filtrar os achados cuja confiança declarada pelo próprio modelo seja menor que 0,9.",
+        "D": "Trocar a redação sobre confiança por categorias a reportar e a pular, com exemplos."
       },
       "explanation_correct": "Critérios por categoria dizem o que importa; adjetivos de confiança não.",
       "explanation_wrong": {
@@ -1334,10 +1334,10 @@
     "status": "ok",
     "question": "An extractor handles tables well but returns null for measurements written inside narrative sentences, although the information is there. What should you add first?",
     "options": {
-      "A": "Lower the number of fields to extract.",
-      "B": "Retry each null result five times.",
-      "C": "Few-shot examples showing correct extraction from narrative text, next to a tabular one.",
-      "D": "Make every measurement field required and non-nullable, so the model always returns a value from the sentences."
+      "A": "Lower the number of fields to extract, so the model can focus on the measurements.",
+      "B": "Retry each null result five times, until a measurement is found in the text.",
+      "C": "Few-shot examples of correct extraction from narrative text, next to a tabular one.",
+      "D": "Make each measurement field required, so the model has to return a value from the text."
     },
     "correct": [
       "C"
@@ -1357,10 +1357,10 @@
     "pt": {
       "question": "Um extrator lida bem com tabelas, mas devolve null para medidas escritas em frases corridas, embora a informação exista. O que adicionar primeiro?",
       "options": {
-        "A": "Reduzir os campos extraídos.",
-        "B": "Repetir cinco vezes cada null.",
-        "C": "Exemplos few-shot de extração correta em texto corrido, ao lado de um em tabela.",
-        "D": "Tornar todo campo de medida obrigatório e não nulo, para o modelo sempre devolver um valor tirado das frases."
+        "A": "Reduzir o número de campos a extrair, para o modelo focar nas medidas.",
+        "B": "Repetir cada resultado nulo cinco vezes, até achar uma medida no texto.",
+        "C": "Exemplos few-shot de extração correta em texto narrativo, ao lado de um tabular.",
+        "D": "Tornar cada campo de medida obrigatório, para o modelo ter de devolver um valor do texto."
       },
       "explanation_correct": "Exemplos da estrutura variada ensinam onde o valor pode estar.",
       "explanation_wrong": {
@@ -1382,12 +1382,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A schema requires `warranty_months` as an integer. Documents without a warranty come back with `12`. What is the best fix?",
+    "question": "In the extraction schema, `warranty_months` is a required integer. Receipts for items sold without warranty come back with `12`, and the returns team then promises coverage that does not exist. What is the best fix?",
     "options": {
-      "A": "Allow `null` for the field and instruct the model to use it when the document states no warranty.",
-      "B": "Add `\"default\": 0` and treat zero as absent in the schema so downstream code never receives a missing value.",
-      "C": "Switch the type to string.",
-      "D": "Validate that the value is between 0 and 120."
+      "A": "Allow `null` for the field and instruct the model to use it when no warranty is stated.",
+      "B": "Add `\"default\": 0` and treat zero as absent, so downstream code gets a number each time.",
+      "C": "Switch the field type to string, so the model can write “none” in that field.",
+      "D": "Validate that the value is between 0 and 120 months before the record is saved."
     },
     "correct": [
       "A"
@@ -1405,12 +1405,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
     ],
     "pt": {
-      "question": "Um esquema exige `warranty_months` inteiro. Documentos sem garantia voltam com `12`. Qual a melhor correção?",
+      "question": "No schema de extração, `warranty_months` é um inteiro obrigatório. Recibos de itens vendidos sem garantia voltam com `12`, e o time de devoluções acaba prometendo uma cobertura que não existe. Qual a melhor correção?",
       "options": {
-        "A": "Permitir `null` no campo e instruir a usá-lo quando o documento não mencionar garantia.",
-        "B": "Adicionar `\"default\": 0` e tratar zero como ausente no esquema para o sistema nunca receber valor ausente.",
-        "C": "Mudar o tipo para texto.",
-        "D": "Validar que o valor está entre 0 e 120."
+        "A": "Permitir `null` no campo e instruir o modelo a usá-lo quando não houver garantia informada.",
+        "B": "Acrescentar `\"default\": 0` e tratar zero como ausente, para o código seguinte sempre receber número.",
+        "C": "Trocar o tipo do campo para texto, para o modelo poder escrever “nenhuma” nele.",
+        "D": "Validar que o valor está entre 0 e 120 meses antes de salvar o registro."
       },
       "explanation_correct": "Campo obrigatório sem como dizer \"não há\" convida à invenção.",
       "explanation_wrong": {
@@ -1432,12 +1432,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Using structured outputs, every response now matches the schema. A manager concludes validation code can be deleted. What is correct?",
+    "question": "After the extraction moved to structured outputs, each response matches the schema. A manager concludes that the validation code, which compares totals and checks dates, can now be deleted. What is correct?",
     "options": {
-      "A": "Delete it and rely on `strict: true`.",
-      "B": "Keep only a check that the JSON parses.",
-      "C": "Keep semantic checks, because a schema-valid value can still be wrong or in the wrong field.",
-      "D": "Delete it; schema conformance guarantees correctness and the extracted values no longer need to be checked."
+      "A": "Delete it and rely on `strict: true`, which also rejects the values that do not make sense.",
+      "B": "Keep a check that the JSON parses, and delete the rest of the validation code.",
+      "C": "Keep the semantic checks: a schema-valid value can still be wrong or in the wrong field.",
+      "D": "Delete it; conformance to the schema means the extracted values are correct."
     },
     "correct": [
       "C"
@@ -1455,12 +1455,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
     ],
     "pt": {
-      "question": "Com structured outputs, toda resposta agora segue o esquema. A gerência conclui que o código de validação pode ser apagado. O que é correto?",
+      "question": "Depois que a extração passou a usar structured outputs, toda resposta segue o schema. Um gestor conclui que o código de validação, que compara totais e confere datas, pode ser apagado. O que é correto?",
       "options": {
-        "A": "Apagar e confiar em `strict: true`.",
-        "B": "Manter só a checagem de que o JSON é válido.",
-        "C": "Manter as checagens semânticas, pois um valor válido no esquema pode estar errado ou no campo errado.",
-        "D": "Apagar; conformidade garante correção e os valores extraídos não precisam mais de checagem."
+        "A": "Apagar e confiar em `strict: true`, que também recusa valores sem sentido.",
+        "B": "Manter uma checagem de que o JSON é lido e apagar o resto da validação.",
+        "C": "Manter as checagens semânticas: um valor válido no schema ainda pode estar errado ou no campo errado.",
+        "D": "Apagar; seguir o schema significa que os valores extraídos estão corretos."
       },
       "explanation_correct": "O esquema elimina erro de sintaxe; regra de negócio pede validação própria.",
       "explanation_wrong": {
@@ -1485,10 +1485,10 @@
     "question": "A classification schema has an `enum` of document types. New kinds keep appearing and are forced into the wrong category. Which TWO changes help while keeping the output machine-readable? (Choose two.)",
     "options": {
       "A": "Add an `\"unclear\"` value for ambiguous documents.",
-      "B": "Add an `\"other\"` value together with a free-text detail field.",
-      "C": "Remove the `enum` and accept any string.",
+      "B": "Add an `\"other\"` value with a free-text detail field.",
+      "C": "Remove the `enum` and accept any string for the type.",
       "D": "Tell the model to pick the closest category with confidence.",
-      "E": "Retry until the model picks a different value."
+      "E": "Retry until the model picks a different category value."
     },
     "correct": [
       "A",
@@ -1510,11 +1510,11 @@
     "pt": {
       "question": "Um esquema de classificação tem um `enum` de tipos. Surgem tipos novos que são forçados na categoria errada. Quais DUAS mudanças ajudam mantendo a saída legível por máquina? (Escolha duas.)",
       "options": {
-        "A": "Adicionar o valor `\"unclear\"` para documentos ambíguos.",
-        "B": "Adicionar o valor `\"other\"` com um campo de detalhe em texto.",
-        "C": "Remover o `enum` e aceitar qualquer texto.",
-        "D": "Mandar escolher a categoria mais próxima com confiança.",
-        "E": "Repetir até escolher outro valor."
+        "A": "Acrescentar um valor `\"unclear\"` para documentos ambíguos.",
+        "B": "Acrescentar um valor `\"other\"` com um campo de detalhe livre.",
+        "C": "Tirar o `enum` e aceitar qualquer texto como tipo.",
+        "D": "Pedir ao modelo que escolha com confiança a categoria mais próxima.",
+        "E": "Repetir até o modelo escolher outro valor de categoria."
       },
       "explanation_correct": "Valores de escape mantêm o enum útil e tornam casos novos visíveis.",
       "explanation_wrong": {
@@ -1538,10 +1538,10 @@
     "status": "ok",
     "question": "Validation fails because `issue_date` is missing. The source is a scanned page where the date area was cut off. The pipeline retries with the error message until a date appears. What should change?",
     "options": {
-      "A": "Fill in today's date automatically.",
-      "B": "Stop retrying, mark the date as unavailable and route the document to a person or to rescanning.",
-      "C": "Accept whatever date appears on the third attempt.",
-      "D": "Retry more times with a stronger instruction that the date is mandatory, pointing out that the schema rejects an empty value."
+      "A": "Fill in the processing date automatically, so that the record can pass validation.",
+      "B": "Stop retrying, mark the date unavailable and route the document to a person or a rescan.",
+      "C": "Accept the date that appears on the third attempt, since the model tried several times.",
+      "D": "Retry with a stronger instruction that the date is mandatory and empty values are rejected."
     },
     "correct": [
       "B"
@@ -1562,10 +1562,10 @@
     "pt": {
       "question": "A validação falha porque falta `issue_date`. A fonte é uma página escaneada com a área da data cortada. O pipeline repete com a mensagem de erro até surgir uma data. O que mudar?",
       "options": {
-        "A": "Preencher com a data de hoje.",
-        "B": "Parar de repetir, marcar a data como indisponível e mandar para uma pessoa ou nova digitalização.",
-        "C": "Aceitar a data que surgir na terceira tentativa.",
-        "D": "Repetir mais vezes com instrução mais forte de que a data é obrigatória, lembrando que o esquema rejeita valor vazio."
+        "A": "Preencher automaticamente a data de processamento, para o registro passar na validação.",
+        "B": "Parar de tentar, marcar a data como indisponível e mandar o documento para uma pessoa ou para novo escaneamento.",
+        "C": "Aceitar a data que aparecer na terceira tentativa, já que o modelo tentou várias vezes.",
+        "D": "Repetir com uma instrução mais forte de que a data é obrigatória e vazios são recusados."
       },
       "explanation_correct": "Repetição corrige erro, não informação ausente.",
       "explanation_wrong": {
@@ -1587,12 +1587,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A validation retry sends only \"Your output was invalid, try again\" and often repeats the same mistake. What should the retry include?",
+    "question": "When a receipt record fails validation, the retry sends only “Your output was invalid, try again”, and the model often repeats the same mistake. What should the retry include?",
     "options": {
-      "A": "A request to lower its confidence.",
-      "B": "Only the original document again, relying on a fresh attempt to read it correctly.",
+      "A": "A request for the model to lower its confidence in the fields it is unsure of.",
+      "B": "The original document again, counting on a fresh attempt to read it correctly.",
       "C": "The original document, the failed output and the specific validation errors.",
-      "D": "Only the list of required fields."
+      "D": "The list of required fields of the schema, so the model checks each of them."
     },
     "correct": [
       "C"
@@ -1610,12 +1610,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     ],
     "pt": {
-      "question": "A repetição envia apenas \"Sua saída foi inválida, tente de novo\" e o erro se repete. O que a nova tentativa deve incluir?",
+      "question": "Quando um registro de recibo falha na validação, a nova tentativa envia só “Sua saída foi inválida, tente de novo”, e o modelo costuma repetir o mesmo erro. O que a nova tentativa deve incluir?",
       "options": {
-        "A": "Um pedido para baixar a confiança.",
-        "B": "Só o documento original de novo, confiando que uma nova tentativa leia corretamente.",
-        "C": "O documento original, a saída que falhou e os erros específicos de validação.",
-        "D": "Só a lista de campos obrigatórios."
+        "A": "Um pedido para o modelo reduzir a confiança nos campos de que tem dúvida.",
+        "B": "O documento original de novo, contando com uma tentativa nova para lê-lo certo.",
+        "C": "O documento original, a saída que falhou e os erros de validação específicos.",
+        "D": "A lista de campos obrigatórios do schema, para o modelo conferir cada um."
       },
       "explanation_correct": "Feedback específico permite corrigir exatamente o que falhou.",
       "explanation_wrong": {
@@ -1639,10 +1639,10 @@
     "status": "ok",
     "question": "A team runs two Claude jobs: a pre-merge check developers wait for, and a nightly test-generation sweep. A manager wants to move both to the Message Batches API for the discount. What do you recommend?",
     "options": {
-      "A": "Move both and poll every few seconds to speed up the blocking one.",
-      "B": "Keep both synchronous because batch results cannot be matched to requests.",
-      "C": "Move only the nightly sweep to batches and keep the pre-merge check synchronous.",
-      "D": "Move both, since batches usually finish quickly, so the discount applies to the whole workload."
+      "A": "Move both and poll the batch status at short intervals, so the blocking check gets its result sooner.",
+      "B": "Keep both synchronous, because batch results cannot be matched to their requests.",
+      "C": "Move the nightly sweep to batches and keep the pre-merge check synchronous.",
+      "D": "Move both, since batches usually finish quickly, so the discount covers the workload."
     },
     "correct": [
       "C"
@@ -1662,10 +1662,10 @@
     "pt": {
       "question": "O time tem dois jobs: uma checagem antes do merge, que as pessoas aguardam, e uma geração noturna de testes. A gerência quer mover os dois para a Message Batches API pelo desconto. O que recomendar?",
       "options": {
-        "A": "Mover os dois e consultar a cada poucos segundos para acelerar.",
-        "B": "Manter os dois síncronos porque não dá para correlacionar resultados.",
-        "C": "Mover só a geração noturna para lote e manter a checagem de merge síncrona.",
-        "D": "Mover os dois, pois lotes costumam terminar rápido, para o desconto valer em toda a carga."
+        "A": "Levar os dois e consultar a cada poucos segundos, para a checagem que bloqueia ter resultado antes.",
+        "B": "Manter os dois síncronos, porque os resultados de batch não podem ser ligados aos pedidos.",
+        "C": "Levar a varredura noturna para batches e manter síncrona a checagem antes do merge.",
+        "D": "Levar os dois, já que batches costumam terminar rápido, para o desconto cobrir toda a carga."
       },
       "explanation_correct": "Lote troca garantia de latência por custo menor, bom para o que ninguém espera.",
       "explanation_wrong": {
@@ -1687,12 +1687,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "In a batch of 10,000 documents, 200 results come back as `errored` or `expired`. What is the efficient next step?",
+    "question": "In a nightly batch of 10,000 documents, 200 results come back as `errored` or `expired`, and the ERP load is due at 8 a.m. What is the efficient next step?",
     "options": {
-      "A": "Match failures by their position in the results file.",
-      "B": "Identify them by `custom_id`, fix what caused errors and resubmit only those.",
-      "C": "Resubmit all 10,000 documents, so every result comes from the same run and stays consistent.",
-      "D": "Discard them as noise."
+      "A": "Match the failures by their position in the results file and resubmit those lines.",
+      "B": "Find them by `custom_id`, fix what caused the errors and resubmit those 200.",
+      "C": "Resubmit the 10,000 documents, so the results come from the same run and stay consistent.",
+      "D": "Leave them out of tonight’s load, since 2% is within normal noise for a batch."
     },
     "correct": [
       "B"
@@ -1710,12 +1710,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
     ],
     "pt": {
-      "question": "Em um lote de 10.000 documentos, 200 voltam como `errored` ou `expired`. Qual o próximo passo eficiente?",
+      "question": "Num batch noturno de 10.000 documentos, 200 resultados voltam como `errored` ou `expired`, e a carga no ERP tem de estar pronta às 8h. Qual o próximo passo eficiente?",
       "options": {
-        "A": "Localizar as falhas pela posição no arquivo.",
-        "B": "Identificá-los por `custom_id`, corrigir a causa dos erros e reenviar só esses.",
-        "C": "Reenviar os 10.000, para todos os resultados virem da mesma execução, com consistência.",
-        "D": "Descartar como ruído."
+        "A": "Associar as falhas pela posição no arquivo de resultados e reenviar essas linhas.",
+        "B": "Achá-los pelo `custom_id`, corrigir o que causou os erros e reenviar esses 200.",
+        "C": "Reenviar os 10.000 documentos, para os resultados virem da mesma execução e ficarem consistentes.",
+        "D": "Deixá-los fora da carga desta noite, já que 2% é ruído normal num batch."
       },
       "explanation_correct": "`custom_id` permite isolar e reprocessar só o que falhou.",
       "explanation_wrong": {
@@ -1737,12 +1737,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Before submitting a large batch with a new extraction prompt, which practice most reduces the cost of mistakes?",
+    "question": "Before submitting a batch of 80,000 contracts with a new extraction prompt, the team wants to avoid paying for a full run that has to be redone. Which practice most reduces the cost of mistakes?",
     "options": {
-      "A": "Submit the largest documents first.",
+      "A": "Submit the largest contracts first, so problems show up early in the run.",
       "B": "Test and refine the prompt on a representative sample with synchronous calls.",
-      "C": "Increase `max_tokens` for every request.",
-      "D": "Submit everything and fix problems with a second full batch."
+      "C": "Raise `max_tokens` on each request, so no extraction is cut off midway.",
+      "D": "Submit the full set and fix the problems with a second full batch afterward."
     },
     "correct": [
       "B"
@@ -1760,12 +1760,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
     ],
     "pt": {
-      "question": "Antes de enviar um lote grande com um prompt novo, qual prática mais reduz o custo de erros?",
+      "question": "Antes de enviar um batch de 80.000 contratos com um novo prompt de extração, o time quer evitar pagar por uma execução inteira que precise ser refeita. Que prática mais reduz o custo de erros?",
       "options": {
-        "A": "Enviar primeiro os maiores.",
-        "B": "Testar e ajustar o prompt em uma amostra representativa com chamadas síncronas.",
-        "C": "Aumentar `max_tokens` em tudo.",
-        "D": "Enviar tudo e corrigir com um segundo lote completo."
+        "A": "Enviar os maiores contratos primeiro, para os problemas aparecerem cedo.",
+        "B": "Testar e ajustar o prompt numa amostra representativa com chamadas síncronas.",
+        "C": "Aumentar `max_tokens` em cada pedido, para nenhuma extração ser cortada no meio.",
+        "D": "Enviar tudo e corrigir os problemas com um segundo batch completo depois."
       },
       "explanation_correct": "Um ciclo rápido em amostra pega problemas antes de multiplicá-los.",
       "explanation_wrong": {
@@ -1787,12 +1787,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A single review pass over a large change gives contradictory feedback: a pattern is flagged in one file and approved in another. Which design is best?",
+    "question": "A single review pass over a 30-file pull request gives contradictory feedback: the same retry pattern is flagged in `orders.ts` and approved in `payments.ts`. Developers no longer know which comments to follow. Which design is best?",
     "options": {
-      "A": "Use a larger context window for the single pass.",
-      "B": "Run the single pass three times and keep majority findings.",
-      "C": "Ask developers to split every change into one-file pull requests, so that each review always fits in a single focused pass.",
-      "D": "Review files in focused passes with the same explicit criteria, then run an integration pass over the findings."
+      "A": "Use a model with a larger context window and keep the review in a single pass.",
+      "B": "Run the single pass three times and keep the findings that appear in the majority.",
+      "C": "Ask developers to split changes into one-file pull requests, so each fits one focused pass.",
+      "D": "Review files in focused passes with shared explicit criteria, then an integration pass."
     },
     "correct": [
       "D"
@@ -1811,12 +1811,12 @@
       "https://code.claude.com/docs/en/best-practices"
     ],
     "pt": {
-      "question": "Uma passada única sobre uma mudança grande dá feedback contraditório: um padrão é apontado em um arquivo e aprovado em outro. Qual o melhor desenho?",
+      "question": "Uma única passada de revisão num pull request de 30 arquivos dá feedback contraditório: o mesmo padrão de retry é apontado em `orders.ts` e aprovado em `payments.ts`. Os desenvolvedores não sabem mais que comentários seguir. Qual desenho é melhor?",
       "options": {
-        "A": "Usar janela maior na passada única.",
-        "B": "Rodar três vezes e manter o que a maioria apontar.",
-        "C": "Pedir que todo PR tenha um só arquivo, para que cada revisão caiba sempre em uma passada focada.",
-        "D": "Revisar arquivos em passadas focadas com os mesmos critérios explícitos e depois uma passada de integração sobre os achados."
+        "A": "Usar um modelo com janela de contexto maior e manter a revisão numa única passada.",
+        "B": "Rodar a passada única três vezes e manter os achados que aparecem na maioria.",
+        "C": "Pedir que os desenvolvedores dividam as mudanças em PRs de um arquivo, para cada um caber numa passada focada.",
+        "D": "Revisar os arquivos em passadas focadas com critérios explícitos comuns e depois uma passada de integração."
       },
       "explanation_correct": "Foco e critérios comuns dão profundidade e consistência, e a integração concilia.",
       "explanation_wrong": {
@@ -1838,12 +1838,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A report is generated and then the same conversation is asked to verify its claims; it confirms almost everything. Which verification design is stronger?",
+    "question": "In the research system, a report is generated and then the same conversation is asked to verify its claims against the sources. It confirms 48 of 50 claims, but a reader later finds 6 that the sources do not support. Which design is stronger?",
     "options": {
-      "A": "Accept it if no contradiction appears inside the text.",
-      "B": "The same conversation with a longer output limit.",
-      "C": "The same conversation, asked to rate its confidence from 1 to 10 for every claim and remove those scored below seven.",
-      "D": "A separate instance that receives the claims and sources, without the drafting reasoning."
+      "A": "Accept the report when no contradiction appears inside its own text.",
+      "B": "The same conversation, with a longer output limit for the verification.",
+      "C": "The same conversation, rating its confidence per claim and removing those below seven.",
+      "D": "A separate instance that gets the claims and sources, without the drafting reasoning."
     },
     "correct": [
       "D"
@@ -1862,12 +1862,12 @@
       "https://www.anthropic.com/engineering/building-effective-agents"
     ],
     "pt": {
-      "question": "Um relatório é gerado e a mesma conversa é solicitada a verificar as afirmações; ela confirma quase tudo. Que desenho de verificação é mais forte?",
+      "question": "No sistema de pesquisa, um relatório é gerado e depois a mesma conversa é chamada para conferir as afirmações contra as fontes. Ela confirma 48 de 50, mas um leitor depois acha 6 que as fontes não sustentam. Qual desenho é mais forte?",
       "options": {
-        "A": "Aceitar se não houver contradição no texto.",
-        "B": "A mesma conversa com limite de saída maior.",
-        "C": "A mesma conversa, dando nota de confiança de 1 a 10 em cada afirmação e remover as abaixo de sete.",
-        "D": "Uma instância separada que recebe as afirmações e fontes, sem o raciocínio da redação."
+        "A": "Aceitar o relatório quando nenhuma contradição aparece no próprio texto.",
+        "B": "A mesma conversa, com um limite de saída maior para a verificação.",
+        "C": "A mesma conversa, dando nota de confiança a cada afirmação e tirando as abaixo de sete.",
+        "D": "Uma instância separada que recebe as afirmações e as fontes, sem o raciocínio da redação."
       },
       "explanation_correct": "Independência do contexto de redação facilita questionar erros.",
       "explanation_wrong": {

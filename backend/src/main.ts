@@ -3,7 +3,7 @@ import { Module, Controller, Get, Post, Delete, Body, Param, Headers, Injectable
 import { NestFactory } from '@nestjs/core';
 import { PrismaClient } from '@prisma/client';
 import { readFileSync, readdirSync } from 'fs';
-import { Question, buildExam, grade, isCorrect, shuffle } from './exam';
+import { Question, buildExam, buildPractice, grade, isCorrect, shuffle, unseenFirst, usable } from './exam';
 import { fromRow, toRow } from './bank';
 import { buildFeedback } from './feedback';
 
@@ -16,7 +16,7 @@ type Bank = Map<string, Question>;
 
 @Injectable() class Db extends PrismaClient {}
 
-const publicQuestion = (q: Question) => ({ id: q.id, domain: q.domain, scenario: q.scenario, difficulty: q.difficulty, high_yield: q.high_yield, status: q.status, question: q.question, options: q.options, choose: q.correct.length, pt: { question: q.pt.question, options: q.pt.options } });
+const publicQuestion = (q: Question) => ({ id: q.id, domain: q.domain, topic: q.topic, scenario: q.scenario, difficulty: q.difficulty, high_yield: q.high_yield, status: q.status, question: q.question, options: q.options, choose: q.correct.length, pt: { question: q.pt.question, options: q.pt.options } });
 const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation_correct, explanation_wrong: q.pt.explanation_wrong, key_concept: q.pt.key_concept, memory_tip: q.pt.memory_tip, common_trap: q.pt.common_trap }, correct: q.correct, explanation_correct: q.explanation_correct, explanation_wrong: q.explanation_wrong, key_concept: q.key_concept, memory_tip: q.memory_tip, common_trap: q.common_trap, references: q.references });
 
 @Controller() class Api {
@@ -96,6 +96,12 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
     });
   }
 
+  /** Questions the user has already answered at least once, in any mode. */
+  private async answeredIds(userId: number) {
+    const rows = await this.db.attemptAnswer.findMany({ where: { attempt: { userId } }, select: { questionId: true, selected: true } });
+    return new Set(rows.filter(r => (r.selected as string[]).length).map(r => r.questionId));
+  }
+
   /** Questions whose most recent graded answer is wrong. */
   private async wrongIds(userId: number, byId: Bank) {
     const rows = await this.db.attemptAnswer.findMany({ where: { correct: { not: null }, attempt: { userId } }, orderBy: { updatedAt: 'asc' } });
@@ -133,18 +139,19 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
     const f = body?.filters || {};
     let ids: string[] = [];
     let scenarios: string[] = [];
+    const ready = usable(bank);
+    const seen = await this.answeredIds(userId);
     if (mode === 'exam') {
-      const exam = buildExam(bank, meta.domains, meta.scenarios.map((s: any) => s.id), meta.exam.scenarios);
+      const exam = buildExam(ready, meta.domains, meta.scenarios.map((s: any) => s.id), meta.exam.scenarios, Math.random, seen);
       ids = exam.questions.map(q => q.id); scenarios = exam.scenarios;
     } else if (mode === 'simulado') {
-      const size = Math.min(Math.max(Number(body.size) || 20, 1), bank.length);
-      // Proportional to domain weights.
-      const picked: Question[] = meta.domains.flatMap((d: any) => shuffle(bank.filter(q => q.domain === d.id)).slice(0, Math.round(size * d.weight / 100)));
-      const rest = shuffle(bank.filter(q => !picked.includes(q)));
-      ids = shuffle([...picked, ...rest].slice(0, size)).map(q => q.id);
+      const scenario = meta.scenarios.some((s: any) => s.id === body.scenario) ? body.scenario as string : undefined;
+      const size = Math.min(Math.max(Number(body.size) || 20, 1), ready.length);
+      ids = buildPractice(ready, meta.domains, size, scenario, Math.random, seen).map(q => q.id);
+      if (scenario) scenarios = [scenario];
     } else if (mode === 'study') {
-      ids = shuffle(bank.filter(q => (!f.domain || q.domain === Number(f.domain)) && (!f.scenario || q.scenario === f.scenario) &&
-        (!f.difficulty || q.difficulty === f.difficulty) && (!f.highYield || q.high_yield))).map(q => q.id);
+      ids = unseenFirst(ready.filter(q => (!f.domain || q.domain === Number(f.domain)) && (!f.scenario || q.scenario === f.scenario) &&
+        (!f.difficulty || q.difficulty === f.difficulty) && (!f.highYield || q.high_yield)), seen).map(q => q.id);
     } else if (mode === 'review') {
       ids = shuffle(await this.wrongIds(userId, byId));
     } else throw new HttpException('Invalid mode', 400);

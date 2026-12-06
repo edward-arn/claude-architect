@@ -1,0 +1,572 @@
+[
+  {
+    "id": "ccar-d5-028",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An internal coding agent runs the test suite after each change, and each run returns about 20,000 lines of logs. After three runs, the agent loses track of the original task. What helps most?",
+    "options": {
+      "A": "Move to a model with a larger context window, so the full logs fit alongside the task.",
+      "B": "Trim the test tool’s output to the summary and failing tests before it enters context.",
+      "C": "Ask the agent to skim the logs and to focus on the parts that seem most relevant.",
+      "D": "Run the tests less often, so fewer logs are added to the conversation overall."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Tool results should be trimmed to what the task needs. Passing logs, not just failures, buries the task under noise.",
+    "explanation_wrong": {
+      "A": "The noise still dilutes attention and costs tokens.",
+      "C": "The tokens are consumed whether skimmed or not.",
+      "D": "Fewer checks lowers quality and leaves the noise."
+    },
+    "key_concept": "Trim verbose tool output before it reaches context.",
+    "memory_tip": "Failures in, noise out.",
+    "common_trap": "Feeding raw logs to the model.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um agente interno de código roda a suíte de testes depois de cada mudança, e cada execução devolve cerca de 20.000 linhas de log. Depois de três execuções, o agente perde o fio da tarefa original. O que ajuda mais?",
+      "options": {
+        "A": "Passar para um modelo com janela maior, para os logs completos caberem com a tarefa.",
+        "B": "Reduzir a saída da ferramenta de testes ao resumo e aos testes que falharam antes de entrar no contexto.",
+        "C": "Pedir ao agente que passe os olhos nos logs e foque nas partes que parecem mais relevantes.",
+        "D": "Rodar os testes com menos frequência, para entrar menos log na conversa no total."
+      },
+      "explanation_correct": "Resultados de ferramentas devem ser reduzidos ao que a tarefa precisa. Passar logs inteiros, não só as falhas, enterra a tarefa no ruído.",
+      "explanation_wrong": {
+        "A": "O ruído ainda dilui a atenção e custa tokens.",
+        "C": "Os tokens são consumidos lidos ou não.",
+        "D": "Menos checagens reduz a qualidade e mantém o ruído."
+      },
+      "key_concept": "Reduza saídas verbosas antes de chegarem ao contexto.",
+      "memory_tip": "Falhas entram, ruído fica fora.",
+      "common_trap": "Dar logs brutos ao modelo."
+    }
+  },
+  {
+    "id": "ccar-d5-029",
+    "domain": 5,
+    "topic": "5.2",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 3. The agent now receives a clear policy error for the $650 refund. The customer writes: “Just split it into two refunds then, I need the money today.” What should the agent do?",
+    "options": {
+      "A": "Issue two refunds of $325, since each one is within the limit set by the policy.",
+      "B": "Promise the refund will be done today and escalate afterward, to calm the customer.",
+      "C": "Refuse and close the conversation, since the refund cannot be processed by the agent.",
+      "D": "Explain it needs approval, escalate with a case summary, and set honest expectations."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The policy requires human approval. The agent escalates with context and tells the customer what happens next, without promising an outcome it cannot ensure.",
+    "explanation_wrong": {
+      "A": "Splitting circumvents the control the policy sets.",
+      "B": "It makes a promise the agent cannot keep.",
+      "C": "The customer has a valid path: human approval."
+    },
+    "key_concept": "Escalate policy limits honestly; never work around them.",
+    "memory_tip": "Blocked by policy: hand off, do not bypass.",
+    "common_trap": "Splitting an action to slip under a limit.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "case": "support-refund",
+    "pt": {
+      "question": "Caso, parte 3. O agente agora recebe um erro de política claro para o reembolso de US$ 650. O cliente escreve: “Então divide em dois reembolsos, preciso do dinheiro hoje.” O que o agente deve fazer?",
+      "options": {
+        "A": "Fazer dois reembolsos de US$ 325, já que cada um fica dentro do limite da política.",
+        "B": "Prometer que o reembolso sai hoje e escalar depois, para acalmar o cliente.",
+        "C": "Recusar e encerrar a conversa, já que o agente não pode processar o reembolso.",
+        "D": "Explicar que precisa de aprovação, escalar com um resumo do caso e dar expectativas honestas."
+      },
+      "explanation_correct": "A política exige aprovação humana. O agente escala com contexto e diz ao cliente o que vem a seguir, sem prometer um resultado que não pode assegurar.",
+      "explanation_wrong": {
+        "A": "Dividir contorna o controle que a política impõe.",
+        "B": "Faz uma promessa que o agente não pode cumprir.",
+        "C": "O cliente tem um caminho válido: aprovação humana."
+      },
+      "key_concept": "Escale limites de política com honestidade; não os contorne.",
+      "memory_tip": "Bloqueado pela política: passe adiante, não contorne.",
+      "common_trap": "Dividir uma ação para passar abaixo de um limite."
+    }
+  },
+  {
+    "id": "ccar-d5-030",
+    "domain": 5,
+    "topic": "5.3",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A search subagent returns `{\"results\": []}` both when the source had no matches and when the source refused access. The coordinator then writes “no evidence found” in two reports where access had failed. What should the subagent return?",
+    "options": {
+      "A": "An empty list in both cases, with the coordinator told to treat empty lists with care.",
+      "B": "An exception in both cases, so the coordinator stops and asks the user what to do with the source.",
+      "C": "A status that tells a valid empty search from an access failure, with the failure details.",
+      "D": "No response for the failed case, so the coordinator times out and retries it later."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The coordinator needs to tell “nothing exists” from “could not look”. A status with failure details lets it retry, use another source or report the gap.",
+    "explanation_wrong": {
+      "A": "The coordinator still cannot tell the cases apart.",
+      "B": "A valid empty result is not an error.",
+      "D": "Silence wastes time and hides the cause."
+    },
+    "key_concept": "Separate access failures from valid empty results.",
+    "memory_tip": "Empty is an answer; failure is not.",
+    "common_trap": "Reporting failures as empty results.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://modelcontextprotocol.io/specification/latest/server/tools"
+    ],
+    "pt": {
+      "question": "Um subagente de busca devolve `{\"results\": []}` tanto quando a fonte não tinha resultados quanto quando a fonte negou acesso. O coordenador então escreveu “nenhuma evidência encontrada” em dois relatórios em que o acesso tinha falhado. O que o subagente deve devolver?",
+      "options": {
+        "A": "Uma lista vazia nos dois casos, avisando o coordenador para tratar listas vazias com cuidado.",
+        "B": "Uma exceção nos dois casos, para o coordenador parar e perguntar ao usuário o que fazer.",
+        "C": "Um status que separa uma busca vazia válida de uma falha de acesso, com os detalhes da falha.",
+        "D": "Nada no caso da falha, para o coordenador estourar o tempo e tentar de novo depois."
+      },
+      "explanation_correct": "O coordenador precisa distinguir “não existe nada” de “não foi possível olhar”. Um status com detalhes da falha permite repetir, usar outra fonte ou informar a lacuna.",
+      "explanation_wrong": {
+        "A": "O coordenador continua sem separar os casos.",
+        "B": "Um resultado vazio válido não é erro.",
+        "D": "Silêncio gasta tempo e esconde a causa."
+      },
+      "key_concept": "Separe falha de acesso de resultado vazio válido.",
+      "memory_tip": "Vazio é resposta; falha não é.",
+      "common_trap": "Informar falhas como resultados vazios."
+    }
+  },
+  {
+    "id": "ccar-d5-031",
+    "domain": 5,
+    "topic": "5.3",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Your developer-productivity coordinator delegates to four subagents. One fails: the dependency scanner cannot reach the package registry after its local retries. Which TWO coordinator behaviors are appropriate? (Choose two.)",
+    "options": {
+      "A": "Stop the whole run, since a result without the scanner is incomplete.",
+      "B": "Continue with the other three and use an alternative source if one exists.",
+      "C": "Retry the scanner without a limit until the registry responds again.",
+      "D": "Report the scanner area as clean, since it found no vulnerabilities.",
+      "E": "State in the final summary which area was not covered and why."
+    },
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation_correct": "Good recovery keeps the valid work, tries alternatives, and annotates coverage so readers know what was not checked.",
+    "explanation_wrong": {
+      "A": "One failure should not discard valid work.",
+      "C": "Unlimited retries block the run on a lasting outage.",
+      "D": "It turns a failure into a false all-clear."
+    },
+    "key_concept": "Continue with partial results and disclose the gap.",
+    "memory_tip": "Keep what worked, say what did not.",
+    "common_trap": "Killing the run or hiding the gap.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ],
+    "pt": {
+      "question": "Seu coordenador de produtividade delega a quatro subagentes. Um falha: o scanner de dependências não alcança o registro de pacotes depois das tentativas locais. Quais DOIS comportamentos do coordenador são adequados? (Escolha dois.)",
+      "options": {
+        "A": "Parar a execução inteira, já que o resultado sem o scanner fica incompleto.",
+        "B": "Seguir com os outros três e usar uma fonte alternativa, se houver.",
+        "C": "Repetir o scanner sem limite até o registro voltar a responder.",
+        "D": "Informar a área do scanner como limpa, já que ele não achou vulnerabilidades.",
+        "E": "Dizer no resumo final qual área ficou sem cobertura e por quê."
+      },
+      "explanation_correct": "Uma boa recuperação mantém o trabalho válido, tenta alternativas e anota a cobertura para o leitor saber o que não foi conferido.",
+      "explanation_wrong": {
+        "A": "Uma falha não deve descartar trabalho válido.",
+        "C": "Repetir sem limite trava a execução numa queda longa.",
+        "D": "Transforma uma falha num falso “tudo certo”."
+      },
+      "key_concept": "Siga com resultados parciais e declare a lacuna.",
+      "memory_tip": "Guarde o que deu certo, diga o que não deu.",
+      "common_trap": "Matar a execução ou esconder a lacuna."
+    }
+  },
+  {
+    "id": "ccar-d5-032",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 3. The approved plan is being executed. After 25 of 40 files, Claude starts using the old billing API names in new code, and refers to “typical adapter patterns” instead of the decisions in the plan. What helps most?",
+    "options": {
+      "A": "Keep the plan and key decisions in a file Claude consults, and delegate file batches to subagents.",
+      "B": "Repeat the full plan in each new message, so the decisions are the most recent text in the context.",
+      "C": "Continue in the same session and correct each wrong name as it appears in the new code.",
+      "D": "Read the 40 files again into the session, so Claude sees the current code side by side."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "In long sessions, earlier details fade as context fills. A persistent scratchpad file and focused subagents keep decisions available without growing the main context.",
+    "explanation_wrong": {
+      "B": "It grows the context further with each message.",
+      "C": "It treats symptoms while degradation continues.",
+      "D": "It fills the context and speeds up the problem."
+    },
+    "key_concept": "Persist decisions outside the context; delegate focused work.",
+    "memory_tip": "Write it down, hand it out.",
+    "common_trap": "Trusting a degraded long session.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://code.claude.com/docs/en/context-window",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "case": "codegen-migration",
+    "pt": {
+      "question": "Caso, parte 3. O plano aprovado está sendo executado. Depois de 25 de 40 arquivos, o Claude começa a usar os nomes antigos da API de cobrança no código novo e fala em “padrões típicos de adaptador” em vez das decisões do plano. O que ajuda mais?",
+      "options": {
+        "A": "Manter o plano e as decisões num arquivo que o Claude consulta, e delegar lotes de arquivos a subagentes.",
+        "B": "Repetir o plano em cada mensagem, para as decisões serem o texto mais recente no contexto.",
+        "C": "Seguir na mesma sessão e corrigir cada nome errado quando aparecer no código novo.",
+        "D": "Ler de novo os 40 arquivos na sessão, para o Claude ver o código atual lado a lado."
+      },
+      "explanation_correct": "Em sessões longas, detalhes antigos se perdem conforme o contexto enche. Um arquivo de rascunho persistente e subagentes focados mantêm as decisões disponíveis sem inchar o contexto principal.",
+      "explanation_wrong": {
+        "B": "Aumenta o contexto a cada mensagem.",
+        "C": "Trata sintomas enquanto a degradação continua.",
+        "D": "Enche o contexto e acelera o problema."
+      },
+      "key_concept": "Guarde as decisões fora do contexto; delegue trabalho focado.",
+      "memory_tip": "Anote e distribua.",
+      "common_trap": "Confiar numa sessão longa degradada."
+    }
+  },
+  {
+    "id": "ccar-d5-033",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After two hours of investigating a memory leak, your Claude Code session is close to its context limit, mostly with old log output. You want to keep the findings about the cache module. What should you do?",
+    "options": {
+      "A": "Run `/clear` and describe the findings again from memory in a new message.",
+      "B": "Keep going; Claude Code drops the oldest messages without losing anything.",
+      "C": "Start a new session and ask Claude to recall what the old one found.",
+      "D": "Run `/compact` with instructions to keep the cache module findings."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "`/compact` summarizes the conversation to free context, and optional instructions tell it what must survive the summary.",
+    "explanation_wrong": {
+      "A": "It discards the session and relies on your memory.",
+      "B": "Details are lost as context fills.",
+      "C": "A new session has no access to the old one."
+    },
+    "key_concept": "Compact with focus instructions to keep what matters.",
+    "memory_tip": "Compact, and say what to keep.",
+    "common_trap": "Clearing a session that holds needed findings.",
+    "references": [
+      "https://code.claude.com/docs/en/context-window",
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "pt": {
+      "question": "Depois de duas horas investigando um vazamento de memória, sua sessão do Claude Code está perto do limite de contexto, quase toda com saída antiga de log. Você quer manter os achados sobre o módulo de cache. O que fazer?",
+      "options": {
+        "A": "Rodar `/clear` e descrever de novo os achados de memória numa nova mensagem.",
+        "B": "Seguir em frente; o Claude Code descarta as mensagens antigas sem perder nada.",
+        "C": "Abrir uma sessão nova e pedir ao Claude que lembre o que a antiga achou.",
+        "D": "Rodar `/compact` com instruções para manter os achados do módulo de cache."
+      },
+      "explanation_correct": "`/compact` resume a conversa para liberar contexto, e instruções opcionais dizem o que precisa sobreviver ao resumo.",
+      "explanation_wrong": {
+        "A": "Descarta a sessão e depende da sua memória.",
+        "B": "Detalhes se perdem conforme o contexto enche.",
+        "C": "Uma sessão nova não acessa a antiga."
+      },
+      "key_concept": "Compacte com instruções de foco para manter o que importa.",
+      "memory_tip": "Compacte e diga o que manter.",
+      "common_trap": "Limpar uma sessão que guarda achados necessários."
+    }
+  },
+  {
+    "id": "ccar-d5-034",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You need to know which services in the monorepo read the `orders` table, but you want to keep the main session focused on the change you are making. What helps most?",
+    "options": {
+      "A": "Grep the repository in the main session and read each match.",
+      "B": "Ask a subagent to search and return a short list of locations.",
+      "C": "Ask Claude from memory, so nothing is added to the context.",
+      "D": "Open a new session for each service and ask in each one."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A subagent does the noisy search in its own context and returns a concise result to the main conversation.",
+    "explanation_wrong": {
+      "A": "The search output fills the main context.",
+      "C": "The answer would be guesswork.",
+      "D": "It scatters the work across sessions."
+    },
+    "key_concept": "Delegate verbose exploration to subagents.",
+    "memory_tip": "Noisy search? Send a subagent.",
+    "common_trap": "Running verbose searches in the main context.",
+    "references": [
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://code.claude.com/docs/en/context-window"
+    ],
+    "pt": {
+      "question": "Você precisa saber quais serviços do monorepo leem a tabela `orders`, mas quer manter a sessão principal focada na mudança em andamento. O que ajuda mais?",
+      "options": {
+        "A": "Rodar Grep no repositório na sessão principal e ler cada resultado.",
+        "B": "Pedir a um subagente que busque e devolva uma lista curta de locais.",
+        "C": "Perguntar ao Claude de memória, para nada entrar no contexto.",
+        "D": "Abrir uma sessão nova para cada serviço e perguntar em cada uma."
+      },
+      "explanation_correct": "Um subagente faz a busca ruidosa no próprio contexto e devolve um resultado conciso à conversa principal.",
+      "explanation_wrong": {
+        "A": "A saída da busca enche o contexto principal.",
+        "C": "A resposta seria palpite.",
+        "D": "Espalha o trabalho entre sessões."
+      },
+      "key_concept": "Delegue exploração verbosa a subagentes.",
+      "memory_tip": "Busca ruidosa? Mande um subagente.",
+      "common_trap": "Rodar buscas verbosas no contexto principal."
+    }
+  },
+  {
+    "id": "ccar-d5-035",
+    "domain": 5,
+    "topic": "5.5",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 3. With the retries fixed, records the model marks as high confidence, about 85%, now load into the ERP without review. Six months on, a new supplier format appears. How do you keep detecting errors among auto-approved records?",
+    "options": {
+      "A": "Raise the confidence threshold whenever a new supplier appears, and keep the rest approved.",
+      "B": "Review the first 200 records of each new supplier once, then stop reviewing that supplier.",
+      "C": "Review a stratified random sample of auto-approved records continuously, by type and supplier.",
+      "D": "Send the low-confidence records to reviewers and trust the auto-approved ones from then on, unchecked."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Ongoing stratified sampling measures error rates inside the auto-approved set, including new segments and new kinds of errors.",
+    "explanation_wrong": {
+      "A": "The approved set is still never measured.",
+      "B": "Problems that appear later go unseen.",
+      "D": "Confident errors would never be seen."
+    },
+    "key_concept": "Keep sampling what is auto-approved.",
+    "memory_tip": "Trust, but keep sampling.",
+    "common_trap": "Reviewing the low-confidence items only.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "case": "extraction-night",
+    "pt": {
+      "question": "Caso, parte 3. Com as novas tentativas corrigidas, os registros que o modelo marca com alta confiança, cerca de 85%, agora entram no ERP sem revisão. Seis meses depois, surge um formato novo de fornecedor. Como continuar detectando erros entre os registros aprovados automaticamente?",
+      "options": {
+        "A": "Subir o limiar de confiança sempre que surgir um fornecedor novo e manter o resto aprovado.",
+        "B": "Revisar uma vez os primeiros 200 registros de cada fornecedor novo e depois parar.",
+        "C": "Revisar continuamente uma amostra aleatória estratificada dos registros aprovados, por tipo e fornecedor.",
+        "D": "Mandar os registros de baixa confiança para revisão e confiar nos aprovados daí em diante."
+      },
+      "explanation_correct": "Amostragem estratificada contínua mede as taxas de erro dentro do conjunto aprovado, inclusive segmentos e tipos de erro novos.",
+      "explanation_wrong": {
+        "A": "O conjunto aprovado continua sem medição.",
+        "B": "Problemas que surgem depois passam despercebidos.",
+        "D": "Erros com alta confiança nunca seriam vistos."
+      },
+      "key_concept": "Continue amostrando o que é aprovado automaticamente.",
+      "memory_tip": "Confie, mas siga amostrando.",
+      "common_trap": "Revisar apenas os itens de baixa confiança."
+    }
+  },
+  {
+    "id": "ccar-d5-036",
+    "domain": 5,
+    "topic": "5.5",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Reviewers in the extraction pipeline correct about 300 records per week. The confidence threshold for auto-approval was set once at launch, a year ago, and the document mix has changed since. What should the team do with the corrections?",
+    "options": {
+      "A": "Use them as labeled data to recheck accuracy by segment and recalibrate the threshold.",
+      "B": "Keep them in the ERP audit log, since the threshold was already validated at launch.",
+      "C": "Feed them back to the model as few-shot examples in each extraction prompt from now on.",
+      "D": "Lower the threshold a little each month, so that more records go to the reviewers."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Reviewer corrections are fresh labeled data. Using them to measure accuracy by segment keeps the threshold calibrated as inputs change.",
+    "explanation_wrong": {
+      "B": "A calibration from a year ago may no longer hold.",
+      "C": "Hundreds of examples per prompt is costly and does not calibrate anything.",
+      "D": "A blind drift is not calibration."
+    },
+    "key_concept": "Recalibrate thresholds with ongoing labeled data.",
+    "memory_tip": "Corrections are free labels.",
+    "common_trap": "Treating a launch calibration as permanent.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "pt": {
+      "question": "Os revisores do pipeline de extração corrigem cerca de 300 registros por semana. O limiar de confiança para aprovação automática foi definido uma vez no lançamento, há um ano, e a mistura de documentos mudou desde então. O que o time deve fazer com as correções?",
+      "options": {
+        "A": "Usá-las como dados rotulados para reconferir a acurácia por segmento e recalibrar o limiar.",
+        "B": "Guardá-las no log de auditoria do ERP, já que o limiar foi validado no lançamento.",
+        "C": "Devolvê-las ao modelo como exemplos few-shot em cada prompt de extração daqui em diante.",
+        "D": "Baixar um pouco o limiar todo mês, para mais registros irem aos revisores."
+      },
+      "explanation_correct": "As correções dos revisores são dados rotulados recentes. Usá-las para medir a acurácia por segmento mantém o limiar calibrado conforme as entradas mudam.",
+      "explanation_wrong": {
+        "B": "Uma calibração de um ano atrás pode não valer mais.",
+        "C": "Centenas de exemplos por prompt custam caro e não calibram nada.",
+        "D": "Um ajuste às cegas não é calibração."
+      },
+      "key_concept": "Recalibre limiares com dados rotulados contínuos.",
+      "memory_tip": "Correções são rótulos de graça.",
+      "common_trap": "Tratar a calibração do lançamento como permanente."
+    }
+  },
+  {
+    "id": "ccar-d5-037",
+    "domain": 5,
+    "topic": "5.5",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Your research reports have about 60 claims each, and the one reviewer can check 15 per report. Which claims should the reviewer check first?",
+    "options": {
+      "A": "The first 15 claims, in the order they appear in the report.",
+      "B": "Low-confidence claims and those with conflicting sources.",
+      "C": "The longest claims, since they make the most statements.",
+      "D": "A random set of 15, chosen fresh for each report."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "With limited capacity, review effort goes where errors are most likely: low confidence and conflicting evidence.",
+    "explanation_wrong": {
+      "A": "Position says nothing about risk.",
+      "C": "Length is not risk.",
+      "D": "Random picks spend effort on safe claims."
+    },
+    "key_concept": "Route scarce review to the riskiest items.",
+    "memory_tip": "Review where doubt lives.",
+    "common_trap": "Spending review time without prioritizing.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Seus relatórios de pesquisa têm cerca de 60 afirmações cada, e o único revisor consegue conferir 15 por relatório. Quais afirmações ele deve conferir primeiro?",
+      "options": {
+        "A": "As 15 primeiras, na ordem em que aparecem.",
+        "B": "As de baixa confiança e as com fontes em conflito.",
+        "C": "As mais longas, já que dizem mais coisas.",
+        "D": "Quinze aleatórias, escolhidas de novo a cada relatório."
+      },
+      "explanation_correct": "Com capacidade limitada, a revisão vai para onde os erros são mais prováveis: baixa confiança e evidências em conflito.",
+      "explanation_wrong": {
+        "A": "Posição não diz nada sobre risco.",
+        "C": "Tamanho não é risco.",
+        "D": "Sorteio gasta esforço em afirmações seguras."
+      },
+      "key_concept": "Leve a revisão escassa aos itens mais arriscados.",
+      "memory_tip": "Revise onde mora a dúvida.",
+      "common_trap": "Gastar tempo de revisão sem priorizar."
+    }
+  },
+  {
+    "id": "ccar-d5-038",
+    "domain": 5,
+    "topic": "5.6",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Your research subagents return findings to the synthesis agent, and reviewers often cannot trace a statement in the final report back to a source. Which TWO items should each finding carry? (Choose two.)",
+    "options": {
+      "A": "The source (URL or document) with the excerpt that supports the claim.",
+      "B": "The model’s self-rated confidence, from 1 to 10, for each claim.",
+      "C": "The name of the subagent that produced the finding, nothing more.",
+      "D": "The publication or collection date of the supporting evidence.",
+      "E": "The word count of the original source document, for weighting."
+    },
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation_correct": "Claim-to-source mappings with excerpts make each statement traceable, and dates let synthesis interpret differences over time.",
+    "explanation_wrong": {
+      "B": "Confidence does not point to evidence.",
+      "C": "Knowing who found it does not show where it came from.",
+      "E": "Length is not provenance."
+    },
+    "key_concept": "Findings carry source, excerpt and date.",
+    "memory_tip": "What, where from, and when.",
+    "common_trap": "Losing the claim-source link along the pipeline.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ],
+    "pt": {
+      "question": "Seus subagentes de pesquisa devolvem achados ao agente de síntese, e os revisores muitas vezes não conseguem ligar uma frase do relatório final a uma fonte. Quais DOIS itens cada achado deve levar? (Escolha dois.)",
+      "options": {
+        "A": "A fonte (URL ou documento) com o trecho que sustenta a afirmação.",
+        "B": "A confiança que o próprio modelo dá, de 1 a 10, para cada afirmação.",
+        "C": "O nome do subagente que produziu o achado, e nada mais.",
+        "D": "A data de publicação ou de coleta da evidência.",
+        "E": "A contagem de palavras do documento de origem, para dar peso."
+      },
+      "explanation_correct": "Mapeamentos de afirmação para fonte com trechos tornam cada frase rastreável, e as datas deixam a síntese interpretar diferenças no tempo.",
+      "explanation_wrong": {
+        "B": "Confiança não aponta para evidência.",
+        "C": "Saber quem achou não mostra de onde veio.",
+        "E": "Tamanho não é proveniência."
+      },
+      "key_concept": "Achados levam fonte, trecho e data.",
+      "memory_tip": "O quê, de onde e quando.",
+      "common_trap": "Perder a ligação afirmação-fonte no pipeline."
+    }
+  }
+]
