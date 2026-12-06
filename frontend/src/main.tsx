@@ -7,9 +7,10 @@ import Login from './Login';
 import { User, forget, remembered, request } from './api';
 import { Explanation, Question, rich } from './Explanation';
 import { Lang, lang, setLang, t } from './i18n';
+import { guide } from './content';
 
 type Group = { correct: number; total: number };
-type Result = { correct: number; total: number; score: number; passed: boolean; byDomain: Record<string, Group>; byScenario: Record<string, Group> };
+type Result = { correct: number; total: number; score: number; passed: boolean; byDomain: Record<string, Group>; byScenario: Record<string, Group>; byTopic?: Record<string, Group> };
 type Mode = 'exam' | 'simulado' | 'study' | 'review';
 type Attempt = { id: number; mode: Mode; finished: boolean; result: Result | null; remainingSeconds: number | null; questions: Question[] };
 type Meta = { domains: { id: number; name: string; name_pt: string; weight: number }[]; scenarios: { id: string; name: string; context: string; name_pt: string; context_pt: string }[]; exam: { questions: number; minutes: number; passingScore: number }; questions: { id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean }[] };
@@ -29,7 +30,20 @@ function Bars({ rows }: { rows: { label: string; group?: Group }[] }) {
   return <>{rows.map(r => <div className="bar-row" key={r.label}><span>{r.label}</span><div className="mini-track"><div style={{ width: (percent(r.group) || 0) + '%' }} /></div><b>{percent(r.group) === null ? '—' : `${percent(r.group)}% (${r.group!.correct}/${r.group!.total})`}</b></div>)}</>;
 }
 
-function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; home: () => void }) {
+/** Topics with the lowest accuracy in this attempt, each linked to its page in the study guide. */
+function WeakTopics({ byTopic, open }: { byTopic?: Record<string, Group>; open: (topic: string) => void }) {
+  const titles = Object.fromEntries(guide[lang].domains.flatMap(d => d.topics).map(x => [x.id, x.title]));
+  const weak = Object.entries(byTopic || {}).filter(([, g]) => g.correct < g.total)
+    .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total || b[1].total - a[1].total).slice(0, 6);
+  if (!weak.length) return null;
+  return <section className="card"><h2>{t('O que estudar agora', 'What to study now')}</h2>
+    <p>{t('Temas com menor acerto nesta tentativa. Abra o tema no guia e faça as questões comentadas do fim da página.', 'Topics with the lowest accuracy in this attempt. Open the topic in the guide and do the worked questions at the end of the page.')}</p>
+    <Bars rows={weak.map(([id, group]) => ({ label: `${id} ${titles[id] ?? ''}`, group }))} />
+    <p>{weak.map(([id]) => <button key={id} className="badge link" onClick={() => open(id)}>{t('Estudar', 'Study')} {id} →</button>)}</p>
+  </section>;
+}
+
+function AttemptView({ initial, meta, home, openTopic }: { initial: Attempt; meta: Meta; home: () => void; openTopic: (topic: string) => void }) {
   const [attempt, setAttempt] = useState(initial);
   const [index, setIndex] = useState(() => { const i = initial.questions.findIndex(q => !q.selected.length); return initial.finished || i < 0 ? 0 : i; });
   const [draft, setDraft] = useState<string[]>([]);
@@ -97,6 +111,7 @@ function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; ho
       {exam && <div className={'score-card ' + (r.passed ? 'pass' : 'fail')}><strong>{r.score}</strong><span>{t('de 1000 · estimativa linear (a Anthropic não publica a escala real)', 'out of 1000 · linear estimate (Anthropic does not publish the real scale)')}</span></div>}
       <section className="card"><h2>{t('Desempenho por domínio', 'Performance by domain')}</h2><Bars rows={Object.entries(r.byDomain).sort().map(([id, group]) => ({ label: domainName(id), group }))} /></section>
       <section className="card"><h2>{t('Desempenho por cenário', 'Performance by scenario')}</h2><Bars rows={Object.entries(r.byScenario).map(([id, group]) => ({ label: sName(meta.scenarios.find(s => s.id === id)!), group }))} /></section>
+      <WeakTopics byTopic={r.byTopic} open={openTopic} />
       <div className="question-actions"><button className="primary" onClick={() => { setShowResult(false); go(0); }}>{t('Revisar todas as questões', 'Review all questions')}</button><button onClick={home}>{t('Voltar ao início', 'Back')}</button></div>
     </>;
   }
@@ -137,6 +152,7 @@ function AttemptView({ initial, meta, home }: { initial: Attempt; meta: Meta; ho
 function Practice({ meta, overview, start, resume, remove }: { meta: Meta; overview: Overview; start: (body: object) => void; resume: (id: number) => void; remove: (id: number) => void }) {
   const [filters, setFilters] = useState({ domain: '', scenario: '', difficulty: '', highYield: false });
   const [size, setSize] = useState(20);
+  const [simScenario, setSimScenario] = useState('');
   const matches = meta.questions.filter(q => (!filters.domain || q.domain === Number(filters.domain)) && (!filters.scenario || q.scenario === filters.scenario) && (!filters.difficulty || q.difficulty === filters.difficulty) && (!filters.highYield || q.high_yield)).length;
   const totals = Object.values(overview.domains).reduce((a, g) => ({ correct: a.correct + g.correct, total: a.total + g.total }), { correct: 0, total: 0 });
   const exams = overview.history.filter(h => h.mode === 'exam' && h.finishedAt);
@@ -151,7 +167,7 @@ function Practice({ meta, overview, start, resume, remove }: { meta: Meta; overv
     {overview.open.length > 0 && <section><h2>{t('Em andamento', 'In progress')}</h2>{overview.open.slice(0, 4).map(a => <article className="day-card" key={a.id}><div className="day-icon">▶</div><div className="day-copy"><p>{modeLabel(a.mode)} #{a.id}</p><h3>{a.answered} {t('de', 'of')} {a.size} {t('respondidas', 'answered')}</h3></div><button onClick={() => remove(a.id)} aria-label={t('Descartar sessão ', 'Discard session ') + a.id}>{t('Descartar', 'Discard')}</button><button onClick={() => resume(a.id)}>{t('Continuar →', 'Resume →')}</button></article>)}</section>}
     <section><h2>{t('Modos', 'Modes')}</h2>
       <article className="day-card"><div className="day-icon">1</div><div className="day-copy"><p>{t('Modo Prova', 'Exam mode')}</p><h3>{meta.exam.questions} {t('questões · 4 cenários', 'questions · 4 scenarios')} · {meta.exam.minutes} min</h3><span>{t('Sem feedback até o fim. Corte', 'No feedback until the end. Passing score')} {meta.exam.passingScore}.</span></div><button className="primary" onClick={() => start({ mode: 'exam' })}>{t('Iniciar →', 'Start →')}</button></article>
-      <article className="day-card"><div className="day-icon">2</div><div className="day-copy"><p>{t('Modo Simulado', 'Practice test')}</p><h3>{t('Feedback imediato', 'Immediate feedback')}</h3><label className="inline">{t('Questões', 'Questions')} <select value={size} onChange={e => setSize(Number(e.target.value))}>{[10, 20, 40, 60].map(n => <option key={n}>{n}</option>)}</select></label></div><button onClick={() => start({ mode: 'simulado', size })}>{t('Iniciar →', 'Start →')}</button></article>
+      <article className="day-card"><div className="day-icon">2</div><div className="day-copy"><p>{t('Modo Simulado', 'Practice test')}</p><h3>{t('Feedback imediato', 'Immediate feedback')}</h3><label className="inline">{t('Questões', 'Questions')} <select value={size} onChange={e => setSize(Number(e.target.value))}>{[10, 20, 40, 60].map(n => <option key={n}>{n}</option>)}</select></label> <label className="inline">{t('Cenário', 'Scenario')} <select value={simScenario} onChange={e => setSimScenario(e.target.value)}><option value="">{t('Todos (por peso dos domínios)', 'All (by domain weight)')}</option>{meta.scenarios.map(s => <option key={s.id} value={s.id}>{sName(s)}</option>)}</select></label><span>{t('Questões que você ainda não respondeu vêm primeiro.', 'Questions you have not answered yet come first.')}</span></div><button onClick={() => start({ mode: 'simulado', size, scenario: simScenario || undefined })}>{t('Iniciar →', 'Start →')}</button></article>
       <article className="day-card"><div className="day-icon">3</div><div className="day-copy"><p>{t('Revisão de erros', 'Mistake review')}</p><h3>{overview.wrong} {t('questões para rever', 'questions to review')}</h3><span>{t('Saem da lista quando você acerta.', 'They leave the list once you get them right.')}</span></div><button disabled={!overview.wrong} onClick={() => start({ mode: 'review' })}>{t('Revisar →', 'Review →')}</button></article>
     </section>
     <section className="card"><h2>{t('Modo Estudo', 'Study mode')}</h2><div className="filters">
@@ -241,7 +257,7 @@ function App() {
     <main>
       {!signedIn ? <Login enter={next => { home(); setOverview(null); setSwitching(false); setUser(next); }} back={user ? () => setSwitching(false) : undefined} />
         : !meta || !overview ? <p>{t('Carregando…', 'Loading…')}</p>
-        : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={practice} />
+        : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={practice} openTopic={topic => go({ name: 'content', topic })} />
         : page.name === 'home' ? <Landing name={user.name} questions={meta.questions.length} go={next => next.name === 'practice' ? practice() : go(next)} />
         : page.name === 'content' ? <Content start={page.topic} openMaterial={kind => go({ name: kind })} practice={practice} />
         : page.name === 'feedback' ? <Feedback domains={meta.domains} openTopic={topic => go({ name: 'content', topic })} practice={practice} review={() => open(() => request('attempts', { mode: 'review' }))} />

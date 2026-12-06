@@ -1,0 +1,715 @@
+[
+  {
+    "id": "ccar-d3-037",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The monorepo already has a detailed `docs/testing.md`, kept current by the QA team. You want Claude Code to follow it without copying the text into `CLAUDE.md`, where it would drift. What should you do?",
+    "options": {
+      "A": "Paste a summary of the file into `CLAUDE.md` and update it after each QA release.",
+      "B": "Reference it from `CLAUDE.md` with an import such as `@docs/testing.md`.",
+      "C": "Rename `docs/testing.md` to `CLAUDE.md`, so it loads in place of the current file.",
+      "D": "Ask developers to mention the file in each prompt that involves writing tests."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "`CLAUDE.md` files can import other files with `@path`. The imported content loads with the memory file, and the source stays single and current.",
+    "explanation_wrong": {
+      "A": "A copy is exactly what drifts.",
+      "C": "It replaces the project memory instead of adding to it.",
+      "D": "It depends on people remembering."
+    },
+    "key_concept": "Use `@` imports to reuse existing docs in memory.",
+    "memory_tip": "Point to the doc; do not copy it.",
+    "common_trap": "Duplicating guidance that already exists.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "pt": {
+      "question": "O monorepo já tem um `docs/testing.md` detalhado, mantido atualizado pelo time de QA. Você quer que o Claude Code o siga sem copiar o texto para o `CLAUDE.md`, onde ele ficaria desatualizado. O que fazer?",
+      "options": {
+        "A": "Colar um resumo do arquivo no `CLAUDE.md` e atualizá-lo a cada release de QA.",
+        "B": "Referenciá-lo no `CLAUDE.md` com uma importação como `@docs/testing.md`.",
+        "C": "Renomear `docs/testing.md` para `CLAUDE.md`, para carregar no lugar do atual.",
+        "D": "Pedir aos desenvolvedores que citem o arquivo em cada prompt que envolva testes."
+      },
+      "explanation_correct": "Arquivos `CLAUDE.md` podem importar outros com `@caminho`. O conteúdo importado carrega junto com a memória, e a fonte continua única e atual.",
+      "explanation_wrong": {
+        "A": "A cópia é justamente o que fica desatualizado.",
+        "C": "Substitui a memória do projeto em vez de somar.",
+        "D": "Depende de as pessoas lembrarem."
+      },
+      "key_concept": "Use importações com `@` para reaproveitar documentos na memória.",
+      "memory_tip": "Aponte para o documento; não copie.",
+      "common_trap": "Duplicar orientação que já existe."
+    }
+  },
+  {
+    "id": "ccar-d3-038",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "You work on the support agent and several other projects, and you want Claude Code to answer you in Portuguese in each of them. Teammates prefer English. Where does this preference go?",
+    "options": {
+      "A": "In the support project’s `CLAUDE.md`.",
+      "B": "In a rule under `.claude/rules/` without `paths`.",
+      "C": "In the `.mcp.json` file at the project root.",
+      "D": "In your user file, `~/.claude/CLAUDE.md`."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "User memory applies to you in every project and is not shared with teammates.",
+    "explanation_wrong": {
+      "A": "It would apply to the whole team in that project.",
+      "B": "Project rules are shared with the team.",
+      "C": "That file configures MCP servers."
+    },
+    "key_concept": "Personal, cross-project preferences go in user memory.",
+    "memory_tip": "Just me, everywhere: ~/.claude.",
+    "common_trap": "Putting personal preferences in shared files.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "pt": {
+      "question": "Você trabalha no agente de suporte e em outros projetos, e quer que o Claude Code responda em português em todos eles. Os colegas preferem inglês. Onde fica essa preferência?",
+      "options": {
+        "A": "No `CLAUDE.md` do projeto de suporte.",
+        "B": "Numa regra em `.claude/rules/` sem `paths`.",
+        "C": "No arquivo `.mcp.json` na raiz do projeto.",
+        "D": "No seu arquivo de usuário, `~/.claude/CLAUDE.md`."
+      },
+      "explanation_correct": "A memória de usuário vale para você em todos os projetos e não é compartilhada com os colegas.",
+      "explanation_wrong": {
+        "A": "Valeria para o time inteiro naquele projeto.",
+        "B": "Regras de projeto são compartilhadas com o time.",
+        "C": "Esse arquivo configura servidores MCP."
+      },
+      "key_concept": "Preferências pessoais em todos os projetos ficam na memória de usuário.",
+      "memory_tip": "Só eu, em todo lugar: ~/.claude.",
+      "common_trap": "Colocar preferências pessoais em arquivos compartilhados."
+    }
+  },
+  {
+    "id": "ccar-d3-039",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The team’s `/fix-ticket` skill should receive a ticket number, as in `/fix-ticket BILL-482`, and use it in its instructions to fetch the ticket. How does the skill get the value?",
+    "options": {
+      "A": "Through an environment variable that Claude Code sets with the full command line.",
+      "B": "Through `argument-hint`, which stores the value typed after the skill name.",
+      "C": "Through the `$ARGUMENTS` placeholder in `SKILL.md`, replaced by what was typed.",
+      "D": "Through a question the skill asks once it starts, since skills take no arguments."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Skills support `$ARGUMENTS` (and positional forms) in their content; the text typed after the command replaces the placeholder.",
+    "explanation_wrong": {
+      "A": "Arguments are not passed that way.",
+      "B": "It is only an autocomplete hint.",
+      "D": "Skills do accept arguments."
+    },
+    "key_concept": "`$ARGUMENTS` passes command input into a skill.",
+    "memory_tip": "Typed after the name, lands in $ARGUMENTS.",
+    "common_trap": "Confusing `argument-hint` with the argument itself.",
+    "references": [
+      "https://code.claude.com/docs/en/skills"
+    ],
+    "pt": {
+      "question": "A skill `/fix-ticket` do time deve receber o número de um ticket, como em `/fix-ticket BILL-482`, e usá-lo nas instruções para buscar o ticket. Como a skill recebe o valor?",
+      "options": {
+        "A": "Por uma variável de ambiente que o Claude Code define com a linha de comando inteira.",
+        "B": "Por `argument-hint`, que guarda o valor digitado depois do nome da skill.",
+        "C": "Pelo marcador `$ARGUMENTS` no `SKILL.md`, substituído pelo que foi digitado.",
+        "D": "Por uma pergunta que a skill faz ao começar, já que skills não recebem argumentos."
+      },
+      "explanation_correct": "Skills aceitam `$ARGUMENTS` (e formas posicionais) no conteúdo; o texto digitado depois do comando substitui o marcador.",
+      "explanation_wrong": {
+        "A": "Argumentos não são passados assim.",
+        "B": "É só uma dica de autocompletar.",
+        "D": "Skills aceitam argumentos."
+      },
+      "key_concept": "`$ARGUMENTS` leva a entrada do comando para a skill.",
+      "memory_tip": "Digitou depois do nome, cai em $ARGUMENTS.",
+      "common_trap": "Confundir `argument-hint` com o próprio argumento."
+    }
+  },
+  {
+    "id": "ccar-d3-040",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The CI team wrote a `flaky-test-triage` skill, but Claude never uses it on its own, even when asked “why does this test fail randomly?”. Its frontmatter says `description: Helper for tests.` What should they change?",
+    "options": {
+      "A": "Rewrite `description` to say what the skill does and when to use it, with likely trigger phrases.",
+      "B": "Add `disable-model-invocation: true`, so Claude treats the skill as a priority option in each session.",
+      "C": "Move the skill instructions into `CLAUDE.md`, so they are loaded in each session.",
+      "D": "Add `context: fork`, so the skill runs in a subagent with more room to decide."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Claude decides when to use a skill from its description. A vague description gives it nothing to match against the request.",
+    "explanation_wrong": {
+      "B": "It does the opposite: Claude could no longer invoke it.",
+      "C": "It costs context in each session for an occasional task.",
+      "D": "It changes where the skill runs, not whether it is chosen."
+    },
+    "key_concept": "Skill descriptions drive automatic invocation.",
+    "memory_tip": "Vague description, invisible skill.",
+    "common_trap": "Blaming the model instead of the description.",
+    "references": [
+      "https://code.claude.com/docs/en/skills"
+    ],
+    "pt": {
+      "question": "O time de CI escreveu uma skill `flaky-test-triage`, mas o Claude nunca a usa sozinho, mesmo quando perguntam “por que este teste falha aleatoriamente?”. O frontmatter diz `description: Ajuda com testes.` O que mudar?",
+      "options": {
+        "A": "Reescrever `description` dizendo o que a skill faz e quando usar, com frases que a acionam.",
+        "B": "Acrescentar `disable-model-invocation: true`, para o Claude tratar a skill como prioridade.",
+        "C": "Levar as instruções da skill para o `CLAUDE.md`, para carregarem em cada sessão.",
+        "D": "Acrescentar `context: fork`, para a skill rodar num subagente com mais espaço para decidir."
+      },
+      "explanation_correct": "O Claude decide quando usar uma skill pela descrição. Uma descrição vaga não dá nada para comparar com o pedido.",
+      "explanation_wrong": {
+        "B": "Faz o contrário: o Claude não poderia mais chamá-la.",
+        "C": "Custa contexto em toda sessão para uma tarefa ocasional.",
+        "D": "Muda onde a skill roda, não se ela é escolhida."
+      },
+      "key_concept": "A descrição da skill conduz a invocação automática.",
+      "memory_tip": "Descrição vaga, skill invisível.",
+      "common_trap": "Culpar o modelo em vez da descrição."
+    }
+  },
+  {
+    "id": "ccar-d3-041",
+    "domain": 3,
+    "topic": "3.3",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "React test files in the monorepo end in `.test.tsx` and live next to their components in many folders. Their conventions should load only when such files are touched. What do you create?",
+    "options": {
+      "A": "A `CLAUDE.md` in each folder that has components.",
+      "B": "A rule in `.claude/rules/` with `paths: [\"**/*.test.tsx\"]`.",
+      "C": "A section in the root `CLAUDE.md` about test files.",
+      "D": "A skill that developers run before writing tests."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Path-scoped rules load when Claude works with files matching their globs, wherever those files are.",
+    "explanation_wrong": {
+      "A": "Many copies that drift and miss new folders.",
+      "C": "It loads in each session.",
+      "D": "It depends on someone remembering."
+    },
+    "key_concept": "Scattered file types: path-scoped rule.",
+    "memory_tip": "Same kind of file, many places: glob it.",
+    "common_trap": "A CLAUDE.md per folder for a cross-cutting convention.",
+    "references": [
+      "https://code.claude.com/docs/en/memory",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Os testes React do monorepo terminam em `.test.tsx` e ficam ao lado dos componentes em muitas pastas. As convenções deles devem carregar só quando esses arquivos forem tocados. O que criar?",
+      "options": {
+        "A": "Um `CLAUDE.md` em cada pasta que tenha componentes.",
+        "B": "Uma regra em `.claude/rules/` com `paths: [\"**/*.test.tsx\"]`.",
+        "C": "Uma seção no `CLAUDE.md` da raiz sobre arquivos de teste.",
+        "D": "Uma skill que os desenvolvedores rodam antes de escrever testes."
+      },
+      "explanation_correct": "Regras por caminho carregam quando o Claude trabalha com arquivos que casam com os globs, onde quer que estejam.",
+      "explanation_wrong": {
+        "A": "Muitas cópias que divergem e esquecem pastas novas.",
+        "C": "Carrega em toda sessão.",
+        "D": "Depende de alguém lembrar."
+      },
+      "key_concept": "Tipos de arquivo espalhados: regra por caminho.",
+      "memory_tip": "Mesmo tipo de arquivo, vários lugares: glob.",
+      "common_trap": "Um CLAUDE.md por pasta para uma convenção transversal."
+    }
+  },
+  {
+    "id": "ccar-d3-042",
+    "domain": 3,
+    "topic": "3.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In the extraction repository, schema modules are named `*_schema.py` and appear in nine services. Their rules (nullable fields, enum with “other”) should apply when Claude edits them, and stay out of context otherwise. What is the best setup?",
+    "options": {
+      "A": "A section in the root `CLAUDE.md` titled “Schema modules”, with the rules listed.",
+      "B": "A `CLAUDE.md` with the rules in each of the nine service folders of the repository.",
+      "C": "A rule file in `.claude/rules/` with no `paths`, named `schemas.md`.",
+      "D": "A rule file in `.claude/rules/` with `paths: [\"**/*_schema.py\"]`."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A glob on the file name pattern loads the rule exactly when matching files are in play, across all services.",
+    "explanation_wrong": {
+      "A": "It loads in each session.",
+      "B": "Nine copies that drift apart.",
+      "C": "Without `paths` it loads at launch, like `CLAUDE.md`."
+    },
+    "key_concept": "Name-pattern conventions fit path-scoped rules.",
+    "memory_tip": "Match the file name, load the rule.",
+    "common_trap": "Rules without `paths` for file-specific guidance.",
+    "references": [
+      "https://code.claude.com/docs/en/memory",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "No repositório de extração, os módulos de schema se chamam `*_schema.py` e aparecem em nove serviços. As regras deles (campos anuláveis, enum com “other”) devem valer quando o Claude os edita e ficar fora do contexto no resto do tempo. Qual a melhor configuração?",
+      "options": {
+        "A": "Uma seção no `CLAUDE.md` da raiz chamada “Módulos de schema”, com as regras listadas.",
+        "B": "Um `CLAUDE.md` com as regras em cada uma das nove pastas de serviço do repositório.",
+        "C": "Um arquivo de regra em `.claude/rules/` sem `paths`, chamado `schemas.md`.",
+        "D": "Um arquivo de regra em `.claude/rules/` com `paths: [\"**/*_schema.py\"]`."
+      },
+      "explanation_correct": "Um glob no padrão do nome carrega a regra exatamente quando arquivos que casam estão em jogo, em todos os serviços.",
+      "explanation_wrong": {
+        "A": "Carrega em toda sessão.",
+        "B": "Nove cópias que divergem.",
+        "C": "Sem `paths`, carrega na abertura, como o `CLAUDE.md`."
+      },
+      "key_concept": "Convenções por padrão de nome combinam com regras por caminho.",
+      "memory_tip": "Casou o nome, carregou a regra.",
+      "common_trap": "Regras sem `paths` para orientação de arquivos específicos."
+    }
+  },
+  {
+    "id": "ccar-d3-043",
+    "domain": 3,
+    "topic": "3.3",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The CI team is moving conventions from a long root `CLAUDE.md` into `.claude/rules/`. Before the change, they list what they believe about rule files. Which TWO statements are correct? (Choose two.)",
+    "options": {
+      "A": "The `paths` field takes regular expressions, such as `.*\\.tf$`.",
+      "B": "A rule with `paths` loads when Claude works with a matching file.",
+      "C": "Rule files are read in CI runs and skipped in interactive sessions.",
+      "D": "A rule file replaces `CLAUDE.md` in the folders that it matches.",
+      "E": "A rule file without `paths` loads at launch, like `CLAUDE.md`."
+    },
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation_correct": "Rules with `paths` load on demand for matching files; rules without `paths` load at launch for every session.",
+    "explanation_wrong": {
+      "A": "`paths` takes glob patterns.",
+      "C": "Rules apply in interactive sessions too.",
+      "D": "Rules add to memory; they do not replace it."
+    },
+    "key_concept": "`paths` globs load rules on demand; no `paths` means always.",
+    "memory_tip": "Paths: when touched. No paths: from the start.",
+    "common_trap": "Thinking rules use regex or replace CLAUDE.md.",
+    "references": [
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "pt": {
+      "question": "O time de CI está levando as convenções de um `CLAUDE.md` longo na raiz para `.claude/rules/`. Antes da mudança, listaram o que acreditam sobre arquivos de regra. Quais DUAS afirmações estão corretas? (Escolha duas.)",
+      "options": {
+        "A": "O campo `paths` recebe expressões regulares, como `.*\\.tf$`.",
+        "B": "Uma regra com `paths` carrega quando o Claude trabalha com um arquivo que casa.",
+        "C": "Arquivos de regra são lidos no CI e ignorados em sessões interativas.",
+        "D": "Um arquivo de regra substitui o `CLAUDE.md` nas pastas que ele casa.",
+        "E": "Um arquivo de regra sem `paths` carrega na abertura, como o `CLAUDE.md`."
+      },
+      "explanation_correct": "Regras com `paths` carregam sob demanda para arquivos que casam; regras sem `paths` carregam na abertura de toda sessão.",
+      "explanation_wrong": {
+        "A": "`paths` recebe padrões glob.",
+        "C": "Regras valem também em sessões interativas.",
+        "D": "Regras somam à memória; não a substituem."
+      },
+      "key_concept": "Globs em `paths` carregam regras sob demanda; sem `paths`, sempre.",
+      "memory_tip": "Com paths: quando tocar. Sem paths: desde o início.",
+      "common_trap": "Achar que regras usam regex ou substituem o CLAUDE.md."
+    }
+  },
+  {
+    "id": "ccar-d3-044",
+    "domain": 3,
+    "topic": "3.4",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Case, part 2. The updated analysis shows the billing migration touches 40 files, and there are two viable designs: adapt each call site, or add an adapter layer. The tech lead wants to approve the approach before code changes. What should you do?",
+    "options": {
+      "A": "Start with the adapter layer in direct execution, since it changes fewer files at first.",
+      "B": "Ask Claude to implement both designs on separate branches and let the tests decide.",
+      "C": "Use plan mode to compare both designs against the code, then execute the approved plan.",
+      "D": "Edit a few files with each design first, then write the plan from what went well."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Large changes with an open design choice and an approval step fit plan mode: explore without edits, propose, and execute after approval.",
+    "explanation_wrong": {
+      "A": "It skips the decision the lead wants to make.",
+      "B": "It doubles the work, and tests do not judge design.",
+      "D": "Edits before approval are what the lead wants to avoid."
+    },
+    "key_concept": "Open design choice plus wide impact: plan mode first.",
+    "memory_tip": "Decide in plan mode, then build.",
+    "common_trap": "Editing first when the design is still open.",
+    "references": [
+      "https://code.claude.com/docs/en/permission-modes",
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "case": "codegen-migration",
+    "pt": {
+      "question": "Caso, parte 2. A análise atualizada mostra que a migração de cobrança mexe em 40 arquivos, e há dois desenhos viáveis: adaptar cada chamada ou criar uma camada adaptadora. O tech lead quer aprovar a abordagem antes das mudanças. O que fazer?",
+      "options": {
+        "A": "Começar pela camada adaptadora em execução direta, já que ela muda menos arquivos no início.",
+        "B": "Pedir ao Claude que implemente os dois desenhos em branches separadas e deixar os testes decidirem.",
+        "C": "Usar o plan mode para comparar os dois desenhos com o código e depois executar o plano aprovado.",
+        "D": "Editar alguns arquivos com cada desenho primeiro e depois escrever o plano pelo que deu certo."
+      },
+      "explanation_correct": "Mudanças grandes com uma escolha de desenho em aberto e uma etapa de aprovação combinam com o plan mode: explorar sem editar, propor e executar depois da aprovação.",
+      "explanation_wrong": {
+        "A": "Pula a decisão que o líder quer tomar.",
+        "B": "Dobra o trabalho, e testes não julgam desenho.",
+        "D": "Editar antes da aprovação é o que o líder quer evitar."
+      },
+      "key_concept": "Escolha de desenho em aberto e impacto amplo: plan mode primeiro.",
+      "memory_tip": "Decida no plan mode, depois construa.",
+      "common_trap": "Editar primeiro com o desenho em aberto."
+    }
+  },
+  {
+    "id": "ccar-d3-045",
+    "domain": 3,
+    "topic": "3.4",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A customer reported a typo in the refund confirmation template of the support agent: “recieved” instead of “received”. The template is one file. Which approach fits?",
+    "options": {
+      "A": "Fix it directly and check the template renders.",
+      "B": "Plan mode, reviewing the templates for style.",
+      "C": "Subagents to search for similar typos first.",
+      "D": "A skill for template fixes, then apply it."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A clear, single-file change needs no planning: make it directly and verify.",
+    "explanation_wrong": {
+      "B": "It expands scope far beyond the fix.",
+      "C": "Too much machinery for one word.",
+      "D": "A one-off fix needs no reusable procedure."
+    },
+    "key_concept": "Small, clear changes: direct execution.",
+    "memory_tip": "One word, one edit.",
+    "common_trap": "Over-planning trivial fixes.",
+    "references": [
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "pt": {
+      "question": "Um cliente apontou um erro de digitação no modelo de confirmação de reembolso do agente de suporte: “recieved” em vez de “received”. O modelo é um arquivo só. Qual abordagem se encaixa?",
+      "options": {
+        "A": "Corrigir diretamente e conferir que o modelo renderiza.",
+        "B": "Plan mode, revisando o estilo de todos os modelos.",
+        "C": "Subagentes buscando antes erros parecidos.",
+        "D": "Uma skill para correções de modelo, depois aplicá-la."
+      },
+      "explanation_correct": "Uma mudança clara num arquivo não precisa de planejamento: faça direto e confira.",
+      "explanation_wrong": {
+        "B": "Amplia o escopo muito além da correção.",
+        "C": "Maquinário demais para uma palavra.",
+        "D": "Uma correção pontual não precisa de procedimento reutilizável."
+      },
+      "key_concept": "Mudanças pequenas e claras: execução direta.",
+      "memory_tip": "Uma palavra, uma edição.",
+      "common_trap": "Planejar demais correções triviais."
+    }
+  },
+  {
+    "id": "ccar-d3-046",
+    "domain": 3,
+    "topic": "3.5",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You asked Claude Code to fix a date-parsing bug in the CI log analyzer. After its change, 3 of 40 tests still fail, and you reply “still broken, please fix”. Its next attempt changes unrelated code. What is the better next message?",
+    "options": {
+      "A": "“Be more careful this time and think hard before you change the code again.”",
+      "B": "“Revert everything and start over from scratch with a different approach.”",
+      "C": "“Rewrite the parser in a new file so the old bugs do not carry over.”",
+      "D": "The output of the three failing tests, with expected and actual values."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Concrete failure output tells Claude exactly what is wrong and gives it a way to check its next change.",
+    "explanation_wrong": {
+      "A": "It adds emphasis but no information.",
+      "B": "It discards the 37 passing cases without reason.",
+      "C": "The same unclear target goes into a new file."
+    },
+    "key_concept": "Feed back concrete failures, not general dissatisfaction.",
+    "memory_tip": "Show the red tests.",
+    "common_trap": "Vague feedback after a failed attempt.",
+    "references": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Você pediu ao Claude Code que corrigisse um bug de leitura de datas no analisador de logs do CI. Depois da mudança, 3 de 40 testes ainda falham, e você responde “continua quebrado, conserte”. A tentativa seguinte mexe em código sem relação. Qual a melhor próxima mensagem?",
+      "options": {
+        "A": "“Tenha mais cuidado desta vez e pense bem antes de mudar o código de novo.”",
+        "B": "“Desfaça tudo e recomece do zero com outra abordagem.”",
+        "C": "“Reescreva o parser num arquivo novo para os bugs antigos não virem junto.”",
+        "D": "A saída dos três testes que falham, com os valores esperados e obtidos."
+      },
+      "explanation_correct": "A saída concreta das falhas diz ao Claude exatamente o que está errado e dá um jeito de conferir a próxima mudança.",
+      "explanation_wrong": {
+        "A": "Acrescenta ênfase, mas nenhuma informação.",
+        "B": "Descarta os 37 casos que passam sem motivo.",
+        "C": "O mesmo alvo confuso vai para um arquivo novo."
+      },
+      "key_concept": "Devolva falhas concretas, não insatisfação genérica.",
+      "memory_tip": "Mostre os testes vermelhos.",
+      "common_trap": "Feedback vago depois de uma tentativa falha."
+    }
+  },
+  {
+    "id": "ccar-d3-047",
+    "domain": 3,
+    "topic": "3.5",
+    "scenario": "devprod",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You want an internal script that turns raw log lines into one-line summaries. Two prose descriptions produced different formats. What should you give Claude Code next?",
+    "options": {
+      "A": "A third description, longer and more formal than the others.",
+      "B": "Three raw log lines with the exact summary you expect for each.",
+      "C": "A request to try five formats and pick the one it likes best.",
+      "D": "The same description again, with the key words in capital letters."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Concrete input and output examples remove the ambiguity that prose leaves.",
+    "explanation_wrong": {
+      "A": "More prose keeps the ambiguity.",
+      "C": "It samples formats instead of setting one.",
+      "D": "Emphasis adds no information."
+    },
+    "key_concept": "Ambiguous format: show input and output pairs.",
+    "memory_tip": "Show, do not describe.",
+    "common_trap": "Rewording prose again.",
+    "references": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Você quer um script interno que transforma linhas de log em resumos de uma linha. Duas descrições em prosa produziram formatos diferentes. O que dar ao Claude Code em seguida?",
+      "options": {
+        "A": "Uma terceira descrição, mais longa e formal que as outras.",
+        "B": "Três linhas de log com o resumo exato que você espera de cada uma.",
+        "C": "Um pedido para testar cinco formatos e escolher o que preferir.",
+        "D": "A mesma descrição de novo, com palavras-chave em maiúsculas."
+      },
+      "explanation_correct": "Exemplos concretos de entrada e saída eliminam a ambiguidade que a prosa deixa.",
+      "explanation_wrong": {
+        "A": "Mais prosa mantém a ambiguidade.",
+        "C": "Experimenta formatos em vez de definir um.",
+        "D": "Ênfase não acrescenta informação."
+      },
+      "key_concept": "Formato ambíguo: mostre pares de entrada e saída.",
+      "memory_tip": "Mostre, não descreva.",
+      "common_trap": "Reescrever a prosa de novo."
+    }
+  },
+  {
+    "id": "ccar-d3-048",
+    "domain": 3,
+    "topic": "3.5",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Claude Code is building the citation formatter of your research system. It keeps declaring the work done, but you find mistakes in about 1 in 10 references when you check by hand. What change helps it iterate on its own?",
+    "options": {
+      "A": "Ask it to state its confidence level before declaring the work done.",
+      "B": "Ask it to re-read its code twice before saying it is finished.",
+      "C": "Give it a script that compares output with 30 expected citations.",
+      "D": "Tell it that you will check each reference by hand afterward."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Giving Claude a way to verify its work, such as tests or an expected-output check, lets it find and fix mistakes before reporting.",
+    "explanation_wrong": {
+      "A": "Self-stated confidence does not check anything.",
+      "B": "Re-reading without a check repeats the same blind spots.",
+      "D": "It does not give Claude any signal while it works."
+    },
+    "key_concept": "Give Claude a way to verify its own work.",
+    "memory_tip": "A check it can run beats a promise it can make.",
+    "common_trap": "Relying on self-assessment instead of a check.",
+    "references": [
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "pt": {
+      "question": "O Claude Code está construindo o formatador de citações do seu sistema de pesquisa. Ele sempre declara o trabalho pronto, mas você acha erros em cerca de 1 em 10 referências ao conferir à mão. Que mudança o ajuda a iterar sozinho?",
+      "options": {
+        "A": "Pedir que ele declare a confiança antes de dar o trabalho por pronto.",
+        "B": "Pedir que releia o código duas vezes antes de dizer que terminou.",
+        "C": "Dar a ele um script que compara a saída com 30 citações esperadas.",
+        "D": "Dizer que você vai conferir cada referência à mão depois."
+      },
+      "explanation_correct": "Dar ao Claude um jeito de verificar o trabalho, como testes ou uma comparação com saída esperada, deixa que ele ache e corrija erros antes de reportar.",
+      "explanation_wrong": {
+        "A": "Confiança declarada não confere nada.",
+        "B": "Reler sem checagem repete os mesmos pontos cegos.",
+        "D": "Não dá sinal nenhum ao Claude enquanto ele trabalha."
+      },
+      "key_concept": "Dê ao Claude um jeito de verificar o próprio trabalho.",
+      "memory_tip": "Uma checagem que ele roda vale mais que uma promessa.",
+      "common_trap": "Confiar em autoavaliação em vez de checagem."
+    }
+  },
+  {
+    "id": "ccar-d3-049",
+    "domain": 3,
+    "topic": "3.6",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Case, part 1. Your team is setting up a CI job that runs `claude -p` to review pull requests against the team’s standards: error handling, logging and test expectations. Where should those standards live so the job applies them?",
+    "options": {
+      "A": "In a wiki page linked from the README, so reviewers and the job read the same text.",
+      "B": "In the project `CLAUDE.md` in the repository, which the job reads from the checkout.",
+      "C": "In the CI runner’s user file, `~/.claude/CLAUDE.md`, configured by the platform team.",
+      "D": "In a comment on each pull request, posted by a bot before the review job runs."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Claude Code reads project memory from the repository in print mode as well, so the standards are versioned with the code and apply in CI.",
+    "explanation_wrong": {
+      "A": "The job does not read wiki pages on its own.",
+      "C": "It lives outside the repository and drifts from it.",
+      "D": "It adds noise to each PR and is easy to skip."
+    },
+    "key_concept": "CI jobs get team standards from the project `CLAUDE.md`.",
+    "memory_tip": "Standards in the repo travel to CI.",
+    "common_trap": "Keeping review criteria outside the repository.",
+    "references": [
+      "https://code.claude.com/docs/en/github-actions",
+      "https://code.claude.com/docs/en/headless",
+      "https://code.claude.com/docs/en/memory"
+    ],
+    "case": "ci-review",
+    "pt": {
+      "question": "Caso, parte 1. Seu time está montando um job de CI que roda `claude -p` para revisar pull requests contra os padrões do time: tratamento de erros, logs e expectativas de teste. Onde esses padrões devem ficar para o job aplicá-los?",
+      "options": {
+        "A": "Numa página de wiki ligada no README, para revisores e o job lerem o mesmo texto.",
+        "B": "No `CLAUDE.md` do projeto, no repositório, que o job lê da cópia local.",
+        "C": "No arquivo de usuário do runner de CI, `~/.claude/CLAUDE.md`, configurado pelo time de plataforma.",
+        "D": "Num comentário em cada pull request, publicado por um bot antes do job de revisão."
+      },
+      "explanation_correct": "O Claude Code lê a memória do projeto no repositório também no modo print, então os padrões ficam versionados com o código e valem no CI.",
+      "explanation_wrong": {
+        "A": "O job não lê páginas de wiki sozinho.",
+        "C": "Fica fora do repositório e se distancia dele.",
+        "D": "Gera ruído em cada PR e é fácil de pular."
+      },
+      "key_concept": "Jobs de CI recebem os padrões do time pelo `CLAUDE.md` do projeto.",
+      "memory_tip": "Padrões no repositório viajam para o CI.",
+      "common_trap": "Manter critérios de revisão fora do repositório."
+    }
+  },
+  {
+    "id": "ccar-d3-050",
+    "domain": 3,
+    "topic": "3.6",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A nightly CI job runs `claude -p` to fix lint errors. Twice last month it looped for hours trying alternatives on one stubborn error, and the bill jumped. What limits the runaway?",
+    "options": {
+      "A": "`--verbose`, to see when the loop starts.",
+      "B": "`--continue`, to resume the previous run.",
+      "C": "`--max-turns`, to cap the agentic turns.",
+      "D": "`--output-format json`, to parse the result."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "`--max-turns` limits the number of agentic turns in print mode, so a stuck run stops.",
+    "explanation_wrong": {
+      "A": "Logging does not stop anything.",
+      "B": "It continues the conversation instead of limiting it.",
+      "D": "Output format does not cap the work."
+    },
+    "key_concept": "Cap unattended runs with `--max-turns`.",
+    "memory_tip": "Unattended? Put a turn cap on it.",
+    "common_trap": "No limits on headless runs.",
+    "references": [
+      "https://code.claude.com/docs/en/cli-reference",
+      "https://code.claude.com/docs/en/headless"
+    ],
+    "pt": {
+      "question": "Um job noturno de CI roda `claude -p` para corrigir erros de lint. Duas vezes no mês passado ele ficou horas tentando alternativas num erro teimoso, e a conta disparou. O que limita esse descontrole?",
+      "options": {
+        "A": "`--verbose`, para ver quando o laço começa.",
+        "B": "`--continue`, para retomar a execução anterior.",
+        "C": "`--max-turns`, para limitar os turnos agênticos.",
+        "D": "`--output-format json`, para ler o resultado."
+      },
+      "explanation_correct": "`--max-turns` limita o número de turnos agênticos no modo print, então uma execução travada para.",
+      "explanation_wrong": {
+        "A": "Log não para nada.",
+        "B": "Continua a conversa em vez de limitá-la.",
+        "D": "Formato de saída não limita o trabalho."
+      },
+      "key_concept": "Limite execuções sem supervisão com `--max-turns`.",
+      "memory_tip": "Sem supervisão? Ponha um teto de turnos.",
+      "common_trap": "Execuções headless sem limites."
+    }
+  }
+]

@@ -93,21 +93,19 @@ Detalhes:
 
 ## Questões
 
-A fonte oficial é a tabela `Question` do PostgreSQL. Ao iniciar, o backend insere nela as questões de `data/bank/domain1.json` … `domain5.json` (182 hoje) cujo `id` ainda não existe, e **nunca sobrescreve** as que já estão lá.
+A fonte oficial é a tabela `Question` do PostgreSQL. Ao iniciar, o backend insere nela as questões de `data/bank/*.json` (250 hoje) cujo `id` ainda não existe, e **nunca sobrescreve** as que já estão lá.
+
+As questões seguem o estilo da prova: enunciado com situação concreta no cenário, quatro opções de tamanho parecido e plausíveis, sem pistas de forma (a correta não é a mais longa nem a única sem "sempre"/"nunca"). `npm run validate` mede essas pistas (`scripts/quality.mjs`) e falha se passarem dos limites; `node scripts/validate.mjs --tells` lista as questões marcadas. Questões com o campo `case` formam uma sequência ("Caso, parte 1, 2, 3") e aparecem juntas na prova e nos simulados.
 
 ### Corrigir uma questão existente
 
-Altere direto no banco; vale na próxima requisição, sem reiniciar:
+Edite o JSON em `data/bank/`, rode `npm run validate` e copie para o banco (vale na próxima requisição, sem reiniciar):
 
 ```sh
-docker compose exec postgres psql -U ccarf -d ccarf
+node scripts/sync-questions.mjs | docker compose exec -T postgres psql -U ccarf -d ccarf -v ON_ERROR_STOP=1
 ```
 
-```sql
-UPDATE "Question" SET "memoryTip" = 'novo texto', "updatedAt" = now() WHERE id = 'ccar-d1-001';
-```
-
-Os textos em português ficam na coluna `pt` (JSON). Editar o JSON de uma questão já carregada não muda o app. Para que outras instalações recebam a correção, é preciso aplicá-la no banco de cada uma.
+O script gera um `UPDATE` por questão existente, numa transação, sem mexer em usuários, tentativas e respostas. Para manter o histórico coerente, não troque a letra correta de uma questão já respondida; reescreva o texto mantendo o sentido de cada letra. Outras instalações recebem a correção rodando o mesmo comando.
 
 ### Adicionar novas
 

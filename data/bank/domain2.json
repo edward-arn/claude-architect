@@ -8,12 +8,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Your system offers `analyze_content` and `analyze_document`, both described as \"Analyzes content and returns insights\". The agent often picks the wrong one for web pages. What is the best fix?",
+    "question": "Your research system offers `analyze_content` and `analyze_document`, both described as “Analyzes content and returns insights”. For web pages, the search subagent picks `analyze_document` about 40% of the time, and the PDF parser fails on HTML. What is the best fix?",
     "options": {
-      "A": "Add a third routing tool that inspects each request, decides which of the two analysis tools is appropriate and returns that decision to the agent before it calls one.",
-      "B": "Force `analyze_content` with `tool_choice` on every request.",
-      "C": "Add a sentence to the system prompt saying \"choose carefully between the analysis tools\".",
-      "D": "Rename and redescribe them by purpose, for example `extract_web_results` with web-specific inputs, outputs and boundaries versus the document tool."
+      "A": "Add a routing tool that inspects each request and tells the agent which analysis tool to call next.",
+      "B": "Force `analyze_content` with `tool_choice` on each request, since web pages are the more common input.",
+      "C": "Add a system prompt sentence telling the agent to choose carefully between the two analysis tools.",
+      "D": "Rename and redescribe them by purpose, e.g. `extract_web_results` with web inputs and clear limits."
     },
     "correct": [
       "D"
@@ -33,12 +33,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Seu sistema oferece `analyze_content` e `analyze_document`, ambas descritas como \"Analisa conteúdo e retorna insights\". O agente costuma errar com páginas web. Qual é a melhor correção?",
+      "question": "Seu sistema de pesquisa oferece `analyze_content` e `analyze_document`, ambas descritas como “Analisa conteúdo e devolve insights”. Para páginas web, o subagente de busca escolhe `analyze_document` cerca de 40% das vezes, e o leitor de PDF falha com HTML. Qual a melhor correção?",
       "options": {
-        "A": "Adicionar uma terceira ferramenta roteadora que decide qual das duas usar.",
-        "B": "Forçar `analyze_content` com `tool_choice` em toda requisição.",
-        "C": "Acrescentar ao system prompt \"escolha com cuidado entre as ferramentas de análise\".",
-        "D": "Renomear e redescrever pelo propósito, por exemplo `extract_web_results`, com entradas, saídas e limites específicos para web."
+        "A": "Criar uma ferramenta de roteamento que examina cada pedido e diz ao agente qual ferramenta de análise chamar.",
+        "B": "Forçar `analyze_content` com `tool_choice` em cada pedido, já que páginas web são a entrada mais comum.",
+        "C": "Acrescentar ao system prompt uma frase pedindo que o agente escolha com cuidado entre as duas ferramentas.",
+        "D": "Renomear e redescrever as duas pelo propósito, como `extract_web_results`, com entradas web e limites claros."
       },
       "explanation_correct": "Nome e descrição são o que o modelo lê para escolher. Se duas ferramentas parecem iguais para um colega novo, parecem iguais para o modelo.",
       "explanation_wrong": {
@@ -60,12 +60,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Which tool description is most likely to be used correctly?",
+    "question": "You are writing the tool definitions for an Agent SDK assistant that explores legacy code. Which tool description is most likely to be used correctly?",
     "options": {
-      "A": "A three-word summary, to save tokens.",
-      "B": "One that documents the internal classes, database tables and service calls the tool relies on, so the model understands exactly how the tool is implemented.",
-      "C": "One that states what the tool does, when to use it and when not to, what each parameter means, and its limitations.",
-      "D": "The same generic text for all tools, for consistency."
+      "A": "A short summary of a few words, so that the full set of tool definitions stays small in the context.",
+      "B": "One that documents the classes, tables and services behind the tool, so the model knows how it works.",
+      "C": "One that says what the tool does, when to use it and when not to, what each parameter means and its limits.",
+      "D": "A shared template text used for each tool, so the definitions stay consistent and easy to maintain."
     },
     "correct": [
       "C"
@@ -83,12 +83,12 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
     ],
     "pt": {
-      "question": "Qual descrição de ferramenta tem mais chance de ser usada corretamente?",
+      "question": "Você está escrevendo as definições de ferramentas de um assistente do Agent SDK que explora código legado. Qual descrição de ferramenta tem mais chance de ser usada corretamente?",
       "options": {
-        "A": "Um resumo de três palavras, para economizar tokens.",
-        "B": "Uma que documenta classes internas, tabelas e chamadas de serviço, para o modelo entender a implementação.",
-        "C": "Uma que diz o que a ferramenta faz, quando usar e quando não, o que significa cada parâmetro e suas limitações.",
-        "D": "O mesmo texto genérico em todas, por consistência."
+        "A": "Um resumo curto de poucas palavras, para o conjunto de definições ocupar pouco contexto.",
+        "B": "Uma que documenta as classes, tabelas e serviços por trás da ferramenta, para o modelo saber como ela funciona.",
+        "C": "Uma que diz o que a ferramenta faz, quando usar e quando não usar, o que significa cada parâmetro e seus limites.",
+        "D": "Um texto modelo comum a todas as ferramentas, para as definições ficarem consistentes e fáceis de manter."
       },
       "explanation_correct": "A documentação aponta descrições detalhadas como o fator mais importante no desempenho das ferramentas. Escreva como se instruísse um novo colega.",
       "explanation_wrong": {
@@ -112,10 +112,10 @@
     "status": "ok",
     "question": "Descriptions of your tools are detailed, yet whenever a customer mentions the word \"account\", the agent calls `get_account_history`, even for password questions. What should you examine next?",
     "options": {
-      "A": "The system prompt, for keyword-sensitive wording that creates an unintended association with that tool.",
-      "B": "Whether `max_tokens` is set so low that the model stops evaluating the other tools after the first plausible match it finds.",
-      "C": "Whether the tool list should be sent in alphabetical order.",
-      "D": "Whether the transport should change from stdio to HTTP."
+      "A": "The system prompt, for keyword-sensitive wording that ties the word “account” to that tool.",
+      "B": "Whether `max_tokens` is so low that the model stops weighing other tools after the first match.",
+      "C": "Whether the tool list should be sent in alphabetical order so related tools sit together.",
+      "D": "Whether the MCP transport should change from stdio to HTTP for the account tools."
     },
     "correct": [
       "A"
@@ -136,10 +136,10 @@
     "pt": {
       "question": "Suas descrições são detalhadas, mas sempre que o cliente diz \"conta\" o agente chama `get_account_history`, até para dúvidas de senha. O que examinar em seguida?",
       "options": {
-        "A": "O system prompt, em busca de redação sensível a palavras-chave que crie associação indevida com a ferramenta.",
-        "B": "Se o `max_tokens` está tão baixo que o modelo para de avaliar outras ferramentas.",
-        "C": "Se a lista de ferramentas deve ir em ordem alfabética.",
-        "D": "Se o transporte deve mudar de stdio para HTTP."
+        "A": "O system prompt, em busca de uma redação sensível a palavras que liga “conta” àquela ferramenta.",
+        "B": "Se o `max_tokens` está tão baixo que o modelo para de considerar outras ferramentas na primeira que serve.",
+        "C": "Se a lista de ferramentas deveria ir em ordem alfabética, para as relacionadas ficarem juntas.",
+        "D": "Se o transporte MCP deveria mudar de stdio para HTTP nas ferramentas de conta."
       },
       "explanation_correct": "Uma frase como \"para qualquer assunto de conta, consulte o histórico\" pode sobrepor boas descrições. Prompt e documentação das ferramentas precisam concordar.",
       "explanation_wrong": {
@@ -163,10 +163,10 @@
     "status": "ok",
     "question": "A generic `process_document(document, mode)` tool handles field extraction, summarization and claim checking. The agent frequently passes the wrong `mode` and receives unexpected output shapes. What is the best redesign?",
     "options": {
-      "A": "Return every possible output on each call so the mode no longer matters.",
+      "A": "Return each possible output shape on each call, so the agent can use whichever one it needs.",
       "B": "Split it into purpose-specific tools, each with its own input and output contract.",
-      "C": "Add more values to `mode` to cover edge cases.",
-      "D": "Keep the tool and retry automatically whenever the output looks unexpected."
+      "C": "Add more values to `mode` so the edge cases get their own options and clear outputs.",
+      "D": "Keep the tool and retry automatically when the output shape does not match the request."
     },
     "correct": [
       "B"
@@ -187,10 +187,10 @@
     "pt": {
       "question": "Uma ferramenta genérica `process_document(document, mode)` faz extração, resumo e checagem. O agente erra o `mode` com frequência e recebe formatos inesperados. Qual é o melhor redesenho?",
       "options": {
-        "A": "Devolver todas as saídas possíveis em toda chamada, para o modo não importar.",
-        "B": "Dividir em ferramentas específicas, cada uma com contrato próprio de entrada e saída.",
-        "C": "Adicionar mais valores a `mode` para cobrir casos de borda.",
-        "D": "Manter a ferramenta e repetir automaticamente quando a saída parecer estranha."
+        "A": "Devolver todos os formatos possíveis em cada chamada, para o agente usar o que precisar.",
+        "B": "Dividir em ferramentas com propósito específico, cada uma com seu contrato de entrada e saída.",
+        "C": "Acrescentar valores a `mode`, para os casos de borda terem opções próprias e saídas claras.",
+        "D": "Manter a ferramenta e repetir automaticamente quando o formato da saída não bater com o pedido."
       },
       "explanation_correct": "Quando uma ferramenta esconde vários comportamentos com saídas diferentes, nomes separados explicitam a intenção. Isso difere de consolidar passos que sempre andam juntos, o que também é bom desenho.",
       "explanation_wrong": {
@@ -212,12 +212,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "An agent almost always chains `list_users`, then `list_events`, then `create_event`, passing large lists through context. What is the better tool design?",
+    "question": "To book meetings, an internal agent almost always chains `list_users`, then `list_events`, then `create_event`. The intermediate lists reach 30,000 tokens, and about 1 booking in 20 goes to the wrong person. What is the better tool design?",
     "options": {
-      "A": "Move to a model with a larger context window and keep the three tools, since the intermediate lists will then fit comfortably alongside the conversation.",
-      "B": "A consolidated `schedule_event` tool that does the lookup internally and returns only what matters.",
-      "C": "Add few-shot examples showing the three-step chain.",
-      "D": "Return every field from all three tools so the agent has more information."
+      "A": "Move to a model with a larger context window, so the intermediate lists fit alongside the conversation.",
+      "B": "A consolidated `schedule_event` tool that does the lookups internally and returns what matters.",
+      "C": "Add few-shot examples that show the three-step chain done correctly, including the user lookup.",
+      "D": "Return the complete records from the three tools, so the agent has more detail to match people."
     },
     "correct": [
       "B"
@@ -236,12 +236,12 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
     ],
     "pt": {
-      "question": "Um agente quase sempre encadeia `list_users`, `list_events` e `create_event`, passando listas grandes pelo contexto. Qual é o melhor desenho?",
+      "question": "Para marcar reuniões, um agente interno quase sempre encadeia `list_users`, depois `list_events`, depois `create_event`. As listas intermediárias chegam a 30.000 tokens, e cerca de 1 em 20 agendamentos vai para a pessoa errada. Qual o melhor desenho de ferramentas?",
       "options": {
-        "A": "Trocar por um modelo com janela maior e manter as três, pois as listas caberão.",
-        "B": "Uma ferramenta consolidada `schedule_event` que faz a busca internamente e devolve só o que importa.",
-        "C": "Adicionar exemplos few-shot mostrando a cadeia de três passos.",
-        "D": "Devolver todos os campos das três para o agente ter mais informação."
+        "A": "Trocar para um modelo com janela de contexto maior, para as listas intermediárias caberem com a conversa.",
+        "B": "Uma ferramenta consolidada `schedule_event`, que faz as buscas internamente e devolve o que importa.",
+        "C": "Acrescentar exemplos few-shot que mostram a cadeia de três passos feita corretamente, inclusive a busca de usuário.",
+        "D": "Devolver os registros completos das três ferramentas, para o agente ter mais detalhes ao identificar as pessoas."
       },
       "explanation_correct": "Desenhe ferramentas em torno da tarefa do agente, não dos endpoints da API. A cola determinística fica dentro da ferramenta.",
       "explanation_wrong": {
@@ -263,13 +263,13 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Your agent connects to several services that each expose a tool called `search`, `get` or similar. Which TWO practices reduce selection errors? (Choose two.)",
+    "question": "Your devtools agent connects to Jira, Confluence and GitHub MCP servers, and each exposes tools named `search`, `get` or `list`. The agent often searches Confluence for issues and GitHub for docs. Which TWO practices reduce selection errors? (Choose two.)",
     "options": {
       "A": "Namespace tool names by service and resource, such as `jira_issues_search`.",
-      "B": "Remove parameter descriptions to make definitions more compact.",
-      "C": "Give all tools short generic names so the model treats them as interchangeable.",
-      "D": "Expose every tool to every subagent to maximize flexibility.",
-      "E": "State in each description what the tool covers and when a neighboring tool is the better choice."
+      "B": "Remove the parameter descriptions so the tool definitions are more compact to read.",
+      "C": "Keep the short generic names so the model treats the services in a uniform way.",
+      "D": "Expose the full set of tools to each subagent, so none of them lacks an option.",
+      "E": "Say in each description what the tool covers and when a neighbor tool fits better."
     },
     "correct": [
       "A",
@@ -289,13 +289,13 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
     ],
     "pt": {
-      "question": "Seu agente se conecta a vários serviços que expõem ferramentas chamadas `search`, `get` e similares. Quais DUAS práticas reduzem erros de escolha? (Escolha duas.)",
+      "question": "Seu agente de ferramentas internas se conecta aos servidores MCP do Jira, do Confluence e do GitHub, e cada um expõe ferramentas chamadas `search`, `get` ou `list`. O agente costuma buscar issues no Confluence e documentação no GitHub. Quais DUAS práticas reduzem os erros de escolha? (Escolha duas.)",
       "options": {
-        "A": "Usar namespace por serviço e recurso, como `jira_issues_search`.",
-        "B": "Remover descrições de parâmetros para compactar.",
-        "C": "Dar nomes curtos e genéricos para o modelo tratá-las como intercambiáveis.",
-        "D": "Expor todas as ferramentas a todos os subagentes.",
-        "E": "Dizer em cada descrição o que ela cobre e quando a vizinha é melhor."
+        "A": "Dar nomes com namespace por serviço e recurso, como `jira_issues_search`.",
+        "B": "Remover as descrições dos parâmetros, para as definições ficarem mais compactas.",
+        "C": "Manter os nomes curtos e genéricos, para o modelo tratar os serviços de forma uniforme.",
+        "D": "Expor o conjunto completo de ferramentas a cada subagente, para nenhum ficar sem opção.",
+        "E": "Dizer em cada descrição o que a ferramenta cobre e quando outra vizinha serve melhor."
       },
       "explanation_correct": "Namespaces claros e limites explícitos tornam a escolha certa óbvia.",
       "explanation_wrong": {
@@ -317,12 +317,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "`process_refund` fails because the order is outside the return window. What should the MCP tool return?",
+    "question": "A customer asks to return headphones bought 41 days ago; the policy allows 30. `process_refund` is rejected by the order system for that reason. What should the MCP tool return to the agent?",
     "options": {
-      "A": "A successful result with an empty body.",
-      "B": "The text \"Operation failed\".",
-      "C": "A result flagged as a transient error with a suggested delay, so that the agent keeps retrying until the order system accepts the refund or a limit is reached.",
-      "D": "A result with `isError: true` stating it is a non-retryable business rule violation, with an explanation suitable for the customer."
+      "A": "A successful result with an empty body, so the agent moves on and the customer sees no error.",
+      "B": "The text “Operation failed”, keeping internal policy details out of the agent’s context.",
+      "C": "A transient error with a suggested delay, so the agent retries until the order system accepts it.",
+      "D": "`isError: true`, marked as a non-retryable business rule, with a reason the agent can explain."
     },
     "correct": [
       "D"
@@ -341,12 +341,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "`process_refund` falha porque o pedido passou do prazo de devolução. O que a ferramenta MCP deve retornar?",
+      "question": "Um cliente pede para devolver um fone comprado há 41 dias; a política permite 30. O sistema de pedidos recusa `process_refund` por esse motivo. O que a ferramenta MCP deve devolver ao agente?",
       "options": {
-        "A": "Um resultado de sucesso com corpo vazio.",
-        "B": "O texto \"Operação falhou\".",
-        "C": "Um erro transitório com atraso sugerido, para o agente repetir até aceitarem ou atingir um limite.",
-        "D": "Um resultado com `isError: true` dizendo que é violação de regra de negócio não repetível, com explicação adequada ao cliente."
+        "A": "Um resultado de sucesso com corpo vazio, para o agente seguir em frente e o cliente não ver erro.",
+        "B": "O texto “Operation failed”, mantendo os detalhes internos da política fora do contexto do agente.",
+        "C": "Um erro transitório com um tempo sugerido de espera, para o agente repetir até o sistema aceitar.",
+        "D": "`isError: true`, marcado como regra de negócio que não se repete, com um motivo que o agente possa explicar."
       },
       "explanation_correct": "O agente precisa saber o tipo de falha, se repetir ajuda e o que pode dizer ao cliente.",
       "explanation_wrong": {
@@ -368,12 +368,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A code search tool returns an error whenever there are no matches. The agent keeps retrying with the same query. What should change?",
+    "question": "In a legacy-code assistant, the `search_code` tool returns an error whenever a query has no matches. Logs show the agent retrying the same query five times and then telling the engineer that code search is down. What should change?",
     "options": {
-      "A": "Remove error handling so failures also return an empty list.",
-      "B": "Mark the no-match case as a transient error that includes a retry delay, so the agent waits for the index to refresh before searching again.",
-      "C": "Return a successful result with an empty match list, reserving errors for cases where the search could not run.",
-      "D": "Tell the agent in the prompt to stop after one error from any tool."
+      "A": "Remove the error handling from the tool, so that failures and no-match cases both come back as empty lists.",
+      "B": "Mark the no-match case as a transient error with a retry delay, so the agent waits for the index to refresh.",
+      "C": "Return a successful result with an empty match list, and keep errors for when the search could not run.",
+      "D": "Tell the agent in its prompt to stop after a single error from any tool and report it to the engineer."
     },
     "correct": [
       "C"
@@ -392,12 +392,12 @@
       "https://modelcontextprotocol.io/specification/latest/server/tools"
     ],
     "pt": {
-      "question": "Uma busca de código retorna erro quando não há resultados. O agente fica repetindo a consulta. O que mudar?",
+      "question": "Num assistente de código legado, a ferramenta `search_code` devolve erro sempre que uma busca não tem resultados. Os logs mostram o agente repetindo a mesma busca cinco vezes e depois dizendo ao engenheiro que a busca de código está fora do ar. O que deve mudar?",
       "options": {
-        "A": "Remover o tratamento de erro para que falhas também retornem lista vazia.",
-        "B": "Marcar a ausência de resultados como erro transitório com atraso, para o índice atualizar.",
-        "C": "Retornar sucesso com lista vazia, reservando erros para quando a busca não pôde rodar.",
-        "D": "Dizer no prompt para parar após um erro de qualquer ferramenta."
+        "A": "Tirar o tratamento de erro da ferramenta, para falhas e buscas sem resultado voltarem como lista vazia.",
+        "B": "Marcar a busca sem resultado como erro transitório com tempo de espera, para o agente aguardar o índice atualizar.",
+        "C": "Devolver sucesso com uma lista vazia de resultados e reservar os erros para quando a busca não pôde rodar.",
+        "D": "Dizer ao agente no prompt que pare após um único erro de qualquer ferramenta e avise o engenheiro."
       },
       "explanation_correct": "\"Procurei e não achei\" é resposta. \"Não consegui procurar\" é falha. Confundir leva a decisões erradas nos dois sentidos.",
       "explanation_wrong": {
@@ -419,12 +419,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "According to the MCP specification, how should a server report that an API call made by a tool failed with invalid input from the model?",
+    "question": "A research tool on your MCP server calls a bibliography API. The model passed `year: \"last year\"`, and the API rejected it as invalid input. According to the MCP specification, how should the server report this failure?",
     "options": {
-      "A": "As a normal result whose text begins with the word \"Warning\".",
-      "B": "As a JSON-RPC protocol error with an invalid-method code, so that the client handles it before the model ever sees it.",
-      "C": "By closing the transport connection.",
-      "D": "As a tool result with `isError: true` and actionable text, so the model can correct itself."
+      "A": "As a normal result whose text begins with “Warning”, so the client keeps the session flowing.",
+      "B": "As a JSON-RPC protocol error with an invalid-params code, handled by the client before the model.",
+      "C": "By closing the transport connection, so the client reconnects and the call starts over cleanly.",
+      "D": "As a tool result with `isError: true` and actionable text, so the model can fix the input."
     },
     "correct": [
       "D"
@@ -442,12 +442,12 @@
       "https://modelcontextprotocol.io/specification/latest/server/tools"
     ],
     "pt": {
-      "question": "Segundo a especificação MCP, como um servidor deve reportar que uma chamada de API da ferramenta falhou por entrada inválida do modelo?",
+      "question": "Uma ferramenta de pesquisa do seu servidor MCP chama uma API de bibliografia. O modelo passou `year: \"ano passado\"`, e a API recusou como entrada inválida. Pela especificação MCP, como o servidor deve informar essa falha?",
       "options": {
-        "A": "Como resultado normal cujo texto começa com \"Aviso\".",
-        "B": "Como erro de protocolo JSON-RPC de método inválido, para o cliente tratar antes de o modelo ver.",
-        "C": "Fechando a conexão de transporte.",
-        "D": "Como resultado de ferramenta com `isError: true` e texto acionável, para o modelo se corrigir."
+        "A": "Como resultado normal cujo texto começa com “Atenção”, para o cliente manter a sessão fluindo.",
+        "B": "Como erro de protocolo JSON-RPC com código de parâmetros inválidos, tratado pelo cliente antes do modelo.",
+        "C": "Fechando a conexão de transporte, para o cliente reconectar e a chamada recomeçar do zero.",
+        "D": "Como resultado de ferramenta com `isError: true` e um texto acionável, para o modelo corrigir a entrada."
       },
       "explanation_correct": "O MCP tem dois canais: erros de protocolo para o encanamento, erros de execução para o que o modelo pode resolver.",
       "explanation_wrong": {
@@ -469,12 +469,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A document store tool can fail due to a timeout, a missing permission, or a malformed ID. The agent currently retries all three five times. What is the best change?",
+    "question": "In the nightly extraction, a document store tool can fail by timeout, missing permission or malformed document ID. The agent retries each failure five times, which delays the run by about 40 minutes and never fixes the permission cases. What is the best change?",
     "options": {
-      "A": "Return an error category and a retryable flag with a readable explanation, so only transient failures are retried.",
-      "B": "Reduce retries to one for every failure.",
-      "C": "Let the model infer the cause from a shared generic message.",
-      "D": "Hide permission errors from the model and report them as timeouts, so that the agent is not confused by access rules it has no ability to change."
+      "A": "Return an error category, a retryable flag and a readable reason, so only transient failures are retried.",
+      "B": "Reduce the retries to a single attempt for each kind of failure, to cap the delay on the nightly run.",
+      "C": "Keep one shared generic error message and let the model work out the cause from the context.",
+      "D": "Report permission errors as timeouts, so the agent is not distracted by access rules it cannot change."
     },
     "correct": [
       "A"
@@ -493,12 +493,12 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
     ],
     "pt": {
-      "question": "Uma ferramenta de documentos pode falhar por timeout, falta de permissão ou ID malformado. O agente repete os três casos cinco vezes. Qual é a melhor mudança?",
+      "question": "Na extração noturna, uma ferramenta de repositório de documentos pode falhar por timeout, falta de permissão ou ID de documento malformado. O agente repete cada falha cinco vezes, o que atrasa a execução em cerca de 40 minutos e nunca resolve os casos de permissão. Qual a melhor mudança?",
       "options": {
-        "A": "Retornar categoria do erro e um indicador de repetição com explicação legível, para repetir só falhas transitórias.",
-        "B": "Reduzir para uma repetição em qualquer falha.",
-        "C": "Deixar o modelo inferir a causa a partir de uma mensagem genérica.",
-        "D": "Esconder erros de permissão e reportá-los como timeout."
+        "A": "Devolver uma categoria de erro, um indicador de repetição e um motivo legível, para só falhas transitórias serem repetidas.",
+        "B": "Reduzir a repetição a uma tentativa para cada tipo de falha, limitando o atraso da execução noturna.",
+        "C": "Manter uma mensagem de erro genérica e deixar o modelo deduzir a causa pelo contexto.",
+        "D": "Informar os erros de permissão como timeout, para o agente não se distrair com regras de acesso que não pode mudar."
       },
       "explanation_correct": "Timeout: tentar de novo. ID ruim: corrigir. Sem permissão: escalar. Uma mensagem única impede as três reações corretas.",
       "explanation_wrong": {
@@ -520,12 +520,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Which error message helps an agent recover best after calling a log search tool with a bad date?",
+    "question": "A CI agent calls a log search tool with `start_date: \"03/04\"` while investigating a flaky test. The search does not run. Which error message helps the agent recover best?",
     "options": {
-      "A": "A full server stack trace.",
-      "B": "\"Invalid `start_date` '03/04': use ISO format, e.g. 2026-03-04. No search was run.\"",
-      "C": "\"Something went wrong, please try later.\"",
-      "D": "\"Error 4002.\""
+      "A": "The full server stack trace of the failed request, including the parser exception and its line.",
+      "B": "“Invalid `start_date` ‘03/04’: use ISO format, e.g. 2026-03-04. No search was run.”",
+      "C": "“Something went wrong while searching the logs. Please try the request again later.”",
+      "D": "“Error 4002 (DATE_PARSE)”, with a link to the internal list of log service error codes."
     },
     "correct": [
       "B"
@@ -544,12 +544,12 @@
       "https://modelcontextprotocol.io/specification/latest/server/tools"
     ],
     "pt": {
-      "question": "Que mensagem de erro mais ajuda o agente a se recuperar após chamar a busca de logs com uma data inválida?",
+      "question": "Um agente de CI chama uma ferramenta de busca em logs com `start_date: \"03/04\"` ao investigar um teste instável. A busca não roda. Qual mensagem de erro ajuda mais o agente a se recuperar?",
       "options": {
-        "A": "O stack trace completo do servidor.",
-        "B": "\"`start_date` '03/04' inválida: use o formato ISO, ex.: 2026-03-04. Nenhuma busca foi executada.\"",
-        "C": "\"Algo deu errado, tente mais tarde.\"",
-        "D": "\"Erro 4002.\""
+        "A": "O stack trace completo do servidor para o pedido que falhou, incluindo a exceção do parser e a linha.",
+        "B": "“`start_date` inválido ‘03/04’: use o formato ISO, ex.: 2026-03-04. Nenhuma busca foi feita.”",
+        "C": "“Algo deu errado ao buscar nos logs. Tente o pedido de novo mais tarde.”",
+        "D": "“Erro 4002 (DATE_PARSE)”, com um link para a lista interna de códigos de erro do serviço de logs."
       },
       "explanation_correct": "Bons erros são instruções para a próxima tentativa: o que estava errado, o esperado, um exemplo.",
       "explanation_wrong": {
@@ -571,12 +571,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Each of your subagents has access to all 20 tools. The report writer sometimes runs web searches instead of writing. What should you do?",
+    "question": "In your research system, each of the four subagents can use the same 20 tools. The report writer sometimes runs web searches instead of writing, adding uncited claims. What should you do?",
     "options": {
-      "A": "Ask the report writer politely, in its prompt, never to search.",
-      "B": "Run the report writer first so that nothing is left to search.",
-      "C": "Restrict each subagent to the few tools its role needs.",
-      "D": "Add more tools so the report writer has better writing options."
+      "A": "Ask the report writer, in its prompt, to leave searching to the search subagent.",
+      "B": "Run the report writer first, so that there is nothing left for it to search for.",
+      "C": "Restrict each subagent to the few tools its role needs, and nothing more.",
+      "D": "Add more writing tools, so the report writer has better options than searching."
     },
     "correct": [
       "C"
@@ -595,12 +595,12 @@
       "https://code.claude.com/docs/en/agent-sdk/subagents"
     ],
     "pt": {
-      "question": "Cada subagente tem acesso às 20 ferramentas. O redator do relatório às vezes faz buscas web em vez de escrever. O que fazer?",
+      "question": "No seu sistema de pesquisa, cada um dos quatro subagentes pode usar as mesmas 20 ferramentas. O redator do relatório às vezes faz buscas na web em vez de escrever e acrescenta afirmações sem citação. O que fazer?",
       "options": {
-        "A": "Pedir educadamente, no prompt, que ele nunca busque.",
-        "B": "Rodar o redator primeiro para não haver nada a buscar.",
-        "C": "Restringir cada subagente às poucas ferramentas do seu papel.",
-        "D": "Dar mais ferramentas para o redator ter melhores opções de escrita."
+        "A": "Pedir ao redator, no prompt dele, que deixe as buscas para o subagente de busca.",
+        "B": "Rodar o redator primeiro, para não sobrar nada para ele buscar.",
+        "C": "Restringir cada subagente às poucas ferramentas que o papel dele exige, e só.",
+        "D": "Acrescentar mais ferramentas de escrita, para o redator ter opções melhores que buscar."
       },
       "explanation_correct": "Papel e caixa de ferramentas compatível. Ferramentas fora da especialidade convidam ao mau uso e aumentam a complexidade da decisão.",
       "explanation_wrong": {
@@ -622,12 +622,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "needs_review",
-    "question": "In an extraction request you define three schemas as tools (invoice, receipt, purchase order). The document type is unknown, and you must always receive structured output. Which `tool_choice` fits, on a model that supports it?",
+    "question": "In the nightly extraction, you define three schemas as tools (invoice, receipt, purchase order). The document type is unknown in advance, and the parser needs structured output on each request. Which `tool_choice` fits, on a model that supports it?",
     "options": {
-      "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`",
-      "B": "`{\"type\": \"any\"}`",
-      "C": "`{\"type\": \"auto\"}`",
-      "D": "`{\"type\": \"none\"}`"
+      "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`, the most common type",
+      "B": "`{\"type\": \"any\"}`, letting the model choose among the three",
+      "C": "`{\"type\": \"auto\"}`, the default behavior with tools",
+      "D": "`{\"type\": \"none\"}`, with the schemas described in text"
     },
     "correct": [
       "B"
@@ -646,12 +646,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Em uma extração você define três esquemas como ferramentas (nota fiscal, recibo, pedido de compra). O tipo é desconhecido e a saída precisa ser sempre estruturada. Qual `tool_choice`, em um modelo que o suporte?",
+      "question": "Na extração noturna, você define três esquemas como ferramentas (fatura, recibo, pedido de compra). O tipo do documento não é conhecido antes, e o parser precisa de saída estruturada em todo pedido. Qual `tool_choice` serve, num modelo que o suporta?",
       "options": {
-        "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`",
-        "B": "`{\"type\": \"any\"}`",
-        "C": "`{\"type\": \"auto\"}`",
-        "D": "`{\"type\": \"none\"}`"
+        "A": "`{\"type\": \"tool\", \"name\": \"extract_invoice\"}`, o tipo mais comum",
+        "B": "`{\"type\": \"any\"}`, deixando o modelo escolher entre as três",
+        "C": "`{\"type\": \"auto\"}`, o comportamento padrão com ferramentas",
+        "D": "`{\"type\": \"none\"}`, com os esquemas descritos em texto"
       },
       "explanation_correct": "`any` garante uma chamada de ferramenta e deixa o modelo escolher o esquema. Ressalva da documentação atual: alguns modelos novos e o extended thinking manual rejeitam `any` e seleção forçada.",
       "explanation_wrong": {
@@ -673,12 +673,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "needs_review",
-    "question": "Metadata extraction must run before any enrichment tool. On a model that supports forced tool use, how do you guarantee the first call?",
+    "question": "In the extraction pipeline, `extract_metadata` (document type, date, issuer) must run before any enrichment tool, because enrichment depends on its output. On a model that supports forced tool use, how do you ensure that first call?",
     "options": {
-      "A": "Keep the forced `tool_choice` on every request of the conversation, so that no enrichment step can ever run without the metadata tool being selected first.",
-      "B": "Use `any` and list the metadata tool first.",
-      "C": "Set `tool_choice` to the specific `extract_metadata` tool on the first request, then continue with `auto` in follow-up turns.",
-      "D": "Mention in the metadata tool description that it is the most important."
+      "A": "Keep `tool_choice` forced to the metadata tool on each request of the conversation.",
+      "B": "Use `tool_choice: any` and place the metadata tool first in the list of tools.",
+      "C": "Force `extract_metadata` with `tool_choice` on the first request, then use `auto`.",
+      "D": "Say in the metadata tool description that it is the first step of each document."
     },
     "correct": [
       "C"
@@ -697,12 +697,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "A extração de metadados precisa rodar antes de qualquer enriquecimento. Em um modelo com seleção forçada, como garantir a primeira chamada?",
+      "question": "No pipeline de extração, `extract_metadata` (tipo, data e emissor do documento) precisa rodar antes de qualquer ferramenta de enriquecimento, porque elas dependem da saída dela. Num modelo que suporta forçar ferramentas, como garantir essa primeira chamada?",
       "options": {
-        "A": "Manter o `tool_choice` forçado em toda a conversa.",
-        "B": "Usar `any` e listar a ferramenta de metadados primeiro.",
-        "C": "Definir `tool_choice` para `extract_metadata` na primeira requisição e usar `auto` nos turnos seguintes.",
-        "D": "Escrever na descrição da ferramenta que ela é a mais importante."
+        "A": "Manter `tool_choice` forçado na ferramenta de metadados em cada pedido da conversa.",
+        "B": "Usar `tool_choice: any` e colocar a ferramenta de metadados em primeiro na lista.",
+        "C": "Forçar `extract_metadata` com `tool_choice` no primeiro pedido e depois usar `auto`.",
+        "D": "Dizer na descrição da ferramenta de metadados que ela é o primeiro passo de cada documento."
       },
       "explanation_correct": "Force o passo que precisa acontecer e depois solte o controle. Nem todo modelo atual aceita seleção forçada.",
       "explanation_wrong": {
@@ -726,10 +726,10 @@
     "status": "ok",
     "question": "The synthesis agent needs quick checks of dates and names dozens of times per report, plus occasional deep verification. Delegating every check through the coordinator is slow. What is the best design?",
     "options": {
-      "A": "Give synthesis a narrow fact-lookup tool for the simple checks and keep deep verification delegated through the coordinator.",
-      "B": "Have synthesis queue every check until the report is finished.",
-      "C": "Give the synthesis agent the full set of search and browsing tools, so that it can resolve any check, simple or deep, without a round trip to the coordinator.",
-      "D": "Skip verification for simple facts."
+      "A": "Give synthesis a narrow fact-lookup tool for the simple checks; deep checks still go through the coordinator.",
+      "B": "Have synthesis queue the checks until the report is drafted, then send them to the coordinator in one batch.",
+      "C": "Give synthesis the search and browsing tools, so it can settle simple and deep checks without a round trip.",
+      "D": "Skip verification for simple facts such as dates and names, and keep it for the deeper claims."
     },
     "correct": [
       "A"
@@ -749,10 +749,10 @@
     "pt": {
       "question": "O agente de síntese precisa conferir datas e nomes dezenas de vezes por relatório, além de verificações profundas ocasionais. Delegar tudo pelo coordenador é lento. Qual é o melhor desenho?",
       "options": {
-        "A": "Dar à síntese uma ferramenta restrita de consulta de fatos para os casos simples e manter a verificação profunda via coordenador.",
-        "B": "Fazer a síntese enfileirar as checagens até terminar o relatório.",
-        "C": "Dar à síntese todas as ferramentas de busca e navegação, para resolver qualquer checagem sem ida ao coordenador.",
-        "D": "Pular a verificação de fatos simples."
+        "A": "Dar à síntese uma ferramenta restrita de consulta para as checagens simples; as profundas seguem pelo coordenador.",
+        "B": "Fazer a síntese acumular as checagens até o rascunho ficar pronto e mandá-las ao coordenador de uma vez.",
+        "C": "Dar à síntese as ferramentas de busca e navegação, para resolver checagens simples e profundas sem ida e volta.",
+        "D": "Dispensar a verificação de fatos simples como datas e nomes, mantendo-a para as afirmações mais profundas."
       },
       "explanation_correct": "Menor privilégio com exceção direcionada: resolva localmente o caso frequente e barato, mantenha o raro e complexo no caminho principal.",
       "explanation_wrong": {
@@ -774,13 +774,13 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Which TWO actions reduce tool misuse in a support agent that has a generic `fetch_url` tool and 18 other tools? (Choose two.)",
+    "question": "Your support agent has a generic `fetch_url` tool and 18 other tools. It sometimes fetches unrelated web pages and picks the wrong tool for order lookups. Which TWO actions reduce tool misuse? (Choose two.)",
     "options": {
-      "A": "Remove all descriptions to save context.",
-      "B": "Keep all tools and raise the output token limit.",
-      "C": "Set `tool_choice` to `any` on every turn.",
-      "D": "Replace `fetch_url` with a constrained tool that only loads documents from approved knowledge base URLs.",
-      "E": "Cut the tool set to those the role actually uses, moving the rest to specialized subagents if needed."
+      "A": "Shorten the tool descriptions to one line each, to leave more context for the conversation.",
+      "B": "Keep the tool set and raise the output token limit, so the model can reason about each tool.",
+      "C": "Set `tool_choice` to `any` on each turn, so the model commits to a tool instead of guessing.",
+      "D": "Replace `fetch_url` with a constrained tool that loads documents from approved knowledge base URLs.",
+      "E": "Cut the tool set to those the role uses, moving the rest to specialized subagents if needed."
     },
     "correct": [
       "D",
@@ -800,13 +800,13 @@
       "https://www.anthropic.com/engineering/writing-tools-for-agents"
     ],
     "pt": {
-      "question": "Quais DUAS ações reduzem o mau uso de ferramentas em um agente de suporte com um `fetch_url` genérico e outras 18? (Escolha duas.)",
+      "question": "Seu agente de suporte tem uma ferramenta genérica `fetch_url` e outras 18. Às vezes ele baixa páginas sem relação com o caso e escolhe a ferramenta errada para consultar pedidos. Quais DUAS ações reduzem o mau uso das ferramentas? (Escolha duas.)",
       "options": {
-        "A": "Remover as descrições para economizar contexto.",
-        "B": "Manter tudo e aumentar o limite de saída.",
-        "C": "Definir `tool_choice` como `any` em todo turno.",
-        "D": "Trocar `fetch_url` por uma ferramenta restrita que só carrega documentos de URLs aprovadas da base de conhecimento.",
-        "E": "Reduzir o conjunto ao que o papel usa de fato, movendo o resto para subagentes se preciso."
+        "A": "Encurtar as descrições das ferramentas para uma linha cada, deixando mais contexto para a conversa.",
+        "B": "Manter as ferramentas e aumentar o limite de tokens de saída, para o modelo raciocinar sobre cada uma.",
+        "C": "Definir `tool_choice` como `any` em cada turno, para o modelo se comprometer com uma ferramenta.",
+        "D": "Trocar `fetch_url` por uma ferramenta restrita que carrega documentos de URLs aprovadas da base de conhecimento.",
+        "E": "Reduzir as ferramentas às que o papel usa, levando as outras para subagentes especializados se preciso."
       },
       "explanation_correct": "Restrinja o que uma ferramenta pode fazer e quantas competem.",
       "explanation_wrong": {
@@ -828,12 +828,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Where do you configure an MCP server so that everyone who clones the repository gets it?",
+    "question": "Your devtools agent relies on the company issue-tracker MCP server. Where do you configure the server so that everyone who clones the repository gets it?",
     "options": {
-      "A": "In `~/.claude/CLAUDE.md`.",
+      "A": "In `~/.claude/CLAUDE.md`, with the server URL and a note on how to connect.",
       "B": "In `.mcp.json` at the project root, committed to version control.",
-      "C": "In each developer's `~/.claude.json` under user scope.",
-      "D": "In `CLAUDE.md`, listing the server URL."
+      "C": "In each developer’s `~/.claude.json`, under the user scope for that machine.",
+      "D": "In the project `CLAUDE.md`, listing the server URL and its main tools."
     },
     "correct": [
       "B"
@@ -851,12 +851,12 @@
       "https://code.claude.com/docs/en/mcp"
     ],
     "pt": {
-      "question": "Onde configurar um servidor MCP para que todos que clonarem o repositório o recebam?",
+      "question": "Seu agente de ferramentas internas depende do servidor MCP de issues da empresa. Onde configurar o servidor para que todos que clonarem o repositório o recebam?",
       "options": {
-        "A": "Em `~/.claude/CLAUDE.md`.",
-        "B": "Em `.mcp.json` na raiz do projeto, versionado.",
-        "C": "No `~/.claude.json` de cada desenvolvedor, em escopo de usuário.",
-        "D": "No `CLAUDE.md`, listando a URL do servidor."
+        "A": "No `~/.claude/CLAUDE.md`, com a URL do servidor e uma nota de como conectar.",
+        "B": "No `.mcp.json` na raiz do projeto, versionado no repositório.",
+        "C": "No `~/.claude.json` de cada desenvolvedor, no escopo de usuário daquela máquina.",
+        "D": "No `CLAUDE.md` do projeto, listando a URL do servidor e suas principais ferramentas."
       },
       "explanation_correct": "O escopo de projeto vive em `.mcp.json` e viaja com o código. O Claude Code pede que cada usuário aprove os servidores do projeto.",
       "explanation_wrong": {
@@ -878,11 +878,11 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A shared `.mcp.json` needs an API token. Which TWO steps are correct? (Choose two.)",
+    "question": "The CI review job and every developer use the same issue-tracker MCP server, defined in a shared `.mcp.json`. The server needs an API token. Which TWO steps are correct? (Choose two.)",
     "options": {
-      "A": "Put the token in the tool description.",
-      "B": "Commit the token because the repository is private.",
-      "C": "Have each developer paste the token into the committed file and remember not to commit it.",
+      "A": "Put the token in the tool description, so the model can pass it along on each call.",
+      "B": "Commit the token with the file, since the repository is private to the company.",
+      "C": "Have each developer paste the token into the committed file and leave it out of commits.",
       "D": "Reference an environment variable such as `${ISSUES_TOKEN}` in `.mcp.json` and commit the file.",
       "E": "Set the variable on each developer machine and in the CI secret store."
     },
@@ -903,13 +903,13 @@
       "https://code.claude.com/docs/en/mcp"
     ],
     "pt": {
-      "question": "Um `.mcp.json` compartilhado precisa de um token de API. Quais DOIS passos são corretos? (Escolha dois.)",
+      "question": "O job de revisão do CI e todos os desenvolvedores usam o mesmo servidor MCP de issues, definido num `.mcp.json` compartilhado. O servidor precisa de um token de API. Quais DUAS etapas estão corretas? (Escolha duas.)",
       "options": {
-        "A": "Colocar o token na descrição da ferramenta.",
-        "B": "Commitar o token porque o repositório é privado.",
-        "C": "Pedir que cada um cole o token no arquivo versionado e lembre de não commitar.",
-        "D": "Referenciar uma variável de ambiente como `${ISSUES_TOKEN}` no `.mcp.json` e commitar o arquivo.",
-        "E": "Definir a variável em cada máquina e no cofre de segredos do CI."
+        "A": "Colocar o token na descrição da ferramenta, para o modelo repassá-lo em cada chamada.",
+        "B": "Versionar o token junto com o arquivo, já que o repositório é privado da empresa.",
+        "C": "Fazer cada desenvolvedor colar o token no arquivo versionado e deixá-lo fora dos commits.",
+        "D": "Referenciar uma variável de ambiente como `${ISSUES_TOKEN}` no `.mcp.json` e versionar o arquivo.",
+        "E": "Definir a variável na máquina de cada desenvolvedor e no cofre de segredos do CI."
       },
       "explanation_correct": "O Claude Code expande `${VAR}` (e `${VAR:-default}`) no `.mcp.json`, então o arquivo é compartilhado e o segredo fica fora.",
       "explanation_wrong": {
@@ -931,12 +931,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Your MCP server offers semantic code search, but the agent keeps using Grep instead. What is the most effective first step?",
+    "question": "Your company MCP server offers `semantic_code_search`, which finds code by behavior (“where are refunds calculated?”). In the legacy monolith, the agent keeps using `Grep` with guessed keywords and misses the relevant files. What is the most effective first step?",
     "options": {
-      "A": "Expand the MCP tool description to explain its capabilities, outputs and when it beats plain text search.",
-      "B": "Rename the MCP tool to `grep2`.",
-      "C": "Remove Grep from every agent that connects to the server, so that the semantic search tool becomes the only way left to search the code.",
-      "D": "Add the full server source code to the system prompt."
+      "A": "Expand the MCP tool description: what it finds, what it returns and when it beats text search.",
+      "B": "Rename the MCP tool to `grep2`, so the agent sees it as the newer version of the search it likes.",
+      "C": "Remove `Grep` from the agents that connect to the server, so semantic search is the way left.",
+      "D": "Add the server source code to the system prompt, so the model understands how the search works."
     },
     "correct": [
       "A"
@@ -955,12 +955,12 @@
       "https://code.claude.com/docs/en/mcp"
     ],
     "pt": {
-      "question": "Seu servidor MCP oferece busca semântica de código, mas o agente continua usando Grep. Qual é o primeiro passo mais eficaz?",
+      "question": "O servidor MCP da empresa oferece `semantic_code_search`, que acha código pelo comportamento (“onde os reembolsos são calculados?”). No monólito legado, o agente continua usando `Grep` com palavras chutadas e perde os arquivos relevantes. Qual o primeiro passo mais eficaz?",
       "options": {
-        "A": "Ampliar a descrição da ferramenta MCP explicando capacidades, saídas e quando ela supera a busca textual.",
-        "B": "Renomear a ferramenta MCP para `grep2`.",
-        "C": "Remover o Grep de todo agente ligado ao servidor.",
-        "D": "Colocar o código fonte do servidor no system prompt."
+        "A": "Ampliar a descrição da ferramenta MCP: o que ela acha, o que devolve e quando supera a busca por texto.",
+        "B": "Renomear a ferramenta MCP para `grep2`, para o agente vê-la como versão nova da busca que prefere.",
+        "C": "Tirar o `Grep` dos agentes que se conectam ao servidor, para a busca semântica ser o caminho que resta.",
+        "D": "Colocar o código do servidor no system prompt, para o modelo entender como a busca funciona."
       },
       "explanation_correct": "Uma descrição pobre não compete com uma ferramenta nativa conhecida. Diga ao modelo o que ele ganha a mais.",
       "explanation_wrong": {
@@ -982,12 +982,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Agents waste many tool calls just discovering which help articles exist before reading one. Which MCP feature addresses this best?",
+    "question": "The support agent wastes four to six tool calls per conversation just discovering which help articles exist before reading one. The article set changes weekly and is maintained by the support team. Which MCP feature addresses this best?",
     "options": {
-      "A": "Define an MCP prompt for each article.",
-      "B": "Add a tool that returns the full text of every article at once.",
-      "C": "Expose the article catalog as MCP resources.",
-      "D": "Increase the tool timeout."
+      "A": "An MCP prompt for each article, so the agent can pick the right one from the list of prompts.",
+      "B": "A tool that returns the full text of the whole article set in a single call per conversation.",
+      "C": "Expose the article catalog as MCP resources the application can provide to the agent.",
+      "D": "A longer tool timeout, so each discovery call can return more articles before it stops."
     },
     "correct": [
       "C"
@@ -1006,12 +1006,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Os agentes gastam muitas chamadas só para descobrir quais artigos de ajuda existem. Que recurso do MCP resolve melhor?",
+      "question": "O agente de suporte gasta de quatro a seis chamadas de ferramenta por conversa só para descobrir quais artigos de ajuda existem antes de ler um. O conjunto de artigos muda toda semana e é mantido pelo time de suporte. Qual recurso do MCP resolve melhor?",
       "options": {
-        "A": "Definir um prompt MCP para cada artigo.",
-        "B": "Adicionar uma ferramenta que retorna o texto completo de todos os artigos.",
-        "C": "Expor o catálogo de artigos como resources do MCP.",
-        "D": "Aumentar o timeout da ferramenta."
+        "A": "Um prompt MCP para cada artigo, para o agente escolher o certo na lista de prompts.",
+        "B": "Uma ferramenta que devolve o texto completo de todos os artigos numa única chamada por conversa.",
+        "C": "Expor o catálogo de artigos como resources MCP que a aplicação pode fornecer ao agente.",
+        "D": "Um timeout maior na ferramenta, para cada chamada de descoberta devolver mais artigos."
       },
       "explanation_correct": "Resources são conteúdo endereçável que a aplicação pode expor, dando visibilidade sem chamadas exploratórias. Tools continuam para ações.",
       "explanation_wrong": {
@@ -1033,12 +1033,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "You need every file in the repository that calls a function named `chargeCard`. Which built-in tool should the agent use first?",
+    "question": "Before changing the payment flow, you need each file in the monorepo that calls a function named `chargeCard`. Which built-in tool should the agent use first?",
     "options": {
-      "A": "Write, to create an index file.",
-      "B": "Glob, with the pattern `**/chargeCard*`.",
-      "C": "Read, opening every file in turn.",
-      "D": "Grep, to search file contents."
+      "A": "`Write`, to create an index file of functions that later searches can use.",
+      "B": "`Glob`, with the pattern `**/chargeCard*` to match the relevant files.",
+      "C": "`Read`, opening the files of each package in turn to look for the call.",
+      "D": "`Grep`, searching the file contents for the name `chargeCard`."
     },
     "correct": [
       "D"
@@ -1057,12 +1057,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Você precisa de todos os arquivos que chamam a função `chargeCard`. Que ferramenta nativa usar primeiro?",
+      "question": "Antes de mudar o fluxo de pagamento, você precisa de cada arquivo do monorepo que chama uma função chamada `chargeCard`. Qual ferramenta nativa o agente deve usar primeiro?",
       "options": {
-        "A": "Write, para criar um arquivo de índice.",
-        "B": "Glob, com o padrão `**/chargeCard*`.",
-        "C": "Read, abrindo arquivo por arquivo.",
-        "D": "Grep, para buscar no conteúdo."
+        "A": "`Write`, para criar um arquivo-índice de funções que buscas futuras possam usar.",
+        "B": "`Glob`, com o padrão `**/chargeCard*` para casar os arquivos relevantes.",
+        "C": "`Read`, abrindo os arquivos de cada pacote em sequência para achar a chamada.",
+        "D": "`Grep`, buscando o nome `chargeCard` no conteúdo dos arquivos."
       },
       "explanation_correct": "Grep responde \"quais arquivos contêm isto?\"; Glob responde \"quais arquivos têm este nome?\".",
       "explanation_wrong": {
@@ -1084,12 +1084,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "An `Edit` call fails because the target line appears six times in the file and only one occurrence should change. What is the best next step?",
+    "question": "An `Edit` call in the billing package fails because the line `retries = 3` appears six times in `client.ts`, and only the occurrence in `refundOrder` should change. What is the best next step?",
     "options": {
-      "A": "Delete the file and create a new one from memory.",
-      "B": "Use `replace_all: true`.",
-      "C": "Include more surrounding context so the match is unique, or read the file and rewrite it if no unique anchor exists.",
-      "D": "Retry the same `Edit` call with identical arguments a few times, since the tool will eventually resolve which occurrence was intended."
+      "A": "Delete the file and recreate it from memory with the corrected line in `refundOrder`.",
+      "B": "Repeat the call with `replace_all: true`, so the tool no longer reports an ambiguous match.",
+      "C": "Include more surrounding context to make the match unique; with no unique anchor, read and rewrite.",
+      "D": "Retry the same `Edit` with identical arguments, since the tool may pick the intended occurrence."
     },
     "correct": [
       "C"
@@ -1108,12 +1108,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um `Edit` falha porque a linha alvo aparece seis vezes e só uma deve mudar. Qual é o melhor próximo passo?",
+      "question": "Um `Edit` no pacote de cobrança falha porque a linha `retries = 3` aparece seis vezes em `client.ts`, e só a ocorrência em `refundOrder` deve mudar. Qual o melhor próximo passo?",
       "options": {
-        "A": "Apagar o arquivo e recriá-lo de memória.",
-        "B": "Usar `replace_all: true`.",
-        "C": "Incluir mais contexto ao redor para o trecho ficar único, ou ler e reescrever o arquivo se não houver âncora única.",
-        "D": "Repetir a mesma chamada algumas vezes."
+        "A": "Apagar o arquivo e recriá-lo de memória com a linha corrigida em `refundOrder`.",
+        "B": "Repetir a chamada com `replace_all: true`, para a ferramenta deixar de acusar ambiguidade.",
+        "C": "Incluir mais contexto ao redor para o trecho ficar único; sem âncora única, ler e reescrever.",
+        "D": "Repetir o mesmo `Edit` com os mesmos argumentos, já que a ferramenta pode escolher a ocorrência certa."
       },
       "explanation_correct": "`Edit` exige correspondência única para não mudar o lugar errado. Amplie a âncora; Read + Write é o plano B.",
       "explanation_wrong": {
@@ -1137,10 +1137,10 @@
     "status": "ok",
     "question": "An agent has `get_customer` (\"Gets customer info\") and `lookup_order` (\"Gets order info\"). Users often send only an order number, and the agent calls `get_customer`. What is the most effective first step?",
     "options": {
-      "A": "Expand both descriptions with input formats, example requests and when to use each instead of the other.",
-      "B": "Add several few-shot examples of tool selection to the system prompt covering the most frequent order and customer requests.",
-      "C": "Build a keyword router that picks the tool before the model is called.",
-      "D": "Merge both into a single `lookup_entity` tool."
+      "A": "Expand both descriptions with input formats, example requests and when to use each one instead.",
+      "B": "Add few-shot examples of tool selection to the system prompt, covering the most frequent requests.",
+      "C": "Build a keyword router that picks the tool from the message before the model is called.",
+      "D": "Merge both tools into a single `lookup_entity` tool that accepts any customer or order identifier."
     },
     "correct": [
       "A"
@@ -1161,10 +1161,10 @@
     "pt": {
       "question": "Um agente tem `get_customer` (\"Gets customer info\") e `lookup_order` (\"Gets order info\"). Usuários mandam só o número do pedido e o agente chama `get_customer`. Qual o primeiro passo mais eficaz?",
       "options": {
-        "A": "Detalhar as duas descrições com formatos de entrada, exemplos de pedidos e quando usar uma em vez da outra.",
-        "B": "Adicionar vários exemplos few-shot de seleção ao system prompt cobrindo os pedidos de clientes e pedidos de compra mais comuns.",
-        "C": "Criar um roteador por palavra-chave que escolhe a ferramenta antes do modelo.",
-        "D": "Fundir as duas em uma ferramenta `lookup_entity`."
+        "A": "Ampliar as duas descrições com formatos de entrada, exemplos de pedidos e quando usar cada uma.",
+        "B": "Acrescentar exemplos few-shot de escolha de ferramenta no system prompt, cobrindo os pedidos mais comuns.",
+        "C": "Criar um roteador por palavras-chave que escolhe a ferramenta pela mensagem antes de chamar o modelo.",
+        "D": "Juntar as duas numa ferramenta `lookup_entity` que aceita qualquer identificador de cliente ou pedido."
       },
       "explanation_correct": "A descrição é o que o modelo usa para escolher; corrigi-la é barato e ataca a causa.",
       "explanation_wrong": {
@@ -1186,12 +1186,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A tool takes a parameter named `user`. Claude passes sometimes an email, sometimes a display name, sometimes a numeric ID. What is the best fix?",
+    "question": "An internal tool, `get_permissions`, takes a parameter named `user`. Claude sometimes passes an email, sometimes a display name, sometimes the numeric employee ID, and two engineers share the display name “Ana Lima”. What is the best fix?",
     "options": {
-      "A": "Make the server guess which kind of value it received, trying email first, then name and then the numeric ID.",
-      "B": "Retry automatically until a value is accepted.",
-      "C": "Add a second tool for each possible value type.",
-      "D": "Rename it to something specific such as `user_id` and describe the expected format with an example."
+      "A": "Make the server work out which kind of value it got, trying email first, then name, then ID.",
+      "B": "Retry automatically with another kind of value until the server accepts one of them.",
+      "C": "Add a separate tool for each kind of value: by email, by display name and by ID.",
+      "D": "Rename it to `employee_id`, and describe the expected format with an example value."
     },
     "correct": [
       "D"
@@ -1210,12 +1210,12 @@
       "https://www.anthropic.com/engineering/writing-tools-for-agents"
     ],
     "pt": {
-      "question": "Uma ferramenta tem um parâmetro chamado `user`. O Claude passa ora e-mail, ora nome, ora ID numérico. Qual a melhor correção?",
+      "question": "Uma ferramenta interna, `get_permissions`, recebe um parâmetro chamado `user`. O Claude às vezes passa um e-mail, às vezes o nome de exibição, às vezes o ID numérico do funcionário, e dois engenheiros têm o mesmo nome “Ana Lima”. Qual a melhor correção?",
       "options": {
-        "A": "Fazer o servidor adivinhar o tipo de valor recebido, tentando e-mail, depois nome e então o ID numérico.",
-        "B": "Repetir até algum valor ser aceito.",
-        "C": "Criar uma ferramenta para cada tipo de valor.",
-        "D": "Renomear para algo específico, como `user_id`, e descrever o formato esperado com exemplo."
+        "A": "Fazer o servidor descobrir que tipo de valor recebeu, tentando e-mail, depois nome, depois ID.",
+        "B": "Repetir automaticamente com outro tipo de valor até o servidor aceitar algum.",
+        "C": "Criar uma ferramenta para cada tipo de valor: por e-mail, por nome de exibição e por ID.",
+        "D": "Renomear para `employee_id` e descrever o formato esperado com um valor de exemplo."
       },
       "explanation_correct": "Nome sem ambiguidade e formato documentado dizem ao modelo o que enviar.",
       "explanation_wrong": {
@@ -1237,12 +1237,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A document tool returns entire files, often tens of thousands of tokens, although agents usually need one section. Which redesign is best?",
+    "question": "The research system’s `get_document` tool returns entire files, often 40,000 tokens, although the analysis subagent usually needs one section. Runs are slow and the subagent misses details in the middle of long documents. Which redesign is best?",
     "options": {
-      "A": "Ask the agent in the prompt to ignore irrelevant parts.",
-      "B": "Truncate every response at a fixed number of characters with no notice.",
-      "C": "Let the tool accept a section or search filter, paginate, and return only relevant fields by default.",
-      "D": "Keep it and move to a model with a larger context window, so whole files fit comfortably."
+      "A": "Ask the subagent in its prompt to skip the irrelevant parts and focus on the section it needs.",
+      "B": "Cut each response at a fixed number of characters, so that no call can exceed a set budget.",
+      "C": "Let the tool take a section or search filter, paginate, and return the relevant parts by default.",
+      "D": "Keep the tool and switch to a model with a larger context window, so whole files fit with room."
     },
     "correct": [
       "C"
@@ -1261,12 +1261,12 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
     ],
     "pt": {
-      "question": "Uma ferramenta de documentos devolve arquivos inteiros, com dezenas de milhares de tokens, mas os agentes costumam precisar de uma seção. Qual o melhor redesenho?",
+      "question": "A ferramenta `get_document` do sistema de pesquisa devolve arquivos inteiros, muitas vezes com 40.000 tokens, embora o subagente de análise em geral precise de uma seção. As execuções ficam lentas e o subagente perde detalhes no meio de documentos longos. Qual o melhor redesenho?",
       "options": {
-        "A": "Pedir no prompt que o agente ignore o irrelevante.",
-        "B": "Cortar toda resposta em um número fixo de caracteres, sem aviso.",
-        "C": "Aceitar filtro de seção ou busca, paginar e devolver por padrão só os campos relevantes.",
-        "D": "Manter e trocar por um modelo com janela maior, para os arquivos inteiros caberem com folga."
+        "A": "Pedir ao subagente, no prompt, que pule as partes irrelevantes e foque na seção de que precisa.",
+        "B": "Cortar cada resposta num número fixo de caracteres, para nenhuma chamada passar de um orçamento.",
+        "C": "Fazer a ferramenta aceitar filtro de seção ou de busca, paginar e devolver por padrão as partes relevantes.",
+        "D": "Manter a ferramenta e trocar para um modelo com janela maior, para os arquivos inteiros caberem com folga."
       },
       "explanation_correct": "Boas ferramentas devolvem resultados de alto sinal e permitem pedir mais.",
       "explanation_wrong": {
@@ -1290,11 +1290,11 @@
     "status": "ok",
     "question": "An agent has `search_code`, `search_docs` and `search_tickets` with one-line descriptions, and often searches the wrong source. Which TWO changes help most? (Choose two.)",
     "options": {
-      "A": "Force `search_code` with `tool_choice` on every turn, since code is the source of truth for most questions.",
-      "B": "State in each description what that source contains and which questions belong to another tool.",
-      "C": "Add example queries and the shape of the results to each description.",
-      "D": "Rename them `search1`, `search2` and `search3`.",
-      "E": "Raise `max_tokens`."
+      "A": "Force `search_code` with `tool_choice` on each turn, since code is the source of truth here.",
+      "B": "Say in each description what that source holds and which questions belong to another tool.",
+      "C": "Add example queries and the shape of the results to each of the three descriptions.",
+      "D": "Rename them to `search1`, `search2` and `search3`, so no name suggests the wrong source.",
+      "E": "Raise `max_tokens`, so the model has room to compare the three sources before it picks."
     },
     "correct": [
       "B",
@@ -1316,11 +1316,11 @@
     "pt": {
       "question": "Um agente tem `search_code`, `search_docs` e `search_tickets` com descrições de uma linha e frequentemente busca na fonte errada. Quais DUAS mudanças ajudam mais? (Escolha duas.)",
       "options": {
-        "A": "Forçar `search_code` com `tool_choice` em todo turno, já que o código é a fonte da verdade na maioria das perguntas.",
-        "B": "Dizer em cada descrição o que a fonte contém e quais perguntas pertencem a outra ferramenta.",
-        "C": "Acrescentar a cada descrição exemplos de consulta e o formato dos resultados.",
-        "D": "Renomear para `search1`, `search2` e `search3`.",
-        "E": "Aumentar `max_tokens`."
+        "A": "Forçar `search_code` com `tool_choice` em cada turno, já que o código é a fonte da verdade aqui.",
+        "B": "Dizer em cada descrição o que aquela fonte contém e que perguntas pertencem a outra ferramenta.",
+        "C": "Acrescentar exemplos de consulta e o formato dos resultados a cada uma das três descrições.",
+        "D": "Renomeá-las para `search1`, `search2` e `search3`, para nenhum nome sugerir a fonte errada.",
+        "E": "Aumentar `max_tokens`, para o modelo ter espaço de comparar as três fontes antes de escolher."
       },
       "explanation_correct": "Fronteiras claras e exemplos deixam o modelo distinguir ferramentas parecidas.",
       "explanation_wrong": {
@@ -1344,10 +1344,10 @@
     "status": "ok",
     "question": "`process_refund` fails because the amount exceeds what policy allows without approval. The agent keeps retrying the same call. Which error result best changes its behavior?",
     "options": {
-      "A": "`isError: true` with the text \"Refund failed. Please try again.\" so the agent knows that something went wrong with it",
-      "B": "A successful result with `refunded: 0`.",
-      "C": "`isError: true` with a business category, `isRetryable: false` and a message saying approval is required.",
-      "D": "A JSON-RPC protocol error for an unknown tool."
+      "A": "`isError: true` with the text “Refund failed. Please try again.”, so the agent knows it failed.",
+      "B": "A successful result with `refunded: 0`, so the flow continues and the agent reads the amount.",
+      "C": "`isError: true` with a business category, `isRetryable: false` and a note that approval is needed.",
+      "D": "A JSON-RPC protocol error, so the client stops the call before the model can retry it."
     },
     "correct": [
       "C"
@@ -1367,10 +1367,10 @@
     "pt": {
       "question": "`process_refund` falha porque o valor passa do permitido sem aprovação. O agente repete a mesma chamada. Qual resultado de erro muda melhor o comportamento?",
       "options": {
-        "A": "`isError: true` com o texto \"Refund failed. Please try again.\" para o agente saber que algo deu errado",
-        "B": "Um resultado de sucesso com `refunded: 0`.",
-        "C": "`isError: true` com categoria de negócio, `isRetryable: false` e mensagem dizendo que exige aprovação.",
-        "D": "Um erro de protocolo JSON-RPC de ferramenta desconhecida."
+        "A": "`isError: true` com o texto “Reembolso falhou. Tente novamente.”, para o agente saber que falhou.",
+        "B": "Um resultado de sucesso com `refunded: 0`, para o fluxo seguir e o agente ler o valor.",
+        "C": "`isError: true` com categoria de negócio, `isRetryable: false` e uma nota de que é preciso aprovação.",
+        "D": "Um erro de protocolo JSON-RPC, para o cliente interromper a chamada antes de o modelo repeti-la."
       },
       "explanation_correct": "Dizer que não adianta repetir e por quê permite explicar ou escalar.",
       "explanation_wrong": {
@@ -1392,12 +1392,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A ticket search tool returns `[]` both when no ticket matches and when the ticket system is unreachable. What should change?",
+    "question": "The devtools agent’s ticket search returns `[]` both when no ticket matches and when the ticket system is unreachable. Last week, during an outage, it told engineers “no open incidents for this service”. What should change?",
     "options": {
-      "A": "Keep `[]` for a successful search with no matches and return an error result when the system is unreachable.",
-      "B": "Return an error in both cases so the agent always notices, and let it decide whether to search again with other terms.",
-      "C": "Return `[]` in both cases and log the outage on the server.",
-      "D": "Have the agent search twice and trust the second answer."
+      "A": "Keep `[]` for a search with no matches, and return an error result when the system is unreachable.",
+      "B": "Return an error in both cases so the agent notices, and let it decide whether to search again.",
+      "C": "Return `[]` in both cases and record the outage in the server logs for the on-call engineer.",
+      "D": "Have the agent run each search twice and trust the second answer when the two disagree."
     },
     "correct": [
       "A"
@@ -1415,12 +1415,12 @@
       "https://modelcontextprotocol.io/specification/latest/server/tools"
     ],
     "pt": {
-      "question": "Uma busca de tickets devolve `[]` tanto quando nada corresponde quanto quando o sistema está fora do ar. O que mudar?",
+      "question": "A busca de tickets do agente de ferramentas internas devolve `[]` tanto quando nenhum ticket corresponde quanto quando o sistema de tickets está fora do ar. Semana passada, durante uma queda, ele disse aos engenheiros “nenhum incidente aberto para este serviço”. O que deve mudar?",
       "options": {
-        "A": "Manter `[]` para busca bem-sucedida sem resultados e devolver erro quando o sistema estiver inacessível.",
-        "B": "Devolver erro nos dois casos para o agente sempre perceber, e deixar que ele decida se busca de novo com outros termos.",
-        "C": "Devolver `[]` nos dois e registrar a queda no servidor.",
-        "D": "Fazer o agente buscar duas vezes e confiar na segunda."
+        "A": "Manter `[]` para a busca sem resultados e devolver um resultado de erro quando o sistema estiver fora do ar.",
+        "B": "Devolver erro nos dois casos para o agente perceber, e deixá-lo decidir se busca de novo.",
+        "C": "Devolver `[]` nos dois casos e registrar a queda nos logs do servidor para o plantão.",
+        "D": "Fazer o agente rodar cada busca duas vezes e confiar na segunda quando as duas divergirem."
       },
       "explanation_correct": "O agente só reage certo se \"nada encontrado\" e \"não consegui buscar\" forem diferentes.",
       "explanation_wrong": {
@@ -1445,9 +1445,9 @@
     "question": "A synthesis subagent was given web search \"just in case\" and now runs its own research, duplicating the search subagent and producing uncited claims. What is the best change?",
     "options": {
       "A": "Remove web search from it and have it report gaps to the coordinator for follow-up research.",
-      "B": "Keep the tool and add \"use rarely\" to its prompt, explaining that searching is the other agent's job.",
-      "C": "Force the search tool on its first turn.",
-      "D": "Give the search subagent the synthesis tools too, so both can do either job."
+      "B": "Keep the tool and add “use rarely” to its prompt, explaining that searching is another role.",
+      "C": "Force the search tool on its first turn, so it gathers the context it needs before writing.",
+      "D": "Give the search subagent the synthesis tools too, so both agents can cover either job."
     },
     "correct": [
       "A"
@@ -1468,10 +1468,10 @@
     "pt": {
       "question": "Um subagente de síntese recebeu busca na web \"por garantia\" e agora pesquisa por conta própria, duplicando o de busca e gerando afirmações sem citação. Qual a melhor mudança?",
       "options": {
-        "A": "Remover a busca dele e fazê-lo reportar lacunas ao coordenador, que pede nova pesquisa.",
-        "B": "Manter a ferramenta e acrescentar \"use raramente\" ao prompt, explicando que buscar é tarefa de outro agente.",
-        "C": "Forçar a ferramenta de busca no primeiro turno.",
-        "D": "Dar à busca também as ferramentas de síntese, para ambos fazerem tudo."
+        "A": "Tirar dela a busca na web e fazê-la apontar lacunas ao coordenador para pesquisa complementar.",
+        "B": "Manter a ferramenta e acrescentar “use raramente” ao prompt, explicando que buscar é papel de outro.",
+        "C": "Forçar a ferramenta de busca no primeiro turno, para ela reunir o contexto antes de escrever.",
+        "D": "Dar também ao subagente de busca as ferramentas de síntese, para os dois cobrirem qualquer tarefa."
       },
       "explanation_correct": "Limitar ferramentas ao papel mantém responsabilidades e proveniência claras.",
       "explanation_wrong": {
@@ -1496,9 +1496,9 @@
     "question": "Your pipeline has three extraction tools (invoice, contract, receipt) and an unknown document type. With `tool_choice: auto` the model sometimes answers in prose and breaks the parser. On a model that supports it, what should you set?",
     "options": {
       "A": "`tool_choice: {\"type\": \"any\"}`, so it must call one of the three and still picks which.",
-      "B": "`tool_choice: {\"type\": \"tool\", \"name\": \"extract_invoice\"}`, then discard fields that do not apply to the document.",
-      "C": "Keep `auto` and add \"always use a tool\" to the prompt.",
-      "D": "`tool_choice: {\"type\": \"none\"}` and parse the text."
+      "B": "`tool_choice: {\"type\": \"tool\", \"name\": \"extract_invoice\"}`, dropping fields that do not apply.",
+      "C": "Keep `auto` and add to the prompt that each response must be a call to one of the tools.",
+      "D": "`tool_choice: {\"type\": \"none\"}`, then parse the prose reply with a stricter parser."
     },
     "correct": [
       "A"
@@ -1518,10 +1518,10 @@
     "pt": {
       "question": "O pipeline tem três ferramentas de extração (nota, contrato, recibo) e o tipo do documento é desconhecido. Com `tool_choice: auto`, o modelo às vezes responde em texto e quebra o parser. Em um modelo que suporte, o que configurar?",
       "options": {
-        "A": "`tool_choice: {\"type\": \"any\"}`, obrigando a chamar uma das três e deixando-o escolher qual.",
-        "B": "`tool_choice: {\"type\": \"tool\", \"name\": \"extract_invoice\"}`, descartando depois os campos que não se aplicam ao documento.",
-        "C": "Manter `auto` e escrever \"sempre use ferramenta\".",
-        "D": "`tool_choice: {\"type\": \"none\"}` e interpretar o texto."
+        "A": "`tool_choice: {\"type\": \"any\"}`, para ele ter de chamar uma das três e ainda escolher qual.",
+        "B": "`tool_choice: {\"type\": \"tool\", \"name\": \"extract_invoice\"}`, descartando os campos que não se aplicam.",
+        "C": "Manter `auto` e acrescentar ao prompt que cada resposta deve ser uma chamada a uma das ferramentas.",
+        "D": "`tool_choice: {\"type\": \"none\"}` e depois ler a resposta em prosa com um parser mais rígido."
       },
       "explanation_correct": "`any` garante uma chamada e deixa a seleção com o modelo.",
       "explanation_wrong": {
@@ -1543,12 +1543,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "You are experimenting with a personal MCP server and want it available in all your projects, without appearing in any repository. Where should it be configured?",
+    "question": "You are experimenting with a personal MCP server that summarizes your own notes. You want it in all of your projects, without it appearing in any team repository. Where should it be configured?",
     "options": {
-      "A": "At local scope in one project.",
-      "B": "At user scope, stored in `~/.claude.json`.",
+      "A": "At local scope in the project you are working on today.",
+      "B": "At user scope, stored in `~/.claude.json` on your machine.",
       "C": "In a `.mcp.json` at each project root, added to `.gitignore`.",
-      "D": "In the project `CLAUDE.md`."
+      "D": "In the project `CLAUDE.md`, under a personal tools section."
     },
     "correct": [
       "B"
@@ -1566,12 +1566,12 @@
       "https://code.claude.com/docs/en/mcp"
     ],
     "pt": {
-      "question": "Você está testando um servidor MCP pessoal e quer usá-lo em todos os seus projetos, sem aparecer em nenhum repositório. Onde configurar?",
+      "question": "Você está testando um servidor MCP pessoal que resume suas próprias anotações. Quer tê-lo em todos os seus projetos, sem que apareça em nenhum repositório do time. Onde configurá-lo?",
       "options": {
-        "A": "No escopo local de um projeto.",
-        "B": "No escopo de usuário, guardado em `~/.claude.json`.",
-        "C": "Em um `.mcp.json` na raiz de cada projeto, no `.gitignore`.",
-        "D": "No `CLAUDE.md` do projeto."
+        "A": "No escopo local do projeto em que você está trabalhando hoje.",
+        "B": "No escopo de usuário, guardado no `~/.claude.json` da sua máquina.",
+        "C": "Num `.mcp.json` na raiz de cada projeto, incluído no `.gitignore`.",
+        "D": "No `CLAUDE.md` do projeto, numa seção de ferramentas pessoais."
       },
       "explanation_correct": "O escopo de usuário é privado e vale em todos os projetos.",
       "explanation_wrong": {
@@ -1593,12 +1593,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Your team needs the agent to work with a widely used issue tracker. A maintained MCP server for it exists. What is the most sensible approach?",
+    "question": "Your developer-productivity agent needs to read and update issues in a widely used issue tracker. A maintained MCP server for that tracker exists, and the team also has a custom triage workflow. What is the most sensible approach?",
     "options": {
-      "A": "Export issues to text files nightly for the agent to read.",
-      "B": "Configure the existing server and reserve custom servers for team-specific workflows.",
-      "C": "Write a custom server first, to control every detail.",
-      "D": "Paste the tracker's API documentation into `CLAUDE.md` and let Claude call it with `curl`."
+      "A": "Export the issues to text files each night, so the agent reads them from the repository.",
+      "B": "Configure the existing server, and keep custom servers for the team’s own triage workflow.",
+      "C": "Write a custom server for the tracker first, so the team controls each detail of the tools.",
+      "D": "Paste the tracker API docs into `CLAUDE.md` and let Claude call the API with `curl`."
     },
     "correct": [
       "B"
@@ -1617,12 +1617,12 @@
       "https://modelcontextprotocol.io/specification/latest/server/resources"
     ],
     "pt": {
-      "question": "O time precisa que o agente trabalhe com um rastreador de issues muito usado. Já existe um servidor MCP mantido para ele. Qual a abordagem mais sensata?",
+      "question": "Seu agente de produtividade precisa ler e atualizar issues num rastreador de issues muito usado. Existe um servidor MCP mantido para esse rastreador, e o time também tem um fluxo próprio de triagem. Qual a abordagem mais sensata?",
       "options": {
-        "A": "Exportar issues para arquivos toda noite.",
-        "B": "Configurar o servidor existente e reservar servidores próprios para fluxos específicos do time.",
-        "C": "Escrever um servidor próprio primeiro, para controlar tudo.",
-        "D": "Colar a documentação da API no `CLAUDE.md` e deixar o Claude chamar com `curl`."
+        "A": "Exportar as issues para arquivos de texto toda noite, para o agente lê-las do repositório.",
+        "B": "Configurar o servidor existente e deixar servidores próprios para o fluxo de triagem do time.",
+        "C": "Escrever primeiro um servidor próprio para o rastreador, para o time controlar cada detalhe.",
+        "D": "Colar a documentação da API no `CLAUDE.md` e deixar o Claude chamá-la com `curl`."
       },
       "explanation_correct": "Reaproveitar uma integração mantida é mais barato e confiável.",
       "explanation_wrong": {
@@ -1644,12 +1644,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "You need every test file in a large repository, wherever it is, matching `*.spec.ts`. Which built-in tool fits best, where available?",
+    "question": "Before a test migration in the monorepo, you need each test file matching `*.spec.ts`, wherever it lives. Which built-in tool fits best?",
     "options": {
-      "A": "`Read`, opening directories one by one.",
-      "B": "`Grep`, searching file contents for the word \"spec\".",
-      "C": "`Edit`, with an empty replacement to list matches.",
-      "D": "`Glob`, with a pattern such as `**/*.spec.ts`."
+      "A": "`Read`, opening the directories one by one and listing their files.",
+      "B": "`Grep`, searching the contents of the files for the word “spec”.",
+      "C": "`Edit`, with an empty replacement, to list where the pattern matches.",
+      "D": "`Glob`, with a pattern such as `**/*.spec.ts` across the repository."
     },
     "correct": [
       "D"
@@ -1667,12 +1667,12 @@
       "https://code.claude.com/docs/en/tools-reference"
     ],
     "pt": {
-      "question": "Você precisa de todos os arquivos de teste `*.spec.ts` de um repositório grande, onde quer que estejam. Qual ferramenta nativa é a mais adequada, quando disponível?",
+      "question": "Antes de migrar os testes no monorepo, você precisa de cada arquivo de teste que case com `*.spec.ts`, onde quer que esteja. Qual ferramenta nativa serve melhor?",
       "options": {
-        "A": "`Read`, abrindo diretório por diretório.",
-        "B": "`Grep`, procurando a palavra \"spec\" no conteúdo.",
-        "C": "`Edit`, com substituição vazia para listar.",
-        "D": "`Glob`, com um padrão como `**/*.spec.ts`."
+        "A": "`Read`, abrindo os diretórios um a um e listando os arquivos.",
+        "B": "`Grep`, buscando a palavra “spec” no conteúdo dos arquivos.",
+        "C": "`Edit`, com uma substituição vazia, para listar onde o padrão casa.",
+        "D": "`Glob`, com um padrão como `**/*.spec.ts` no repositório inteiro."
       },
       "explanation_correct": "Achar arquivos por padrão de nome é o que o `Glob` faz.",
       "explanation_wrong": {

@@ -1,0 +1,671 @@
+[
+  {
+    "id": "ccar-d4-038",
+    "domain": 4,
+    "topic": "4.1",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 2. The review job now reads the team standards, but it posts about 20 comments per PR, mostly naming and style opinions, and developers resolve them without reading. Real bugs get lost in the noise. Which prompt change helps most?",
+    "options": {
+      "A": "“Be conservative and comment when you are confident that the issue truly matters to the team.”",
+      "B": "“Limit yourself to the five most important comments on each pull request you review.”",
+      "C": "“Act as a strict principal engineer who has little patience for low-value comments.”",
+      "D": "List what to report (bugs, security, missing tests) and what to skip (style), with examples."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Explicit categories to report and to skip, illustrated with examples, set a clear bar. Vague requests for caution or a role do not define relevance.",
+    "explanation_wrong": {
+      "A": "Confidence is not a definition of relevance.",
+      "B": "A cap can keep nitpicks and drop a bug.",
+      "C": "A persona adds no decision criteria."
+    },
+    "key_concept": "Precision comes from explicit categories, not vague caution.",
+    "memory_tip": "Say what counts and what does not.",
+    "common_trap": "“Be conservative” as a precision fix.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "case": "ci-review",
+    "pt": {
+      "question": "Caso, parte 2. O job de revisão agora lê os padrões do time, mas publica cerca de 20 comentários por PR, a maioria opiniões de nomes e estilo, e os desenvolvedores os resolvem sem ler. Bugs reais se perdem no ruído. Qual mudança no prompt ajuda mais?",
+      "options": {
+        "A": "“Seja conservador e comente quando tiver certeza de que o problema realmente importa.”",
+        "B": "“Limite-se aos cinco comentários mais importantes em cada pull request que revisar.”",
+        "C": "“Aja como um engenheiro principal rigoroso, com pouca paciência para comentários de pouco valor.”",
+        "D": "Listar o que reportar (bugs, segurança, testes faltando) e o que pular (estilo), com exemplos."
+      },
+      "explanation_correct": "Categorias explícitas do que reportar e do que pular, com exemplos, definem uma régua clara. Pedidos vagos de cautela ou um papel não definem relevância.",
+      "explanation_wrong": {
+        "A": "Confiança não define relevância.",
+        "B": "Um teto pode manter detalhes e cortar um bug.",
+        "C": "Uma persona não traz critério de decisão."
+      },
+      "key_concept": "Precisão vem de categorias explícitas, não de cautela vaga.",
+      "memory_tip": "Diga o que conta e o que não conta.",
+      "common_trap": "“Seja conservador” como solução de precisão."
+    }
+  },
+  {
+    "id": "ccar-d4-039",
+    "domain": 4,
+    "topic": "4.1",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Finance asked the extraction pipeline to flag “suspicious invoices”. The flag now fires on 30% of invoices, including routine ones from long-time suppliers, and the reviewers ignore it. What change improves the flag?",
+    "options": {
+      "A": "Define concrete conditions: total over a set limit, new bank details, or totals that do not add up.",
+      "B": "Ask the model to flag invoices when it is highly confident that something looks wrong or unusual to it.",
+      "C": "Raise the bar by asking the model to be much stricter about what it considers suspicious.",
+      "D": "Keep the flag and add a note to the reviewers that most flagged invoices are probably fine."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A vague label lets the model guess what matters. Explicit, checkable conditions turn the flag into something precise and trustworthy.",
+    "explanation_wrong": {
+      "B": "Self-confidence is poorly calibrated and still undefined.",
+      "C": "“Stricter” is as vague as “suspicious”.",
+      "D": "It accepts the noise and further erodes trust."
+    },
+    "key_concept": "Replace vague labels with explicit criteria.",
+    "memory_tip": "Define “suspicious” or it means everything.",
+    "common_trap": "Asking for stricter judgment without criteria.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O financeiro pediu ao pipeline de extração que sinalizasse “faturas suspeitas”. O sinal agora dispara em 30% das faturas, inclusive as rotineiras de fornecedores antigos, e os revisores o ignoram. Que mudança melhora o sinal?",
+      "options": {
+        "A": "Definir condições concretas: total acima de um limite, dados bancários novos ou totais que não batem.",
+        "B": "Pedir ao modelo que sinalize faturas quando tiver alta confiança de que algo parece errado.",
+        "C": "Subir a régua pedindo ao modelo que seja bem mais rígido no que considera suspeito.",
+        "D": "Manter o sinal e avisar os revisores de que a maioria das faturas sinalizadas deve estar certa."
+      },
+      "explanation_correct": "Um rótulo vago deixa o modelo adivinhar o que importa. Condições explícitas e verificáveis tornam o sinal preciso e confiável.",
+      "explanation_wrong": {
+        "B": "Autoconfiança é mal calibrada e continua indefinida.",
+        "C": "“Mais rígido” é tão vago quanto “suspeito”.",
+        "D": "Aceita o ruído e corrói ainda mais a confiança."
+      },
+      "key_concept": "Troque rótulos vagos por critérios explícitos.",
+      "memory_tip": "Defina “suspeito” ou ele vira tudo.",
+      "common_trap": "Pedir julgamento mais rígido sem critérios."
+    }
+  },
+  {
+    "id": "ccar-d4-040",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The support agent tags tickets as `billing` or `account`. Clear cases are fine, but “I was charged after closing my account” is tagged inconsistently. Which few-shot examples should you add?",
+    "options": {
+      "A": "Ten clear billing tickets and ten clear account tickets, to reinforce both categories.",
+      "B": "A few borderline tickets with the chosen tag and a short reason why it beat the other.",
+      "C": "A keyword list mapping words such as “charged” or “closed” to one of the two tags.",
+      "D": "One example per tag, so the prompt stays short and the model does not overfit."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Examples help most where the model is inconsistent: ambiguous cases, with the reasoning that resolves them.",
+    "explanation_wrong": {
+      "A": "They reinforce what already works.",
+      "C": "The ambiguous ticket has words from both lists.",
+      "D": "Too few to cover the borderline."
+    },
+    "key_concept": "Few-shot examples should target the ambiguous cases.",
+    "memory_tip": "Teach the border, not the middle.",
+    "common_trap": "Adding more clear-cut examples.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O agente de suporte classifica tickets como `billing` ou `account`. Casos claros vão bem, mas “fui cobrado depois de fechar minha conta” é classificado de forma inconsistente. Que exemplos few-shot acrescentar?",
+      "options": {
+        "A": "Dez tickets claros de cobrança e dez de conta, para reforçar as duas categorias.",
+        "B": "Alguns tickets de fronteira com a categoria escolhida e um motivo curto de por que venceu a outra.",
+        "C": "Uma lista de palavras-chave ligando termos como “cobrado” ou “fechada” a uma das categorias.",
+        "D": "Um exemplo por categoria, para o prompt ficar curto e o modelo não se prender aos exemplos."
+      },
+      "explanation_correct": "Exemplos ajudam mais onde o modelo é inconsistente: casos ambíguos, com o raciocínio que os resolve.",
+      "explanation_wrong": {
+        "A": "Reforçam o que já funciona.",
+        "C": "O ticket ambíguo tem palavras das duas listas.",
+        "D": "Poucos demais para cobrir a fronteira."
+      },
+      "key_concept": "Exemplos few-shot devem mirar os casos ambíguos.",
+      "memory_tip": "Ensine a fronteira, não o meio.",
+      "common_trap": "Acrescentar mais exemplos óbvios."
+    }
+  },
+  {
+    "id": "ccar-d4-041",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You are adding examples of good replies to the support agent’s prompt. Which set of examples works best?",
+    "options": {
+      "A": "Twenty versions of the same refund reply.",
+      "B": "One long reply covering many topics at once.",
+      "C": "A few varied replies, clearly delimited.",
+      "D": "Examples without tags, mixed into the rules."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A few diverse, relevant examples, clearly separated (for example with tags), show the pattern without inviting copying.",
+    "explanation_wrong": {
+      "A": "Near-identical examples invite rigid copying.",
+      "B": "It mixes patterns and is hard to imitate well.",
+      "D": "The model may confuse examples with instructions."
+    },
+    "key_concept": "Few, diverse, delimited examples.",
+    "memory_tip": "Vary them and fence them.",
+    "common_trap": "Many near-identical examples.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Você está acrescentando exemplos de boas respostas ao prompt do agente de suporte. Qual conjunto de exemplos funciona melhor?",
+      "options": {
+        "A": "Vinte versões da mesma resposta de reembolso.",
+        "B": "Uma resposta longa cobrindo muitos assuntos.",
+        "C": "Algumas respostas variadas, bem delimitadas.",
+        "D": "Exemplos sem tags, misturados às regras."
+      },
+      "explanation_correct": "Alguns exemplos variados e relevantes, bem separados (por exemplo com tags), mostram o padrão sem convidar à cópia.",
+      "explanation_wrong": {
+        "A": "Exemplos quase iguais convidam à cópia rígida.",
+        "B": "Mistura padrões e é difícil de imitar bem.",
+        "D": "O modelo pode confundir exemplos com instruções."
+      },
+      "key_concept": "Poucos exemplos, variados e delimitados.",
+      "memory_tip": "Varie e cerque.",
+      "common_trap": "Muitos exemplos quase iguais."
+    }
+  },
+  {
+    "id": "ccar-d4-042",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The extraction pipeline uses a tool schema for receipts. About 1 in 200 tool calls has a field with the wrong type, such as `\"12.50\"` as a string, and the loader crashes. The model supports strict tool use. What should you change?",
+    "options": {
+      "A": "Add “use numbers for amounts” to the tool description and to the system prompt.",
+      "B": "Catch the crash in the loader and drop the receipts that have wrong field types.",
+      "C": "Retry each failed receipt until the model returns the amount as a number.",
+      "D": "Set `strict: true` on the tool, so its input is constrained to the schema."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Strict tool use constrains the tool input to the schema, so types and required fields always conform.",
+    "explanation_wrong": {
+      "A": "It lowers the rate but does not enforce the type.",
+      "B": "It silently loses data.",
+      "C": "Retries cost more and still are not enforced."
+    },
+    "key_concept": "`strict: true` makes tool inputs conform to the schema.",
+    "memory_tip": "Shape problems: let the schema enforce it.",
+    "common_trap": "Prompting for structure the API can enforce.",
+    "references": [
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O pipeline de extração usa um schema de ferramenta para recibos. Cerca de 1 em 200 chamadas tem um campo com tipo errado, como `\"12.50\"` em texto, e o carregador quebra. O modelo suporta strict tool use. O que mudar?",
+      "options": {
+        "A": "Acrescentar “use números para valores” à descrição da ferramenta e ao system prompt.",
+        "B": "Capturar a falha no carregador e descartar os recibos com campos de tipo errado.",
+        "C": "Repetir cada recibo que falhar até o modelo devolver o valor como número.",
+        "D": "Definir `strict: true` na ferramenta, para a entrada ser restrita ao schema."
+      },
+      "explanation_correct": "Strict tool use restringe a entrada da ferramenta ao schema, então tipos e campos obrigatórios sempre seguem o formato.",
+      "explanation_wrong": {
+        "A": "Reduz a taxa, mas não impõe o tipo.",
+        "B": "Perde dados em silêncio.",
+        "C": "Repetir custa mais e continua sem garantia."
+      },
+      "key_concept": "`strict: true` faz a entrada da ferramenta seguir o schema.",
+      "memory_tip": "Problema de formato: deixe o schema impor.",
+      "common_trap": "Pedir no prompt a estrutura que a API impõe."
+    }
+  },
+  {
+    "id": "ccar-d4-043",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your research system stores each source with `publication_date` (required) and `source_type` (enum of 8 values). Undated blog posts get invented dates, and preprints are forced into “journal”. Which TWO schema changes help? (Choose two.)",
+    "options": {
+      "A": "Make `publication_date` nullable and instruct the model to use null when no date is stated.",
+      "B": "Keep the date required and add a pattern so that the invented dates are well formatted.",
+      "C": "Add `\"other\"` to the enum with a free-text `source_type_detail` field next to it.",
+      "D": "Replace the enum with free text, so the model can name each source type as it likes.",
+      "E": "Remove `publication_date` from the schema, since many sources lack it anyway."
+    },
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation_correct": "Required fields push the model to fabricate; nullable fields allow honest absence. An “other” value with detail keeps the enum usable for unexpected types.",
+    "explanation_wrong": {
+      "B": "It formats the fabrication instead of preventing it.",
+      "D": "Downstream code loses a stable set of values.",
+      "E": "Dates matter for most sources and for detecting conflicts."
+    },
+    "key_concept": "Nullable for absent data; “other” plus detail for open sets.",
+    "memory_tip": "Let the schema say “unknown”.",
+    "common_trap": "Required fields that force invention.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Seu sistema de pesquisa guarda cada fonte com `publication_date` (obrigatório) e `source_type` (enum de 8 valores). Posts sem data recebem datas inventadas, e preprints são forçados em “journal”. Quais DUAS mudanças de schema ajudam? (Escolha duas.)",
+      "options": {
+        "A": "Tornar `publication_date` anulável e instruir o modelo a usar null quando não houver data.",
+        "B": "Manter a data obrigatória e acrescentar um padrão, para as datas inventadas saírem bem formatadas.",
+        "C": "Acrescentar `\"other\"` ao enum com um campo livre `source_type_detail` ao lado.",
+        "D": "Trocar o enum por texto livre, para o modelo nomear cada tipo de fonte como quiser.",
+        "E": "Tirar `publication_date` do schema, já que muitas fontes não têm data."
+      },
+      "explanation_correct": "Campos obrigatórios empurram o modelo a inventar; campos anuláveis permitem ausência honesta. Um valor “other” com detalhe mantém o enum útil para tipos inesperados.",
+      "explanation_wrong": {
+        "B": "Formata a invenção em vez de evitá-la.",
+        "D": "O código seguinte perde um conjunto estável de valores.",
+        "E": "Datas importam para a maioria das fontes e para detectar conflitos."
+      },
+      "key_concept": "Anulável para dado ausente; “other” com detalhe para conjuntos abertos.",
+      "memory_tip": "Deixe o schema dizer “não sei”.",
+      "common_trap": "Campos obrigatórios que forçam invenção."
+    }
+  },
+  {
+    "id": "ccar-d4-044",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Case, part 1. About 8,000 documents arrive each night by 11 p.m., and the ERP load must be ready at 8 a.m. Finance wants the 50% discount of the Message Batches API. How should the team adopt it?",
+    "options": {
+      "A": "Submit the batch at 11 p.m. and wait, since batches finish within an hour and 8 a.m. is still far away.",
+      "B": "Submit at 11 p.m., and at a cutoff such as 5 a.m. process unfinished items with synchronous calls.",
+      "C": "Keep the synchronous calls, because batch results cannot be matched back to each document.",
+      "D": "Split the night into 8,000 single-request batches, so each document finishes faster."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Most batches finish quickly, but processing can take up to 24 hours. A cutoff with a synchronous fallback keeps the savings and protects the deadline.",
+    "explanation_wrong": {
+      "A": "Typical speed is not a guarantee.",
+      "C": "`custom_id` matches each result to its request.",
+      "D": "Batch size does not change the latency guarantee."
+    },
+    "key_concept": "Batches suit deadlines only with a fallback.",
+    "memory_tip": "Cheap by default, synchronous at the cutoff.",
+    "common_trap": "Treating “usually within an hour” as a promise.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "case": "extraction-night",
+    "pt": {
+      "question": "Caso, parte 1. Cerca de 8.000 documentos chegam toda noite até as 23h, e a carga no ERP precisa estar pronta às 8h. O financeiro quer o desconto de 50% da Message Batches API. Como o time deve adotá-la?",
+      "options": {
+        "A": "Enviar o batch às 23h e esperar, já que batches terminam em até uma hora e 8h está longe.",
+        "B": "Enviar às 23h e, num horário de corte como 5h, processar os itens não concluídos com chamadas síncronas.",
+        "C": "Manter as chamadas síncronas, porque resultados de batch não podem ser ligados a cada documento.",
+        "D": "Dividir a noite em 8.000 batches de um pedido, para cada documento terminar mais rápido."
+      },
+      "explanation_correct": "A maioria dos batches termina rápido, mas o processamento pode levar até 24 horas. Um horário de corte com alternativa síncrona mantém a economia e protege o prazo.",
+      "explanation_wrong": {
+        "A": "Velocidade típica não é garantia.",
+        "C": "O `custom_id` liga cada resultado ao seu pedido.",
+        "D": "O tamanho do batch não muda a garantia de latência."
+      },
+      "key_concept": "Batches servem a prazos só com uma alternativa.",
+      "memory_tip": "Barato por padrão, síncrono no corte.",
+      "common_trap": "Tratar “costuma terminar em uma hora” como promessa."
+    }
+  },
+  {
+    "id": "ccar-d4-045",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 2. In the nightly run, 2% of records fail validation: dates as “3rd May”, amounts as “1.234,56”. The retry now sends the document again with “Please try again”, and most fail the same way. What should the retry include?",
+    "options": {
+      "A": "A higher temperature, so the second attempt takes a different path through the document and its fields.",
+      "B": "A stronger instruction that invalid records will be rejected by the ERP the next morning.",
+      "C": "The document, the failed extraction and the specific errors, such as “date must be ISO 8601”.",
+      "D": "A different model for the retry, so the same mistake is less likely to happen twice."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Retry with error feedback: the model sees what it produced and exactly which rule failed, so it can correct the format.",
+    "explanation_wrong": {
+      "A": "Randomness does not explain the error.",
+      "B": "Pressure says nothing about the format.",
+      "D": "Switching models still gives no feedback on the error."
+    },
+    "key_concept": "Retries carry the failed output and specific errors.",
+    "memory_tip": "Tell it what broke.",
+    "common_trap": "Blind retries with the same input.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "case": "extraction-night",
+    "pt": {
+      "question": "Caso, parte 2. Na execução noturna, 2% dos registros falham na validação: datas como “3 de maio”, valores como “1.234,56”. A nova tentativa reenvia o documento com “Tente de novo”, e a maioria falha igual. O que a nova tentativa deve incluir?",
+      "options": {
+        "A": "Uma temperatura maior, para a segunda tentativa seguir outro caminho pelo documento.",
+        "B": "Uma instrução mais forte de que registros inválidos serão recusados pelo ERP de manhã.",
+        "C": "O documento, a extração que falhou e os erros específicos, como “a data deve ser ISO 8601”.",
+        "D": "Outro modelo na nova tentativa, para o mesmo erro ter menos chance de se repetir."
+      },
+      "explanation_correct": "Nova tentativa com feedback do erro: o modelo vê o que produziu e exatamente qual regra falhou, então consegue corrigir o formato.",
+      "explanation_wrong": {
+        "A": "Aleatoriedade não explica o erro.",
+        "B": "Pressão não diz nada sobre o formato.",
+        "D": "Trocar de modelo continua sem feedback do erro."
+      },
+      "key_concept": "Novas tentativas levam a saída que falhou e os erros específicos.",
+      "memory_tip": "Diga o que quebrou.",
+      "common_trap": "Repetir às cegas com a mesma entrada."
+    }
+  },
+  {
+    "id": "ccar-d4-046",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Four records failed validation in the nightly extraction. The team can afford a retry with error feedback for one kind of failure. For which of these failures is that retry most likely to succeed?",
+    "options": {
+      "A": "The total was written as “1.234,56” in a field that requires a decimal number.",
+      "B": "The contract number is in an annex that was not attached to the source document.",
+      "C": "The issue date sits in a part of the scanned page that is cut off and unreadable.",
+      "D": "The receipt has no tax ID, because this kind of receipt does not carry one."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Retries fix format and structure errors when the information exists in the source. They cannot recover information that is missing or unreadable.",
+    "explanation_wrong": {
+      "B": "The information is not in what the model received.",
+      "C": "No retry can read what the scan lost.",
+      "D": "The field is absent by nature; it should be null."
+    },
+    "key_concept": "Retry format errors; route missing information.",
+    "memory_tip": "Wrong shape: retry. Not there: route.",
+    "common_trap": "Retrying when the information is absent.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "pt": {
+      "question": "Quatro registros falharam na validação da extração noturna. O time pode fazer uma nova tentativa com feedback do erro para um tipo de falha. Para qual destas falhas a nova tentativa tem mais chance de dar certo?",
+      "options": {
+        "A": "O total foi escrito como “1.234,56” num campo que exige número decimal.",
+        "B": "O número do contrato está num anexo que não veio junto com o documento.",
+        "C": "A data de emissão fica numa parte da página escaneada que está cortada e ilegível.",
+        "D": "O recibo não tem CNPJ, porque esse tipo de recibo não traz esse dado."
+      },
+      "explanation_correct": "Novas tentativas corrigem erros de formato e estrutura quando a informação existe na fonte. Não recuperam informação que falta ou está ilegível.",
+      "explanation_wrong": {
+        "B": "A informação não está no que o modelo recebeu.",
+        "C": "Nenhuma tentativa lê o que o escaneamento perdeu.",
+        "D": "O campo não existe por natureza; deveria ser null."
+      },
+      "key_concept": "Repita erros de formato; encaminhe informação ausente.",
+      "memory_tip": "Formato errado: repita. Não existe: encaminhe.",
+      "common_trap": "Repetir quando a informação não existe."
+    }
+  },
+  {
+    "id": "ccar-d4-047",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The research team needs summaries of 2,000 papers for a review due next week. Nobody waits on individual results. Which approach fits best?",
+    "options": {
+      "A": "Synchronous calls in a loop at standard price.",
+      "B": "One request with the 2,000 papers together.",
+      "C": "Streaming calls, so summaries appear sooner.",
+      "D": "The Message Batches API, one request per paper."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Large, independent, latency-tolerant work fits the Batches API, which costs about half of standard calls.",
+    "explanation_wrong": {
+      "A": "Pays full price for speed nobody needs.",
+      "B": "It far exceeds the context window.",
+      "C": "Streaming changes delivery, not cost."
+    },
+    "key_concept": "Latency-tolerant bulk work: batches.",
+    "memory_tip": "Nobody waiting? Batch it.",
+    "common_trap": "Paying synchronous prices for offline work.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    ],
+    "pt": {
+      "question": "O time de pesquisa precisa de resumos de 2.000 artigos para uma revisão que sai na semana que vem. Ninguém espera resultados individuais. Qual abordagem serve melhor?",
+      "options": {
+        "A": "Chamadas síncronas em laço, a preço normal.",
+        "B": "Um único pedido com os 2.000 artigos juntos.",
+        "C": "Chamadas com streaming, para os resumos aparecerem antes.",
+        "D": "A Message Batches API, um pedido por artigo."
+      },
+      "explanation_correct": "Trabalho grande, independente e tolerante a atraso combina com a Batches API, que custa cerca de metade das chamadas normais.",
+      "explanation_wrong": {
+        "A": "Paga preço cheio por rapidez que ninguém precisa.",
+        "B": "Passa muito da janela de contexto.",
+        "C": "Streaming muda a entrega, não o custo."
+      },
+      "key_concept": "Trabalho em massa tolerante a atraso: batches.",
+      "memory_tip": "Ninguém esperando? Batch.",
+      "common_trap": "Pagar preço síncrono por trabalho offline."
+    }
+  },
+  {
+    "id": "ccar-d4-048",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 3. With explicit categories the noise dropped, but on a 35-file PR the job gave deep comments on the first files, missed a null dereference in file 29, and missed that two services now disagree on an API field. What is the best structure?",
+    "options": {
+      "A": "Move to a model with a larger context window and keep one pass over the 35 files.",
+      "B": "A focused pass per file with the same criteria, then a cross-file pass for interactions.",
+      "C": "Ask developers to keep PRs under ten files, so one pass can handle them well.",
+      "D": "Run the single pass three times and keep the findings that appear in at least two of the runs."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Per-file passes give each file full attention; a separate integration pass catches problems that only appear across files.",
+    "explanation_wrong": {
+      "A": "Attention dilution is not a capacity problem.",
+      "C": "It shifts the burden to people and still dilutes on large changes.",
+      "D": "Voting can drop a real bug found once."
+    },
+    "key_concept": "Split review into local passes plus an integration pass.",
+    "memory_tip": "Each file alone, then all together.",
+    "common_trap": "A bigger window as the fix for diluted attention.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "case": "ci-review",
+    "pt": {
+      "question": "Caso, parte 3. Com categorias explícitas o ruído caiu, mas num PR de 35 arquivos o job comentou a fundo os primeiros, deixou passar um nulo sem checagem no arquivo 29 e não viu que dois serviços agora divergem num campo da API. Qual a melhor estrutura?",
+      "options": {
+        "A": "Passar para um modelo com janela maior e manter uma passada sobre os 35 arquivos.",
+        "B": "Uma passada focada por arquivo com os mesmos critérios, depois uma passada entre arquivos para as interações.",
+        "C": "Pedir aos desenvolvedores PRs com menos de dez arquivos, para uma passada dar conta.",
+        "D": "Rodar a passada única três vezes e ficar com os achados que aparecem pelo menos duas vezes."
+      },
+      "explanation_correct": "Passadas por arquivo dão atenção total a cada arquivo; uma passada de integração separada pega problemas que só aparecem entre arquivos.",
+      "explanation_wrong": {
+        "A": "Diluição de atenção não é problema de capacidade.",
+        "C": "Joga o peso nas pessoas e ainda dilui em mudanças grandes.",
+        "D": "Votação pode descartar um bug real achado uma vez."
+      },
+      "key_concept": "Divida a revisão em passadas locais e uma de integração.",
+      "memory_tip": "Cada arquivo sozinho, depois todos juntos.",
+      "common_trap": "Janela maior como solução para atenção diluída."
+    }
+  },
+  {
+    "id": "ccar-d4-049",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In the monorepo, a reviewer instance checks each generated change before merge. To “give it context”, it receives the generator’s full transcript, and it now approves almost everything. What should the reviewer receive instead?",
+    "options": {
+      "A": "The transcript plus an instruction to be skeptical of each decision the generator made.",
+      "B": "The transcript, summarized by the generator itself, to keep the review context short and focused.",
+      "C": "The diff, the task specification and the review criteria, without the generator’s reasoning.",
+      "D": "The generator’s final answer, where it explains why the change is correct and complete."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "An independent reviewer works best without the generator’s reasoning, which carries the same assumptions it should be questioning.",
+    "explanation_wrong": {
+      "A": "The framing still pulls it toward agreement.",
+      "B": "The summary keeps the generator’s point of view.",
+      "D": "It hands the reviewer the generator’s conclusion."
+    },
+    "key_concept": "Independent review means no shared reasoning context.",
+    "memory_tip": "Show the work, not the excuses.",
+    "common_trap": "Giving the reviewer the generator’s reasoning.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "pt": {
+      "question": "No monorepo, uma instância revisora confere cada mudança gerada antes do merge. Para “dar contexto”, ela recebe a transcrição completa de quem gerou, e agora aprova quase tudo. O que a revisora deveria receber?",
+      "options": {
+        "A": "A transcrição mais uma instrução para desconfiar de cada decisão de quem gerou.",
+        "B": "A transcrição resumida por quem gerou, para manter curto o contexto da revisão.",
+        "C": "O diff, a especificação da tarefa e os critérios de revisão, sem o raciocínio de quem gerou.",
+        "D": "A resposta final de quem gerou, em que explica por que a mudança está correta e completa."
+      },
+      "explanation_correct": "Uma revisora independente funciona melhor sem o raciocínio de quem gerou, que carrega as mesmas premissas que ela deveria questionar.",
+      "explanation_wrong": {
+        "A": "O enquadramento ainda a puxa para concordar.",
+        "B": "O resumo mantém o ponto de vista de quem gerou.",
+        "D": "Entrega à revisora a conclusão de quem gerou."
+      },
+      "key_concept": "Revisão independente significa sem contexto de raciocínio compartilhado.",
+      "memory_tip": "Mostre o trabalho, não as justificativas.",
+      "common_trap": "Dar à revisora o raciocínio de quem gerou."
+    }
+  },
+  {
+    "id": "ccar-d4-050",
+    "domain": 4,
+    "topic": "4.6",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Some support replies promise things the policy does not allow, such as free return shipping on sale items. Before replies reach the customer, the team wants a check that catches these. Which design fits?",
+    "options": {
+      "A": "A separate pass that checks each draft reply against the policy and the case facts.",
+      "B": "Ask the agent to add “according to our policy” before each commitment it makes in the reply.",
+      "C": "Ask the agent to re-read its reply once and confirm it follows the policy.",
+      "D": "Sample 1% of replies each month for a manual policy audit by the team lead."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A separate verification pass with the policy and the facts in front of it catches errors that the drafting pass missed.",
+    "explanation_wrong": {
+      "B": "Wording does not make the promise correct.",
+      "C": "Self-review shares the drafting blind spots.",
+      "D": "It finds problems weeks after customers saw them."
+    },
+    "key_concept": "Add a separate verification pass before output.",
+    "memory_tip": "Draft, then check against the rules.",
+    "common_trap": "Relying on self-review.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Algumas respostas do suporte prometem coisas que a política não permite, como frete grátis de devolução em itens em promoção. Antes de as respostas chegarem ao cliente, o time quer uma checagem que pegue isso. Qual desenho serve?",
+      "options": {
+        "A": "Uma passada separada que confere cada rascunho contra a política e os fatos do caso.",
+        "B": "Pedir ao agente que escreva “segundo nossa política” antes de cada compromisso.",
+        "C": "Pedir ao agente que releia a resposta uma vez e confirme que segue a política.",
+        "D": "Amostrar 1% das respostas por mês para uma auditoria manual da liderança."
+      },
+      "explanation_correct": "Uma passada de verificação separada, com a política e os fatos diante dela, pega erros que a passada de redação deixou passar.",
+      "explanation_wrong": {
+        "B": "A redação não torna a promessa correta.",
+        "C": "Autorrevisão tem os mesmos pontos cegos da redação.",
+        "D": "Acha problemas semanas depois de o cliente vê-los."
+      },
+      "key_concept": "Acrescente uma passada de verificação separada antes da saída.",
+      "memory_tip": "Rascunhe, depois confira contra as regras.",
+      "common_trap": "Confiar em autorrevisão."
+    }
+  }
+]

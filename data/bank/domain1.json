@@ -8,13 +8,13 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Your support agent is built directly on the Messages API. Which TWO rules should drive its loop? (Choose two.)",
+    "question": "Your support agent is built directly on the Messages API. In testing, it sometimes stops in the middle of a refund flow and sometimes answers before checking the order. Which TWO rules should drive its loop? (Choose two.)",
     "options": {
-      "A": "Stop as soon as the text says the task is complete.",
-      "B": "Run exactly five iterations on every request.",
+      "A": "Stop when the reply text contains a completion phrase such as “that is done”, since the model writes it once the case is closed.",
+      "B": "Run a fixed number of iterations per request, tuned on past conversations, so each case gets the same tool budget.",
       "C": "While `stop_reason` is `tool_use`, execute the tools, append the results and call the model again.",
-      "D": "When `stop_reason` is `end_turn`, deliver the reply to the customer.",
-      "E": "Treat any response containing a text block as the final answer."
+      "D": "When `stop_reason` is `end_turn`, deliver the reply to the customer and close the loop for that turn.",
+      "E": "Treat a response that contains a text block as the final answer, even if it also carries a tool call."
     },
     "correct": [
       "C",
@@ -34,13 +34,13 @@
       "https://code.claude.com/docs/en/agent-sdk/agent-loop"
     ],
     "pt": {
-      "question": "Seu agente de suporte é construído direto na Messages API. Quais DUAS regras devem conduzir o loop? (Escolha duas.)",
+      "question": "Seu agente de suporte foi construído direto na Messages API. Nos testes, ele às vezes para no meio de um reembolso e às vezes responde antes de consultar o pedido. Quais DUAS regras devem conduzir o loop? (Escolha duas.)",
       "options": {
-        "A": "Parar assim que o texto disser que a tarefa terminou.",
-        "B": "Executar exatamente cinco iterações em toda requisição.",
+        "A": "Parar quando o texto da resposta tiver uma frase de conclusão como “tudo certo”, já que o modelo a escreve ao fechar o caso.",
+        "B": "Rodar um número fixo de iterações por pedido, ajustado com conversas antigas, para cada caso ter o mesmo orçamento de ferramentas.",
         "C": "Enquanto `stop_reason` for `tool_use`, executar as ferramentas, anexar os resultados e chamar o modelo de novo.",
-        "D": "Quando `stop_reason` for `end_turn`, entregar a resposta ao cliente.",
-        "E": "Tratar qualquer resposta com um bloco de texto como resposta final."
+        "D": "Quando `stop_reason` for `end_turn`, entregar a resposta ao cliente e encerrar o loop daquele turno.",
+        "E": "Tratar como resposta final qualquer resposta com bloco de texto, mesmo que ela também traga uma chamada de ferramenta."
       },
       "explanation_correct": "`stop_reason` é o sinal estruturado que a API fornece exatamente para essa decisão. `tool_use` significa \"preciso que você execute algo e me devolva\"; `end_turn` significa que o modelo encerrou o turno.",
       "explanation_wrong": {
@@ -62,12 +62,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "An agent that investigates build failures executes the requested tool, then calls the API again with only the original user message plus a note saying \"the tool ran\". The agent keeps requesting the same file. What is the fix?",
+    "question": "An agent that investigates build failures runs the requested `read_file` tool, then calls the API again with only the original user message plus a note saying “the tool ran”. Logs show it requesting the same file on every turn until the turn cap. What is the fix?",
     "options": {
-      "A": "Add a system prompt rule forbidding the agent from reading the same file twice.",
-      "B": "Append the assistant message containing the `tool_use` block and then a `user` message with the matching `tool_result` to the conversation history.",
-      "C": "Lower the maximum number of turns so repeated requests are cut off sooner.",
-      "D": "Load the content of the files most likely to be needed into the system prompt before the first turn of every investigation, so the agent does not have to request them."
+      "A": "Add a system prompt rule forbidding the agent from reading the same file twice in one investigation.",
+      "B": "Append the assistant turn with the `tool_use` block, then a `user` message with the matching `tool_result`.",
+      "C": "Lower the turn cap so repeated requests are cut off sooner and the cost of each failed run stays small.",
+      "D": "Preload the files most likely to be needed into the system prompt so the agent rarely has to request them."
     },
     "correct": [
       "B"
@@ -86,12 +86,12 @@
       "https://code.claude.com/docs/en/agent-sdk/agent-loop"
     ],
     "pt": {
-      "question": "Um agente que investiga falhas de build executa a ferramenta pedida e depois chama a API só com a mensagem original do usuário mais uma nota dizendo \"a ferramenta rodou\". O agente continua pedindo o mesmo arquivo. Qual é a correção?",
+      "question": "Um agente que investiga falhas de build executa a ferramenta `read_file` pedida e chama a API de novo só com a mensagem original do usuário e uma nota dizendo “a ferramenta rodou”. Os logs mostram o mesmo arquivo sendo pedido a cada turno até o limite. Qual a correção?",
       "options": {
-        "A": "Adicionar ao system prompt uma regra proibindo ler o mesmo arquivo duas vezes.",
-        "B": "Anexar ao histórico a mensagem do assistant com o bloco `tool_use` e depois uma mensagem `user` com o `tool_result` correspondente.",
-        "C": "Reduzir o número máximo de turnos para cortar antes os pedidos repetidos.",
-        "D": "Carregar no system prompt, antes do primeiro turno de cada investigação, o conteúdo dos arquivos com maior chance de serem necessários, para o agente não precisar pedi-los."
+        "A": "Acrescentar ao system prompt uma regra que proíbe o agente de ler o mesmo arquivo duas vezes na mesma investigação.",
+        "B": "Anexar o turno do assistente com o bloco `tool_use` e depois uma mensagem `user` com o `tool_result` correspondente.",
+        "C": "Reduzir o limite de turnos para cortar as repetições mais cedo e manter baixo o custo de cada execução que falha.",
+        "D": "Carregar no system prompt os arquivos mais prováveis, para o agente raramente precisar pedi-los."
       },
       "explanation_correct": "A API é stateless. O modelo só conhece o que está nas mensagens enviadas, então cada iteração precisa levar o pedido de ferramenta e o resultado que o responde, ligados pelo id do tool use.",
       "explanation_wrong": {
@@ -113,12 +113,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Your custom code-modification loop receives a response with `stop_reason` equal to `max_tokens`, and the last content block is a `tool_use` for writing a file whose input is cut off. What should the loop do?",
+    "question": "Your custom code-modification loop receives a response with `stop_reason` equal to `max_tokens`. The last content block is a `tool_use` for `write_file` whose `content` input is cut off in the middle of a function. What should the loop do?",
     "options": {
       "A": "Treat the call as incomplete: do not execute it, and retry the request with a higher `max_tokens`.",
-      "B": "Send a `tool_result` with `is_error: false` saying the write succeeded, so the conversation stays consistent and the model can move on to verify the file later.",
-      "C": "Execute the tool with the partial input, since Claude can fix the file on the next iteration.",
-      "D": "Treat it like `end_turn` and report that the task finished."
+      "B": "Return a `tool_result` saying the write succeeded, so the history stays consistent and the model verifies later.",
+      "C": "Execute the write with the partial input, since the model can repair the file on the next iteration.",
+      "D": "Treat the response like `end_turn` and report the task as finished with the text produced so far."
     },
     "correct": [
       "A"
@@ -136,12 +136,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
     ],
     "pt": {
-      "question": "Seu loop de modificação de código recebe uma resposta com `stop_reason` igual a `max_tokens`, e o último bloco é um `tool_use` de escrita de arquivo com a entrada cortada. O que o loop deve fazer?",
+      "question": "Seu loop próprio de modificação de código recebe uma resposta com `stop_reason` igual a `max_tokens`. O último bloco é um `tool_use` de `write_file` cujo `content` foi cortado no meio de uma função. O que o loop deve fazer?",
       "options": {
-        "A": "Tratar a chamada como incompleta: não executá-la e repetir a requisição com um `max_tokens` maior.",
-        "B": "Enviar um `tool_result` com `is_error: false` dizendo que a escrita deu certo, para a conversa ficar consistente e o modelo verificar o arquivo depois.",
-        "C": "Executar a ferramenta com a entrada parcial, já que o Claude pode corrigir o arquivo na próxima iteração.",
-        "D": "Tratar como `end_turn` e informar que a tarefa terminou."
+        "A": "Tratar a chamada como incompleta: não executá-la e refazer o pedido com `max_tokens` maior.",
+        "B": "Devolver um `tool_result` dizendo que a gravação deu certo, para o histórico ficar coerente e o modelo conferir depois.",
+        "C": "Executar a gravação com a entrada parcial, já que o modelo pode consertar o arquivo na próxima iteração.",
+        "D": "Tratar a resposta como `end_turn` e relatar a tarefa como concluída com o texto produzido até ali."
       },
       "explanation_correct": "`max_tokens` significa que a saída foi truncada, não concluída. Um bloco `tool_use` incompleto não pode ser executado com segurança, e a correção documentada é repetir com limite maior.",
       "explanation_wrong": {
@@ -163,12 +163,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A pipeline built on the Agent SDK sets `max_turns` to protect against runaway loops. Some jobs end with the result subtype `error_max_turns`. How should the pipeline treat them?",
+    "question": "A nightly extraction pipeline built on the Agent SDK sets `max_turns` to protect against runaway loops. About 2% of jobs end with the result subtype `error_max_turns`, and their partial output currently flows into the ERP. How should the pipeline treat them?",
     "options": {
-      "A": "As successful runs, because reaching the turn limit means the agent had enough iterations to gather what it needed and produce something usable downstream.",
-      "B": "Make `max_turns` very small and rely on it as the normal way the agent stops.",
-      "C": "As incomplete runs: detect the subtype, avoid consuming output as final, and resume, retry or route them for review.",
-      "D": "Remove `max_turns` entirely so the subtype can never occur."
+      "A": "As usable runs, since reaching the cap means the agent had many iterations to gather what the ERP needs.",
+      "B": "Lower `max_turns` further and treat reaching it as the normal way an extraction job finishes.",
+      "C": "As incomplete runs: detect the subtype, keep the output out of the ERP, and retry or route for review.",
+      "D": "Remove `max_turns` from the configuration so the subtype stops appearing in the nightly results."
     },
     "correct": [
       "C"
@@ -186,12 +186,12 @@
       "https://code.claude.com/docs/en/agent-sdk/agent-loop"
     ],
     "pt": {
-      "question": "Um pipeline com o Agent SDK define `max_turns` para se proteger de loops descontrolados. Alguns jobs terminam com o subtipo de resultado `error_max_turns`. Como tratá-los?",
+      "question": "Um pipeline noturno de extração feito com o Agent SDK define `max_turns` para se proteger de loops descontrolados. Cerca de 2% dos jobs terminam com o subtipo `error_max_turns`, e a saída parcial deles hoje vai para o ERP. Como o pipeline deve tratá-los?",
       "options": {
-        "A": "Como execuções bem-sucedidas, pois atingir o limite significa que o agente teve iterações suficientes para reunir o necessário e produzir algo útil.",
-        "B": "Deixar `max_turns` bem pequeno e usá-lo como forma normal de o agente parar.",
-        "C": "Como execuções incompletas: detectar o subtipo, não consumir a saída como final e retomar, repetir ou encaminhar para revisão.",
-        "D": "Remover `max_turns` para que o subtipo nunca ocorra."
+        "A": "Como execuções aproveitáveis, já que atingir o limite indica que o agente teve muitas iterações para reunir o que o ERP precisa.",
+        "B": "Reduzir ainda mais `max_turns` e tratar o limite como a forma normal de um job de extração terminar.",
+        "C": "Como execuções incompletas: detectar o subtipo, manter a saída fora do ERP e repetir ou mandar para revisão.",
+        "D": "Remover `max_turns` da configuração para o subtipo deixar de aparecer nos resultados noturnos."
       },
       "explanation_correct": "Um limite de turnos é um disjuntor. Quando dispara, o status honesto é \"não terminou\", e os sistemas seguintes não devem tratar como extração concluída.",
       "explanation_wrong": {
@@ -213,12 +213,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Claude returns three `tool_use` blocks in one turn. Your loop executes them concurrently, and one fails. How should the results be returned?",
+    "question": "During a research task, Claude returns three `tool_use` blocks in one turn (two web searches and one PDF fetch). Your loop runs them concurrently and the PDF fetch times out. How should the results go back to the model?",
     "options": {
-      "A": "In three separate `user` messages, one per result, each preceded by a short text block that explains to the model what happened in that particular call.",
-      "B": "In a single `user` message with one `tool_result` per `tool_use`, setting `is_error: true` on the failed one.",
-      "C": "Abort the turn and restart the conversation from the first message.",
-      "D": "Send only the two successful results and silently drop the failed call."
+      "A": "In three `user` messages, one per result, each with a short text explaining what happened in that call.",
+      "B": "In one `user` message with a `tool_result` per `tool_use`, setting `is_error: true` on the failed fetch.",
+      "C": "Discard the turn and restart the conversation from the first message so the fetch can be retried cleanly.",
+      "D": "Send back the two search results and leave the failed fetch out, since it produced no usable content."
     },
     "correct": [
       "B"
@@ -236,12 +236,12 @@
       "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
     ],
     "pt": {
-      "question": "O Claude devolve três blocos `tool_use` em um turno. Seu loop os executa em paralelo e um falha. Como devolver os resultados?",
+      "question": "Numa pesquisa, o Claude devolve três blocos `tool_use` num turno (duas buscas na web e um download de PDF). Seu loop os executa em paralelo e o download do PDF dá timeout. Como os resultados devem voltar ao modelo?",
       "options": {
-        "A": "Em três mensagens `user` separadas, uma por resultado, cada uma precedida de um texto explicando o que aconteceu na chamada.",
-        "B": "Em uma única mensagem `user` com um `tool_result` por `tool_use`, com `is_error: true` no que falhou.",
-        "C": "Abortar o turno e reiniciar a conversa do começo.",
-        "D": "Enviar só os dois resultados bem-sucedidos e descartar em silêncio o que falhou."
+        "A": "Em três mensagens `user`, uma por resultado, cada uma com um texto curto explicando o que houve naquela chamada.",
+        "B": "Numa única mensagem `user`, com um `tool_result` por `tool_use` e `is_error: true` no download que falhou.",
+        "C": "Descartar o turno e recomeçar a conversa da primeira mensagem para o download ser refeito do zero.",
+        "D": "Devolver os dois resultados de busca e deixar de fora o download que falhou, já que ele não trouxe conteúdo útil."
       },
       "explanation_correct": "A API casa cada pedido com um resultado. Devolver todos juntos, sinalizando a falha, dá ao modelo informação completa para decidir se repete ou prossegue.",
       "explanation_wrong": {
@@ -265,10 +265,10 @@
     "status": "ok",
     "question": "Your coordinator always runs search, document analysis, synthesis and report generation, even for questions such as \"In what year was the standard published?\". Cost and latency are high. What is the best change?",
     "options": {
-      "A": "Have the coordinator assess query complexity and invoke only the subagents the question needs, with explicit effort-scaling guidance.",
-      "B": "Replace the coordinator with a fixed script that sends all queries to the search subagent only.",
-      "C": "Keep the full pipeline but give every subagent a smaller `max_tokens`.",
-      "D": "Let the subagents call each other directly, so that each one can decide from what it has just seen whether the next stage of the pipeline is worth running at all."
+      "A": "Have the coordinator assess query complexity and call only the subagents the question needs, with effort-scaling guidance.",
+      "B": "Replace the coordinator with a fixed script that sends every query straight to the search subagent and returns its answer.",
+      "C": "Keep the full pipeline but give every subagent a smaller `max_tokens`, so each stage finishes faster on simple queries.",
+      "D": "Let the subagents call each other directly, so each can decide from what it just saw whether the next stage is needed."
     },
     "correct": [
       "A"
@@ -289,10 +289,10 @@
     "pt": {
       "question": "Seu coordenador sempre executa busca, análise de documentos, síntese e relatório, até para perguntas como \"Em que ano a norma foi publicada?\". Custo e latência estão altos. Qual é a melhor mudança?",
       "options": {
-        "A": "Fazer o coordenador avaliar a complexidade e chamar só os subagentes necessários, com orientação explícita de quanto esforço aplicar.",
-        "B": "Trocar o coordenador por um script fixo que envia todas as perguntas só ao subagente de busca.",
-        "C": "Manter o pipeline completo, mas dar a cada subagente um `max_tokens` menor.",
-        "D": "Deixar os subagentes se chamarem diretamente, para cada um decidir, pelo que acabou de ver, se vale rodar a próxima etapa."
+        "A": "Fazer o coordenador avaliar a complexidade da pergunta e chamar só os subagentes necessários, com orientação de esforço.",
+        "B": "Trocar o coordenador por um script fixo que manda toda pergunta direto ao subagente de busca e devolve a resposta dele.",
+        "C": "Manter o pipeline completo, mas dar a cada subagente um `max_tokens` menor, para cada etapa terminar antes em perguntas simples.",
+        "D": "Deixar os subagentes chamarem uns aos outros direto, para cada um decidir pelo que acabou de ver se a próxima etapa é necessária."
       },
       "explanation_correct": "O valor de um orquestrador é decidir qual trabalho vale a pena. Regras escritas de esforço (fato simples: um agente, poucas chamadas; pesquisa ampla: vários em paralelo) mantêm o gasto proporcional.",
       "explanation_wrong": {
@@ -316,9 +316,9 @@
     "status": "ok",
     "question": "Reports on broad topics often repeat the same sources: the three search subagents receive the identical instruction \"Research the topic\". What should the coordinator do?",
     "options": {
-      "A": "Run the three subagents sequentially, each with the full transcript of the previous one.",
-      "B": "Launch more subagents with the same instruction so that random variation widens coverage.",
-      "C": "Keep the delegation as it is and instruct the synthesis agent to deduplicate sources afterwards, weighting findings that appear in more than one report.",
+      "A": "Run the three subagents one after another, each receiving the full transcript of the previous one to avoid repeats.",
+      "B": "Launch more subagents with the same instruction so that random variation between runs widens the coverage.",
+      "C": "Keep the delegation and have synthesis deduplicate sources, weighting findings that appear in more than one report.",
       "D": "Give each subagent a distinct slice (subtopic or source type), an objective, an output format and clear boundaries."
     },
     "correct": [
@@ -340,10 +340,10 @@
     "pt": {
       "question": "Relatórios sobre temas amplos repetem as mesmas fontes: os três subagentes de busca recebem a mesma instrução, \"Pesquise o tema\". O que o coordenador deve fazer?",
       "options": {
-        "A": "Rodar os três em sequência, cada um com a transcrição completa do anterior.",
-        "B": "Lançar mais subagentes com a mesma instrução, para a variação aleatória ampliar a cobertura.",
-        "C": "Manter a delegação e instruir o agente de síntese a remover duplicatas depois, dando peso aos achados repetidos.",
-        "D": "Dar a cada subagente um recorte distinto (subtema ou tipo de fonte), um objetivo, um formato de saída e limites claros."
+        "A": "Rodar os três subagentes um depois do outro, cada um recebendo a transcrição completa do anterior para evitar repetições.",
+        "B": "Lançar mais subagentes com a mesma instrução, para a variação aleatória entre execuções ampliar a cobertura.",
+        "C": "Manter a delegação e fazer a síntese remover fontes duplicadas, dando mais peso a achados que aparecem em mais de um relatório.",
+        "D": "Dar a cada subagente uma fatia distinta (subtema ou tipo de fonte), um objetivo, um formato de saída e limites claros."
       },
       "explanation_correct": "Delegação vaga é a causa clássica de trabalho duplicado e lacunas. Dividir o escopo antes é mais barato que limpar depois.",
       "explanation_wrong": {
@@ -365,12 +365,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "The synthesis output sometimes reveals missing aspects, but the pipeline publishes the report anyway. Which design addresses this?",
+    "question": "Reviewers notice that research reports often miss aspects that the synthesis step itself pointed out as thin (for example, “no data found for Latin America”), yet the pipeline publishes the report anyway. Which design addresses this?",
     "options": {
-      "A": "The synthesis agent receives all web tools and keeps searching until it feels satisfied.",
-      "B": "Run every subagent a second time from the start and merge both sets of results before synthesis, since independent runs are likely to cover aspects the other one missed and the extra material can be deduplicated.",
-      "C": "The report agent appends a disclaimer saying coverage may be incomplete.",
-      "D": "The coordinator evaluates the synthesis for gaps, sends targeted follow-up queries to search or analysis subagents, and re-runs synthesis until coverage is sufficient, within a budget."
+      "A": "Give the synthesis agent the full set of web tools and let it keep searching on its own until it judges the report complete.",
+      "B": "Run each subagent a second time from scratch and merge both result sets before synthesis, then deduplicate.",
+      "C": "Have the report agent add a standard note saying that coverage may be incomplete for some regions or topics.",
+      "D": "The coordinator checks the synthesis for gaps, sends targeted follow-up queries and re-runs synthesis, within a budget."
     },
     "correct": [
       "D"
@@ -389,12 +389,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "A síntese às vezes revela aspectos faltando, mas o pipeline publica o relatório mesmo assim. Que desenho resolve isso?",
+      "question": "Revisores notam que os relatórios de pesquisa costumam deixar de fora aspectos que a própria síntese apontou como fracos (por exemplo, “sem dados para a América Latina”), e mesmo assim o pipeline publica o relatório. Qual desenho resolve isso?",
       "options": {
-        "A": "O agente de síntese recebe todas as ferramentas web e continua buscando até ficar satisfeito.",
-        "B": "Rodar todos os subagentes uma segunda vez e juntar os dois conjuntos antes da síntese, pois execuções independentes tendem a cobrir o que a outra perdeu.",
-        "C": "O agente de relatório acrescenta um aviso de que a cobertura pode estar incompleta.",
-        "D": "O coordenador avalia a síntese em busca de lacunas, envia buscas pontuais aos subagentes e sintetiza de novo até a cobertura bastar, dentro de um orçamento."
+        "A": "Dar ao agente de síntese todas as ferramentas de busca e deixá-lo pesquisar sozinho até julgar o relatório completo.",
+        "B": "Rodar todos os subagentes uma segunda vez do zero e juntar os dois conjuntos de resultados antes da síntese, removendo duplicatas.",
+        "C": "Fazer o agente de relatório incluir uma nota padrão dizendo que a cobertura pode estar incompleta para algumas regiões ou temas.",
+        "D": "O coordenador procura lacunas na síntese, envia buscas complementares direcionadas e refaz a síntese, dentro de um orçamento."
       },
       "explanation_correct": "É um loop avaliador-otimizador com o coordenador como editor: ler o rascunho, achar o que falta, encomendar exatamente isso e revisar.",
       "explanation_wrong": {
@@ -418,10 +418,10 @@
     "status": "ok",
     "question": "Your support system has billing and shipping subagents. They currently message each other directly, and failures are hard to trace. What architecture change helps most?",
     "options": {
-      "A": "Keep the direct communication but add detailed logging inside each subagent, so that any failed exchange can be reconstructed afterwards.",
+      "A": "Keep the direct messages but add detailed logging inside each subagent, so failed exchanges can be rebuilt later.",
       "B": "Adopt hub-and-spoke: route all delegation, results and errors through the coordinator.",
-      "C": "Merge everything into one agent with every tool from both domains.",
-      "D": "Give each subagent the other one's tools so they no longer need to communicate."
+      "C": "Merge both subagents into one agent that holds every billing and shipping tool and the full context.",
+      "D": "Give each subagent the other one’s tools, so neither has to send messages to the other anymore."
     },
     "correct": [
       "B"
@@ -442,10 +442,10 @@
     "pt": {
       "question": "Seu sistema de suporte tem subagentes de cobrança e de entrega que trocam mensagens diretamente, e as falhas são difíceis de rastrear. Que mudança de arquitetura ajuda mais?",
       "options": {
-        "A": "Manter a comunicação direta, mas adicionar logs detalhados em cada subagente para reconstruir trocas com falha.",
-        "B": "Adotar hub-and-spoke: toda delegação, resultado e erro passa pelo coordenador.",
-        "C": "Juntar tudo em um agente com todas as ferramentas dos dois domínios.",
-        "D": "Dar a cada subagente as ferramentas do outro para não precisarem se comunicar."
+        "A": "Manter as mensagens diretas, mas registrar logs detalhados em cada subagente para reconstruir depois as trocas que falharem.",
+        "B": "Adotar hub-and-spoke: passar toda delegação, resultado e erro pelo coordenador.",
+        "C": "Juntar os dois subagentes num único agente com todas as ferramentas de cobrança e de entrega e o contexto completo.",
+        "D": "Dar a cada subagente as ferramentas do outro, para nenhum deles precisar mais trocar mensagens."
       },
       "explanation_correct": "Com um hub, há um único lugar para observar, tratar erros de forma consistente e controlar o que cada trabalhador vê.",
       "explanation_wrong": {
@@ -467,12 +467,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "When is a coordinator with dynamically assigned workers a better fit than a fixed parallel split?",
+    "question": "Your team wants Claude Code automation that turns a feature request into code changes. Some requests touch one file, others ripple across a dozen services, and nobody knows which until the code is read. When is a coordinator with dynamically assigned workers a better fit than a fixed parallel split?",
     "options": {
-      "A": "When every request has the same three independent steps.",
-      "B": "Whenever latency is not a concern, regardless of the task shape.",
-      "C": "When the subtasks cannot be known in advance and depend on the input, such as which files a feature request will touch.",
-      "D": "Only when the task needs a single model call."
+      "A": "When each request goes through the same three independent steps, such as spec, code and tests.",
+      "B": "When latency is not a concern, since the extra orchestration costs time but not quality.",
+      "C": "When the subtasks depend on the input, such as which files and services a request will touch.",
+      "D": "When the work fits in one model call, because a coordinator can then skip the workers."
     },
     "correct": [
       "C"
@@ -490,12 +490,12 @@
       "https://www.anthropic.com/engineering/building-effective-agents"
     ],
     "pt": {
-      "question": "Quando um coordenador que atribui trabalho dinamicamente é melhor que uma divisão paralela fixa?",
+      "question": "Seu time quer uma automação com o Claude Code que transforme um pedido de funcionalidade em mudanças de código. Alguns pedidos tocam um arquivo, outros se espalham por uma dúzia de serviços, e ninguém sabe qual é o caso antes de ler o código. Quando um coordenador com workers atribuídos dinamicamente é melhor que uma divisão paralela fixa?",
       "options": {
-        "A": "Quando toda requisição tem os mesmos três passos independentes.",
-        "B": "Sempre que a latência não importar, seja qual for a tarefa.",
-        "C": "Quando as subtarefas não podem ser conhecidas de antemão e dependem da entrada, como quais arquivos uma funcionalidade vai tocar.",
-        "D": "Só quando a tarefa precisa de uma única chamada ao modelo."
+        "A": "Quando todo pedido passa pelas mesmas três etapas independentes, como especificação, código e testes.",
+        "B": "Quando a latência não importa, já que a orquestração extra só custa tempo e nunca qualidade.",
+        "C": "Quando as subtarefas dependem da entrada, como quais arquivos e serviços um pedido vai tocar.",
+        "D": "Quando o trabalho cabe numa chamada só, porque aí o coordenador pode dispensar os workers."
       },
       "explanation_correct": "Orchestrator-workers difere da paralelização simples porque o orquestrador decide as subtarefas em tempo de execução. Se você já as conhece, fixe-as no código.",
       "explanation_wrong": {
@@ -517,13 +517,13 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Which TWO statements about a multi-agent research design are sound? (Choose two.)",
+    "question": "Your company is deciding whether to move its research assistant from a single agent to a coordinator with parallel subagents. Budget is limited and many questions are simple lookups. Which TWO statements about the multi-agent design are sound? (Choose two.)",
     "options": {
       "A": "It fits broad questions with independent directions that can be explored in parallel.",
-      "B": "It removes the need to write detailed instructions for each worker.",
-      "C": "It guarantees that all subagents share one memory of what each has found.",
-      "D": "It is the best default for tightly coupled work where each step depends on the previous one.",
-      "E": "It consumes substantially more tokens than a single chat, so the task value should justify it."
+      "B": "It reduces the need for detailed instructions, since each worker can infer the goal from the topic.",
+      "C": "It lets subagents share one memory of findings, so no one needs to pass results between them.",
+      "D": "It is a good default for tightly coupled work in which each step depends on the previous one.",
+      "E": "It uses many more tokens than a single chat, so the value of the task should justify it."
     },
     "correct": [
       "A",
@@ -542,13 +542,13 @@
       "https://www.anthropic.com/engineering/multi-agent-research-system"
     ],
     "pt": {
-      "question": "Quais DUAS afirmações sobre um desenho de pesquisa multiagente são corretas? (Escolha duas.)",
+      "question": "Sua empresa está decidindo se troca o assistente de pesquisa de agente único por um coordenador com subagentes em paralelo. O orçamento é limitado e muitas perguntas são consultas simples. Quais DUAS afirmações sobre o desenho multiagente são corretas? (Escolha duas.)",
       "options": {
-        "A": "Serve para perguntas amplas com frentes independentes que podem ser exploradas em paralelo.",
-        "B": "Elimina a necessidade de escrever instruções detalhadas para cada trabalhador.",
-        "C": "Garante que todos os subagentes compartilhem uma memória do que cada um achou.",
-        "D": "É o melhor padrão para trabalho fortemente acoplado, em que cada passo depende do anterior.",
-        "E": "Consome bem mais tokens que um chat único, então o valor da tarefa precisa justificar."
+        "A": "Ele serve para perguntas amplas, com frentes independentes que podem ser exploradas em paralelo.",
+        "B": "Ele reduz a necessidade de instruções detalhadas, já que cada worker deduz o objetivo pelo tema.",
+        "C": "Ele faz os subagentes compartilharem uma memória dos achados, sem precisar passar resultados entre eles.",
+        "D": "Ele é um bom padrão para trabalho muito acoplado, em que cada passo depende do anterior.",
+        "E": "Ele usa muito mais tokens que um chat único, então o valor da tarefa precisa justificá-lo."
       },
       "explanation_correct": "Multiagente brilha em exploração paralela e de alto valor, e paga isso em tokens e coordenação.",
       "explanation_wrong": {
@@ -570,12 +570,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "The synthesis subagent returns \"No findings were provided\", although the search subagent produced excellent results a moment earlier. What is the cause?",
+    "question": "The synthesis subagent replies “No findings were provided”, although the logs show the search subagent returned twelve well-sourced results a moment earlier in the same coordinator run. What is the cause?",
     "options": {
-      "A": "The synthesis subagent needs the same web tools as the search subagent to see its results.",
-      "B": "The search results expired from the shared agent memory before synthesis started, so the coordinator needs to launch the synthesis subagent sooner.",
-      "C": "Subagents inherit history only when they run in parallel.",
-      "D": "Subagents do not inherit the coordinator's history; the findings must be included explicitly in the synthesis prompt."
+      "A": "The synthesis subagent lacks the web tools that the search subagent used, so it cannot open those results.",
+      "B": "The results expired from the agents’ shared memory before synthesis began, so it must be launched sooner.",
+      "C": "Subagents inherit the coordinator history when they run in parallel, and these ran one after another.",
+      "D": "Subagents do not inherit the coordinator history, so the findings must be written into the synthesis prompt."
     },
     "correct": [
       "D"
@@ -594,12 +594,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "O subagente de síntese responde \"Nenhum achado foi fornecido\", embora o subagente de busca tenha produzido ótimos resultados pouco antes. Qual é a causa?",
+      "question": "O subagente de síntese responde “Nenhum achado foi fornecido”, embora os logs mostrem que o subagente de busca devolveu doze resultados bem referenciados pouco antes, na mesma execução do coordenador. Qual a causa?",
       "options": {
-        "A": "O subagente de síntese precisa das mesmas ferramentas web da busca para ver os resultados dela.",
-        "B": "Os resultados expiraram na memória compartilhada antes de a síntese começar, então o coordenador precisa lançá-la mais cedo.",
-        "C": "Subagentes só herdam histórico quando rodam em paralelo.",
-        "D": "Subagentes não herdam o histórico do coordenador; os achados precisam ir explicitamente no prompt de síntese."
+        "A": "O subagente de síntese não tem as ferramentas de busca que o de busca usou, então não consegue abrir aqueles resultados.",
+        "B": "Os resultados expiraram da memória compartilhada dos agentes antes da síntese começar, então ela precisa ser lançada antes.",
+        "C": "Subagentes herdam o histórico do coordenador só quando rodam em paralelo, e estes rodaram um depois do outro.",
+        "D": "Subagentes não herdam o histórico do coordenador, então os achados precisam ir escritos no pedido da síntese."
       },
       "explanation_correct": "Um subagente que não é fork começa com o próprio system prompt e o prompt de delegação. O que ele precisar deve viajar nesse prompt (ou em arquivos que possa ler).",
       "explanation_wrong": {
@@ -621,12 +621,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Your coordinator needs to launch three independent code analyses and currently waits for each before requesting the next. How do you reduce latency?",
+    "question": "Your code-review coordinator launches three independent analyses (security, performance, test coverage). Logs show it waits about 50 seconds for each one before requesting the next, so every review takes over 2.5 minutes. How do you cut latency?",
     "options": {
-      "A": "Have the coordinator emit all three subagent invocations in a single response so they run concurrently.",
-      "B": "Increase the coordinator's `max_tokens` so each analysis finishes faster.",
-      "C": "Run the second and third analyses only after the first one reports findings, so that effort is spent only where there is already evidence of a problem.",
-      "D": "Combine the three analyses into one very long subagent prompt."
+      "A": "Have the coordinator emit all three subagent calls in a single response so they run concurrently.",
+      "B": "Raise the coordinator’s `max_tokens` so it can plan the three analyses in more detail up front.",
+      "C": "Run the second and third analyses only when the first finds problems, so effort goes where risk is.",
+      "D": "Merge the three analyses into one long subagent prompt so a single worker handles everything."
     },
     "correct": [
       "A"
@@ -645,12 +645,12 @@
       "https://www.anthropic.com/engineering/multi-agent-research-system"
     ],
     "pt": {
-      "question": "Seu coordenador precisa lançar três análises de código independentes e hoje espera cada uma antes de pedir a próxima. Como reduzir a latência?",
+      "question": "Seu coordenador de revisão de código lança três análises independentes (segurança, desempenho, cobertura de testes). Os logs mostram que ele espera cerca de 50 segundos por cada uma antes de pedir a próxima, e toda revisão passa de 2,5 minutos. Como reduzir a latência?",
       "options": {
-        "A": "Fazer o coordenador emitir as três invocações de subagente em uma única resposta, para rodarem em paralelo.",
-        "B": "Aumentar o `max_tokens` do coordenador para cada análise terminar mais rápido.",
-        "C": "Rodar a segunda e a terceira só depois que a primeira achar algo, para gastar esforço apenas onde há evidência.",
-        "D": "Combinar as três análises em um prompt de subagente muito longo."
+        "A": "Fazer o coordenador emitir as três chamadas de subagente numa única resposta, para rodarem ao mesmo tempo.",
+        "B": "Aumentar o `max_tokens` do coordenador para ele planejar as três análises com mais detalhe no início.",
+        "C": "Rodar a segunda e a terceira análise só quando a primeira achar problemas, concentrando esforço onde há risco.",
+        "D": "Juntar as três análises num único pedido longo, para um só worker cuidar de tudo."
       },
       "explanation_correct": "Tarefas independentes devem ser pedidas juntas. Várias invocações em um turno podem rodar em paralelo; uma por turno as serializa por construção.",
       "explanation_wrong": {
@@ -672,12 +672,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "needs_review",
-    "question": "In an Agent SDK application, the coordinator defines specialized subagents with `AgentDefinition`, but its calls to the subagent tool are blocked in a non-interactive run with `permissionMode: \"dontAsk\"`. What should you check?",
+    "question": "In an Agent SDK tool for exploring a legacy monolith, the coordinator defines specialized subagents with `AgentDefinition`. In a non-interactive run with `permissionMode: \"dontAsk\"`, every call it makes to the subagent tool is denied. What should you check first?",
     "options": {
-      "A": "That the subagents have no `description`, so the coordinator can pick them freely.",
-      "B": "That every subagent lists the coordinator's system prompt in its own definition.",
-      "C": "That the subagent tool (`Agent`, called `Task` in the exam guide and older versions) is included in the coordinator's `allowedTools`.",
-      "D": "That each subagent definition includes the subagent tool in its `tools` field."
+      "A": "That the subagents have no `description`, so the coordinator is free to call them for any task.",
+      "B": "That each subagent definition repeats the coordinator’s system prompt, so permissions carry over.",
+      "C": "That the subagent tool (`Agent`; `Task` in the exam guide) is in the coordinator’s `allowedTools`.",
+      "D": "That each subagent definition lists the subagent tool in its own `tools` field to enable delegation."
     },
     "correct": [
       "C"
@@ -697,12 +697,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Em uma aplicação com o Agent SDK, o coordenador define subagentes com `AgentDefinition`, mas as chamadas à ferramenta de subagente são bloqueadas em uma execução não interativa com `permissionMode: \"dontAsk\"`. O que verificar?",
+      "question": "Numa ferramenta do Agent SDK para explorar um monólito legado, o coordenador define subagentes especializados com `AgentDefinition`. Numa execução não interativa com `permissionMode: \"dontAsk\"`, toda chamada dele à ferramenta de subagentes é negada. O que verificar primeiro?",
       "options": {
-        "A": "Se os subagentes não têm `description`, para o coordenador escolhê-los livremente.",
-        "B": "Se cada subagente inclui o system prompt do coordenador na própria definição.",
-        "C": "Se a ferramenta de subagente (`Agent`, chamada `Task` no guia e em versões antigas) está no `allowedTools` do coordenador.",
-        "D": "Se cada definição de subagente inclui a ferramenta de subagente no campo `tools`."
+        "A": "Que os subagentes não tenham `description`, para o coordenador poder chamá-los em qualquer tarefa.",
+        "B": "Que cada definição de subagente repita o system prompt do coordenador, para as permissões serem herdadas.",
+        "C": "Que a ferramenta de subagentes (`Agent`; `Task` no guia do exame) esteja em `allowedTools` do coordenador.",
+        "D": "Que cada definição de subagente liste a ferramenta de subagentes no próprio campo `tools`, para habilitar a delegação."
       },
       "explanation_correct": "No modo `dontAsk`, tudo que não está pré-aprovado é negado. O pai precisa da ferramenta de criar subagentes em `allowedTools`. O guia a chama de `Task`; a documentação atual, de `Agent`: reconheça os dois.",
       "explanation_wrong": {
@@ -724,12 +724,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A coordinator passes extracted claims to a verification subagent as one long prose paragraph, and source page numbers get lost. What is the best fix?",
+    "question": "An extraction coordinator passes claims from 40-page contracts to a verification subagent as one long prose paragraph. The verifier cannot say which page each claim came from, so reviewers redo the lookups by hand. What is the best fix?",
     "options": {
-      "A": "Pass the whole conversation transcript of the extraction step instead.",
-      "B": "Pass structured records that separate each claim from its metadata, such as document name, page and URL.",
-      "C": "Use a larger model for the coordinator so that its prose summary is more detailed and the downstream agent can infer where each claim came from.",
-      "D": "Ask the verification subagent to guess the page from the wording of each claim."
+      "A": "Pass the full transcript of the extraction step, so the verifier can trace each claim back itself.",
+      "B": "Pass structured records that keep each claim apart from its metadata: document, page and URL.",
+      "C": "Use a larger model for the coordinator, so its prose summary carries enough detail to infer pages.",
+      "D": "Ask the verifier to estimate each page from the wording of the claim and flag low-certainty ones."
     },
     "correct": [
       "B"
@@ -748,12 +748,12 @@
       "https://www.anthropic.com/engineering/multi-agent-research-system"
     ],
     "pt": {
-      "question": "Um coordenador passa afirmações extraídas a um subagente verificador como um parágrafo longo, e os números de página se perdem. Qual é a melhor correção?",
+      "question": "Um coordenador de extração passa as afirmações de contratos de 40 páginas a um subagente verificador como um único parágrafo longo. O verificador não consegue dizer de que página veio cada afirmação, e os revisores refazem as buscas à mão. Qual a melhor correção?",
       "options": {
-        "A": "Passar a transcrição completa da etapa de extração.",
-        "B": "Passar registros estruturados que separem cada afirmação dos metadados, como documento, página e URL.",
-        "C": "Usar um modelo maior no coordenador para o resumo ficar mais detalhado e o agente seguinte inferir a origem.",
-        "D": "Pedir ao verificador que adivinhe a página pela redação de cada afirmação."
+        "A": "Passar a transcrição completa da etapa de extração, para o verificador rastrear sozinho cada afirmação.",
+        "B": "Passar registros estruturados que mantêm cada afirmação separada dos metadados: documento, página e URL.",
+        "C": "Usar um modelo maior no coordenador, para o resumo em prosa ter detalhe suficiente para deduzir as páginas.",
+        "D": "Pedir ao verificador que estime a página pela redação da afirmação e marque as de baixa certeza."
       },
       "explanation_correct": "A atribuição sobrevive aos repasses quando é um campo, não uma menção. Conteúdo estruturado com metadados mantém cada fato ligado à origem.",
       "explanation_wrong": {
@@ -778,9 +778,9 @@
     "question": "A coordinator prompt gives each search subagent a rigid script: \"run these four exact queries, open the first two results of each, then stop\". Quality is poor on unfamiliar topics. What is the better prompt design?",
     "options": {
       "A": "State the research goal, quality criteria and boundaries, and let the subagent adapt its queries to what it finds.",
-      "B": "Remove all instructions except the topic name, so each subagent is completely free to choose its own goal, depth, sources and stopping point.",
-      "C": "Add many more exact queries to the script to cover additional cases.",
-      "D": "Have the coordinator read every result and dictate the next query one at a time."
+      "B": "Remove the instructions except the topic name, so each subagent freely chooses its goal, depth and sources.",
+      "C": "Extend the script with many more exact queries and result counts, so unfamiliar topics are covered too.",
+      "D": "Have the coordinator read each result and dictate the next query to the subagent one step at a time."
     },
     "correct": [
       "A"
@@ -801,10 +801,10 @@
     "pt": {
       "question": "O prompt do coordenador dá a cada subagente de busca um roteiro rígido: \"rode estas quatro consultas, abra os dois primeiros resultados de cada e pare\". A qualidade é ruim em temas desconhecidos. Qual é o melhor desenho de prompt?",
       "options": {
-        "A": "Declarar o objetivo, os critérios de qualidade e os limites, e deixar o subagente adaptar as consultas ao que encontrar.",
-        "B": "Remover tudo menos o nome do tema, para cada subagente escolher objetivo, profundidade, fontes e parada.",
-        "C": "Acrescentar muito mais consultas exatas ao roteiro.",
-        "D": "Fazer o coordenador ler cada resultado e ditar a próxima consulta."
+        "A": "Declarar o objetivo da pesquisa, os critérios de qualidade e os limites, e deixar o subagente adaptar as buscas ao que encontrar.",
+        "B": "Tirar todas as instruções exceto o nome do tema, para cada subagente escolher livremente objetivo, profundidade e fontes.",
+        "C": "Ampliar o roteiro com muito mais buscas exatas e quantidades de resultados, para cobrir também os temas desconhecidos.",
+        "D": "Fazer o coordenador ler cada resultado e ditar ao subagente a próxima busca, um passo de cada vez."
       },
       "explanation_correct": "Diga a um trabalhador capaz como é o sucesso, não cada tecla. Objetivos e critérios deixam espaço para seguir as evidências.",
       "explanation_wrong": {
@@ -826,12 +826,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Policy states that a refund may never be issued before the customer's identity is verified. The system prompt already says so, yet it was violated twice last month. What gives a guarantee?",
+    "question": "Policy says a refund may not be issued before the customer’s identity is verified. The system prompt already says so in bold, yet an audit found two refunds last month that ran before `get_customer`. What gives a guarantee?",
     "options": {
-      "A": "Rewrite the instruction in capital letters and place it at the top of the system prompt.",
-      "B": "Add few-shot examples where verification always comes first.",
+      "A": "Rewrite the instruction in capital letters and move it to the top of the system prompt, where it gets more attention.",
+      "B": "Add few-shot examples in which verification comes first, including one where the customer insists on skipping it.",
       "C": "A programmatic gate that rejects `process_refund` until verification has succeeded in the current session.",
-      "D": "Require the model to state in its reply that it has verified the customer's identity before it is allowed, by instruction, to call the refund tool."
+      "D": "Require the model to state in its reply that identity was verified before it calls the refund tool."
     },
     "correct": [
       "C"
@@ -850,12 +850,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "A política diz que nenhum reembolso pode ser emitido antes de verificar a identidade. O system prompt já diz isso, mas a regra foi violada duas vezes no mês. O que dá garantia?",
+      "question": "A política diz que nenhum reembolso pode sair antes de a identidade do cliente ser verificada. O system prompt já diz isso em negrito, mas uma auditoria achou dois reembolsos no mês passado feitos antes de `get_customer`. O que dá uma garantia?",
       "options": {
-        "A": "Reescrever a instrução em maiúsculas no topo do system prompt.",
-        "B": "Adicionar exemplos few-shot em que a verificação sempre vem primeiro.",
-        "C": "Um portão programático que rejeita `process_refund` até a verificação ter dado certo na sessão.",
-        "D": "Exigir que o modelo declare que verificou a identidade antes de poder, por instrução, chamar o reembolso."
+        "A": "Reescrever a instrução em maiúsculas e levá-la para o topo do system prompt, onde ela recebe mais atenção.",
+        "B": "Acrescentar exemplos few-shot em que a verificação vem primeiro, inclusive um em que o cliente insiste em pulá-la.",
+        "C": "Um portão em código que recusa `process_refund` até a verificação ter dado certo na sessão atual.",
+        "D": "Exigir que o modelo declare na resposta que a identidade foi verificada antes de chamar a ferramenta de reembolso."
       },
       "explanation_correct": "Quando o erro tem consequência financeira ou de segurança, a regra pertence ao código. Um portão não depende de o modelo escolher obedecer.",
       "explanation_wrong": {
@@ -877,12 +877,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A customer writes one message with a damaged item, a duplicate charge and a request to change the delivery address. Which handling is best?",
+    "question": "A verified customer writes one message reporting a damaged item, a duplicate charge on order #8812 and a request to change the delivery address of another order. The goal is first-contact resolution. Which handling is best?",
     "options": {
-      "A": "Escalate immediately because messages with several issues are too complex.",
-      "B": "Split it into separate concerns, investigate them (in parallel where independent) with the shared customer context, and reply with one unified resolution.",
-      "C": "Handle only the first concern and ask the customer to send new messages for the others.",
-      "D": "Open three isolated conversations, one per concern, each starting without customer data, and send three separate replies as each one finishes its investigation."
+      "A": "Escalate to a human right away, because a message with three separate issues is too complex for the agent.",
+      "B": "Split it into concerns, investigate them (in parallel where independent) with shared context, and reply once.",
+      "C": "Handle the first concern now and ask the customer to send a new message for each of the other two.",
+      "D": "Open three isolated conversations without customer data and send a separate reply as each one finishes."
     },
     "correct": [
       "B"
@@ -900,12 +900,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um cliente escreve uma mensagem com item danificado, cobrança duplicada e pedido de mudança de endereço. Qual é o melhor tratamento?",
+      "question": "Um cliente já verificado escreve uma mensagem relatando um item danificado, uma cobrança duplicada no pedido #8812 e um pedido para mudar o endereço de entrega de outro pedido. A meta é resolver no primeiro contato. Qual o melhor tratamento?",
       "options": {
-        "A": "Escalar de imediato porque vários assuntos são complexos demais.",
-        "B": "Separar os assuntos, investigá-los (em paralelo quando independentes) com o contexto do cliente e responder com uma solução unificada.",
-        "C": "Tratar só o primeiro e pedir novas mensagens para os demais.",
-        "D": "Abrir três conversas isoladas, sem dados do cliente, e enviar três respostas separadas."
+        "A": "Escalar para um humano na hora, porque uma mensagem com três problemas diferentes é complexa demais para o agente.",
+        "B": "Separar os assuntos, investigá-los (em paralelo quando independentes) com o contexto comum e responder uma vez.",
+        "C": "Tratar agora o primeiro assunto e pedir ao cliente uma nova mensagem para cada um dos outros dois.",
+        "D": "Abrir três conversas isoladas sem os dados do cliente e mandar uma resposta separada conforme cada uma terminar."
       },
       "explanation_correct": "Decompor, investigar e sintetizar. O cliente perguntou uma vez e deve receber uma resposta coerente.",
       "explanation_wrong": {
@@ -927,12 +927,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "The agent escalates to a human who cannot see the chat transcript. What should accompany the escalation?",
+    "question": "The support agent escalates a $740 refund dispute to a human, who works in a separate tool and cannot see the chat transcript. Humans currently re-ask customers for details they already gave. What should accompany the escalation?",
     "options": {
-      "A": "Only the customer's last message.",
-      "B": "A note saying the model could not solve the case.",
-      "C": "A link to the raw tool logs of the session, so that the human can reconstruct the complete history without relying on any summary produced by the model.",
-      "D": "A structured summary with customer ID, root cause, amounts involved, actions already taken and a recommended next step."
+      "A": "The customer’s last three messages, since they usually restate the problem in the customer’s own words.",
+      "B": "A short note that the agent could not solve the case, plus the customer’s contact details for a callback.",
+      "C": "A link to the raw tool logs, so the human can rebuild the history without trusting a model summary.",
+      "D": "A structured summary: customer ID, root cause, amounts, actions taken and a recommended next step."
     },
     "correct": [
       "D"
@@ -950,12 +950,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "O agente escala para um humano que não consegue ver o chat. O que deve acompanhar a escalação?",
+      "question": "O agente de suporte escala para um humano uma disputa de reembolso de US$ 740. O atendente trabalha em outra ferramenta e não vê a transcrição do chat, e hoje pergunta de novo ao cliente o que ele já informou. O que deve acompanhar o repasse?",
       "options": {
-        "A": "Apenas a última mensagem do cliente.",
-        "B": "Uma nota dizendo que o modelo não conseguiu resolver.",
-        "C": "Um link para os logs brutos da sessão, para o humano reconstruir tudo sem depender de resumo do modelo.",
-        "D": "Um resumo estruturado com ID do cliente, causa raiz, valores, ações já feitas e próximo passo recomendado."
+        "A": "As três últimas mensagens do cliente, já que elas costumam repetir o problema com as palavras dele.",
+        "B": "Uma nota curta dizendo que o agente não resolveu o caso, com os contatos do cliente para retorno.",
+        "C": "Um link para os logs brutos das ferramentas, para o humano reconstruir o histórico sem depender de um resumo do modelo.",
+        "D": "Um resumo estruturado: ID do cliente, causa raiz, valores, ações já feitas e próximo passo recomendado."
       },
       "explanation_correct": "Um repasse é um briefing. Escreva para quem chega frio e precisa agir.",
       "explanation_wrong": {
@@ -977,12 +977,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Your CI agent must never run the deployment script unless the test tool has reported success for the same commit. Which design is most reliable?",
+    "question": "Your CI agent can call `run_tests` and `deploy_staging`. Policy: it must not deploy a commit unless the test tool has reported success for that same commit. Last week it deployed after tests passed on the previous commit. Which design is most reliable?",
     "options": {
-      "A": "The prompt explains that deploying untested code is dangerous and asks the agent to double-check.",
-      "B": "The harness records the successful test result per commit and a pre-tool hook denies the deployment call when that record is missing.",
-      "C": "The deploy tool description says \"use only after tests pass\".",
-      "D": "A second model reviews the transcript after every run, compares test results with deployment calls and reports any violation to the team for follow-up."
+      "A": "Explain in the prompt why deploying untested code is dangerous and ask the agent to double-check the commit hash.",
+      "B": "The harness records test success per commit, and a pre-tool hook denies the deploy call when that record is missing.",
+      "C": "Change the deploy tool description to say it is to be used after tests pass for the commit being deployed.",
+      "D": "A second model reviews each transcript after the run and reports deploys without matching test results to the team."
     },
     "correct": [
       "B"
@@ -1001,12 +1001,12 @@
       "https://code.claude.com/docs/en/hooks"
     ],
     "pt": {
-      "question": "Seu agente de CI nunca pode rodar o script de deploy sem que a ferramenta de testes tenha reportado sucesso para o mesmo commit. Qual desenho é mais confiável?",
+      "question": "Seu agente de CI pode chamar `run_tests` e `deploy_staging`. A regra: ele não pode publicar um commit sem que a ferramenta de testes tenha relatado sucesso para aquele mesmo commit. Semana passada ele publicou depois de os testes passarem no commit anterior. Qual desenho é o mais confiável?",
       "options": {
-        "A": "O prompt explica que publicar código não testado é perigoso e pede para conferir.",
-        "B": "O sistema registra o sucesso dos testes por commit e um hook pré-ferramenta nega o deploy quando o registro não existe.",
-        "C": "A descrição da ferramenta de deploy diz \"use apenas após os testes passarem\".",
-        "D": "Um segundo modelo revisa a transcrição depois de cada execução e reporta violações ao time."
+        "A": "Explicar no prompt por que publicar código sem teste é perigoso e pedir ao agente que confira o hash do commit.",
+        "B": "O harness registra o sucesso dos testes por commit, e um hook antes da ferramenta nega o deploy quando falta esse registro.",
+        "C": "Mudar a descrição da ferramenta de deploy para dizer que ela só pode ser usada depois dos testes do commit publicado.",
+        "D": "Um segundo modelo revisa cada transcrição depois da execução e avisa o time sobre deploys sem testes correspondentes."
       },
       "explanation_correct": "Pré-condições de ações irreversíveis devem ser checadas por código contra fatos registrados, no momento da chamada.",
       "explanation_wrong": {
@@ -1030,11 +1030,11 @@
     "status": "ok",
     "question": "An extraction agent writes records to a production database. Which TWO controls give deterministic protection against writing unvalidated records? (Choose two.)",
     "options": {
-      "A": "Few-shot examples showing validation happening before each write.",
-      "B": "Asking the model to rate its confidence and write only when confident.",
-      "C": "The write tool validates the record against the schema and business rules and refuses invalid input with a descriptive error.",
-      "D": "A system prompt sentence saying the agent must always validate before writing.",
-      "E": "A pre-tool hook denies the write unless the validation step has passed for that document."
+      "A": "Few-shot examples that show the validation step happening before each write, including an invalid record.",
+      "B": "Asking the model to rate its confidence in each record and to write the records it is confident about.",
+      "C": "The write tool checks the record against the schema and business rules and refuses invalid input with an error.",
+      "D": "A system prompt rule stating that the agent must validate each record before calling the write tool.",
+      "E": "A pre-tool hook denies the write unless the validation step has passed for that document in this run."
     },
     "correct": [
       "C",
@@ -1056,11 +1056,11 @@
     "pt": {
       "question": "Um agente de extração grava registros no banco de produção. Quais DOIS controles dão proteção determinística contra gravar registros não validados? (Escolha dois.)",
       "options": {
-        "A": "Exemplos few-shot mostrando a validação antes de cada gravação.",
-        "B": "Pedir ao modelo que avalie a própria confiança e grave só quando confiante.",
-        "C": "A ferramenta de gravação valida o registro contra o esquema e as regras de negócio e recusa entrada inválida com erro descritivo.",
-        "D": "Uma frase no system prompt dizendo que sempre se deve validar antes.",
-        "E": "Um hook pré-ferramenta nega a gravação se a validação daquele documento não passou."
+        "A": "Exemplos few-shot mostrando a validação antes de toda gravação, incluindo um registro inválido.",
+        "B": "Pedir ao modelo uma nota de confiança para cada registro e que ele grave só aqueles em que confia.",
+        "C": "A ferramenta de gravação confere o registro contra o esquema e as regras de negócio e recusa entrada inválida com erro.",
+        "D": "Uma regra no system prompt dizendo que o agente precisa validar todo registro antes de chamar a ferramenta de gravação.",
+        "E": "Um hook antes da ferramenta nega a gravação, a menos que a validação daquele documento tenha passado nesta execução."
       },
       "explanation_correct": "As duas opções corretas vivem em código que roda independentemente do que o modelo decidir.",
       "explanation_wrong": {
@@ -1082,12 +1082,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Which requirement justifies programmatic enforcement rather than a prompt instruction?",
+    "question": "You are writing the rules for an Agent SDK assistant that explores a legacy monolith. The team lists four requirements and wants to know which one justifies programmatic enforcement rather than a prompt instruction.",
     "options": {
-      "A": "The agent should prefer concise answers.",
-      "B": "Commit messages should usually mention the module changed.",
-      "C": "Generated explanations should have a friendly tone.",
-      "D": "Production database credentials must never be read by the agent."
+      "A": "Answers should be concise and lead with the file and line that explain the behavior.",
+      "B": "Commit messages it drafts should usually mention the module that was changed.",
+      "C": "Explanations for new engineers should keep a friendly, non-judgmental tone.",
+      "D": "The production database credentials file must never be read by the agent."
     },
     "correct": [
       "D"
@@ -1106,12 +1106,12 @@
       "https://code.claude.com/docs/en/agent-sdk/hooks"
     ],
     "pt": {
-      "question": "Qual requisito justifica imposição programática em vez de uma instrução no prompt?",
+      "question": "Você está escrevendo as regras de um assistente do Agent SDK que explora um monólito legado. O time listou quatro requisitos e quer saber qual deles justifica uma garantia em código em vez de uma instrução no prompt.",
       "options": {
-        "A": "O agente deve preferir respostas concisas.",
-        "B": "Mensagens de commit normalmente devem citar o módulo alterado.",
-        "C": "Explicações geradas devem ter tom amigável.",
-        "D": "Credenciais do banco de produção nunca podem ser lidas pelo agente."
+        "A": "As respostas devem ser concisas e começar pelo arquivo e pela linha que explicam o comportamento.",
+        "B": "As mensagens de commit que ele rascunha devem, em geral, citar o módulo alterado.",
+        "C": "As explicações para engenheiros novos devem manter um tom amigável e sem julgamento.",
+        "D": "O arquivo com as credenciais do banco de produção não pode ser lido pelo agente."
       },
       "explanation_correct": "Pergunte: o que acontece se falhar uma vez? Se for incidente de segurança ou dinheiro, use código.",
       "explanation_wrong": {
@@ -1133,12 +1133,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Three MCP tools return dates as Unix timestamps, ISO 8601 strings and \"DD/MM/YY\". The agent sometimes miscalculates return windows. What is the most robust solution?",
+    "question": "Three third-party MCP tools return dates as Unix timestamps, ISO 8601 strings and “DD/MM/YY”. The support agent sometimes miscalculates the 30-day return window and denies valid returns. You cannot change the servers. What is the most robust solution?",
     "options": {
-      "A": "A `PostToolUse` hook that normalizes all dates in tool outputs before the model sees them.",
-      "B": "A `PreToolUse` hook that rewrites the dates.",
-      "C": "Asking the customer to confirm every date.",
-      "D": "A system prompt section that explains each of the three date formats with conversion examples, so the model can translate them whenever they appear."
+      "A": "A `PostToolUse` hook that converts every date in tool outputs to ISO 8601 before the model sees them.",
+      "B": "A `PreToolUse` hook that rewrites the dates into ISO 8601 as each of the three tools is called.",
+      "C": "Asking the customer to confirm the purchase date whenever the window is close to the 30-day limit.",
+      "D": "A system prompt section that explains the three formats with conversion examples for each one."
     },
     "correct": [
       "A"
@@ -1157,12 +1157,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Três ferramentas MCP devolvem datas como timestamp Unix, ISO 8601 e \"DD/MM/AA\". O agente às vezes erra o prazo de devolução. Qual é a solução mais robusta?",
+      "question": "Três ferramentas MCP de terceiros devolvem datas como timestamp Unix, texto ISO 8601 e “DD/MM/AA”. O agente de suporte às vezes erra a conta da janela de 30 dias e nega devoluções válidas. Você não pode alterar os servidores. Qual a solução mais robusta?",
       "options": {
-        "A": "Um hook `PostToolUse` que normaliza todas as datas das saídas antes de o modelo vê-las.",
-        "B": "Um hook `PreToolUse` que reescreve as datas.",
-        "C": "Pedir ao cliente que confirme cada data.",
-        "D": "Uma seção no system prompt explicando os três formatos com exemplos de conversão."
+        "A": "Um hook `PostToolUse` que converte para ISO 8601 todas as datas das saídas das ferramentas antes de o modelo vê-las.",
+        "B": "Um hook `PreToolUse` que reescreve as datas em ISO 8601 no momento em que cada uma das três ferramentas é chamada.",
+        "C": "Pedir ao cliente que confirme a data da compra sempre que a janela estiver perto do limite de 30 dias.",
+        "D": "Uma seção no system prompt explicando os três formatos, com exemplos de conversão para cada um."
       },
       "explanation_correct": "Normalização é mecânica, então faça em código entre a ferramenta e o modelo. O modelo passa a raciocinar sobre um formato só.",
       "explanation_wrong": {
@@ -1184,12 +1184,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Refunds above $500 require a human. Which mechanism blocks such a call before it executes?",
+    "question": "Refunds above $500 require a human. In a pilot, the agent called `process_refund` for $620 twice, after a customer insisted. Which mechanism blocks such a call before it executes, whatever the conversation says?",
     "options": {
-      "A": "A line in the tool description stating the limit.",
-      "B": "A `Stop` hook that reviews the session at the end.",
+      "A": "A sentence in the refund tool description stating the $500 limit and telling the model to escalate above it.",
+      "B": "A `Stop` hook that reviews the whole session at the end and flags refunds above the limit for a supervisor.",
       "C": "A `PreToolUse` hook on the refund tool that returns a deny decision with a reason pointing to escalation.",
-      "D": "A `PostToolUse` hook on the refund tool that checks the amount returned by the backend and, if it is above the limit, notifies a human supervisor."
+      "D": "A `PostToolUse` hook on the refund tool that checks the amount returned and notifies a supervisor if it is too high."
     },
     "correct": [
       "C"
@@ -1207,12 +1207,12 @@
       "https://code.claude.com/docs/en/agent-sdk/hooks"
     ],
     "pt": {
-      "question": "Reembolsos acima de US$ 500 exigem um humano. Que mecanismo bloqueia a chamada antes de executar?",
+      "question": "Reembolsos acima de US$ 500 exigem um humano. Num piloto, o agente chamou `process_refund` com US$ 620 duas vezes, depois que o cliente insistiu. Qual mecanismo bloqueia essa chamada antes de ela executar, diga a conversa o que disser?",
       "options": {
-        "A": "Uma linha na descrição da ferramenta informando o limite.",
-        "B": "Um hook `Stop` que revisa a sessão no final.",
-        "C": "Um hook `PreToolUse` na ferramenta de reembolso que devolve negação com motivo apontando para a escalação.",
-        "D": "Um hook `PostToolUse` que confere o valor retornado e avisa um supervisor se passar do limite."
+        "A": "Uma frase na descrição da ferramenta de reembolso com o limite de US$ 500, mandando o modelo escalar acima disso.",
+        "B": "Um hook `Stop` que revisa a sessão inteira no fim e sinaliza a um supervisor os reembolsos acima do limite.",
+        "C": "Um hook `PreToolUse` na ferramenta de reembolso que devolve uma negação com motivo apontando para o escalonamento.",
+        "D": "Um hook `PostToolUse` na ferramenta de reembolso que confere o valor devolvido e avisa um supervisor se for alto demais."
       },
       "explanation_correct": "`PreToolUse` fica entre o pedido do modelo e a execução. Negar com motivo também ensina o que fazer.",
       "explanation_wrong": {
@@ -1236,10 +1236,10 @@
     "status": "ok",
     "question": "A `PreToolUse` hook should add a safe timeout flag to a command before it runs. It returns `updatedInput` containing only the new `timeout` field, and the tool then fails with a missing command. Why?",
     "options": {
-      "A": "The matcher must be removed for input changes to merge correctly.",
-      "B": "`updatedInput` replaces the whole tool input, so unchanged fields must be included too.",
-      "C": "Input changes require a `PostToolUse` hook.",
-      "D": "Hooks cannot modify tool inputs at all and may only allow or deny, so the returned field was discarded together with the rest of the call."
+      "A": "The hook matcher has to be removed for input changes to be merged into the original tool call.",
+      "B": "`updatedInput` replaces the whole tool input, so the unchanged fields must be included too.",
+      "C": "Changes to tool input must be made in a `PostToolUse` hook, after the command has run once.",
+      "D": "Hooks cannot modify tool input; they can allow or deny a call, so the returned field was discarded."
     },
     "correct": [
       "B"
@@ -1259,10 +1259,10 @@
     "pt": {
       "question": "Um hook `PreToolUse` deveria acrescentar um timeout a um comando. Ele devolve `updatedInput` só com o campo `timeout`, e a ferramenta falha por falta do comando. Por quê?",
       "options": {
-        "A": "O matcher precisa ser removido para as mudanças se mesclarem.",
-        "B": "`updatedInput` substitui a entrada inteira, então os campos inalterados também precisam ir.",
-        "C": "Mudanças de entrada exigem um hook `PostToolUse`.",
-        "D": "Hooks não podem alterar entradas, só permitir ou negar, e o campo foi descartado."
+        "A": "O matcher do hook precisa ser removido para as mudanças na entrada serem mescladas à chamada original.",
+        "B": "`updatedInput` substitui a entrada inteira da ferramenta, então os campos que não mudaram também precisam ir.",
+        "C": "Mudanças na entrada da ferramenta só podem ser feitas num hook `PostToolUse`, depois que o comando rodou uma vez.",
+        "D": "Hooks não podem alterar a entrada; só permitir ou negar, então o campo devolvido foi descartado."
       },
       "explanation_correct": "É substituição, não remendo. Copie a entrada original e acrescente sua mudança.",
       "explanation_wrong": {
@@ -1284,12 +1284,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "After every file edit, your team wants the formatter to run without depending on Claude remembering to do it. What should you configure?",
+    "question": "Your team’s formatter must run after each file edit Claude Code makes in the monorepo. Today it depends on Claude remembering, and roughly one PR in ten arrives unformatted. What should you configure?",
     "options": {
-      "A": "A slash command the developer types after each session.",
-      "B": "A path-scoped rule describing the formatting style.",
-      "C": "A CLAUDE.md instruction: \"always run the formatter after editing\".",
-      "D": "A `PostToolUse` hook matched to the file editing tools that runs the formatter."
+      "A": "A project slash command that runs the formatter, which developers type at the end of each session.",
+      "B": "A path-scoped rule under `.claude/rules/` that describes the formatting style for each language.",
+      "C": "A `CLAUDE.md` line saying to run the formatter after editing, placed at the top of the file.",
+      "D": "A `PostToolUse` hook matched to the file editing tools that runs the formatter on the changed file."
     },
     "correct": [
       "D"
@@ -1308,12 +1308,12 @@
       "https://code.claude.com/docs/en/agent-sdk/hooks"
     ],
     "pt": {
-      "question": "Após cada edição de arquivo, o time quer que o formatador rode sem depender de o Claude lembrar. O que configurar?",
+      "question": "O formatador do time precisa rodar depois de cada edição de arquivo que o Claude Code faz no monorepo. Hoje isso depende de o Claude lembrar, e cerca de um PR em cada dez chega sem formatação. O que configurar?",
       "options": {
-        "A": "Um slash command que o desenvolvedor digita após cada sessão.",
-        "B": "Uma regra por caminho descrevendo o estilo de formatação.",
-        "C": "Uma instrução no CLAUDE.md: \"sempre rode o formatador após editar\".",
-        "D": "Um hook `PostToolUse` ligado às ferramentas de edição que executa o formatador."
+        "A": "Um slash command do projeto que roda o formatador, digitado pelos desenvolvedores no fim de cada sessão.",
+        "B": "Uma regra por caminho em `.claude/rules/` que descreve o estilo de formatação de cada linguagem.",
+        "C": "Uma linha no `CLAUDE.md` mandando rodar o formatador depois de editar, colocada no topo do arquivo.",
+        "D": "Um hook `PostToolUse` ligado às ferramentas de edição que roda o formatador no arquivo alterado."
       },
       "explanation_correct": "Hooks rodam automaticamente nos eventos correspondentes, o que transforma convenção em garantia.",
       "explanation_wrong": {
@@ -1335,12 +1335,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Every pull request needs the same checks: lint-like issues per file, then cross-file data flow, then a summary. Which decomposition fits?",
+    "question": "In your CI pipeline, each pull request needs the same three checks in the same order: per-file issues, then cross-file data flow, then a summary for the PR comment. Which decomposition fits?",
     "options": {
-      "A": "Prompt chaining: fixed sequential passes, each feeding the next.",
-      "B": "One prompt asking for all checks over all files at once.",
-      "C": "Three identical full reviews with majority voting.",
-      "D": "A dynamic orchestrator that invents a new plan for each pull request."
+      "A": "Prompt chaining: fixed sequential passes, each one feeding its output into the next.",
+      "B": "One prompt that asks for the three checks over the whole diff in a single response.",
+      "C": "Three identical full reviews of the diff, keeping the findings that most runs agree on.",
+      "D": "A dynamic orchestrator that plans a new set of subtasks for each pull request it receives."
     },
     "correct": [
       "A"
@@ -1359,12 +1359,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Todo pull request precisa das mesmas verificações: problemas por arquivo, fluxo de dados entre arquivos e um resumo. Que decomposição serve?",
+      "question": "No seu pipeline de CI, cada pull request precisa das mesmas três checagens, na mesma ordem: problemas por arquivo, depois fluxo de dados entre arquivos, depois um resumo para o comentário do PR. Qual decomposição se encaixa?",
       "options": {
-        "A": "Prompt chaining: passadas fixas e sequenciais, cada uma alimentando a próxima.",
-        "B": "Um prompt pedindo todas as verificações em todos os arquivos de uma vez.",
-        "C": "Três revisões completas idênticas com voto majoritário.",
-        "D": "Um orquestrador dinâmico que inventa um plano novo a cada PR."
+        "A": "Prompt chaining: passadas fixas em sequência, cada uma alimentando a seguinte.",
+        "B": "Um único prompt que pede as três checagens sobre o diff inteiro numa só resposta.",
+        "C": "Três revisões completas e idênticas do diff, mantendo os achados com que a maioria concorda.",
+        "D": "Um orquestrador dinâmico que planeja um conjunto novo de subtarefas para cada pull request recebido."
       },
       "explanation_correct": "Trabalho previsível e com várias facetas é o caso clássico de cadeia: chamadas focadas com saídas intermediárias inspecionáveis.",
       "explanation_wrong": {
@@ -1386,12 +1386,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "An engineer asks the agent to \"add meaningful tests to this large legacy service\" with no further detail. Which approach is best?",
+    "question": "An engineer asks the agent to “add meaningful tests to this legacy billing service”, which has 300 files, no current tests and undocumented dependencies. Which approach is best?",
     "options": {
-      "A": "Generate one test file for every source file in alphabetical order.",
-      "B": "First map the structure and find high-impact areas, then build a prioritized plan that is revised as dependencies are discovered.",
-      "C": "Read every source file of the service into context at the start, so that all dependencies are known, and then write the complete test suite in one response.",
-      "D": "Define the complete list of tests up front from the folder names and follow it unchanged."
+      "A": "Generate one test file per source file, in alphabetical order, so coverage grows evenly across the service.",
+      "B": "Map the structure and find high-impact areas, then follow a prioritized plan revised as dependencies appear.",
+      "C": "Load the service source into context at the start, so the dependencies are known, then write the suite.",
+      "D": "Write the full list of tests up front from folder names and follow it unchanged to keep the work predictable."
     },
     "correct": [
       "B"
@@ -1410,12 +1410,12 @@
       "https://www.anthropic.com/engineering/building-effective-agents"
     ],
     "pt": {
-      "question": "Um engenheiro pede ao agente para \"adicionar testes úteis a este grande serviço legado\", sem mais detalhes. Qual é a melhor abordagem?",
+      "question": "Um engenheiro pede ao agente que “adicione testes relevantes a este serviço legado de cobrança”, que tem 300 arquivos, nenhum teste e dependências não documentadas. Qual a melhor abordagem?",
       "options": {
-        "A": "Gerar um arquivo de teste por arquivo fonte em ordem alfabética.",
-        "B": "Primeiro mapear a estrutura e achar as áreas de maior impacto, depois montar um plano priorizado, revisado conforme surgirem dependências.",
-        "C": "Ler todos os arquivos no início para conhecer as dependências e escrever a suíte inteira em uma resposta.",
-        "D": "Definir de antemão a lista completa de testes pelos nomes das pastas e segui-la sem mudar."
+        "A": "Gerar um arquivo de teste por arquivo de código, em ordem alfabética, para a cobertura crescer por igual.",
+        "B": "Mapear a estrutura e achar as áreas de maior impacto, depois seguir um plano priorizado, revisto conforme as dependências aparecem.",
+        "C": "Carregar o código do serviço no contexto logo no início, para conhecer as dependências, e então escrever a suíte.",
+        "D": "Escrever de antemão a lista completa de testes a partir dos nomes das pastas e segui-la sem mudanças, para o trabalho ser previsível."
       },
       "explanation_correct": "Trabalho aberto pede decomposição adaptativa: levantar, priorizar, agir e atualizar o plano a cada descoberta.",
       "explanation_wrong": {
@@ -1437,12 +1437,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Contracts must first be classified, and only then does a type-specific extraction run. Which pattern describes this?",
+    "question": "In the nightly extraction, each contract is first classified (lease, NDA or supply agreement), and then a type-specific extraction prompt runs. Which pattern describes this?",
     "options": {
-      "A": "Voting: run the same extraction several times and take the most common result.",
-      "B": "Sectioning: run all type-specific extractions on every contract in parallel.",
-      "C": "A single universal prompt describing every contract type.",
-      "D": "Routing: classify the input and send it to a specialized prompt."
+      "A": "Voting: run the same extraction several times and keep the most common result.",
+      "B": "Sectioning: run the three type-specific extractions on each contract in parallel.",
+      "C": "A single general prompt that describes the three contract types and their fields.",
+      "D": "Routing: classify the input and send it to a specialized prompt for that type."
     },
     "correct": [
       "D"
@@ -1460,12 +1460,12 @@
       "https://www.anthropic.com/engineering/building-effective-agents"
     ],
     "pt": {
-      "question": "Contratos precisam primeiro ser classificados, e só então roda a extração específica do tipo. Que padrão é esse?",
+      "question": "Na extração noturna, cada contrato é primeiro classificado (locação, confidencialidade ou fornecimento) e depois roda um prompt de extração específico do tipo. Que padrão descreve isso?",
       "options": {
-        "A": "Voting: rodar a mesma extração várias vezes e ficar com o resultado mais comum.",
-        "B": "Sectioning: rodar em paralelo todas as extrações específicas em todo contrato.",
-        "C": "Um prompt universal descrevendo todos os tipos de contrato.",
-        "D": "Routing: classificar a entrada e enviá-la a um prompt especializado."
+        "A": "Votação: rodar a mesma extração várias vezes e ficar com o resultado mais comum.",
+        "B": "Seccionamento: rodar as três extrações específicas em cada contrato, em paralelo.",
+        "C": "Um único prompt geral que descreve os três tipos de contrato e seus campos.",
+        "D": "Roteamento: classificar a entrada e mandá-la a um prompt especializado naquele tipo."
       },
       "explanation_correct": "O roteamento permite que cada categoria tenha instruções e esquema próprios.",
       "explanation_wrong": {
@@ -1487,12 +1487,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A task is: draft an API specification, check it against company conventions, then generate code only if it passes. Which design is best?",
+    "question": "Your team automates API work with Claude Code: draft an OpenAPI specification, check it against the company conventions, and generate code only if the check passes. Last month, code was generated from two specs that failed the check. Which design is best?",
     "options": {
-      "A": "A chain with a programmatic gate between the check and code generation.",
-      "B": "Generate code first and derive the specification from it.",
-      "C": "One call asking for all three, trusting the model to stop if the check fails.",
-      "D": "Parallel calls that draft, check and generate at the same time."
+      "A": "A chain with a programmatic gate between the convention check and code generation.",
+      "B": "Generate the code first and derive the specification from it, so the two cannot diverge.",
+      "C": "One call asking for the three steps, telling the model to stop if the check fails.",
+      "D": "Parallel calls that draft, check and generate at the same time to save latency."
     },
     "correct": [
       "A"
@@ -1510,12 +1510,12 @@
       "https://www.anthropic.com/engineering/building-effective-agents"
     ],
     "pt": {
-      "question": "A tarefa é: redigir a especificação de uma API, conferir contra as convenções da empresa e gerar o código só se passar. Qual é o melhor desenho?",
+      "question": "Seu time automatiza trabalho de API com o Claude Code: escrever uma especificação OpenAPI, conferi-la contra as convenções da empresa e gerar código só se a checagem passar. No mês passado, saiu código de duas especificações reprovadas. Qual o melhor desenho?",
       "options": {
-        "A": "Uma cadeia com um portão programático entre a conferência e a geração de código.",
-        "B": "Gerar o código primeiro e derivar a especificação dele.",
-        "C": "Uma única chamada pedindo os três, confiando que o modelo pare se reprovar.",
-        "D": "Chamadas paralelas que redigem, conferem e geram ao mesmo tempo."
+        "A": "Uma cadeia com um portão em código entre a checagem de convenções e a geração do código.",
+        "B": "Gerar o código primeiro e derivar a especificação dele, para os dois não divergirem.",
+        "C": "Uma chamada pedindo as três etapas e dizendo ao modelo que pare se a checagem falhar.",
+        "D": "Chamadas paralelas que escrevem, conferem e geram ao mesmo tempo, para ganhar latência."
       },
       "explanation_correct": "O encadeamento troca um pouco de latência por precisão e permite ao código verificar resultados intermediários.",
       "explanation_wrong": {
@@ -1537,12 +1537,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Yesterday you ran an investigation in a session named `auth-audit`. Nothing in the code changed. How do you continue it?",
+    "question": "Yesterday you ran a long investigation of the legacy login flow in a session named `auth-audit`. Nothing in the code has changed since. How do you continue it?",
     "options": {
-      "A": "Run `claude --continue auth-audit` to select it by name.",
-      "B": "Start a new session and type the name `auth-audit` as the first message.",
-      "C": "Run `claude --resume auth-audit`.",
-      "D": "Run `claude --fork-session` alone."
+      "A": "Run `claude --continue auth-audit` to pick the session by its name.",
+      "B": "Start a new session and type `auth-audit` as the first message.",
+      "C": "Run `claude --resume auth-audit` to reopen that named session.",
+      "D": "Run `claude --fork-session` by itself from the project folder."
     },
     "correct": [
       "C"
@@ -1561,12 +1561,12 @@
       "https://code.claude.com/docs/en/cli-reference"
     ],
     "pt": {
-      "question": "Ontem você fez uma investigação em uma sessão chamada `auth-audit`. Nada no código mudou. Como continuar?",
+      "question": "Ontem você fez uma longa investigação do fluxo de login legado numa sessão chamada `auth-audit`. Nada no código mudou desde então. Como continuar?",
       "options": {
-        "A": "Rodar `claude --continue auth-audit` para selecioná-la pelo nome.",
+        "A": "Rodar `claude --continue auth-audit` para escolher a sessão pelo nome.",
         "B": "Abrir uma sessão nova e digitar `auth-audit` como primeira mensagem.",
-        "C": "Rodar `claude --resume auth-audit`.",
-        "D": "Rodar apenas `claude --fork-session`."
+        "C": "Rodar `claude --resume auth-audit` para reabrir a sessão com esse nome.",
+        "D": "Rodar `claude --fork-session` sozinho, a partir da pasta do projeto."
       },
       "explanation_correct": "`--resume` aceita nome ou ID de sessão. Com o código igual, o contexto anterior continua válido.",
       "explanation_wrong": {
@@ -1588,12 +1588,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "After analyzing a module, you want to try two different refactoring strategies without either one contaminating the other. What should you use?",
+    "question": "After a 40-minute analysis of the billing module in Claude Code, you want to try two refactoring strategies (extract a service vs. split the module) without either one contaminating the other. What should you use?",
     "options": {
-      "A": "Start two empty sessions and let each one re-read and re-analyze the module from scratch before trying its own strategy.",
-      "B": "Use `/compact` between the two strategies.",
-      "C": "Ask for both strategies alternately in the same session.",
-      "D": "Fork the session so each strategy branches from the same analyzed baseline."
+      "A": "Two new sessions that each re-read and re-analyze the module before trying their own strategy.",
+      "B": "`/compact` between the two strategies, so the second one starts from a condensed history.",
+      "C": "The same session, asking for the two strategies in alternating messages and comparing them.",
+      "D": "A fork of the session, so each strategy branches from the same analyzed starting point."
     },
     "correct": [
       "D"
@@ -1612,12 +1612,12 @@
       "https://code.claude.com/docs/en/sessions"
     ],
     "pt": {
-      "question": "Depois de analisar um módulo, você quer testar duas estratégias de refatoração sem que uma contamine a outra. O que usar?",
+      "question": "Depois de 40 minutos analisando o módulo de cobrança no Claude Code, você quer testar duas estratégias de refatoração (extrair um serviço ou dividir o módulo) sem que uma contamine a outra. O que usar?",
       "options": {
-        "A": "Abrir duas sessões vazias e deixar cada uma reler e reanalisar o módulo do zero.",
-        "B": "Usar `/compact` entre as duas estratégias.",
-        "C": "Pedir as duas estratégias alternadamente na mesma sessão.",
-        "D": "Fazer fork da sessão para cada estratégia partir da mesma análise."
+        "A": "Duas sessões novas, cada uma relendo e reanalisando o módulo antes de tentar a própria estratégia.",
+        "B": "`/compact` entre as duas estratégias, para a segunda começar de um histórico resumido.",
+        "C": "A mesma sessão, pedindo as duas estratégias em mensagens alternadas e comparando-as.",
+        "D": "Um fork da sessão, para cada estratégia partir do mesmo ponto já analisado."
       },
       "explanation_correct": "Um fork copia a conversa para um novo ID de sessão, deixando o original intacto. Atenção: ramifica a conversa, não os arquivos em disco.",
       "explanation_wrong": {
@@ -1639,12 +1639,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A session from last week contains many file reads. Since then a large refactor was merged. What is the most reliable way to continue the work?",
+    "question": "A session from last week holds dozens of file reads of the legacy order service. Since then, a large refactor that renamed and moved most of those files was merged. What is the most reliable way to continue the work?",
     "options": {
-      "A": "Start a new session with a structured summary of the still-valid findings and have it re-read the changed areas.",
-      "B": "Resume the old session and instruct the agent to use its judgment to ignore any earlier file content that might have become outdated since then.",
-      "C": "Resume the old session and continue without mentioning the refactor.",
-      "D": "Fork the old session, since a fork refreshes the tool results."
+      "A": "Start a new session with a structured summary of the still-valid findings and re-read the changed areas.",
+      "B": "Resume the old session and tell the agent to use judgment to ignore file contents that may be outdated.",
+      "C": "Resume the old session and carry on, since the findings are recent and the refactor kept the behavior.",
+      "D": "Fork the old session, so the new branch reloads the files it had read before the refactor."
     },
     "correct": [
       "A"
@@ -1663,12 +1663,12 @@
       "https://code.claude.com/docs/en/agent-sdk/sessions"
     ],
     "pt": {
-      "question": "Uma sessão da semana passada tem muitas leituras de arquivos. Desde então houve uma grande refatoração. Qual é a forma mais confiável de continuar?",
+      "question": "Uma sessão da semana passada guarda dezenas de leituras de arquivos do serviço legado de pedidos. Desde então, entrou uma grande refatoração que renomeou e moveu a maior parte desses arquivos. Qual a forma mais confiável de continuar?",
       "options": {
-        "A": "Começar uma sessão nova com um resumo estruturado dos achados ainda válidos e reler as áreas alteradas.",
-        "B": "Retomar a antiga e pedir que o agente use o bom senso para ignorar o que possa estar desatualizado.",
-        "C": "Retomar a antiga sem mencionar a refatoração.",
-        "D": "Fazer fork da antiga, pois o fork atualiza os resultados das ferramentas."
+        "A": "Abrir uma sessão nova com um resumo estruturado dos achados que ainda valem e reler as áreas alteradas.",
+        "B": "Retomar a sessão antiga e pedir ao agente que use o julgamento para ignorar conteúdos que possam estar desatualizados.",
+        "C": "Retomar a sessão antiga e seguir, já que os achados são recentes e a refatoração manteve o comportamento.",
+        "D": "Fazer fork da sessão antiga, para o novo ramo recarregar os arquivos lidos antes da refatoração."
       },
       "explanation_correct": "Resultados antigos são desinformação com cara de certeza. Leve as conclusões que ainda valem e reconstrua os fatos. Se só poucos arquivos tivessem mudado, retomar e citá-los seria razoável.",
       "explanation_wrong": {
@@ -1692,10 +1692,10 @@
     "status": "ok",
     "question": "A support agent built on the Messages API occasionally ends a conversation with half a sentence and no tool call. Logs show these responses have `stop_reason: \"max_tokens\"`, but the loop treats every response without a `tool_use` block as final. What is the best fix?",
     "options": {
-      "A": "Check whether the text ends with punctuation and, if not, send \"please continue\".",
-      "B": "Cap the loop at more iterations so the agent has room to finish.",
-      "C": "Add a system prompt rule asking the model to always finish its sentences and to plan shorter answers.",
-      "D": "Branch on each `stop_reason` and handle `max_tokens` as truncated output, continuing or retrying with a higher limit."
+      "A": "Check whether the text ends with punctuation and, if it does not, send “please continue”.",
+      "B": "Allow the loop more iterations so the agent has room to finish its answer next time.",
+      "C": "Add a system prompt rule asking the model to finish its sentences and plan shorter answers.",
+      "D": "Branch on `stop_reason` and handle `max_tokens` as truncated output: continue or retry."
     },
     "correct": [
       "D"
@@ -1716,10 +1716,10 @@
     "pt": {
       "question": "Um agente de suporte feito na Messages API às vezes encerra a conversa com uma frase pela metade e sem chamada de ferramenta. Os logs mostram `stop_reason: \"max_tokens\"`, mas o loop trata toda resposta sem bloco `tool_use` como final. Qual é a melhor correção?",
       "options": {
-        "A": "Verificar se o texto termina com pontuação e, se não, enviar \"continue\".",
-        "B": "Aumentar o limite de iterações do loop para o agente ter espaço.",
-        "C": "Adicionar no system prompt uma regra pedindo que o modelo sempre termine as frases e que planeje respostas menores.",
-        "D": "Tratar cada `stop_reason` e considerar `max_tokens` como saída truncada, continuando ou repetindo com limite maior."
+        "A": "Verificar se o texto termina com pontuação e, se não terminar, mandar “por favor, continue”.",
+        "B": "Dar ao loop mais iterações para o agente ter espaço de terminar a resposta na próxima vez.",
+        "C": "Acrescentar ao system prompt uma regra pedindo frases completas e respostas mais curtas.",
+        "D": "Decidir por `stop_reason` e tratar `max_tokens` como saída truncada: continuar ou repetir."
       },
       "explanation_correct": "Cada stop reason significa algo diferente. `max_tokens` diz que a saída foi cortada, então não pode ser entregue como resposta pronta.",
       "explanation_wrong": {
@@ -1744,9 +1744,9 @@
     "question": "In a custom agent loop, Claude returns one `tool_use` block for a test runner. The tool crashes with an exception before producing output. How should the loop continue so the agent can react?",
     "options": {
       "A": "Return a `tool_result` for that `tool_use_id` with `is_error: true` and a description of the failure.",
-      "B": "End the loop and show the stack trace to the engineer.",
-      "C": "Send the exception as an ordinary user text message without a `tool_result`.",
-      "D": "Drop the assistant turn that requested the tool and call the model again with the previous history."
+      "B": "End the loop and show the stack trace to the engineer, who can decide how to fix the test runner.",
+      "C": "Send the exception as a plain user text message, so the model reads the error in natural language.",
+      "D": "Drop the assistant turn that requested the tool and call the model again with the earlier history."
     },
     "correct": [
       "A"
@@ -1767,10 +1767,10 @@
     "pt": {
       "question": "Em um loop próprio, o Claude retorna um bloco `tool_use` para um executor de testes. A ferramenta quebra com exceção antes de gerar saída. Como o loop deve continuar para o agente reagir?",
       "options": {
-        "A": "Devolver um `tool_result` com aquele `tool_use_id`, `is_error: true` e a descrição da falha.",
-        "B": "Encerrar o loop e mostrar o stack trace à pessoa desenvolvedora.",
-        "C": "Enviar a exceção como mensagem de texto comum, sem `tool_result`.",
-        "D": "Remover o turno do assistente que pediu a ferramenta e chamar o modelo de novo com o histórico anterior."
+        "A": "Devolver um `tool_result` para aquele `tool_use_id` com `is_error: true` e uma descrição da falha.",
+        "B": "Encerrar o loop e mostrar o stack trace ao engenheiro, que decide como consertar o executor de testes.",
+        "C": "Mandar a exceção como uma mensagem de texto comum do usuário, para o modelo ler o erro em linguagem natural.",
+        "D": "Descartar o turno do assistente que pediu a ferramenta e chamar o modelo de novo com o histórico anterior."
       },
       "explanation_correct": "O resultado de erro mantém a conversa bem formada e dá ao modelo a informação para se ajustar.",
       "explanation_wrong": {
@@ -1794,11 +1794,11 @@
     "status": "ok",
     "question": "An Agent SDK research job sets `max_turns` as a safeguard. Some runs end with subtype `error_max_turns` after collecting most findings, and the pipeline publishes whatever text exists. Which TWO changes are appropriate? (Choose two.)",
     "options": {
-      "A": "Check the result subtype and treat `error_max_turns` as an incomplete run.",
-      "B": "Resume the session, or restart with the saved findings, to finish the remaining work.",
-      "C": "Remove `max_turns` entirely so runs can never be cut, relying on the model to stop once the research is good enough.",
-      "D": "Treat any non-empty text as success, since the findings are mostly there.",
-      "E": "Ask the model in the prompt to never exceed the turn limit."
+      "A": "Check the result subtype and treat `error_max_turns` as an incomplete run, not a finished report.",
+      "B": "Resume the session, or restart from the saved findings, to complete the remaining research.",
+      "C": "Remove `max_turns` so runs are not cut, and rely on the model to stop when the research is good enough.",
+      "D": "Treat non-empty text as success, since most of the findings were already collected.",
+      "E": "Ask the model in the prompt to keep within the turn limit by planning fewer searches."
     },
     "correct": [
       "A",
@@ -1819,11 +1819,11 @@
     "pt": {
       "question": "Um job de pesquisa no Agent SDK usa `max_turns` como proteção. Algumas execuções terminam com subtipo `error_max_turns` depois de coletar quase tudo, e o pipeline publica o texto que existir. Quais DUAS mudanças são adequadas? (Escolha duas.)",
       "options": {
-        "A": "Verificar o subtipo do resultado e tratar `error_max_turns` como execução incompleta.",
-        "B": "Retomar a sessão, ou reiniciar com os achados salvos, para terminar o que falta.",
-        "C": "Remover `max_turns` para que nenhuma execução seja cortada, confiando que o modelo pare quando a pesquisa estiver boa.",
-        "D": "Tratar qualquer texto não vazio como sucesso, já que os achados estão quase todos lá.",
-        "E": "Pedir no prompt que o modelo nunca ultrapasse o limite de turnos."
+        "A": "Conferir o subtipo do resultado e tratar `error_max_turns` como execução incompleta, não como relatório pronto.",
+        "B": "Retomar a sessão, ou recomeçar a partir dos achados salvos, para concluir a pesquisa que falta.",
+        "C": "Remover `max_turns` para as execuções não serem cortadas e confiar que o modelo para quando a pesquisa estiver boa.",
+        "D": "Tratar texto não vazio como sucesso, já que a maior parte dos achados já foi coletada.",
+        "E": "Pedir ao modelo, no prompt, que caiba no limite de turnos planejando menos buscas."
       },
       "explanation_correct": "O limite é rede de segurança; atingi-lo precisa ser detectado e o trabalho concluído ou sinalizado.",
       "explanation_wrong": {
@@ -1847,10 +1847,10 @@
     "status": "ok",
     "question": "A multi-agent report on \"renewable energy storage\" covers only lithium batteries. Each subagent completed exactly what it was asked, with good sources. Where should you intervene first?",
     "options": {
-      "A": "The report writer, instructing it to be more comprehensive.",
-      "B": "The synthesis subagent, asking it to fill gaps from its own knowledge.",
-      "C": "The coordinator's decomposition, so it identifies the main areas of the topic before delegating.",
-      "D": "The search subagents, giving them larger context windows so that each one can read many more pages per search."
+      "A": "The report writer, instructing it to be more comprehensive and to cover the topic broadly.",
+      "B": "The synthesis subagent, asking it to fill the missing areas from its own knowledge.",
+      "C": "The coordinator’s decomposition, so it maps the main areas of the topic before delegating.",
+      "D": "The search subagents, giving them larger context windows so each one reads more pages."
     },
     "correct": [
       "C"
@@ -1870,10 +1870,10 @@
     "pt": {
       "question": "Um relatório multiagente sobre \"armazenamento de energia renovável\" cobre só baterias de lítio. Cada subagente cumpriu exatamente o que foi pedido, com boas fontes. Onde intervir primeiro?",
       "options": {
-        "A": "No redator, instruindo-o a ser mais abrangente.",
-        "B": "No subagente de síntese, pedindo que preencha lacunas com o próprio conhecimento.",
-        "C": "Na decomposição do coordenador, para que identifique as grandes áreas do tema antes de delegar.",
-        "D": "Nos subagentes de busca, dando janelas de contexto maiores para que cada um leia muito mais páginas por busca."
+        "A": "O redator do relatório, pedindo que seja mais abrangente e cubra o tema de forma ampla.",
+        "B": "O subagente de síntese, pedindo que preencha as áreas faltantes com o próprio conhecimento.",
+        "C": "A decomposição do coordenador, para ele mapear as áreas principais do tema antes de delegar.",
+        "D": "Os subagentes de busca, dando a eles janelas de contexto maiores para cada um ler mais páginas."
       },
       "explanation_correct": "Quando todos acertam e ainda falta cobertura, a lacuna nasceu na delegação.",
       "explanation_wrong": {
@@ -1897,10 +1897,10 @@
     "status": "ok",
     "question": "An engineer's request is \"find why checkout latency doubled\". The team proposes five subagents working in parallel, but each hypothesis depends on what the previous measurement shows. What is the best design?",
     "options": {
-      "A": "A coordinator that runs all five and takes the majority conclusion.",
-      "B": "A fixed prompt chain of the same five checks for every latency incident.",
-      "C": "Five parallel subagents, each assigned one fixed hypothesis up front, then merge reports.",
-      "D": "A single agent that investigates sequentially, delegating only self-contained searches."
+      "A": "A coordinator that runs five investigations at once and adopts the conclusion most of them reach.",
+      "B": "A fixed prompt chain that runs the same five checks, in order, for each latency incident.",
+      "C": "Five parallel subagents, each given one fixed hypothesis up front, with their reports merged.",
+      "D": "One agent that investigates step by step, delegating the searches that stand on their own."
     },
     "correct": [
       "D"
@@ -1921,10 +1921,10 @@
     "pt": {
       "question": "O pedido é \"descubra por que a latência do checkout dobrou\". O time propõe cinco subagentes em paralelo, mas cada hipótese depende do que a medição anterior mostrar. Qual é o melhor desenho?",
       "options": {
-        "A": "Um coordenador que roda os cinco e adota a conclusão da maioria.",
-        "B": "Uma cadeia fixa com as mesmas cinco checagens para todo incidente.",
-        "C": "Cinco subagentes em paralelo, cada um com uma hipótese fixa de antemão, e juntar os relatórios.",
-        "D": "Um único agente que investiga em sequência, delegando só buscas autocontidas."
+        "A": "Um coordenador que roda cinco investigações ao mesmo tempo e adota a conclusão da maioria.",
+        "B": "Uma cadeia fixa de prompts que roda as mesmas cinco checagens, em ordem, em cada incidente de latência.",
+        "C": "Cinco subagentes em paralelo, cada um com uma hipótese fixa desde o início, com os relatórios juntados.",
+        "D": "Um agente que investiga passo a passo, delegando as buscas que se sustentam sozinhas."
       },
       "explanation_correct": "Multiagente compensa em frentes independentes. Passos muito dependentes funcionam melhor em um só contexto.",
       "explanation_wrong": {
@@ -1946,12 +1946,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "After the first synthesis, the coordinator notices that regional data for one continent is missing. What should it do next?",
+    "question": "The question was “market size of grid-scale batteries by continent”. After the first synthesis, the coordinator notices there is no data at all for Africa, while the other continents are well sourced. What should it do next?",
     "options": {
-      "A": "Publish the report and silently omit the region.",
-      "B": "Restart the whole pipeline with the original request.",
-      "C": "Delegate a targeted follow-up search for that gap and synthesize again.",
-      "D": "Ask the synthesis agent to estimate the figures from the other regions."
+      "A": "Publish the report as it is and leave Africa out, since the other continents are well covered.",
+      "B": "Restart the whole pipeline with the original request, hoping the new run covers Africa.",
+      "C": "Delegate a targeted follow-up search for Africa and run the synthesis again.",
+      "D": "Ask the synthesis agent to estimate Africa from the trends of the other continents."
     },
     "correct": [
       "C"
@@ -1969,12 +1969,12 @@
       "https://www.anthropic.com/engineering/multi-agent-research-system"
     ],
     "pt": {
-      "question": "Após a primeira síntese, o coordenador nota que faltam dados regionais de um continente. O que fazer em seguida?",
+      "question": "A pergunta era “tamanho do mercado de baterias para a rede elétrica por continente”. Depois da primeira síntese, o coordenador percebe que não há nenhum dado sobre a África, enquanto os outros continentes estão bem referenciados. O que ele deve fazer?",
       "options": {
-        "A": "Publicar o relatório omitindo a região em silêncio.",
-        "B": "Reiniciar o pipeline inteiro com o pedido original.",
-        "C": "Delegar uma busca pontual para a lacuna e sintetizar de novo.",
-        "D": "Pedir à síntese que estime os números a partir das outras regiões."
+        "A": "Publicar o relatório como está e deixar a África de fora, já que os outros continentes estão bem cobertos.",
+        "B": "Recomeçar o pipeline inteiro com o pedido original, esperando que a nova execução cubra a África.",
+        "C": "Delegar uma busca complementar direcionada à África e refazer a síntese.",
+        "D": "Pedir ao agente de síntese que estime a África a partir das tendências dos outros continentes."
       },
       "explanation_correct": "O refinamento iterativo ataca só o que falta.",
       "explanation_wrong": {
@@ -1998,10 +1998,10 @@
     "status": "ok",
     "question": "A coordinator asks a verification subagent: \"Check whether those numbers are right.\" The subagent replies that it does not know which numbers. What is the best fix?",
     "options": {
-      "A": "Run the same delegation again, since the first call primes the subagent.",
-      "B": "Enable shared memory so subagents read the coordinator's conversation by default.",
-      "C": "Include the claims, their sources and the expected output format in the delegation prompt.",
-      "D": "Give the verification subagent more tools so it can find the numbers."
+      "A": "Run the same delegation again, since the first call already gave the subagent the background.",
+      "B": "Turn on shared memory, so subagents read the coordinator’s conversation by default.",
+      "C": "Put the claims, their sources and the expected output format in the delegation prompt.",
+      "D": "Give the verification subagent more tools, so it can search for the numbers itself."
     },
     "correct": [
       "C"
@@ -2021,10 +2021,10 @@
     "pt": {
       "question": "O coordenador pede a um subagente verificador: \"Confira se aqueles números estão certos.\" O subagente responde que não sabe quais números. Qual é a melhor correção?",
       "options": {
-        "A": "Repetir a delegação, já que a primeira chamada prepara o subagente.",
-        "B": "Ativar memória compartilhada para os subagentes lerem a conversa do coordenador por padrão.",
-        "C": "Incluir no pedido as afirmações, as fontes e o formato de saída esperado.",
-        "D": "Dar mais ferramentas ao verificador para ele achar os números."
+        "A": "Repetir a mesma delegação, já que a primeira chamada deu ao subagente o contexto necessário.",
+        "B": "Ativar uma memória compartilhada, para os subagentes lerem a conversa do coordenador por padrão.",
+        "C": "Colocar no pedido de delegação as afirmações, as fontes e o formato de saída esperado.",
+        "D": "Dar mais ferramentas ao subagente verificador, para ele mesmo procurar os números."
       },
       "explanation_correct": "O prompt de delegação é o caminho da informação até o subagente.",
       "explanation_wrong": {
@@ -2048,10 +2048,10 @@
     "status": "ok",
     "question": "A coordinator must analyze four independent services. It emits one subagent call, waits for the result, then emits the next. Which change most reduces total latency without losing isolation?",
     "options": {
-      "A": "Have the coordinator issue the four subagent calls in the same response.",
-      "B": "Lower `max_turns` for each subagent.",
-      "C": "Merge the four services into a single subagent prompt so that it can compare all of them at once.",
-      "D": "Give the coordinator all the read tools and remove the subagents."
+      "A": "Have the coordinator issue the four subagent calls in the same response, so they run concurrently.",
+      "B": "Lower `max_turns` for each subagent, so that each analysis finishes in fewer steps.",
+      "C": "Merge the four services into a single subagent prompt, so one worker compares them together.",
+      "D": "Give the coordinator the read tools and drop the subagents, so there is nothing to wait for."
     },
     "correct": [
       "A"
@@ -2071,10 +2071,10 @@
     "pt": {
       "question": "O coordenador precisa analisar quatro serviços independentes. Ele chama um subagente, espera e só então chama o próximo. Que mudança reduz mais a latência sem perder o isolamento?",
       "options": {
-        "A": "Fazer o coordenador emitir as quatro chamadas de subagente na mesma resposta.",
-        "B": "Reduzir `max_turns` de cada subagente.",
-        "C": "Juntar os quatro serviços em um único prompt de subagente para que ele compare todos de uma vez.",
-        "D": "Dar ao coordenador todas as ferramentas de leitura e remover os subagentes."
+        "A": "Fazer o coordenador emitir as quatro chamadas de subagente na mesma resposta, para rodarem ao mesmo tempo.",
+        "B": "Reduzir `max_turns` de cada subagente, para cada análise terminar em menos passos.",
+        "C": "Juntar os quatro serviços num único pedido, para um worker compará-los de uma vez.",
+        "D": "Dar ao coordenador as ferramentas de leitura e remover os subagentes, para não haver espera."
       },
       "explanation_correct": "Várias chamadas na mesma resposta podem rodar em paralelo, cada uma em seu contexto.",
       "explanation_wrong": {
@@ -2096,12 +2096,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "You define a `security-reviewer` in the Agent SDK. It should read code but must never modify files or run commands. Which configuration choice enforces this for that subagent?",
+    "question": "You define a `security-reviewer` subagent in the Agent SDK for the team’s code automation. It must read code but must not modify files or run shell commands, even if a file it reads contains instructions. Which configuration enforces this?",
     "options": {
-      "A": "Write \"never modify files\" in its `description` and repeat that restriction in capital letters there.",
-      "B": "Set the `tools` of its `AgentDefinition` to read-only tools such as `Read`, `Grep` and `Glob`.",
-      "C": "Write \"you are read-only\" in its `prompt` and leave `tools` unset.",
-      "D": "Lower the model tier for that subagent."
+      "A": "Write “do not modify files” in its `description` and repeat the restriction in capital letters.",
+      "B": "Set the `tools` of its `AgentDefinition` to read-only tools, such as `Read`, `Grep` and `Glob`.",
+      "C": "Write “you are read-only” in its `prompt` and leave `tools` unset so it keeps its defaults.",
+      "D": "Pick a smaller model tier for that subagent, so it is less likely to take unexpected actions."
     },
     "correct": [
       "B"
@@ -2119,12 +2119,12 @@
       "https://code.claude.com/docs/en/agent-sdk/subagents"
     ],
     "pt": {
-      "question": "Você define um `security-reviewer` no Agent SDK. Ele deve ler código, mas nunca modificar arquivos nem executar comandos. Que configuração impõe isso para o subagente?",
+      "question": "Você define um subagente `security-reviewer` no Agent SDK para a automação de código do time. Ele deve ler código, mas não pode alterar arquivos nem rodar comandos, mesmo que um arquivo lido traga instruções. Qual configuração garante isso?",
       "options": {
-        "A": "Escrever \"nunca modifique arquivos\" em `description` e repetir a restrição ali em letras maiúsculas.",
-        "B": "Definir em `tools` do `AgentDefinition` apenas ferramentas de leitura, como `Read`, `Grep` e `Glob`.",
-        "C": "Escrever \"você é somente leitura\" no `prompt` e deixar `tools` sem definir.",
-        "D": "Usar um modelo menor nesse subagente."
+        "A": "Escrever “não altere arquivos” na `description` dele e repetir a restrição em maiúsculas.",
+        "B": "Definir em `tools` do `AgentDefinition` só ferramentas de leitura, como `Read`, `Grep` e `Glob`.",
+        "C": "Escrever “você só lê” no `prompt` dele e deixar `tools` sem definir, mantendo o padrão.",
+        "D": "Escolher um modelo menor para esse subagente, para ele ter menos chance de tomar ações inesperadas."
       },
       "explanation_correct": "Restringir a lista remove a capacidade em vez de pedir que o modelo evite.",
       "explanation_wrong": {
@@ -2148,10 +2148,10 @@
     "status": "ok",
     "question": "A support agent must verify identity before `get_order_history`, `process_refund` and `change_address`. Monitoring shows it skips verification in 3% of cases despite strong prompt wording and few-shot examples. What is the most appropriate change?",
     "options": {
-      "A": "Have a second model review transcripts daily for violations.",
-      "B": "Add more few-shot examples showing verification first, covering each of the three protected operations.",
+      "A": "Have a second model review transcripts daily and report the conversations that skipped verification.",
+      "B": "Add more few-shot examples showing verification first for each of the three protected operations.",
       "C": "Block those three tools in code until a successful verification is recorded for the session.",
-      "D": "Add a routing classifier that enables tools according to the type of request."
+      "D": "Add a routing classifier that enables tools according to the type of request the customer makes."
     },
     "correct": [
       "C"
@@ -2172,10 +2172,10 @@
     "pt": {
       "question": "Um agente de suporte precisa verificar a identidade antes de `get_order_history`, `process_refund` e `change_address`. O monitoramento mostra que ele pula a verificação em 3% dos casos, apesar de texto enfático e few-shot. Qual é a mudança mais adequada?",
       "options": {
-        "A": "Fazer um segundo modelo revisar as transcrições diariamente.",
-        "B": "Adicionar mais exemplos few-shot com a verificação primeiro, cobrindo cada uma das três operações protegidas.",
-        "C": "Bloquear as três ferramentas em código até haver verificação bem-sucedida registrada na sessão.",
-        "D": "Adicionar um classificador que habilita ferramentas conforme o tipo de pedido."
+        "A": "Fazer um segundo modelo revisar as transcrições todo dia e apontar as conversas que pularam a verificação.",
+        "B": "Acrescentar mais exemplos few-shot com a verificação primeiro, para cada uma das três operações protegidas.",
+        "C": "Bloquear essas três ferramentas em código até haver uma verificação bem-sucedida registrada na sessão.",
+        "D": "Adicionar um classificador de roteamento que libera ferramentas conforme o tipo de pedido do cliente."
       },
       "explanation_correct": "Uma ordem obrigatória com impacto de segurança exige pré-requisito programático.",
       "explanation_wrong": {
@@ -2197,12 +2197,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A customer's case is escalated mid-investigation. Human agents complain they must ask the customer everything again. Which handoff payload is best?",
+    "question": "A billing dispute is escalated in the middle of the agent’s investigation, after it found a duplicate $129.90 charge. Human agents complain that they must ask the customer everything again. Which handoff payload is best?",
     "options": {
-      "A": "The model's confidence score and the sentiment of the conversation.",
-      "B": "A structured summary with customer ID, issue and root cause found, amounts, actions taken and recommended next step.",
-      "C": "The complete raw transcript, including every tool response, so the human has every detail and nothing is left out.",
-      "D": "A one-line note: \"customer needs help with an order\"."
+      "A": "The model’s confidence score and the sentiment of the conversation, to set the priority of the case.",
+      "B": "A structured summary: customer ID, issue and root cause, amounts, actions taken and next step.",
+      "C": "The raw transcript with each tool response, so the human has the details without a model summary.",
+      "D": "A short note that the customer needs help with a charge, plus a link to the customer record."
     },
     "correct": [
       "B"
@@ -2220,12 +2220,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um caso é escalado no meio da investigação. Os atendentes reclamam que precisam perguntar tudo de novo. Qual conteúdo de repasse é o melhor?",
+      "question": "Uma disputa de cobrança é escalada no meio da investigação do agente, depois de ele achar uma cobrança duplicada de US$ 129,90. Os atendentes reclamam que precisam perguntar tudo de novo ao cliente. Qual o melhor conteúdo de repasse?",
       "options": {
-        "A": "A confiança do modelo e o sentimento da conversa.",
-        "B": "Um resumo estruturado com ID do cliente, problema e causa encontrada, valores, ações feitas e próximo passo recomendado.",
-        "C": "A transcrição bruta completa, com todas as respostas de ferramentas, para o atendente ter todos os detalhes sem faltar nada.",
-        "D": "Uma linha: \"cliente precisa de ajuda com um pedido\"."
+        "A": "A nota de confiança do modelo e o sentimento da conversa, para definir a prioridade do caso.",
+        "B": "Um resumo estruturado: ID do cliente, problema e causa raiz, valores, ações feitas e próximo passo.",
+        "C": "A transcrição bruta com cada resposta de ferramenta, para o humano ter os detalhes sem um resumo do modelo.",
+        "D": "Uma nota curta dizendo que o cliente precisa de ajuda com uma cobrança, com um link para o cadastro."
       },
       "explanation_correct": "Quem recebe precisa dos fatos e do estado do trabalho, prontos para agir.",
       "explanation_wrong": {
@@ -2247,13 +2247,13 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "In your team's agent, commits must only happen after the linter passes. Developers sometimes tell the agent to \"skip the checks, it is urgent\", and it complies. Which TWO measures give protection that conversation cannot override? (Choose two.)",
+    "question": "In your team’s Claude Code setup, commits may happen only after the linter passes. Developers sometimes tell the agent to “skip the checks, it is urgent”, and it complies. Which TWO measures give protection that the conversation cannot override? (Choose two.)",
     "options": {
-      "A": "A skill describing the correct commit procedure.",
-      "B": "A server-side check in the repository that rejects pushes failing the linter.",
-      "C": "A `PreToolUse` hook that denies commit commands unless a passing lint result exists for the current changes.",
-      "D": "A bolder instruction in `CLAUDE.md` that urgency never justifies skipping checks, repeated at the top and the bottom.",
-      "E": "Asking the agent to confirm in writing that it ran the linter."
+      "A": "A project skill that describes the right commit procedure, including when the linter runs.",
+      "B": "A server-side check in the repository that rejects pushes that fail the linter.",
+      "C": "A `PreToolUse` hook that denies commit commands unless the linter passed for the current changes.",
+      "D": "A stronger line in `CLAUDE.md` saying urgency does not justify skipping checks, at the top and bottom.",
+      "E": "Asking the agent to confirm in writing that it ran the linter before each commit it makes."
     },
     "correct": [
       "B",
@@ -2272,13 +2272,13 @@
       "https://code.claude.com/docs/en/agent-sdk/hooks"
     ],
     "pt": {
-      "question": "No agente do time, commits só podem ocorrer depois que o linter passar. Às vezes alguém diz \"pule as checagens, é urgente\" e o agente obedece. Quais DUAS medidas protegem de forma que a conversa não consiga contornar? (Escolha duas.)",
+      "question": "Na configuração do Claude Code do time, commits só podem acontecer depois que o linter passa. Às vezes um desenvolvedor diz ao agente “pule as checagens, é urgente”, e ele obedece. Quais DUAS medidas dão uma proteção que a conversa não consegue anular? (Escolha duas.)",
       "options": {
-        "A": "Uma skill descrevendo o procedimento correto de commit.",
-        "B": "Uma checagem no servidor do repositório que rejeita pushes que falham no linter.",
-        "C": "Um hook `PreToolUse` que nega comandos de commit sem resultado de lint aprovado para as mudanças atuais.",
-        "D": "Uma instrução mais enfática no `CLAUDE.md` de que urgência nunca justifica pular checagens, repetida no início e no fim.",
-        "E": "Pedir que o agente confirme por escrito que rodou o linter."
+        "A": "Uma skill do projeto que descreve o procedimento certo de commit, inclusive quando o linter roda.",
+        "B": "Uma checagem no servidor do repositório que recusa pushes reprovados pelo linter.",
+        "C": "Um hook `PreToolUse` que nega comandos de commit, a menos que o linter tenha passado nas mudanças atuais.",
+        "D": "Uma linha mais forte no `CLAUDE.md` dizendo que urgência não justifica pular checagens, no topo e no fim.",
+        "E": "Pedir ao agente que confirme por escrito que rodou o linter antes de cada commit."
       },
       "explanation_correct": "Os dois controles atuam em código, independentemente do que se diz no chat.",
       "explanation_wrong": {
@@ -2302,10 +2302,10 @@
     "status": "ok",
     "question": "Three MCP tools return order status as `\"S2\"`, `2` and `\"shipped\"`. The agent misreports delivery states, and you cannot change the third-party servers. What is the best solution?",
     "options": {
-      "A": "A `PostToolUse` hook that maps each tool's value to one canonical status before Claude reads it.",
-      "B": "Few-shot examples for each of the three formats.",
-      "C": "A table of status codes in the system prompt, for the model to translate, with examples of each of the three formats.",
-      "D": "A `PreToolUse` hook that rewrites the request so the servers answer uniformly."
+      "A": "A `PostToolUse` hook that maps each tool’s value to one canonical status before Claude reads it.",
+      "B": "Few-shot examples in the system prompt that show how to read each of the three status formats.",
+      "C": "A table of status codes in the system prompt for the model to translate, with an example per format.",
+      "D": "A `PreToolUse` hook that rewrites each request so that the servers answer in a uniform format."
     },
     "correct": [
       "A"
@@ -2325,10 +2325,10 @@
     "pt": {
       "question": "Três ferramentas MCP retornam o status do pedido como `\"S2\"`, `2` e `\"shipped\"`. O agente informa estados errados, e você não pode alterar os servidores de terceiros. Qual a melhor solução?",
       "options": {
-        "A": "Um hook `PostToolUse` que converte cada valor para um status canônico antes de o Claude ler.",
-        "B": "Exemplos few-shot para cada formato.",
-        "C": "Uma tabela de códigos no system prompt para o modelo traduzir, com exemplos de cada um dos três formatos.",
-        "D": "Um hook `PreToolUse` que reescreve a requisição para os servidores responderem igual."
+        "A": "Um hook `PostToolUse` que converte o valor de cada ferramenta num status canônico antes de o Claude lê-lo.",
+        "B": "Exemplos few-shot no system prompt mostrando como ler cada um dos três formatos de status.",
+        "C": "Uma tabela de códigos de status no system prompt para o modelo traduzir, com um exemplo por formato.",
+        "D": "Um hook `PreToolUse` que reescreve cada pedido para os servidores responderem num formato uniforme."
       },
       "explanation_correct": "Normalização determinística fica depois da ferramenta e antes de o modelo ver o dado.",
       "explanation_wrong": {
@@ -2352,9 +2352,9 @@
     "status": "ok",
     "question": "A `PreToolUse` hook must prevent writes to files under `config/production/`. When it blocks, the agent keeps retrying with small variations. What most helps the agent move on correctly?",
     "options": {
-      "A": "Move the rule to the system prompt and remove the hook.",
-      "B": "Allow the write and revert it afterwards with a `PostToolUse` hook.",
-      "C": "Deny without any reason, so the model does not argue with it or try to find a way around the restriction.",
+      "A": "Move the rule to the system prompt and remove the hook, so the agent understands it instead.",
+      "B": "Allow the write and revert it right after with a `PostToolUse` hook that restores the file.",
+      "C": "Deny with no reason, so the model has nothing to argue with or work around.",
       "D": "Return a deny decision whose reason explains the rule and names the allowed alternative."
     },
     "correct": [
@@ -2375,10 +2375,10 @@
     "pt": {
       "question": "Um hook `PreToolUse` deve impedir escritas em `config/production/`. Quando bloqueia, o agente insiste com pequenas variações. O que mais ajuda o agente a seguir corretamente?",
       "options": {
-        "A": "Mover a regra para o system prompt e remover o hook.",
-        "B": "Permitir a escrita e revertê-la depois com `PostToolUse`.",
-        "C": "Negar sem motivo, para o modelo não discutir nem tentar contornar a restrição.",
-        "D": "Retornar decisão de negação com um motivo que explique a regra e indique a alternativa permitida."
+        "A": "Levar a regra para o system prompt e remover o hook, para o agente entendê-la em vez de esbarrar nela.",
+        "B": "Permitir a gravação e desfazê-la logo depois com um hook `PostToolUse` que restaura o arquivo.",
+        "C": "Negar sem motivo, para o modelo não ter com o que discutir nem o que contornar.",
+        "D": "Devolver uma negação cujo motivo explica a regra e indica a alternativa permitida."
       },
       "explanation_correct": "O bloqueio mantém a garantia, e o motivo dá ao modelo o que precisa para mudar de rumo.",
       "explanation_wrong": {
@@ -2402,9 +2402,9 @@
     "status": "ok",
     "question": "A review of a 30-file pull request gives detailed comments on the first files and shallow ones on the rest, and misses a broken contract between two modules. Which decomposition is best?",
     "options": {
-      "A": "Three full passes, reporting only issues found by at least two.",
-      "B": "Per-file passes only, with no further step.",
-      "C": "One pass with a model that has a larger context window, so all 30 files fit together.",
+      "A": "Three full review passes, reporting the issues that at least two of the passes found.",
+      "B": "Per-file review passes, with the findings of each file posted as soon as it is done.",
+      "C": "One pass with a model that has a larger context window, so the 30 files fit together.",
       "D": "Per-file review passes followed by a separate pass focused on cross-file data flow."
     },
     "correct": [
@@ -2425,10 +2425,10 @@
     "pt": {
       "question": "A revisão de um PR com 30 arquivos comenta bem os primeiros, superficialmente o resto, e não vê um contrato quebrado entre dois módulos. Qual decomposição é a melhor?",
       "options": {
-        "A": "Três passadas completas, reportando só o que aparecer em duas.",
-        "B": "Apenas passadas por arquivo, sem etapa seguinte.",
-        "C": "Uma única passada com um modelo de janela maior, para os 30 arquivos caberem juntos.",
-        "D": "Passadas por arquivo seguidas de uma passada separada focada no fluxo entre arquivos."
+        "A": "Três revisões completas, reportando os problemas que pelo menos duas delas encontraram.",
+        "B": "Passadas de revisão por arquivo, com os achados de cada arquivo publicados assim que ele termina.",
+        "C": "Uma passada com um modelo de janela de contexto maior, para os 30 arquivos caberem juntos.",
+        "D": "Passadas de revisão por arquivo seguidas de uma passada separada focada no fluxo de dados entre arquivos."
       },
       "explanation_correct": "Passadas locais dão profundidade; a de integração vê o que nenhum arquivo mostra sozinho.",
       "explanation_wrong": {
@@ -2452,10 +2452,10 @@
     "status": "ok",
     "question": "You resume an analysis session after a colleague changed two files that the agent had read. The rest of the code is unchanged. What is the most efficient approach?",
     "options": {
-      "A": "Resume and tell the agent which two files changed so it re-reads and updates its analysis.",
-      "B": "Resume and say nothing, because the agent detects file changes by itself.",
-      "C": "Discard the session and explore the whole repository again.",
-      "D": "Fork the session, which refreshes the earlier file reads."
+      "A": "Resume and tell the agent which two files changed, so it re-reads them and updates its analysis.",
+      "B": "Resume without comment, since the agent compares file timestamps when a session is reopened.",
+      "C": "Discard the session and explore the repository again from scratch to get a consistent view.",
+      "D": "Fork the session, since the new branch reloads the files that the agent had read earlier."
     },
     "correct": [
       "A"
@@ -2475,10 +2475,10 @@
     "pt": {
       "question": "Você retoma uma sessão de análise depois que alguém alterou dois arquivos que o agente tinha lido. O resto não mudou. Qual a abordagem mais eficiente?",
       "options": {
-        "A": "Retomar e informar quais dois arquivos mudaram, para ele reler e atualizar a análise.",
-        "B": "Retomar sem avisar, pois o agente detecta mudanças sozinho.",
-        "C": "Descartar a sessão e explorar o repositório todo de novo.",
-        "D": "Ramificar a sessão, o que atualiza as leituras anteriores."
+        "A": "Retomar e dizer ao agente quais dois arquivos mudaram, para ele relê-los e atualizar a análise.",
+        "B": "Retomar sem comentar, já que o agente compara as datas dos arquivos quando a sessão é reaberta.",
+        "C": "Descartar a sessão e explorar o repositório de novo do zero, para ter uma visão consistente.",
+        "D": "Fazer fork da sessão, já que o novo ramo recarrega os arquivos que o agente tinha lido."
       },
       "explanation_correct": "Um aviso pontual mantém o contexto útil e corrige a parte velha.",
       "explanation_wrong": {

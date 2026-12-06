@@ -8,13 +8,13 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "After a long chat is summarized, the agent forgets the exact refund amount and the promised date. Which TWO measures address this? (Choose two.)",
+    "question": "In a 40-turn support chat, older turns are summarized to save context. Afterward the agent forgets the exact refund amount ($129.90) and the promised delivery date. Which TWO measures address this? (Choose two.)",
     "options": {
-      "A": "Keep a structured \"case facts\" block with amounts, dates, order numbers and statuses.",
-      "B": "Rely on the model remembering turns it no longer receives.",
-      "C": "Include that block in every request, outside the summarized history.",
-      "D": "Ask the customer to repeat the details each time.",
-      "E": "Summarize more aggressively to save room."
+      "A": "Keep a structured case-facts block with amounts, dates, order numbers and statuses.",
+      "B": "Count on the model remembering the earlier turns that are no longer being sent.",
+      "C": "Send that block with each request, outside of the summarized history.",
+      "D": "Ask the customer to repeat the key details at the start of each new message.",
+      "E": "Summarize more aggressively, so there is more room left for the new turns."
     },
     "correct": [
       "A",
@@ -34,13 +34,13 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Depois que um chat longo é resumido, o agente esquece o valor exato do reembolso e a data prometida. Quais DUAS medidas resolvem? (Escolha duas.)",
+      "question": "Num chat de suporte com 40 turnos, os turnos antigos são resumidos para economizar contexto. Depois disso, o agente esquece o valor exato do reembolso (US$ 129,90) e a data de entrega prometida. Quais DUAS medidas resolvem? (Escolha duas.)",
       "options": {
-        "A": "Manter um bloco estruturado de \"fatos do caso\" com valores, datas, pedidos e status.",
-        "B": "Contar que o modelo lembre turnos que não recebe mais.",
-        "C": "Incluir esse bloco em toda requisição, fora do histórico resumido.",
-        "D": "Pedir ao cliente que repita os dados toda vez.",
-        "E": "Resumir ainda mais para ganhar espaço."
+        "A": "Manter um bloco estruturado de fatos do caso, com valores, datas, números de pedido e status.",
+        "B": "Contar que o modelo se lembre dos turnos antigos que não estão mais sendo enviados.",
+        "C": "Enviar esse bloco em cada pedido, fora do histórico resumido.",
+        "D": "Pedir ao cliente que repita os detalhes principais no início de cada nova mensagem.",
+        "E": "Resumir de forma mais agressiva, para sobrar mais espaço para os turnos novos."
       },
       "explanation_correct": "Resumos borram valores precisos. Guarde fatos concretos num registro que nunca é comprimido.",
       "explanation_wrong": {
@@ -62,12 +62,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "`lookup_order` returns 45 fields, and after a few lookups the context is mostly irrelevant data. What should you do?",
+    "question": "The support agent’s `lookup_order` tool returns 45 fields per order. After four or five lookups in one conversation, most of the context is warehouse codes and audit metadata, and answers get worse. What should you do?",
     "options": {
-      "A": "Raise the context window and keep all fields.",
-      "B": "Ask the model to ignore irrelevant fields.",
-      "C": "Call the tool less often by guessing order details.",
-      "D": "Trim each tool result to the fields relevant to the task before it enters context."
+      "A": "Move to a larger context window and keep the 45 fields in each result.",
+      "B": "Ask the model in the prompt to ignore the fields it does not need.",
+      "C": "Call the tool less often, inferring the order details from the earlier lookups.",
+      "D": "Trim each tool result to the fields the task needs before it enters context."
     },
     "correct": [
       "D"
@@ -86,12 +86,12 @@
       "https://www.anthropic.com/engineering/writing-tools-for-agents"
     ],
     "pt": {
-      "question": "`lookup_order` devolve 45 campos, e após algumas consultas o contexto vira quase só dado irrelevante. O que fazer?",
+      "question": "A ferramenta `lookup_order` do agente de suporte devolve 45 campos por pedido. Depois de quatro ou cinco consultas numa conversa, a maior parte do contexto são códigos de depósito e metadados de auditoria, e as respostas pioram. O que fazer?",
       "options": {
-        "A": "Aumentar a janela e manter todos os campos.",
-        "B": "Pedir ao modelo que ignore os irrelevantes.",
-        "C": "Chamar menos a ferramenta, chutando dados dos pedidos.",
-        "D": "Reduzir cada resultado aos campos relevantes antes de entrar no contexto."
+        "A": "Passar para uma janela de contexto maior e manter os 45 campos em cada resultado.",
+        "B": "Pedir no prompt que o modelo ignore os campos de que não precisa.",
+        "C": "Chamar a ferramenta menos vezes, deduzindo detalhes a partir de consultas anteriores.",
+        "D": "Reduzir cada resultado aos campos que a tarefa precisa antes de entrar no contexto."
       },
       "explanation_correct": "Contexto é orçamento. Filtre na origem, na ferramenta ou num hook de pós-processamento.",
       "explanation_wrong": {
@@ -113,12 +113,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A synthesis agent receives a very long concatenation of findings and consistently misses points from the middle. What helps most?",
+    "question": "The synthesis agent of your research system receives the findings of six subagents concatenated into one block of about 70,000 tokens. Its reports regularly miss points that came from the middle subagents. What helps most?",
     "options": {
-      "A": "Remove all section headers and separators to save tokens, so that the findings in the middle take up a smaller share of the window.",
-      "B": "Put a summary of key findings at the start and organize the details under explicit section headers.",
-      "C": "Send the findings twice in a row.",
-      "D": "Move the most important findings to the middle."
+      "A": "Remove the section headers and separators to save tokens, so the middle takes less room.",
+      "B": "Put a summary of the key findings first and organize details under explicit headers.",
+      "C": "Send the block of findings twice in a row, so each part gets a second reading.",
+      "D": "Move the most important findings to the middle of the block, where they are missed."
     },
     "correct": [
       "B"
@@ -137,12 +137,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um agente de síntese recebe uma concatenação muito longa de achados e sempre perde pontos do meio. O que ajuda mais?",
+      "question": "O agente de síntese do seu sistema de pesquisa recebe os achados de seis subagentes concatenados num bloco de cerca de 70.000 tokens. Os relatórios dele costumam perder pontos vindos dos subagentes do meio. O que ajuda mais?",
       "options": {
-        "A": "Remover títulos e separadores para economizar tokens.",
-        "B": "Colocar um resumo dos principais achados no início e organizar os detalhes sob títulos explícitos.",
-        "C": "Enviar os achados duas vezes seguidas.",
-        "D": "Mover os achados mais importantes para o meio."
+        "A": "Tirar os títulos e separadores de seção para economizar tokens, para o meio ocupar menos.",
+        "B": "Pôr primeiro um resumo dos achados principais e organizar os detalhes sob títulos explícitos.",
+        "C": "Enviar o bloco de achados duas vezes seguidas, para cada parte ter uma segunda leitura.",
+        "D": "Mover os achados mais importantes para o meio do bloco, onde eles se perdem."
       },
       "explanation_correct": "Modelos lidam melhor com o começo e o fim de entradas longas. Organize o importante de acordo e dê marcos. Em documentos longos, coloque também a pergunta depois deles.",
       "explanation_wrong": {
@@ -164,12 +164,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Your chat application sends only the latest user message to the API to save tokens, and the assistant loses the thread. What is the correct approach?",
+    "question": "Your internal coding assistant, built on the Messages API, sends only the latest user message to save tokens. When a developer says “now apply the same change to the Java client”, the assistant has no idea what change was meant. What is the correct approach?",
     "options": {
-      "A": "Keep sending only the latest message, but begin it with \"as discussed earlier\" so that the model retrieves the relevant part of the conversation.",
-      "B": "Rely on the API to store the conversation automatically in a stateless Messages call.",
-      "C": "Send the conversation history needed for coherence, managing its size with compaction, clearing or structured notes.",
-      "D": "Lower `max_tokens` to make room for memory."
+      "A": "Keep sending the latest message, but start it with “as discussed earlier” so the model recalls it.",
+      "B": "Rely on the API to keep the conversation on the server between stateless Messages calls.",
+      "C": "Send the history needed for coherence, keeping its size in check with compaction or notes.",
+      "D": "Lower `max_tokens` on each request, so more of the window is left for earlier turns."
     },
     "correct": [
       "C"
@@ -189,12 +189,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Seu chat envia à API só a última mensagem para economizar tokens, e o assistente perde o fio. Qual é a abordagem correta?",
+      "question": "Seu assistente interno de código, feito com a Messages API, envia só a última mensagem do usuário para economizar tokens. Quando um desenvolvedor diz “agora aplique a mesma mudança ao cliente Java”, o assistente não sabe que mudança era. Qual a abordagem correta?",
       "options": {
-        "A": "Continuar enviando só a última, começando com \"como falamos antes\".",
-        "B": "Contar que a API armazene a conversa numa chamada stateless.",
-        "C": "Enviar o histórico necessário à coerência, controlando o tamanho com compactação, limpeza ou notas estruturadas.",
-        "D": "Reduzir `max_tokens` para abrir espaço à memória."
+        "A": "Continuar enviando a última mensagem, mas começá-la com “como falamos antes” para o modelo lembrar.",
+        "B": "Contar que a API guarda a conversa no servidor entre chamadas sem estado da Messages API.",
+        "C": "Enviar o histórico necessário para a coerência, controlando o tamanho com compactação ou notas.",
+        "D": "Baixar o `max_tokens` de cada pedido, para sobrar mais janela para os turnos anteriores."
       },
       "explanation_correct": "A continuidade vem das mensagens enviadas. Reduza o histórico deliberadamente em vez de descartá-lo.",
       "explanation_wrong": {
@@ -216,12 +216,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A customer writes: \"I do not want a bot. Transfer me to a person now.\" What should the agent do?",
+    "question": "In the second message of a chat about a late order, a customer writes: “I do not want a bot. Transfer me to a person now.” The agent could probably solve the issue. What should it do?",
     "options": {
-      "A": "Escalate immediately, with a summary of what is known.",
-      "B": "Run sentiment analysis before deciding.",
-      "C": "Ask the customer to explain why they prefer a human.",
-      "D": "Try to solve the issue first and offer a human only if it fails."
+      "A": "Escalate right away, with a summary of what is known about the case.",
+      "B": "Run a sentiment analysis on the message before deciding what to do.",
+      "C": "Ask the customer to explain why they would prefer to talk to a human.",
+      "D": "Try to solve the issue first and offer a human if the attempt fails."
     },
     "correct": [
       "A"
@@ -239,12 +239,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "O cliente escreve: \"Não quero um robô. Me transfira para uma pessoa agora.\" O que o agente deve fazer?",
+      "question": "Na segunda mensagem de um chat sobre um pedido atrasado, um cliente escreve: “Não quero falar com robô. Me transfira para uma pessoa agora.” O agente provavelmente conseguiria resolver. O que ele deve fazer?",
       "options": {
-        "A": "Escalar imediatamente, com um resumo do que se sabe.",
-        "B": "Rodar análise de sentimento antes de decidir.",
-        "C": "Pedir que explique por que prefere um humano.",
-        "D": "Tentar resolver primeiro e oferecer um humano só se falhar."
+        "A": "Escalar de imediato, com um resumo do que se sabe sobre o caso.",
+        "B": "Rodar uma análise de sentimento na mensagem antes de decidir o que fazer.",
+        "C": "Pedir ao cliente que explique por que prefere falar com uma pessoa.",
+        "D": "Tentar resolver primeiro e oferecer uma pessoa se a tentativa falhar."
       },
       "explanation_correct": "Um pedido explícito por humano é gatilho por si só.",
       "explanation_wrong": {
@@ -266,12 +266,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A customer asks for compensation for a delayed delivery. Policy covers damaged items and wrong items but says nothing about delays. What should the agent do?",
+    "question": "A customer asks for compensation because a delivery arrived nine days late. Your policy covers damaged and wrong items, but says nothing about delays. The agent has a tool that can issue credits. What should the agent do?",
     "options": {
-      "A": "Apply the damaged-item compensation by analogy, since a delayed delivery also harms the customer and the policy shows the company intends to make up for harm.",
+      "A": "Apply the damaged-item compensation by analogy, since a delay also harms the customer.",
       "B": "Escalate, because this is a policy gap the agent should not decide on its own.",
-      "C": "Refuse, since anything not listed is forbidden.",
-      "D": "Offer a small credit to keep the customer happy."
+      "C": "Refuse, because compensation for delays is not among the cases the policy lists.",
+      "D": "Offer a small credit with the tool, to keep the customer satisfied with the store."
     },
     "correct": [
       "B"
@@ -289,12 +289,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um cliente pede compensação por atraso na entrega. A política cobre item danificado e item errado, mas nada sobre atraso. O que fazer?",
+      "question": "Um cliente pede compensação porque uma entrega chegou nove dias atrasada. Sua política cobre itens danificados e itens errados, mas não fala de atrasos. O agente tem uma ferramenta que emite créditos. O que ele deve fazer?",
       "options": {
-        "A": "Aplicar por analogia a compensação de item danificado.",
-        "B": "Escalar, pois é uma lacuna de política que o agente não deve decidir sozinho.",
-        "C": "Recusar, pois o que não está listado é proibido.",
-        "D": "Oferecer um pequeno crédito para agradar."
+        "A": "Aplicar por analogia a compensação de item danificado, já que o atraso também prejudica o cliente.",
+        "B": "Escalar, porque é uma lacuna da política que o agente não deve decidir sozinho.",
+        "C": "Recusar, porque compensação por atraso não está entre os casos listados na política.",
+        "D": "Oferecer um pequeno crédito com a ferramenta, para manter o cliente satisfeito com a loja."
       },
       "explanation_correct": "Escale em lacunas e exceções, não só em dificuldade.",
       "explanation_wrong": {
@@ -316,12 +316,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "`get_customer` returns three accounts matching the name given. What should the agent do?",
+    "question": "A customer named Maria Souza asks to cancel her subscription. `get_customer` returns three accounts with that name, in different cities. What should the agent do?",
     "options": {
-      "A": "Pick the first result.",
-      "B": "Apply the request to all three accounts.",
-      "C": "Pick the most recently active account.",
-      "D": "Ask for another identifier, such as email or order number, before acting."
+      "A": "Pick the first account in the results, which is the best match.",
+      "B": "Cancel the subscriptions of the three accounts to be safe.",
+      "C": "Pick the account that was active most recently and cancel it.",
+      "D": "Ask for another identifier, such as email or order number, first."
     },
     "correct": [
       "D"
@@ -339,12 +339,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "`get_customer` retorna três contas com o nome informado. O que o agente deve fazer?",
+      "question": "Uma cliente chamada Maria Souza pede para cancelar a assinatura. `get_customer` devolve três contas com esse nome, em cidades diferentes. O que o agente deve fazer?",
       "options": {
-        "A": "Escolher o primeiro resultado.",
-        "B": "Aplicar o pedido às três contas.",
-        "C": "Escolher a conta usada mais recentemente.",
-        "D": "Pedir outro identificador, como e-mail ou número do pedido, antes de agir."
+        "A": "Escolher a primeira conta dos resultados, que é a melhor correspondência.",
+        "B": "Cancelar as assinaturas das três contas, por segurança.",
+        "C": "Escolher a conta com atividade mais recente e cancelá-la.",
+        "D": "Pedir antes outro identificador, como e-mail ou número de pedido."
       },
       "explanation_correct": "Identidade ambígua se resolve com o cliente, não por probabilidade.",
       "explanation_wrong": {
@@ -366,13 +366,13 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Which TWO signals are reliable escalation triggers for an autonomous agent? (Choose two.)",
+    "question": "Your developer-productivity agent fixes CI breakages on its own and hands off to an engineer when needed. Which TWO signals are reliable escalation triggers for it? (Choose two.)",
     "options": {
-      "A": "It cannot make meaningful progress after trying the available approaches.",
-      "B": "The conversation has more than three turns.",
-      "C": "The user's message has negative sentiment.",
+      "A": "It cannot make meaningful progress after trying the approaches it has.",
+      "B": "The conversation with the engineer has gone past three turns.",
+      "C": "The engineer’s latest message has a negative or irritated tone.",
       "D": "The model rates its own confidence below 7 out of 10.",
-      "E": "The request needs an exception or falls outside what documented policy covers."
+      "E": "The fix needs an exception or falls outside what documented policy covers."
     },
     "correct": [
       "A",
@@ -391,13 +391,13 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Quais DOIS sinais são gatilhos confiáveis de escalação para um agente autônomo? (Escolha dois.)",
+      "question": "Seu agente de produtividade conserta sozinho quebras de CI e passa para um engenheiro quando preciso. Quais DOIS sinais são gatilhos confiáveis de escalonamento para ele? (Escolha dois.)",
       "options": {
-        "A": "Não consegue progredir de forma significativa após tentar as abordagens disponíveis.",
-        "B": "A conversa tem mais de três turnos.",
-        "C": "A mensagem do usuário tem sentimento negativo.",
-        "D": "O modelo avalia a própria confiança abaixo de 7 em 10.",
-        "E": "O pedido exige uma exceção ou está fora da política documentada."
+        "A": "Ele não consegue progredir de verdade depois de tentar as abordagens que tem.",
+        "B": "A conversa com o engenheiro passou de três turnos.",
+        "C": "A última mensagem do engenheiro tem tom negativo ou irritado.",
+        "D": "O modelo dá a si mesmo confiança menor que 7 de 10.",
+        "E": "A correção exige uma exceção ou sai do que a política documentada cobre."
       },
       "explanation_correct": "Gatilhos devem refletir limites reais: autoridade e capacidade.",
       "explanation_wrong": {
@@ -419,12 +419,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A subagent hits a timeout and returns an empty list marked as success. Why is this harmful?",
+    "question": "In the monorepo assistant, a subagent that lists call sites of a function hits a timeout and returns an empty list marked as success. Why is this harmful?",
     "options": {
-      "A": "It forces the coordinator to restart everything.",
-      "B": "It makes the report longer.",
-      "C": "It increases token cost on every later call.",
-      "D": "The coordinator concludes there is nothing to find and cannot attempt recovery."
+      "A": "It forces the coordinator to restart the whole run from scratch.",
+      "B": "It makes the final change summary longer and harder to read.",
+      "C": "It raises the token cost of each later call made in the same session.",
+      "D": "The coordinator concludes there are no call sites and cannot recover."
     },
     "correct": [
       "D"
@@ -442,12 +442,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um subagente sofre timeout e retorna lista vazia marcada como sucesso. Por que é nocivo?",
+      "question": "No assistente do monorepo, um subagente que lista os pontos de chamada de uma função estoura o tempo e devolve uma lista vazia marcada como sucesso. Por que isso é prejudicial?",
       "options": {
-        "A": "Força o coordenador a reiniciar tudo.",
-        "B": "Deixa o relatório mais longo.",
-        "C": "Aumenta o custo em tokens em toda chamada posterior.",
-        "D": "O coordenador conclui que não há nada a encontrar e não tenta recuperar."
+        "A": "Obriga o coordenador a reiniciar toda a execução do zero.",
+        "B": "Deixa o resumo final da mudança mais longo e difícil de ler.",
+        "C": "Aumenta o custo em tokens de cada chamada seguinte na sessão.",
+        "D": "O coordenador conclui que não há chamadas e não consegue se recuperar."
       },
       "explanation_correct": "A falha silenciosa é a pior: parece um fato.",
       "explanation_wrong": {
@@ -469,12 +469,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A document analysis subagent can read only 7 of 10 sources because one repository is unreachable even after local retries. What should it return?",
+    "question": "A document analysis subagent in your research system can read 7 of 10 sources, because one repository stays unreachable after three local retries. The coordinator is waiting for its result. What should it return?",
     "options": {
-      "A": "Only the findings from the 7 readable sources, presented as a normal complete result so that the report generation is not disrupted.",
-      "B": "The findings from the 7, plus what failed, what was attempted and possible alternatives.",
-      "C": "Only a generic \"analysis failed\" status.",
-      "D": "An exception that terminates the whole workflow."
+      "A": "The findings from the 7 sources, presented as a normal result so report generation goes on.",
+      "B": "The findings from the 7, plus what failed, what was tried and possible alternatives.",
+      "C": "A generic “analysis failed” status, so the coordinator decides how to proceed.",
+      "D": "An exception that stops the workflow, so no report is built on partial input."
     },
     "correct": [
       "B"
@@ -492,12 +492,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um subagente de análise lê só 7 de 10 fontes porque um repositório está inacessível mesmo após tentativas locais. O que retornar?",
+      "question": "Um subagente de análise de documentos do seu sistema de pesquisa consegue ler 7 de 10 fontes, porque um repositório continua inacessível depois de três tentativas locais. O coordenador está esperando o resultado. O que ele deve devolver?",
       "options": {
-        "A": "Só os achados das 7, apresentados como resultado completo e normal.",
+        "A": "Os achados das 7 fontes, apresentados como resultado normal para a geração do relatório seguir.",
         "B": "Os achados das 7, mais o que falhou, o que foi tentado e alternativas possíveis.",
-        "C": "Só um status genérico \"análise falhou\".",
-        "D": "Uma exceção que encerra o fluxo inteiro."
+        "C": "Um status genérico de “análise falhou”, para o coordenador decidir como seguir.",
+        "D": "Uma exceção que para o fluxo, para nenhum relatório ser feito com entrada parcial."
       },
       "explanation_correct": "Recupere localmente o transitório; escale o que sobrar com contexto suficiente para decidir.",
       "explanation_wrong": {
@@ -519,12 +519,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "The coordinator proceeds although one research area had unavailable sources. What should the final report do?",
+    "question": "Your research coordinator proceeds although one of four research areas, regulatory history, had its main sources unavailable. The report will go to a client. What should the final report do?",
     "options": {
-      "A": "Fill the gap from the model's general knowledge without saying so.",
-      "B": "Cancel the report.",
-      "C": "Annotate coverage, stating which areas are well supported and which have gaps and why.",
-      "D": "Omit the weak area without mentioning it."
+      "A": "Fill the gap from the model’s general knowledge, written in the same style as the rest.",
+      "B": "Cancel the report and tell the client it will be delivered when the sources return.",
+      "C": "Annotate coverage, saying which areas are well supported, which have gaps and why.",
+      "D": "Leave the weak area out of the report, so the client sees the well-supported parts."
     },
     "correct": [
       "C"
@@ -543,12 +543,12 @@
       "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     ],
     "pt": {
-      "question": "O coordenador prossegue embora uma área da pesquisa tenha tido fontes indisponíveis. O que o relatório final deve fazer?",
+      "question": "O coordenador de pesquisa segue em frente, embora uma das quatro áreas, o histórico regulatório, tenha ficado sem suas fontes principais. O relatório vai para um cliente. O que o relatório final deve fazer?",
       "options": {
-        "A": "Preencher a lacuna com conhecimento geral do modelo sem avisar.",
-        "B": "Cancelar o relatório.",
-        "C": "Anotar a cobertura, dizendo quais áreas estão bem apoiadas, quais têm lacunas e por quê.",
-        "D": "Omitir a área fraca sem mencionar."
+        "A": "Preencher a lacuna com o conhecimento geral do modelo, no mesmo estilo do resto.",
+        "B": "Cancelar o relatório e avisar o cliente que ele sai quando as fontes voltarem.",
+        "C": "Anotar a cobertura, dizendo que áreas têm bom suporte, quais têm lacunas e por quê.",
+        "D": "Deixar a área fraca fora do relatório, para o cliente ver as partes bem sustentadas."
       },
       "explanation_correct": "O leitor precisa saber os limites da evidência.",
       "explanation_wrong": {
@@ -570,12 +570,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "Late in a long exploration session, the agent describes \"typical patterns\" instead of the specific classes it found earlier. What helps most?",
+    "question": "Three hours into an exploration of the legacy monolith, the agent starts describing “typical patterns for this kind of system” instead of the specific classes it found in the first hour. What helps most?",
     "options": {
-      "A": "Continue in the same session without notes, since the earlier findings remain somewhere in the history and the model can retrieve them when asked.",
-      "B": "Ask the agent to try harder to remember.",
-      "C": "Re-read the entire repository into context every few turns.",
-      "D": "Record key findings in a scratchpad file, consult it, and delegate focused investigations to subagents."
+      "A": "Continue in the same session, since the early findings are in the history and can be recalled.",
+      "B": "Ask the agent to make an effort to recall the classes it found at the start.",
+      "C": "Re-read the repository into context at regular intervals, to refresh the details.",
+      "D": "Record key findings in a scratchpad file, consult it, and delegate focused work to subagents."
     },
     "correct": [
       "D"
@@ -595,12 +595,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Tarde numa longa exploração, o agente descreve \"padrões típicos\" em vez das classes específicas achadas antes. O que ajuda mais?",
+      "question": "Três horas depois de começar a explorar o monólito legado, o agente passa a descrever “padrões típicos desse tipo de sistema” em vez das classes específicas que achou na primeira hora. O que ajuda mais?",
       "options": {
-        "A": "Continuar na mesma sessão sem notas, pois os achados estão no histórico.",
-        "B": "Pedir ao agente que se esforce para lembrar.",
-        "C": "Reler o repositório inteiro a cada poucos turnos.",
-        "D": "Registrar achados em um scratchpad, consultá-lo e delegar investigações focadas a subagentes."
+        "A": "Continuar na mesma sessão, já que os achados iniciais estão no histórico e podem ser lembrados.",
+        "B": "Pedir ao agente que se esforce para lembrar as classes que achou no começo.",
+        "C": "Reler o repositório para o contexto em intervalos regulares, para refrescar os detalhes.",
+        "D": "Registrar os achados principais num arquivo de rascunho, consultá-lo e delegar investigações focadas a subagentes."
       },
       "explanation_correct": "Notas externas sobrevivem a limites de contexto e compactação; subagentes mantêm a exploração ruidosa fora da thread principal. `/compact` também ajuda.",
       "explanation_wrong": {
@@ -622,12 +622,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "A multi-agent code analysis that runs for hours may crash. How do you make it resumable?",
+    "question": "A multi-agent code analysis in CI runs for about five hours over 200 services, and the runner sometimes restarts midway. How do you make the analysis resumable?",
     "options": {
-      "A": "Rely on the agents' in-memory context surviving the restart.",
-      "B": "Restart the whole analysis from the beginning after any crash, which guarantees that every agent works from a clean and consistent state without leftovers.",
-      "C": "Have each agent export structured state to known files, and let the coordinator load a manifest on restart and inject it into prompts.",
-      "D": "Save only the final report."
+      "A": "Rely on the agents’ in-memory context surviving the restart of the runner.",
+      "B": "Restart the analysis from the beginning after a crash, so each agent starts from a clean state.",
+      "C": "Have each agent export structured state to known files; on restart, load a manifest into prompts.",
+      "D": "Save the final report at the end, so that the results of a completed run are kept on disk."
     },
     "correct": [
       "C"
@@ -646,12 +646,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Uma análise multiagente que roda por horas pode travar. Como torná-la retomável?",
+      "question": "Uma análise de código multiagente no CI roda por cerca de cinco horas sobre 200 serviços, e o runner às vezes reinicia no meio. Como tornar a análise retomável?",
       "options": {
-        "A": "Confiar que o contexto em memória sobreviva ao reinício.",
-        "B": "Reiniciar tudo do começo após qualquer falha.",
-        "C": "Fazer cada agente exportar estado estruturado para arquivos conhecidos e o coordenador carregar um manifesto no reinício, injetando-o nos prompts.",
-        "D": "Salvar só o relatório final."
+        "A": "Contar que o contexto em memória dos agentes sobreviva ao reinício do runner.",
+        "B": "Reiniciar a análise do começo após uma falha, para cada agente partir de um estado limpo.",
+        "C": "Fazer cada agente exportar estado estruturado para arquivos conhecidos; ao reiniciar, carregar um manifesto nos prompts.",
+        "D": "Salvar o relatório final no término, para guardar os resultados de uma execução completa."
       },
       "explanation_correct": "Faça checkpoints num formato que um processo novo consiga ler.",
       "explanation_wrong": {
@@ -673,12 +673,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "The extraction system shows 97% overall accuracy and the team wants to remove human review. What should be checked first?",
+    "question": "The nightly extraction shows 97% overall accuracy on a labeled sample, and the team wants to remove the human review queue. Handwritten receipts are 6% of the volume. What should be checked first?",
     "options": {
-      "A": "Accuracy broken down by document type and field, to find weak segments hidden by the average.",
-      "B": "Whether the model reports high confidence on most extractions, which would show that the 97% figure holds going forward.",
-      "C": "Nothing; 97% is high enough.",
-      "D": "The average response length."
+      "A": "Accuracy by document type and field, to find weak segments hidden by the average.",
+      "B": "Whether the model reports high confidence on most extractions, to confirm the figure.",
+      "C": "Whether the 97% held over the last month, so the trend supports the decision.",
+      "D": "The average response length, to detect extractions that were cut off."
     },
     "correct": [
       "A"
@@ -696,12 +696,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "O sistema de extração mostra 97% de precisão geral e o time quer remover a revisão humana. O que checar primeiro?",
+      "question": "A extração noturna mostra 97% de acurácia geral numa amostra rotulada, e o time quer tirar a fila de revisão humana. Recibos escritos à mão são 6% do volume. O que deve ser conferido primeiro?",
       "options": {
-        "A": "A precisão por tipo de documento e por campo, para achar segmentos fracos escondidos pela média.",
-        "B": "Se o modelo declara alta confiança na maioria.",
-        "C": "Nada; 97% basta.",
-        "D": "O tamanho médio das respostas."
+        "A": "A acurácia por tipo de documento e por campo, para achar segmentos fracos escondidos na média.",
+        "B": "Se o modelo declara alta confiança na maioria das extrações, para confirmar o número.",
+        "C": "Se os 97% se mantiveram no último mês, para a tendência apoiar a decisão.",
+        "D": "O tamanho médio das respostas, para detectar extrações cortadas."
       },
       "explanation_correct": "Uma turma com média 97 ainda pode ter um aluno reprovado em tudo.",
       "explanation_wrong": {
@@ -723,12 +723,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "High-confidence extractions are now auto-approved. How do you keep detecting errors, including new kinds, among them?",
+    "question": "In the extraction pipeline, high-confidence results are now approved without review, about 85% of the volume. How do you keep detecting errors among them, including new kinds of errors?",
     "options": {
-      "A": "Raise the confidence threshold and assume the rest is correct.",
+      "A": "Raise the confidence threshold and treat the approved results as correct.",
       "B": "Review a stratified random sample of high-confidence items on an ongoing basis.",
-      "C": "Review the first 100 documents once and stop.",
-      "D": "Review only low-confidence items."
+      "C": "Review the first 100 approved documents once, then stop the reviews there.",
+      "D": "Send the low-confidence items to reviewers and leave the approved ones alone."
     },
     "correct": [
       "B"
@@ -746,12 +746,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Extrações de alta confiança agora são autoaprovadas. Como continuar detectando erros, inclusive novos tipos?",
+      "question": "No pipeline de extração, os resultados de alta confiança agora são aprovados sem revisão, cerca de 85% do volume. Como continuar detectando erros entre eles, inclusive tipos novos de erro?",
       "options": {
-        "A": "Subir o limiar e presumir que o resto está certo.",
+        "A": "Subir o limiar de confiança e tratar os resultados aprovados como corretos.",
         "B": "Revisar continuamente uma amostra aleatória estratificada dos itens de alta confiança.",
-        "C": "Revisar os primeiros 100 documentos uma vez e parar.",
-        "D": "Revisar só os de baixa confiança."
+        "C": "Revisar uma vez os primeiros 100 documentos aprovados e parar por aí.",
+        "D": "Mandar os itens de baixa confiança para revisão e deixar os aprovados de lado."
       },
       "explanation_correct": "Amostrar cada segmento dá uma estimativa de erro contínua e representativa.",
       "explanation_wrong": {
@@ -773,12 +773,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "Two credible sources report different market sizes for the same year. What should the synthesis do?",
+    "question": "Two credible sources in your research run report different market sizes for 2025: $4.2 billion and $6.8 billion. What should the synthesis do?",
     "options": {
-      "A": "Average the two figures and cite both sources next to the result, which gives readers a single balanced estimate that reflects each of them.",
-      "B": "Drop the topic.",
-      "C": "Report both values with their sources and flag the conflict, noting methodological differences if known.",
-      "D": "Keep the higher one."
+      "A": "Average the two figures and cite both sources, giving readers one balanced market estimate.",
+      "B": "Drop the market-size topic from the report, since the sources do not agree.",
+      "C": "Report both values with their sources and flag the conflict, noting method differences.",
+      "D": "Keep the higher figure, since it comes from the more recent of the two sources."
     },
     "correct": [
       "C"
@@ -796,12 +796,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Duas fontes confiáveis informam tamanhos de mercado diferentes para o mesmo ano. O que a síntese deve fazer?",
+      "question": "Duas fontes confiáveis na sua pesquisa informam tamanhos de mercado diferentes para 2025: US$ 4,2 bilhões e US$ 6,8 bilhões. O que a síntese deve fazer?",
       "options": {
-        "A": "Tirar a média e citar as duas fontes.",
-        "B": "Abandonar o tema.",
-        "C": "Reportar os dois valores com as fontes e sinalizar o conflito, notando diferenças metodológicas se conhecidas.",
-        "D": "Ficar com o maior."
+        "A": "Tirar a média dos dois números e citar as duas fontes, dando ao leitor uma estimativa equilibrada.",
+        "B": "Tirar do relatório o tema do tamanho de mercado, já que as fontes não concordam.",
+        "C": "Informar os dois valores com suas fontes e sinalizar o conflito, apontando diferenças de método.",
+        "D": "Ficar com o número maior, já que vem da fonte mais recente das duas."
       },
       "explanation_correct": "Preserve a divergência; deixe o leitor vê-la e entender o motivo.",
       "explanation_wrong": {
@@ -823,12 +823,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "A report claims a contradiction between two adoption figures that were actually collected three years apart. What should subagents have provided?",
+    "question": "An internal research agent compares tool adoption across teams. Its report claims a contradiction between two adoption figures, 35% and 62%, that were in fact collected three years apart. What should the subagents have provided?",
     "options": {
-      "A": "Only the most recent source.",
+      "A": "The most recent source for each figure, leaving out older measurements.",
       "B": "Publication or data collection dates alongside each finding.",
-      "C": "Longer verbatim quotations around each figure, so that the synthesis agent can infer from the wording how the numbers relate.",
-      "D": "A single merged figure."
+      "C": "Longer quotations around each figure, so the wording shows how they relate.",
+      "D": "A single merged figure for each team, to avoid apparent contradictions."
     },
     "correct": [
       "B"
@@ -846,12 +846,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um relatório aponta contradição entre dois números de adoção que foram coletados com três anos de diferença. O que os subagentes deveriam ter fornecido?",
+      "question": "Um agente interno de pesquisa compara a adoção de ferramentas entre times. O relatório aponta uma contradição entre dois números de adoção, 35% e 62%, que na verdade foram coletados com três anos de diferença. O que os subagentes deveriam ter fornecido?",
       "options": {
-        "A": "Só a fonte mais recente.",
-        "B": "Datas de publicação ou de coleta junto de cada achado.",
-        "C": "Citações literais mais longas em volta de cada número.",
-        "D": "Um único número combinado."
+        "A": "A fonte mais recente para cada número, deixando de fora as medições antigas.",
+        "B": "As datas de publicação ou de coleta junto com cada achado.",
+        "C": "Citações mais longas em volta de cada número, para o texto mostrar como se relacionam.",
+        "D": "Um número único combinado para cada time, para evitar contradições aparentes."
       },
       "explanation_correct": "Sem datas, mudança no tempo parece discordância.",
       "explanation_wrong": {
@@ -873,12 +873,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "Citations disappear after findings are summarized twice along the pipeline. Which change preserves them?",
+    "question": "Contract findings pass through three stages: per-document extraction, per-client summary and portfolio report. In the final report, most citations to specific contract clauses have disappeared. Which change preserves them?",
     "options": {
-      "A": "Add a bibliography at the end of the report listing every URL consulted at any stage, so that readers can trace all of the material used.",
-      "B": "Ask the final agent to reconstruct citations from memory.",
-      "C": "Shorten the pipeline output.",
-      "D": "Require structured claim-to-source mappings that every stage carries and merges."
+      "A": "Add a bibliography at the end listing the contracts consulted at any stage of the pipeline.",
+      "B": "Ask the final agent to reconstruct the clause citations from what it remembers.",
+      "C": "Shorten the output of each stage, so fewer details are lost in summarization.",
+      "D": "Require structured claim-to-source mappings that each stage carries and merges."
     },
     "correct": [
       "D"
@@ -897,12 +897,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "As citações somem depois que os achados são resumidos duas vezes no pipeline. Que mudança as preserva?",
+      "question": "Os achados de contratos passam por três etapas: extração por documento, resumo por cliente e relatório da carteira. No relatório final, a maioria das citações a cláusulas específicas sumiu. Qual mudança as preserva?",
       "options": {
-        "A": "Adicionar no fim uma bibliografia com todas as URLs consultadas.",
-        "B": "Pedir ao agente final que reconstrua as citações de memória.",
-        "C": "Encurtar a saída do pipeline.",
-        "D": "Exigir mapeamentos estruturados afirmação-fonte que cada etapa carrega e mescla."
+        "A": "Acrescentar no fim uma bibliografia com os contratos consultados em qualquer etapa do pipeline.",
+        "B": "Pedir ao agente final que reconstrua as citações de cláusulas a partir do que lembra.",
+        "C": "Encurtar a saída de cada etapa, para menos detalhes se perderem no resumo.",
+        "D": "Exigir mapeamentos estruturados de afirmação para fonte que cada etapa carrega e mescla."
       },
       "explanation_correct": "Mantenha afirmação e fonte como um só registro em todas as transformações.",
       "explanation_wrong": {
@@ -926,10 +926,10 @@
     "status": "ok",
     "question": "After many turns, a support agent summarizes history and later quotes a refund of \"around a hundred\" instead of 129.90, with the wrong delivery date. What design change prevents this?",
     "options": {
-      "A": "Summarize more often so each summary is smaller.",
-      "B": "Ask the summarizer to be more careful with numbers, emphasizing that every figure and date matters.",
-      "C": "Ask the customer to repeat the values when needed.",
-      "D": "Keep exact amounts, dates and IDs in a structured block that is sent every turn and never summarized."
+      "A": "Summarize more often, so that each summary is smaller and loses less.",
+      "B": "Ask the summarizer to be more careful with numbers, stressing that each figure and date matters.",
+      "C": "Ask the customer to repeat the values whenever the agent needs them.",
+      "D": "Keep exact amounts, dates and IDs in a structured block sent each turn and not summarized."
     },
     "correct": [
       "D"
@@ -949,10 +949,10 @@
     "pt": {
       "question": "Após muitos turnos, o agente resume o histórico e depois cita um estorno de \"cerca de cem\" em vez de 129,90, com data errada. Que mudança de desenho evita isso?",
       "options": {
-        "A": "Resumir com mais frequência.",
-        "B": "Pedir ao resumidor mais cuidado com números, frisando que todo número e data importam.",
-        "C": "Pedir ao cliente que repita os valores.",
-        "D": "Manter valores, datas e IDs exatos em um bloco estruturado, enviado a cada turno e nunca resumido."
+        "A": "Resumir com mais frequência, para cada resumo ser menor e perder menos.",
+        "B": "Pedir a quem resume mais cuidado com números, reforçando que cada valor importa.",
+        "C": "Pedir ao cliente que repita os valores sempre que o agente precisar.",
+        "D": "Manter valores, datas e IDs exatos num bloco estruturado enviado a cada turno e não resumido."
       },
       "explanation_correct": "Fatos que precisam ficar exatos ficam fora do que é comprimido.",
       "explanation_wrong": {
@@ -974,12 +974,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Subagents return long narratives to a coordinator whose context is nearly full, and key facts are missed. Which change to the subagents' output helps most?",
+    "question": "In your research system, subagents return long narratives to a coordinator whose context is nearly full after five delegations, and key facts are being missed. Which change to the subagents’ output helps most?",
     "options": {
-      "A": "Return concise structured findings: key facts, sources, dates and relevance, with details available on request.",
-      "B": "Return their full reasoning so the coordinator can judge it, including every page they read, so nothing is lost.",
-      "C": "Send the same narrative twice to reinforce it.",
-      "D": "Return a single sentence with no sources."
+      "A": "Concise structured findings: key facts, sources, dates and relevance, details on request.",
+      "B": "Their full reasoning, including the pages they read, so the coordinator can judge it.",
+      "C": "The same narrative sent twice, so the key facts are reinforced for the coordinator.",
+      "D": "A single summary sentence per subagent, leaving the sources out to save room."
     },
     "correct": [
       "A"
@@ -998,12 +998,12 @@
       "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
     ],
     "pt": {
-      "question": "Subagentes devolvem longas narrativas a um coordenador quase sem contexto livre, e fatos importantes se perdem. Que mudança na saída deles ajuda mais?",
+      "question": "No seu sistema de pesquisa, os subagentes devolvem narrativas longas a um coordenador cujo contexto fica quase cheio após cinco delegações, e fatos importantes estão se perdendo. Qual mudança na saída dos subagentes ajuda mais?",
       "options": {
-        "A": "Devolver achados estruturados e concisos: fatos, fontes, datas e relevância, com detalhes sob demanda.",
-        "B": "Devolver o raciocínio completo para o coordenador julgar, incluindo cada página lida, para nada se perder.",
-        "C": "Enviar a narrativa duas vezes para reforçar.",
-        "D": "Devolver uma frase sem fontes."
+        "A": "Achados estruturados e concisos: fatos principais, fontes, datas e relevância, com detalhes sob pedido.",
+        "B": "O raciocínio completo, incluindo as páginas lidas, para o coordenador poder julgá-lo.",
+        "C": "A mesma narrativa enviada duas vezes, para reforçar os fatos principais.",
+        "D": "Uma única frase de resumo por subagente, deixando as fontes de fora para economizar espaço."
       },
       "explanation_correct": "Quem recebe precisa de entrada estruturada e de alto sinal.",
       "explanation_wrong": {
@@ -1027,10 +1027,10 @@
     "status": "ok",
     "question": "A customer is clearly irritated and asks why a replacement has not shipped. The case is within policy and the agent can resolve it. The customer has not asked for a person. What should the agent do?",
     "options": {
-      "A": "Ignore the tone and ask the customer to calm down.",
-      "B": "Acknowledge the frustration, resolve the issue, and escalate if the customer then asks or insists.",
-      "C": "Escalate immediately because negative sentiment was detected, because negative sentiment shows the agent is failing.",
-      "D": "Escalate only if the model's self-rated confidence is below a threshold."
+      "A": "Ignore the tone, ask the customer to stay calm and go on with the standard support script.",
+      "B": "Acknowledge the frustration, resolve the issue, and escalate if the customer asks or insists.",
+      "C": "Escalate right away, because negative sentiment shows the agent is not handling the case.",
+      "D": "Escalate when the model’s self-rated confidence in its answer falls below a threshold."
     },
     "correct": [
       "B"
@@ -1051,10 +1051,10 @@
     "pt": {
       "question": "Um cliente está claramente irritado e pergunta por que a troca não foi enviada. O caso está dentro da política, o agente pode resolver e o cliente não pediu uma pessoa. O que fazer?",
       "options": {
-        "A": "Ignorar o tom e pedir calma.",
-        "B": "Reconhecer a frustração, resolver e escalar se o cliente então pedir ou insistir.",
-        "C": "Escalar imediatamente por sentimento negativo, porque o sentimento negativo mostra que o agente está falhando.",
-        "D": "Escalar só se a confiança autodeclarada for baixa."
+        "A": "Ignorar o tom, pedir que o cliente fique calmo e seguir o roteiro padrão.",
+        "B": "Reconhecer a frustração, resolver o problema e escalar se o cliente pedir ou insistir.",
+        "C": "Escalar de imediato, porque sentimento negativo mostra que o agente não está dando conta.",
+        "D": "Escalar quando a confiança que o modelo atribui à resposta ficar abaixo de um limiar."
       },
       "explanation_correct": "Resolver o que está ao alcance, com empatia, é o certo.",
       "explanation_wrong": {
@@ -1076,12 +1076,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A customer asks for a price match with a competitor. Your policy only covers price adjustments for your own store. What should the agent do?",
+    "question": "A customer asks the support agent to match a competitor’s price, which is $40 lower. Your policy covers price adjustments when your own store lowers a price within 14 days, and says nothing about competitors. What should the agent do?",
     "options": {
-      "A": "Apply the own-store rule by analogy and refund the difference.",
-      "B": "Escalate, because the policy does not address this request.",
-      "C": "Approve it to preserve satisfaction.",
-      "D": "Ignore the question and offer a coupon."
+      "A": "Apply the own-store rule by analogy and refund the $40 difference.",
+      "B": "Escalate, because the policy does not address this kind of request.",
+      "C": "Approve it, to preserve the customer’s satisfaction and the sale.",
+      "D": "Skip the question and offer a discount coupon for the next order."
     },
     "correct": [
       "B"
@@ -1099,12 +1099,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um cliente pede para cobrir o preço de um concorrente. A política só trata de ajuste de preço da própria loja. O que o agente deve fazer?",
+      "question": "Um cliente pede ao agente de suporte que cubra o preço de um concorrente, US$ 40 menor. Sua política cobre ajustes quando a própria loja baixa o preço em até 14 dias, e não fala de concorrentes. O que o agente deve fazer?",
       "options": {
-        "A": "Aplicar por analogia a regra da própria loja e devolver a diferença.",
-        "B": "Escalar, pois a política não trata desse pedido.",
-        "C": "Aprovar para preservar a satisfação.",
-        "D": "Ignorar e oferecer um cupom."
+        "A": "Aplicar por analogia a regra da própria loja e devolver a diferença de US$ 40.",
+        "B": "Escalar, porque a política não trata desse tipo de pedido.",
+        "C": "Aprovar, para preservar a satisfação do cliente e a venda.",
+        "D": "Pular a pergunta e oferecer um cupom de desconto para o próximo pedido."
       },
       "explanation_correct": "Lacuna de política pede decisão humana.",
       "explanation_wrong": {
@@ -1126,12 +1126,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "One of four search subagents fails permanently because its source is down. What should the coordinator do?",
+    "question": "In your research system, one of four search subagents fails for good because its source, a paid news archive, is down for the day. The other three returned solid results. What should the coordinator do?",
     "options": {
-      "A": "Retry the failed source indefinitely before doing anything.",
-      "B": "Continue with the other results, try an alternative if one exists, and state the coverage gap in the report.",
-      "C": "Continue and write the report as if all four had succeeded.",
-      "D": "Abort the whole task and discard the three successful results, since a report with any missing source cannot be trusted."
+      "A": "Keep retrying the failed source before moving on with the report.",
+      "B": "Continue with the other results, try an alternative, and state the gap in the report.",
+      "C": "Continue and write the report as if the four subagents had succeeded.",
+      "D": "Abort the task and discard the three results, since one source is missing."
     },
     "correct": [
       "B"
@@ -1150,12 +1150,12 @@
       "https://modelcontextprotocol.io/specification/latest/server/tools"
     ],
     "pt": {
-      "question": "Um de quatro subagentes de busca falha de vez porque a fonte está fora do ar. O que o coordenador deve fazer?",
+      "question": "No seu sistema de pesquisa, um dos quatro subagentes de busca falha de vez porque a fonte dele, um arquivo pago de notícias, está fora do ar no dia. Os outros três devolveram bons resultados. O que o coordenador deve fazer?",
       "options": {
-        "A": "Repetir indefinidamente antes de qualquer coisa.",
-        "B": "Seguir com os demais, tentar uma alternativa se houver e declarar a lacuna no relatório.",
-        "C": "Seguir como se os quatro tivessem dado certo.",
-        "D": "Abortar tudo e descartar os três resultados, já que um relatório sem uma fonte não é confiável."
+        "A": "Continuar tentando a fonte que falhou antes de seguir com o relatório.",
+        "B": "Seguir com os outros resultados, tentar uma alternativa e declarar a lacuna no relatório.",
+        "C": "Seguir e escrever o relatório como se os quatro subagentes tivessem dado certo.",
+        "D": "Abortar a tarefa e descartar os três resultados, já que falta uma fonte."
       },
       "explanation_correct": "Resultado parcial vale quando os limites são declarados.",
       "explanation_wrong": {
@@ -1177,13 +1177,13 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A code-analysis subagent hits intermittent timeouts from a build service. Which TWO behaviors are appropriate? (Choose two.)",
+    "question": "A code-analysis subagent of your developer-productivity agent hits intermittent timeouts from the internal build service, about 1 call in 15. Which TWO behaviors are appropriate? (Choose two.)",
     "options": {
-      "A": "Report only \"unavailable\" without context.",
+      "A": "Report “unavailable” to the coordinator, without further context.",
       "B": "Retry the transient failure locally a limited number of times.",
-      "C": "If it still fails, report the failure type, what was attempted and any partial results to the coordinator.",
-      "D": "Return an empty analysis marked as success, so the pipeline keeps running without interruption.",
-      "E": "Escalate every single timeout to the coordinator immediately."
+      "C": "If it still fails, report the failure type, attempts and partial results.",
+      "D": "Return an empty analysis marked as success, so the pipeline keeps going.",
+      "E": "Escalate each timeout to the coordinator as soon as it happens."
     },
     "correct": [
       "B",
@@ -1203,13 +1203,13 @@
       "https://modelcontextprotocol.io/specification/latest/server/tools"
     ],
     "pt": {
-      "question": "Um subagente de análise sofre timeouts intermitentes de um serviço de build. Quais DOIS comportamentos são adequados? (Escolha dois.)",
+      "question": "Um subagente de análise de código do seu agente de produtividade recebe timeouts intermitentes do serviço interno de build, cerca de 1 chamada em 15. Quais DOIS comportamentos são adequados? (Escolha dois.)",
       "options": {
-        "A": "Reportar só \"indisponível\".",
+        "A": "Informar “indisponível” ao coordenador, sem mais contexto.",
         "B": "Repetir localmente a falha transitória um número limitado de vezes.",
-        "C": "Se persistir, reportar ao coordenador o tipo de falha, o que foi tentado e os resultados parciais.",
-        "D": "Devolver análise vazia como sucesso, para o pipeline seguir sem interrupção.",
-        "E": "Escalar cada timeout imediatamente."
+        "C": "Se ainda falhar, informar o tipo de falha, as tentativas e os resultados parciais.",
+        "D": "Devolver uma análise vazia marcada como sucesso, para o pipeline seguir.",
+        "E": "Escalar cada timeout ao coordenador assim que acontecer."
       },
       "explanation_correct": "Recupere onde acontece e propague o resto com contexto.",
       "explanation_wrong": {
@@ -1233,10 +1233,10 @@
     "status": "ok",
     "question": "While exploring a legacy system, you want the main conversation to stay focused as you investigate \"where are all the places that write to the orders table?\". What helps most?",
     "options": {
-      "A": "Restart the session after each file.",
-      "B": "Read every source file into the main conversation first.",
-      "C": "Ask from memory, without searching.",
-      "D": "Delegate that investigation to a subagent that returns a concise list of locations."
+      "A": "Restart the session after each file you open, to keep the context clean.",
+      "B": "Read the source files into the main conversation first, then ask.",
+      "C": "Ask Claude from memory, without searching, to keep the context small.",
+      "D": "Delegate it to a subagent that returns a concise list of locations."
     },
     "correct": [
       "D"
@@ -1257,10 +1257,10 @@
     "pt": {
       "question": "Ao explorar um sistema legado, você quer manter a conversa principal focada enquanto investiga \"onde se grava na tabela de pedidos?\". O que mais ajuda?",
       "options": {
-        "A": "Reiniciar a sessão a cada arquivo.",
-        "B": "Ler todos os arquivos na conversa principal.",
-        "C": "Perguntar de memória, sem buscar.",
-        "D": "Delegar a investigação a um subagente que devolva uma lista concisa de locais."
+        "A": "Reiniciar a sessão depois de cada arquivo aberto, para manter o contexto limpo.",
+        "B": "Ler antes os arquivos de código na conversa principal e depois perguntar.",
+        "C": "Perguntar ao Claude de memória, sem buscar, para manter o contexto pequeno.",
+        "D": "Delegar a um subagente que devolve uma lista concisa de locais."
       },
       "explanation_correct": "O subagente absorve a exploração e devolve só o que importa.",
       "explanation_wrong": {
@@ -1282,12 +1282,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "You want to send only risky extractions to reviewers using a per-field confidence score from the model. What must be done before relying on the threshold?",
+    "question": "You want to send the risky extractions, about 10% of the volume, to human reviewers, using a per-field confidence score that the model returns. What must be done before relying on the threshold?",
     "options": {
-      "A": "Use 0.8, a safe value for any task.",
-      "B": "Trust the scores, since the model knows when it is unsure.",
-      "C": "Measure only the overall average accuracy.",
-      "D": "Calibrate the threshold against a labeled validation set, checking accuracy by field and document type."
+      "A": "Use 0.8, a value that works as a safe default across most extraction tasks.",
+      "B": "Trust the scores, since the model can tell when it is unsure of a field.",
+      "C": "Measure the overall average accuracy of the pipeline on recent documents.",
+      "D": "Calibrate it on a labeled validation set, checking accuracy by field and type."
     },
     "correct": [
       "D"
@@ -1306,12 +1306,12 @@
       "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
     ],
     "pt": {
-      "question": "Você quer enviar a revisores só extrações arriscadas, usando uma confiança por campo dada pelo modelo. O que fazer antes de confiar no limiar?",
+      "question": "Você quer mandar as extrações arriscadas, cerca de 10% do volume, para revisores humanos, usando uma nota de confiança por campo que o modelo devolve. O que precisa ser feito antes de confiar no limiar?",
       "options": {
-        "A": "Usar 0,8, um valor seguro para qualquer tarefa.",
-        "B": "Confiar, pois o modelo sabe quando está inseguro.",
-        "C": "Medir só o acerto médio geral.",
-        "D": "Calibrar o limiar com um conjunto rotulado, conferindo o acerto por campo e tipo de documento."
+        "A": "Usar 0,8, um valor que serve como padrão seguro em tarefas de extração.",
+        "B": "Confiar nas notas, já que o modelo sabe quando não tem certeza de um campo.",
+        "C": "Medir a acurácia média geral do pipeline em documentos recentes.",
+        "D": "Calibrá-lo num conjunto de validação rotulado, conferindo a acurácia por campo e tipo."
       },
       "explanation_correct": "A nota só serve depois de comprovada contra o acerto real.",
       "explanation_wrong": {
@@ -1333,12 +1333,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "A final report states \"adoption fell sharply\" but reviewers cannot find the origin of the claim after several summarization stages. What design prevents this?",
+    "question": "A final research report states “adoption fell sharply in 2025”, but reviewers cannot find where the claim came from after three summarization stages. The client asks for the source. What design prevents this?",
     "options": {
-      "A": "Add a general bibliography at the end of the report listing every document that any subagent consulted.",
-      "B": "Keep only claims the model rates as certain.",
-      "C": "Ask the report writer to recall the sources.",
-      "D": "Each stage carries claim-to-source records with excerpts and dates, and synthesis preserves them when merging."
+      "A": "A bibliography at the end of the report with the documents the subagents consulted.",
+      "B": "Keeping the claims that the model rates as certain and dropping the rest.",
+      "C": "Asking the report writer to recall which sources supported each claim.",
+      "D": "Each stage carries claim-to-source records with excerpts and dates, kept on merge."
     },
     "correct": [
       "D"
@@ -1357,12 +1357,12 @@
       "https://www.anthropic.com/engineering/multi-agent-research-system"
     ],
     "pt": {
-      "question": "Um relatório afirma que \"a adoção caiu muito\", mas, após várias etapas de resumo, ninguém acha a origem. Que desenho evita isso?",
+      "question": "Um relatório final de pesquisa afirma “a adoção caiu fortemente em 2025”, mas os revisores não acham a origem da afirmação depois de três etapas de resumo. O cliente pede a fonte. Que desenho evita isso?",
       "options": {
-        "A": "Acrescentar uma bibliografia geral no fim listando todo documento consultado por algum subagente.",
-        "B": "Manter só o que o modelo considera certo.",
-        "C": "Pedir ao redator que lembre as fontes.",
-        "D": "Cada etapa leva registros afirmação–fonte com trecho e data, preservados na síntese."
+        "A": "Uma bibliografia no fim do relatório com os documentos que os subagentes consultaram.",
+        "B": "Manter as afirmações que o modelo considera certas e descartar o resto.",
+        "C": "Pedir a quem redige que lembre quais fontes sustentavam cada afirmação.",
+        "D": "Cada etapa carrega registros de afirmação para fonte com trechos e datas, preservados na mescla."
       },
       "explanation_correct": "A proveniência só sobrevive se for carregada em cada etapa.",
       "explanation_wrong": {

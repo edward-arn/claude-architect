@@ -41,6 +41,8 @@ model Question {
   commonTrap String
   references Json
   pt Json
+  // Questions about the same case are shown one after the other.
+  caseId String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

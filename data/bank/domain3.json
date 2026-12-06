@@ -8,12 +8,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A new teammate's Claude Code does not follow the team's testing conventions, although yours does. The conventions are in your `~/.claude/CLAUDE.md`. What is the fix?",
+    "question": "A teammate who joined this month says Claude Code ignores the team’s testing conventions in the monorepo, although it follows them for you. The conventions are in your `~/.claude/CLAUDE.md`. What is the fix?",
     "options": {
-      "A": "Add the conventions to your shell profile.",
-      "B": "Move them to the project's `CLAUDE.md` (or `.claude/CLAUDE.md`) and commit it.",
-      "C": "Rename your file to `CLAUDE.local.md`.",
-      "D": "Ask the teammate to run `/compact`."
+      "A": "Add the conventions to your shell profile, so they load in each terminal session you open.",
+      "B": "Move them to the project `CLAUDE.md` (or `.claude/CLAUDE.md`) and commit the file.",
+      "C": "Rename your file to `CLAUDE.local.md`, so it is picked up by the project automatically.",
+      "D": "Ask the teammate to run `/compact`, so the conventions are summarized into the session."
     },
     "correct": [
       "B"
@@ -32,12 +32,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "O Claude Code de um colega novo não segue as convenções de teste do time, embora o seu siga. As convenções estão no seu `~/.claude/CLAUDE.md`. Qual é a correção?",
+      "question": "Um colega que entrou neste mês diz que o Claude Code ignora as convenções de teste do time no monorepo, embora as siga para você. As convenções estão no seu `~/.claude/CLAUDE.md`. Qual a correção?",
       "options": {
-        "A": "Adicionar as convenções ao perfil do shell.",
-        "B": "Movê-las para o `CLAUDE.md` do projeto (ou `.claude/CLAUDE.md`) e commitar.",
-        "C": "Renomear seu arquivo para `CLAUDE.local.md`.",
-        "D": "Pedir ao colega que rode `/compact`."
+        "A": "Acrescentar as convenções ao perfil do seu shell, para carregarem em cada terminal aberto.",
+        "B": "Mover as convenções para o `CLAUDE.md` do projeto (ou `.claude/CLAUDE.md`) e commitar o arquivo.",
+        "C": "Renomear seu arquivo para `CLAUDE.local.md`, para ele ser lido pelo projeto automaticamente.",
+        "D": "Pedir ao colega que rode `/compact`, para as convenções serem resumidas na sessão dele."
       },
       "explanation_correct": "A memória de usuário vale só para você e não é versionada com o projeto. Regras compartilhadas precisam estar no repositório.",
       "explanation_wrong": {
@@ -59,12 +59,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "The root `CLAUDE.md` of a monorepo has grown very long, mixing API, testing and deployment guidance. What is a good restructuring?",
+    "question": "The repository of your multi-agent research system has a root `CLAUDE.md` of 1,800 lines that mixes API, testing and deployment guidance. Startup context is large and the testing rules are often missed. What is a good restructuring?",
     "options": {
-      "A": "Move each topic into its own file and `@import` all of them from the root file, so that the content stops occupying context until it is needed.",
-      "B": "Convert the whole file into one skill invoked manually.",
-      "C": "Delete half of the guidance at random until it fits.",
-      "D": "Split it into focused files under `.claude/rules/` (adding `paths` where guidance is area-specific), keeping only universal facts at the root."
+      "A": "Move each topic to its own file and `@import` them from the root file, so each one loads when it is needed.",
+      "B": "Turn the whole file into one skill that developers invoke at the start of each task.",
+      "C": "Cut the file down to its first 300 lines and drop the sections that are read less often.",
+      "D": "Split it into focused files in `.claude/rules/`, with `paths` where guidance is area-specific."
     },
     "correct": [
       "D"
@@ -82,12 +82,12 @@
       "https://code.claude.com/docs/en/memory"
     ],
     "pt": {
-      "question": "O `CLAUDE.md` da raiz de um monorepo ficou muito longo, misturando API, testes e deploy. Qual é uma boa reestruturação?",
+      "question": "O repositório do seu sistema de pesquisa multiagente tem um `CLAUDE.md` na raiz com 1.800 linhas que misturam orientações de API, testes e deploy. O contexto inicial ficou grande e as regras de teste costumam ser ignoradas. Qual uma boa reestruturação?",
       "options": {
-        "A": "Mover cada tema para um arquivo e fazer `@import` de todos na raiz, para o conteúdo não ocupar contexto até ser necessário.",
-        "B": "Converter o arquivo inteiro em uma skill chamada manualmente.",
-        "C": "Apagar metade da orientação ao acaso até caber.",
-        "D": "Dividir em arquivos focados em `.claude/rules/` (com `paths` quando a regra for de uma área), deixando na raiz só o universal."
+        "A": "Levar cada assunto para um arquivo próprio e importá-los com `@` na raiz, para cada um carregar quando for preciso.",
+        "B": "Transformar o arquivo inteiro numa skill que os desenvolvedores chamam no início de cada tarefa.",
+        "C": "Reduzir o arquivo às primeiras 300 linhas e descartar as seções menos lidas.",
+        "D": "Dividir em arquivos focados em `.claude/rules/`, com `paths` onde a orientação é de uma área."
       },
       "explanation_correct": "Organize por tema e carregue regras de área só quando relevantes. A documentação sugere arquivos de memória concisos (menos de cerca de 200 linhas).",
       "explanation_wrong": {
@@ -109,12 +109,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Claude behaves differently in two sessions and you suspect different memory files are being loaded. What should you use to check?",
+    "question": "While working on the legacy monolith, Claude Code follows the team’s naming rules in one terminal but not in another opened in a subfolder. You suspect different memory files are being loaded. What should you use to check?",
     "options": {
-      "A": "`claude --fork-session`.",
-      "B": "The `/clear` command.",
-      "C": "The `/memory` command.",
-      "D": "`git log` on the repository."
+      "A": "`claude --fork-session`, to compare the two sessions side by side.",
+      "B": "The `/clear` command, to reload the memory files from scratch.",
+      "C": "The `/memory` command, which shows the memory files in use.",
+      "D": "`git log` on the repository, to see recent changes to `CLAUDE.md`."
     },
     "correct": [
       "C"
@@ -133,12 +133,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "O Claude se comporta diferente em duas sessões e você suspeita de arquivos de memória diferentes. O que usar para conferir?",
+      "question": "Trabalhando no monólito legado, o Claude Code segue as regras de nomes do time num terminal, mas não em outro aberto numa subpasta. Você suspeita que arquivos de memória diferentes estão sendo carregados. O que usar para conferir?",
       "options": {
-        "A": "`claude --fork-session`.",
-        "B": "O comando `/clear`.",
-        "C": "O comando `/memory`.",
-        "D": "`git log` no repositório."
+        "A": "`claude --fork-session`, para comparar as duas sessões lado a lado.",
+        "B": "O comando `/clear`, para recarregar os arquivos de memória do zero.",
+        "C": "O comando `/memory`, que mostra os arquivos de memória em uso.",
+        "D": "`git log` no repositório, para ver as mudanças recentes no `CLAUDE.md`."
       },
       "explanation_correct": "`/memory` lista os arquivos de memória em jogo para você conferir e abrir.",
       "explanation_wrong": {
@@ -160,12 +160,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A package in a monorepo has its own `packages/billing/CLAUDE.md`. When do those instructions enter context in a session started at the repository root?",
+    "question": "The CI review job starts Claude Code at the root of a monorepo. The `packages/billing/CLAUDE.md` file holds rules about amounts in cents. When do those instructions enter the context of that session?",
     "options": {
-      "A": "On demand, when Claude reads or edits files in that subdirectory.",
-      "B": "At launch, together with every other CLAUDE.md in the repository.",
-      "C": "Only after running `/memory` on that package.",
-      "D": "Never, unless the root file imports it."
+      "A": "On demand, when Claude reads or edits files inside that subdirectory.",
+      "B": "At launch, together with the other `CLAUDE.md` files in the repository.",
+      "C": "After `/memory` is run for that package, which activates its file.",
+      "D": "When the root file imports it with `@`; otherwise it stays unused."
     },
     "correct": [
       "A"
@@ -183,12 +183,12 @@
       "https://code.claude.com/docs/en/memory"
     ],
     "pt": {
-      "question": "Um pacote do monorepo tem `packages/billing/CLAUDE.md`. Quando essas instruções entram no contexto numa sessão iniciada na raiz?",
+      "question": "O job de revisão do CI abre o Claude Code na raiz de um monorepo. O arquivo `packages/billing/CLAUDE.md` tem regras sobre valores em centavos. Quando essas instruções entram no contexto da sessão?",
       "options": {
-        "A": "Sob demanda, quando o Claude lê ou edita arquivos nesse subdiretório.",
-        "B": "Na inicialização, junto com todos os CLAUDE.md do repositório.",
-        "C": "Só depois de rodar `/memory` naquele pacote.",
-        "D": "Nunca, a menos que o arquivo da raiz o importe."
+        "A": "Sob demanda, quando o Claude lê ou edita arquivos dentro daquele subdiretório.",
+        "B": "Na abertura, junto com os outros arquivos `CLAUDE.md` do repositório.",
+        "C": "Depois de rodar `/memory` para aquele pacote, o que ativa o arquivo.",
+        "D": "Quando o arquivo da raiz o importa com `@`; sem isso, ele fica sem uso."
       },
       "explanation_correct": "Os ancestrais carregam no início; os descendentes, sob demanda. Assim instruções de pacotes não relacionados ficam fora do contexto.",
       "explanation_wrong": {
@@ -210,12 +210,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Several packages share a security standard but each also needs only some of the other standards. How do you avoid copy-pasting?",
+    "question": "In the monorepo, five packages share a security standard, and each also needs two or three of the eight other standards. Today the text is copied into each package `CLAUDE.md`, and the copies have drifted. How do you avoid the copy-pasting?",
     "options": {
-      "A": "Copy the relevant standards as header comments into every source file of each package, so that they are read together with the code.",
-      "B": "Put all standards in each developer's user file.",
-      "C": "Copy all standards into every package file.",
-      "D": "Keep each standard in its own file and have each package's `CLAUDE.md` `@import` the relevant ones."
+      "A": "Put the relevant standards as header comments in each source file, so they are read with the code.",
+      "B": "Put the nine standards in each developer’s user file, so they apply in each package they open.",
+      "C": "Copy the nine standards into each package file, so no package lacks a standard it might need.",
+      "D": "Keep each standard in its own file and have each package `CLAUDE.md` `@import` the ones it needs."
     },
     "correct": [
       "D"
@@ -234,12 +234,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Vários pacotes compartilham um padrão de segurança, mas cada um precisa só de alguns dos outros padrões. Como evitar copiar e colar?",
+      "question": "No monorepo, cinco pacotes compartilham um padrão de segurança, e cada um ainda precisa de dois ou três dos outros oito padrões. Hoje o texto é copiado em cada `CLAUDE.md` de pacote, e as cópias divergiram. Como evitar a cópia?",
       "options": {
-        "A": "Copiar os padrões como comentários no topo de cada arquivo fonte.",
-        "B": "Colocar todos no arquivo de usuário de cada desenvolvedor.",
-        "C": "Copiar todos os padrões no arquivo de cada pacote.",
-        "D": "Manter cada padrão em um arquivo e fazer cada `CLAUDE.md` de pacote usar `@import` dos relevantes."
+        "A": "Colocar os padrões relevantes como comentários no topo de cada arquivo de código, para serem lidos com ele.",
+        "B": "Colocar os nove padrões no arquivo de usuário de cada desenvolvedor, para valerem em qualquer pacote aberto.",
+        "C": "Copiar os nove padrões em cada arquivo de pacote, para nenhum pacote ficar sem um padrão de que possa precisar.",
+        "D": "Manter cada padrão num arquivo próprio e fazer o `CLAUDE.md` de cada pacote importar com `@` os que usa."
       },
       "explanation_correct": "Imports `@caminho` dão uma fonte única com inclusão seletiva. Os caminhos são relativos ao arquivo que importa.",
       "explanation_wrong": {
@@ -261,12 +261,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "You want a personal command that formats your own standup notes, available in all your projects and not shared with the team. Where does the skill go?",
+    "question": "You maintain the support agent’s repository and want a personal command that formats your own daily notes about agent incidents. It should work in each of your projects and not be shared with the team. Where does the skill go?",
     "options": {
-      "A": "In the project `CLAUDE.md`.",
-      "B": "Under `~/.claude/skills/`.",
+      "A": "In the project `CLAUDE.md`, under a heading with your name.",
+      "B": "Under `~/.claude/skills/` in your home directory.",
       "C": "Under `.claude/skills/` in the team repository.",
-      "D": "In `.mcp.json`."
+      "D": "In `.mcp.json`, as a command entry for your user."
     },
     "correct": [
       "B"
@@ -284,12 +284,12 @@
       "https://code.claude.com/docs/en/skills"
     ],
     "pt": {
-      "question": "Você quer um comando pessoal que formata suas notas de daily, disponível em todos os projetos e não compartilhado. Onde fica a skill?",
+      "question": "Você mantém o repositório do agente de suporte e quer um comando pessoal que formata suas anotações diárias sobre incidentes do agente. Ele deve funcionar em todos os seus projetos e não ser compartilhado com o time. Onde fica a skill?",
       "options": {
-        "A": "No `CLAUDE.md` do projeto.",
-        "B": "Em `~/.claude/skills/`.",
+        "A": "No `CLAUDE.md` do projeto, sob um título com o seu nome.",
+        "B": "Em `~/.claude/skills/`, no seu diretório pessoal.",
         "C": "Em `.claude/skills/` no repositório do time.",
-        "D": "No `.mcp.json`."
+        "D": "No `.mcp.json`, como uma entrada de comando para o seu usuário."
       },
       "explanation_correct": "Diretório home significa pessoal e em todos os projetos; repositório significa time.",
       "explanation_wrong": {
@@ -311,12 +311,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A skill that maps an unfamiliar module prints thousands of lines of exploration, and the rest of the session degrades. What change helps most?",
+    "question": "A skill that maps an unfamiliar module of the legacy monolith prints thousands of lines of exploration into the session. After it runs, Claude starts forgetting earlier instructions. What change helps most?",
     "options": {
-      "A": "Add `context: fork` to the skill frontmatter so it runs in a subagent and returns a summary.",
-      "B": "Move the skill instructions into `CLAUDE.md`, so that Claude already knows the procedure and needs to print less while following it.",
-      "C": "Rename the skill so it is invoked less often.",
-      "D": "Add `argument-hint` to the frontmatter."
+      "A": "Add `context: fork` to the skill frontmatter, so it runs in a subagent and returns a summary.",
+      "B": "Move the skill instructions into `CLAUDE.md`, so Claude follows the procedure with less output.",
+      "C": "Rename the skill to something more specific, so it is invoked less often during a session.",
+      "D": "Add `argument-hint` to the frontmatter, so the skill receives a narrower module path."
     },
     "correct": [
       "A"
@@ -335,12 +335,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Uma skill que mapeia um módulo desconhecido imprime milhares de linhas de exploração, e o resto da sessão piora. Que mudança ajuda mais?",
+      "question": "Uma skill que mapeia um módulo desconhecido do monólito legado imprime milhares de linhas de exploração na sessão. Depois que ela roda, o Claude começa a esquecer instruções anteriores. Qual mudança ajuda mais?",
       "options": {
-        "A": "Adicionar `context: fork` ao frontmatter para ela rodar em um subagente e devolver um resumo.",
-        "B": "Mover as instruções para o `CLAUDE.md`, para o Claude já conhecer o procedimento.",
-        "C": "Renomear a skill para ser chamada menos vezes.",
-        "D": "Adicionar `argument-hint` ao frontmatter."
+        "A": "Acrescentar `context: fork` ao frontmatter, para a skill rodar num subagente e devolver um resumo.",
+        "B": "Levar as instruções da skill para o `CLAUDE.md`, para o Claude seguir o procedimento com menos saída.",
+        "C": "Renomear a skill com algo mais específico, para ela ser chamada menos vezes na sessão.",
+        "D": "Acrescentar `argument-hint` ao frontmatter, para a skill receber um caminho de módulo mais estreito."
       },
       "explanation_correct": "Uma skill em fork faz o trabalho ruidoso em contexto separado. Como ela não vê a conversa, as instruções precisam ser autossuficientes.",
       "explanation_wrong": {
@@ -362,12 +362,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "needs_review",
-    "question": "A skill must be unable to modify files while it runs. Your colleague set `allowed-tools: Read, Grep` in the frontmatter. According to current Claude Code documentation, what is true?",
+    "question": "In the research system repository, a skill that summarizes sources must not modify files while it runs. A colleague set `allowed-tools: Read, Grep` in its frontmatter. According to current Claude Code documentation, what is true?",
     "options": {
-      "A": "Tool availability can only be controlled by editing the system prompt.",
-      "B": "`allowed-tools` removes every tool not listed for as long as the skill is active, so the configuration already guarantees that no file can be modified.",
-      "C": "`allowed-tools` only pre-approves those tools; to take write tools away you need `disallowed-tools` (or permission deny rules).",
-      "D": "`argument-hint: read-only` enforces read-only execution."
+      "A": "Tool availability for a skill is set by editing the system prompt, not the frontmatter.",
+      "B": "`allowed-tools` removes the unlisted tools while the skill runs, so the current setup already blocks writes.",
+      "C": "`allowed-tools` pre-approves those tools; removing write tools needs `disallowed-tools` or deny rules.",
+      "D": "`argument-hint: no-writes` should be added, which makes the skill run without write access."
     },
     "correct": [
       "C"
@@ -386,12 +386,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Uma skill não pode conseguir modificar arquivos enquanto roda. Um colega colocou `allowed-tools: Read, Grep` no frontmatter. Segundo a documentação atual do Claude Code, o que é verdade?",
+      "question": "No repositório do sistema de pesquisa, uma skill que resume fontes não pode alterar arquivos enquanto roda. Um colega definiu `allowed-tools: Read, Grep` no frontmatter. Pela documentação atual do Claude Code, o que é verdade?",
       "options": {
-        "A": "A disponibilidade de ferramentas só se controla editando o system prompt.",
-        "B": "`allowed-tools` remove toda ferramenta não listada enquanto a skill está ativa, então já está garantido.",
-        "C": "`allowed-tools` apenas pré-aprova essas ferramentas; para tirar as de escrita é preciso `disallowed-tools` (ou regras deny).",
-        "D": "`argument-hint: read-only` impõe execução somente leitura."
+        "A": "A disponibilidade de ferramentas numa skill é definida editando o system prompt, não o frontmatter.",
+        "B": "`allowed-tools` remove as ferramentas não listadas enquanto a skill roda, então a configuração já bloqueia gravações.",
+        "C": "`allowed-tools` pré-aprova essas ferramentas; tirar as de escrita exige `disallowed-tools` ou regras de negação.",
+        "D": "É preciso acrescentar `argument-hint: no-writes`, que faz a skill rodar sem acesso de escrita."
       },
       "explanation_correct": "A documentação atual diz que `allowed-tools` concede permissão sem restringir. O exam guide v1.0 o apresenta como forma de restringir; se um item usar esse enquadramento, `allowed-tools` é o conceito esperado.",
       "explanation_wrong": {
@@ -413,12 +413,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "How should a team decide between putting guidance in `CLAUDE.md` or in a skill?",
+    "question": "The team that maintains the support agent is reorganizing its Claude Code setup: coding standards, a refund-policy test procedure used twice a month, and release steps. How should it decide between `CLAUDE.md` and a skill?",
     "options": {
-      "A": "Use skills for the universal standards, so they are available on demand, and `CLAUDE.md` for rare workflows, so they are never forgotten when needed.",
-      "B": "`CLAUDE.md` for standards that apply to every task; a skill for a task-specific workflow loaded on demand.",
-      "C": "Always `CLAUDE.md`, since skills are deprecated.",
-      "D": "Always skills, since `CLAUDE.md` is never loaded automatically."
+      "A": "Skills for the standards, so they are available on demand; `CLAUDE.md` for rare procedures, so none is forgotten.",
+      "B": "`CLAUDE.md` for standards that apply to each task; a skill for a task-specific workflow loaded on demand.",
+      "C": "`CLAUDE.md` for the three, since skills were replaced by commands in recent versions of Claude Code.",
+      "D": "Skills for the three, since `CLAUDE.md` is read when a developer asks for it with `/memory`."
     },
     "correct": [
       "B"
@@ -438,12 +438,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Como o time deve decidir entre colocar orientação no `CLAUDE.md` ou numa skill?",
+      "question": "O time que mantém o agente de suporte está reorganizando a configuração do Claude Code: padrões de código, um procedimento de teste da política de reembolso usado duas vezes por mês e os passos de release. Como decidir entre `CLAUDE.md` e skill?",
       "options": {
-        "A": "Skills para padrões universais, disponíveis sob demanda, e `CLAUDE.md` para fluxos raros, para nunca serem esquecidos.",
-        "B": "`CLAUDE.md` para padrões de toda tarefa; skill para um fluxo específico carregado sob demanda.",
-        "C": "Sempre `CLAUDE.md`, pois skills foram descontinuadas.",
-        "D": "Sempre skills, pois o `CLAUDE.md` nunca é carregado automaticamente."
+        "A": "Skills para os padrões, para ficarem disponíveis sob demanda; `CLAUDE.md` para procedimentos raros, para nenhum ser esquecido.",
+        "B": "`CLAUDE.md` para padrões que valem em toda tarefa; uma skill para um fluxo de tarefa carregado sob demanda.",
+        "C": "`CLAUDE.md` para os três, já que as skills foram substituídas por comandos nas versões recentes do Claude Code.",
+        "D": "Skills para os três, já que o `CLAUDE.md` só é lido quando alguém o pede com `/memory`."
       },
       "explanation_correct": "Pense no manual sobre a mesa versus o que se tira da estante quando precisa.",
       "explanation_wrong": {
@@ -465,12 +465,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "Migration scripts live in `db/migrations/` folders inside many services. Their rules should load only when such files are touched. What do you create?",
+    "question": "The extraction pipeline repository has migration scripts in `db/migrations/` folders inside six services. Their rules (reversible steps, no data loss) should load only when such files are touched. What do you create?",
     "options": {
       "A": "A file in `.claude/rules/` whose `paths` frontmatter globs `**/db/migrations/**`.",
-      "B": "A section in the root `CLAUDE.md`.",
-      "C": "A rule file without `paths`.",
-      "D": "A `CLAUDE.md` copy in every migrations folder."
+      "B": "A section in the root `CLAUDE.md`, under a heading for database migrations and their rules.",
+      "C": "A rule file in `.claude/rules/` with no `paths`, named `migrations.md`.",
+      "D": "A `CLAUDE.md` copy in each of the six migrations folders of the services."
     },
     "correct": [
       "A"
@@ -489,12 +489,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Scripts de migração ficam em pastas `db/migrations/` dentro de vários serviços. As regras deles só devem carregar quando esses arquivos forem tocados. O que criar?",
+      "question": "O repositório do pipeline de extração tem scripts de migração em pastas `db/migrations/` dentro de seis serviços. As regras deles (passos reversíveis, sem perda de dados) devem carregar só quando esses arquivos forem tocados. O que criar?",
       "options": {
-        "A": "Um arquivo em `.claude/rules/` cujo frontmatter `paths` use o glob `**/db/migrations/**`.",
-        "B": "Uma seção no `CLAUDE.md` da raiz.",
-        "C": "Um arquivo de regra sem `paths`.",
-        "D": "Uma cópia de `CLAUDE.md` em cada pasta de migrations."
+        "A": "Um arquivo em `.claude/rules/` cujo frontmatter `paths` usa o glob `**/db/migrations/**`.",
+        "B": "Uma seção no `CLAUDE.md` da raiz, sob um título para migrações de banco e suas regras.",
+        "C": "Um arquivo de regra em `.claude/rules/` sem `paths`, chamado `migrations.md`.",
+        "D": "Uma cópia de `CLAUDE.md` em cada uma das seis pastas de migração dos serviços."
       },
       "explanation_correct": "Regras com glob acompanham o tipo ou local do arquivo onde aparecer e só custam contexto quando relevantes.",
       "explanation_wrong": {
@@ -516,12 +516,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "What happens to a rule file in `.claude/rules/` that has no `paths` field?",
+    "question": "In the extraction pipeline repository, someone added `.claude/rules/schemas.md` without a `paths` field. What happens to that rule file?",
     "options": {
-      "A": "It is ignored until `paths` is added.",
-      "B": "It applies only to Markdown files.",
-      "C": "It loads at launch for every session in the project.",
-      "D": "It loads only when invoked as a slash command."
+      "A": "It is ignored until a `paths` field is added to its frontmatter.",
+      "B": "It applies to Markdown files, which is the default for rule files.",
+      "C": "It loads at launch in each session in the project, like `CLAUDE.md`.",
+      "D": "It loads when someone invokes it as a slash command in the session."
     },
     "correct": [
       "C"
@@ -539,12 +539,12 @@
       "https://code.claude.com/docs/en/memory"
     ],
     "pt": {
-      "question": "O que acontece com uma regra em `.claude/rules/` sem o campo `paths`?",
+      "question": "No repositório do pipeline de extração, alguém criou `.claude/rules/schemas.md` sem o campo `paths`. O que acontece com esse arquivo de regra?",
       "options": {
-        "A": "É ignorada até receber `paths`.",
-        "B": "Aplica-se só a arquivos Markdown.",
-        "C": "Carrega na inicialização de toda sessão do projeto.",
-        "D": "Só carrega quando chamada como slash command."
+        "A": "Ele é ignorado até que um campo `paths` seja acrescentado ao frontmatter.",
+        "B": "Ele vale para arquivos Markdown, que é o padrão para arquivos de regra.",
+        "C": "Ele carrega na abertura de cada sessão do projeto, como o `CLAUDE.md`.",
+        "D": "Ele carrega quando alguém o chama como slash command na sessão."
       },
       "explanation_correct": "É o `paths` que torna a regra condicional. Sem ele, é orientação geral.",
       "explanation_wrong": {
@@ -566,12 +566,12 @@
     "priority": "medium",
     "high_yield": false,
     "status": "ok",
-    "question": "A rule with `paths: [\"infra/**/*.tf\"]` seems to be absent when a developer asks a general question about infrastructure without any file being opened. Why?",
+    "question": "A rule with `paths: [\"infra/**/*.tf\"]` describes the Terraform conventions of the monorepo. A developer asks a general question about infrastructure naming without opening any file, and the answer ignores the rule. Why?",
     "options": {
-      "A": "Rules load only in CI.",
-      "B": "Globs cannot use `**` in rule files.",
-      "C": "Rules are only applied inside skills that declare `context: fork`, so a general question in the main session never sees them.",
-      "D": "Path-scoped rules activate when Claude works with a matching file, not based on the topic of the question."
+      "A": "Rules with `paths` load in CI runs, and interactive sessions read `CLAUDE.md` instead.",
+      "B": "Globs in rule files do not support `**`, so the pattern does not match the Terraform files.",
+      "C": "Rules apply inside skills that declare `context: fork`, not in the main session.",
+      "D": "Path-scoped rules load when Claude works with a matching file, not by the topic asked."
     },
     "correct": [
       "D"
@@ -589,12 +589,12 @@
       "https://code.claude.com/docs/en/memory"
     ],
     "pt": {
-      "question": "Uma regra com `paths: [\"infra/**/*.tf\"]` parece ausente quando alguém faz uma pergunta geral sobre infraestrutura sem abrir arquivo. Por quê?",
+      "question": "Uma regra com `paths: [\"infra/**/*.tf\"]` descreve as convenções de Terraform do monorepo. Um desenvolvedor faz uma pergunta geral sobre nomes de infraestrutura sem abrir nenhum arquivo, e a resposta ignora a regra. Por quê?",
       "options": {
-        "A": "Regras só carregam no CI.",
-        "B": "Globs não podem usar `**` em arquivos de regra.",
-        "C": "Regras só valem dentro de skills com `context: fork`.",
-        "D": "Regras por caminho ativam quando o Claude trabalha com um arquivo correspondente, não pelo assunto da pergunta."
+        "A": "Regras com `paths` carregam em execuções de CI, e sessões interativas leem o `CLAUDE.md` no lugar.",
+        "B": "Globs em arquivos de regra não aceitam `**`, então o padrão não casa com os arquivos de Terraform.",
+        "C": "Regras valem dentro de skills que declaram `context: fork`, não na sessão principal.",
+        "D": "Regras por caminho carregam quando o Claude trabalha com um arquivo que casa, não pelo assunto da pergunta."
       },
       "explanation_correct": "O gatilho é o acesso a arquivos. Para conhecimento necessário sempre, use memória sem escopo.",
       "explanation_wrong": {
@@ -616,12 +616,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A stack trace points to a null check missing in one function. Which approach fits?",
+    "question": "In the support agent’s repository, a stack trace points to a missing null check in `formatRefundMessage`. A failing test already reproduces it. Which approach fits?",
     "options": {
-      "A": "Start several parallel subagents to propose designs.",
-      "B": "Plan mode with a full architecture review first.",
-      "C": "Direct execution: make the small, well-scoped fix and run the test.",
-      "D": "Rewrite the module to prevent all null errors."
+      "A": "Start several parallel subagents to propose alternative designs for the function.",
+      "B": "Plan mode with a review of the module’s architecture before any change is made.",
+      "C": "Direct execution: make the small, scoped fix and run the failing test again.",
+      "D": "Rewrite the module so that null values are handled in a single shared place."
     },
     "correct": [
       "C"
@@ -641,12 +641,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Um stack trace aponta uma checagem de nulo faltando em uma função. Que abordagem serve?",
+      "question": "No repositório do agente de suporte, um stack trace aponta para uma checagem de nulo faltando em `formatRefundMessage`. Um teste que falha já reproduz o problema. Qual abordagem se encaixa?",
       "options": {
-        "A": "Lançar vários subagentes paralelos para propor desenhos.",
-        "B": "Plan mode com revisão completa de arquitetura antes.",
-        "C": "Execução direta: fazer a correção pequena e delimitada e rodar o teste.",
-        "D": "Reescrever o módulo para evitar todo erro de nulo."
+        "A": "Lançar vários subagentes em paralelo para propor desenhos alternativos para a função.",
+        "B": "Plan mode, com uma revisão da arquitetura do módulo antes de qualquer mudança.",
+        "C": "Execução direta: fazer a correção pequena e delimitada e rodar de novo o teste que falha.",
+        "D": "Reescrever o módulo para os valores nulos serem tratados num único lugar comum."
       },
       "explanation_correct": "Ajuste a cerimônia à incerteza. Mudanças claras e locais vão direto para a execução.",
       "explanation_wrong": {
@@ -668,12 +668,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "You must migrate to a new logging library used in more than 40 files, and there are two viable integration strategies. What should you do first?",
+    "question": "In the legacy monolith, you must migrate to a new logging library used in more than 40 files, and there are two viable integration strategies with different trade-offs. What should you do first?",
     "options": {
-      "A": "Ask for all 40 files to be rewritten in a single prompt without exploration.",
-      "B": "Use plan mode to explore usage and design the approach, then execute the approved plan.",
-      "C": "Stay in plan mode for the implementation as well.",
-      "D": "Start editing the files one by one in direct execution and settle on the integration strategy once the first problems show which of the two works better."
+      "A": "Ask for the 40 files to be rewritten in one prompt, choosing the strategy that seems simpler.",
+      "B": "Use plan mode to explore the usage and design the approach, then execute the approved plan.",
+      "C": "Stay in plan mode for the implementation too, so the edits follow the plan step by step.",
+      "D": "Start editing in direct execution and settle on a strategy once the first problems show up."
     },
     "correct": [
       "B"
@@ -692,12 +692,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Você precisa migrar para uma nova biblioteca de logging usada em mais de 40 arquivos, com duas estratégias viáveis. O que fazer primeiro?",
+      "question": "No monólito legado, você precisa migrar para uma nova biblioteca de logs usada em mais de 40 arquivos, e há duas estratégias de integração viáveis com prós e contras diferentes. O que fazer primeiro?",
       "options": {
-        "A": "Pedir a reescrita dos 40 arquivos em um prompt, sem explorar.",
-        "B": "Usar plan mode para explorar o uso e desenhar a abordagem, depois executar o plano aprovado.",
-        "C": "Ficar em plan mode também durante a implementação.",
-        "D": "Começar a editar um a um e decidir a estratégia quando surgirem problemas."
+        "A": "Pedir que os 40 arquivos sejam reescritos num único prompt, escolhendo a estratégia que parecer mais simples.",
+        "B": "Usar o plan mode para explorar o uso e desenhar a abordagem, depois executar o plano aprovado.",
+        "C": "Ficar no plan mode também na implementação, para as edições seguirem o plano passo a passo.",
+        "D": "Começar a editar em execução direta e decidir a estratégia quando aparecerem os primeiros problemas."
       },
       "explanation_correct": "O plan mode deixa o Claude pesquisar e propor sem alterar arquivos. Com o desenho aprovado, a execução é direta.",
       "explanation_wrong": {
@@ -719,12 +719,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "During a multi-phase task, the discovery phase produces huge file listings that fill the main context. Which option helps most?",
+    "question": "During a multi-phase refactor in the monorepo, the discovery phase produces file listings and search results of about 60,000 tokens that stay in the main conversation. Later phases lose track of decisions. Which option helps most?",
     "options": {
       "A": "Delegate discovery to the Explore subagent and keep only its summary in the main conversation.",
-      "B": "Switch to a much shorter system prompt, which frees enough room for the file listings to stay in the main conversation.",
-      "C": "Run discovery twice to make sure nothing is missed.",
-      "D": "Disable file search entirely."
+      "B": "Shorten the system prompt and `CLAUDE.md`, so the listings fit in the main conversation.",
+      "C": "Run discovery twice and compare the two listings, so nothing relevant is missed.",
+      "D": "Turn off file search for this refactor and let Claude rely on what it already knows."
     },
     "correct": [
       "A"
@@ -743,12 +743,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Em uma tarefa de várias fases, a descoberta gera listagens enormes que enchem o contexto principal. O que ajuda mais?",
+      "question": "Numa refatoração em várias fases no monorepo, a fase de descoberta produz listagens de arquivos e resultados de busca de cerca de 60.000 tokens que ficam na conversa principal. As fases seguintes perdem o fio das decisões. Qual opção ajuda mais?",
       "options": {
-        "A": "Delegar a descoberta ao subagente Explore e manter só o resumo na conversa principal.",
-        "B": "Trocar por um system prompt bem menor.",
-        "C": "Rodar a descoberta duas vezes para não perder nada.",
-        "D": "Desabilitar a busca de arquivos."
+        "A": "Delegar a descoberta ao subagente Explore e manter só o resumo dele na conversa principal.",
+        "B": "Encurtar o system prompt e o `CLAUDE.md`, para as listagens caberem na conversa principal.",
+        "C": "Rodar a descoberta duas vezes e comparar as listagens, para nada relevante escapar.",
+        "D": "Desligar a busca de arquivos nesta refatoração e deixar o Claude usar o que já sabe."
       },
       "explanation_correct": "Um subagente absorve a busca verbosa no próprio contexto e devolve as conclusões.",
       "explanation_wrong": {
@@ -770,13 +770,13 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Which TWO tasks most justify starting in plan mode? (Choose two.)",
+    "question": "The CI team keeps a backlog of changes to the pipeline repository and wants to know which ones should start in plan mode. Which TWO tasks most justify starting in plan mode? (Choose two.)",
     "options": {
-      "A": "Updating a version number in one configuration file.",
-      "B": "Fixing a typo in an error message.",
-      "C": "Adding one validation condition to a single function.",
+      "A": "Updating the Node version number in one workflow file and checking that the job still passes.",
+      "B": "Fixing a typo in the error message that is printed to the log when a job times out.",
+      "C": "Adding one validation condition to the function that parses PR labels, with a test.",
       "D": "Splitting a shared module into two services when the boundaries are not yet decided.",
-      "E": "Choosing between two caching designs that require different infrastructure, then applying it across the codebase."
+      "E": "Choosing between two caching designs with different infrastructure, then applying it widely."
     },
     "correct": [
       "D",
@@ -796,13 +796,13 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Quais DUAS tarefas mais justificam começar em plan mode? (Escolha duas.)",
+      "question": "O time de CI mantém uma lista de mudanças para o repositório do pipeline e quer saber quais devem começar no plan mode. Quais DUAS tarefas mais justificam começar no plan mode? (Escolha duas.)",
       "options": {
-        "A": "Atualizar um número de versão em um arquivo.",
-        "B": "Corrigir um erro de digitação numa mensagem.",
-        "C": "Adicionar uma validação em uma única função.",
-        "D": "Dividir um módulo compartilhado em dois serviços com limites ainda indefinidos.",
-        "E": "Escolher entre dois desenhos de cache que exigem infraestruturas diferentes e aplicar no código todo."
+        "A": "Atualizar a versão do Node em um arquivo de configuração de workflow.",
+        "B": "Corrigir um erro de digitação na mensagem exibida quando um job dá timeout.",
+        "C": "Acrescentar uma condição de validação à função que lê os rótulos dos PRs.",
+        "D": "Dividir um módulo compartilhado em dois serviços quando as fronteiras ainda não foram decididas.",
+        "E": "Escolher entre dois desenhos de cache com infraestruturas diferentes e depois aplicá-lo amplamente."
       },
       "explanation_correct": "Plan mode compensa com decisões de arquitetura, várias abordagens válidas ou muitos arquivos.",
       "explanation_wrong": {
@@ -824,12 +824,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "You described a data transformation in prose twice and Claude interpreted it differently each time. What is the best next step?",
+    "question": "In the extraction pipeline, you described a currency-normalization step in prose twice, and Claude Code implemented it differently each time. What is the best next step?",
     "options": {
-      "A": "Provide two or three concrete input and expected output examples, including an edge case.",
-      "B": "Ask for five variations and pick the closest.",
-      "C": "Repeat the same description in capital letters.",
-      "D": "Lower expectations and fix outputs by hand."
+      "A": "Give two or three concrete input and expected output examples, including an edge case.",
+      "B": "Ask for five variations of the implementation and keep the one that comes closest to your intent.",
+      "C": "Repeat the same description with the key words in capitals and bold to add weight.",
+      "D": "Accept the current version and fix the outputs by hand when they come out wrong."
     },
     "correct": [
       "A"
@@ -848,12 +848,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Você descreveu uma transformação de dados em texto duas vezes e o Claude interpretou diferente em cada uma. Qual é o melhor próximo passo?",
+      "question": "No pipeline de extração, você descreveu duas vezes em prosa uma etapa de normalização de moeda, e o Claude Code a implementou de jeitos diferentes em cada vez. Qual o melhor próximo passo?",
       "options": {
         "A": "Dar dois ou três exemplos concretos de entrada e saída esperada, incluindo um caso de borda.",
-        "B": "Pedir cinco variações e escolher a mais próxima.",
-        "C": "Repetir a descrição em maiúsculas.",
-        "D": "Baixar a expectativa e corrigir à mão."
+        "B": "Pedir cinco variações da implementação e ficar com a mais próxima da sua intenção.",
+        "C": "Repetir a mesma descrição com as palavras-chave em maiúsculas e negrito para dar peso.",
+        "D": "Aceitar a versão atual e corrigir as saídas à mão quando saírem erradas."
       },
       "explanation_correct": "Exemplos fixam o sentido que o texto deixa aberto.",
       "explanation_wrong": {
@@ -875,12 +875,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "Before implementing a caching layer in a domain you know little about, how can you surface considerations you might be missing?",
+    "question": "Your team must add a caching layer to the order service, a domain nobody on the team has worked with. Before implementing, how can you surface the requirements and edge cases you might be missing?",
     "options": {
-      "A": "Request the shortest possible code.",
+      "A": "Ask for the shortest working implementation, so there is less code to review and question.",
       "B": "Ask Claude to interview you about requirements and edge cases before writing the specification.",
-      "C": "Ask for the implementation immediately and fix problems in production.",
-      "D": "Provide only the function signature."
+      "C": "Ask for the implementation right away and refine it as problems appear in production.",
+      "D": "Provide the function signatures for the cache layer, so the implementation follows a fixed shape."
     },
     "correct": [
       "B"
@@ -899,12 +899,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "Antes de implementar uma camada de cache num domínio que você conhece pouco, como levantar considerações que possam faltar?",
+      "question": "Seu time precisa acrescentar uma camada de cache ao serviço de pedidos, um domínio em que ninguém do time trabalhou. Antes de implementar, como trazer à tona os requisitos e casos de borda que podem estar faltando?",
       "options": {
-        "A": "Pedir o menor código possível.",
-        "B": "Pedir que o Claude entreviste você sobre requisitos e casos de borda antes de escrever a especificação.",
-        "C": "Pedir a implementação já e corrigir em produção.",
-        "D": "Fornecer só a assinatura da função."
+        "A": "Pedir a implementação mais curta que funcione, para haver menos código para revisar e questionar.",
+        "B": "Pedir ao Claude que entreviste você sobre requisitos e casos de borda antes de escrever a especificação.",
+        "C": "Pedir a implementação de imediato e refiná-la conforme os problemas aparecerem em produção.",
+        "D": "Fornecer as assinaturas das funções da camada de cache, para a implementação seguir um formato fixo."
       },
       "explanation_correct": "O padrão de entrevista faz o Claude perguntar sobre invalidação, falhas e trade-offs; depois você constrói a partir da especificação em sessão nova.",
       "explanation_wrong": {
@@ -928,10 +928,10 @@
     "status": "ok",
     "question": "Your review of generated code found four problems: two interact (the error handling changes the retry logic) and two are unrelated cosmetic issues. How should you give feedback?",
     "options": {
-      "A": "Send each of the four in separate messages, strictly one at a time.",
-      "B": "Say only \"it is not right, try again\".",
-      "C": "Describe the two interacting problems together in one detailed message, and handle the independent ones separately.",
-      "D": "Always put all four problems into a single message, whether or not they are related, so that Claude can see the full list and decide the order of work."
+      "A": "Send each of the four problems in its own message, one at a time, waiting for each fix.",
+      "B": "Say that the result is not right yet and ask for another attempt, without listing the specific problems.",
+      "C": "Describe the two interacting problems together in one message, and handle the other two separately.",
+      "D": "Put the four problems in one message regardless of relation, so Claude can order the work."
     },
     "correct": [
       "C"
@@ -952,10 +952,10 @@
     "pt": {
       "question": "Sua revisão do código gerado achou quatro problemas: dois interagem (o tratamento de erro muda a lógica de retry) e dois são cosméticos e independentes. Como dar o feedback?",
       "options": {
-        "A": "Enviar os quatro em mensagens separadas, um de cada vez.",
-        "B": "Dizer só \"não está certo, tente de novo\".",
-        "C": "Descrever juntos os dois que interagem, em uma mensagem detalhada, e tratar os independentes à parte.",
-        "D": "Sempre colocar os quatro em uma única mensagem, relacionados ou não."
+        "A": "Mandar cada um dos quatro problemas numa mensagem própria, um de cada vez, esperando cada correção.",
+        "B": "Dizer que o resultado não está certo e pedir outra tentativa, sem listar os problemas.",
+        "C": "Descrever os dois problemas que interagem juntos numa mensagem e tratar os outros dois em separado.",
+        "D": "Colocar os quatro problemas numa mensagem, relacionados ou não, para o Claude ordenar o trabalho."
       },
       "explanation_correct": "Problemas acoplados precisam ser resolvidos como um desenho; os independentes podem ser iterados e verificados um a um.",
       "explanation_wrong": {
@@ -979,9 +979,9 @@
     "status": "ok",
     "question": "A pipeline step running `claude \"summarize the diff\"` never finishes, and it also needs to run `git diff` without prompting. Which TWO changes help? (Choose two.)",
     "options": {
-      "A": "Add `--verbose` to watch the wait.",
-      "B": "Add `--continue`.",
-      "C": "Increase the job timeout.",
+      "A": "Add `--verbose`, to see what the step is waiting for.",
+      "B": "Add `--continue`, to reuse the last conversation.",
+      "C": "Raise the job timeout, so the step has time to finish.",
       "D": "Run it with `-p` (`--print`) for non-interactive execution.",
       "E": "Pre-approve the command with `--allowedTools \"Bash(git diff *)\"`."
     },
@@ -1005,10 +1005,10 @@
     "pt": {
       "question": "Um passo do pipeline que roda `claude \"summarize the diff\"` nunca termina, e também precisa rodar `git diff` sem perguntar. Quais DUAS mudanças ajudam? (Escolha duas.)",
       "options": {
-        "A": "Adicionar `--verbose` para acompanhar a espera.",
-        "B": "Adicionar `--continue`.",
-        "C": "Aumentar o timeout do job.",
-        "D": "Rodar com `-p` (`--print`) para execução não interativa.",
+        "A": "Acrescentar `--verbose`, para ver o que a etapa está esperando.",
+        "B": "Acrescentar `--continue`, para reaproveitar a última conversa.",
+        "C": "Aumentar o timeout do job, para a etapa ter tempo de terminar.",
+        "D": "Rodar com `-p` (`--print`), para execução não interativa.",
         "E": "Pré-aprovar o comando com `--allowedTools \"Bash(git diff *)\"`."
       },
       "explanation_correct": "Sem `-p`, o Claude Code abre uma sessão interativa. No CI não há quem digite.",
@@ -1031,12 +1031,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Your pipeline must post each finding as an inline comment with file, line and severity. Which TWO choices give reliably parseable output? (Choose two.)",
+    "question": "Your CI review job must post each finding as an inline PR comment with file, line and severity. Last week a wording change in the review broke the comment parser. Which TWO choices give reliably parseable output? (Choose two.)",
     "options": {
-      "A": "Ask for \"JSON please\" in the prompt and parse the prose with regular expressions.",
+      "A": "Ask for “JSON please” in the prompt and parse the reply with regular expressions.",
       "B": "Run Claude Code with `-p` and `--output-format json`.",
-      "C": "Use an interactive session and copy the result.",
-      "D": "Convert a Markdown report with a second script.",
+      "C": "Use an interactive session and copy the result into the job.",
+      "D": "Ask for a Markdown report and convert it with a second script.",
       "E": "Pass `--json-schema` and read the `structured_output` field."
     },
     "correct": [
@@ -1057,12 +1057,12 @@
       "https://code.claude.com/docs/en/cli-reference"
     ],
     "pt": {
-      "question": "O pipeline precisa postar cada achado como comentário inline com arquivo, linha e severidade. Quais DUAS escolhas dão saída confiável de analisar? (Escolha duas.)",
+      "question": "Seu job de revisão no CI precisa publicar cada achado como comentário inline no PR, com arquivo, linha e severidade. Semana passada uma mudança de redação na revisão quebrou o parser de comentários. Quais DUAS escolhas dão saída que se pode ler com confiança? (Escolha duas.)",
       "options": {
-        "A": "Pedir \"JSON por favor\" no prompt e extrair com expressões regulares.",
+        "A": "Pedir “em JSON, por favor” no prompt e ler a resposta com expressões regulares.",
         "B": "Rodar o Claude Code com `-p` e `--output-format json`.",
-        "C": "Usar sessão interativa e copiar o resultado.",
-        "D": "Converter um relatório Markdown com outro script.",
+        "C": "Usar uma sessão interativa e copiar o resultado para o job.",
+        "D": "Pedir um relatório em Markdown e convertê-lo com um segundo script.",
         "E": "Passar `--json-schema` e ler o campo `structured_output`."
       },
       "explanation_correct": "A CLI valida a saída final contra seu esquema, o que dá um contrato ao pipeline.",
@@ -1085,12 +1085,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Each new commit on a pull request triggers a review that repeats comments already posted. What is the best fix?",
+    "question": "Each new commit on a pull request triggers the CI review, which repeats comments already posted. On a PR with six commits, developers saw the same 9 findings six times. What is the best fix?",
     "options": {
-      "A": "Delete all earlier comments before each run.",
-      "B": "Review only the first commit of each pull request.",
-      "C": "Add the instruction \"never repeat a comment that was already posted\" to the review prompt, without passing the earlier comments to the new run.",
-      "D": "Include the previous findings in context and ask to report only new or still-unaddressed issues."
+      "A": "Delete the earlier review comments before each run, so each PR shows a single, current set of findings.",
+      "B": "Review the first commit of each pull request, and skip the review on later commits.",
+      "C": "Add “do not repeat comments already posted” to the review prompt, with no other change.",
+      "D": "Include the previous findings in context and ask for issues that are new or still unaddressed."
     },
     "correct": [
       "D"
@@ -1109,12 +1109,12 @@
       "https://code.claude.com/docs/en/github-actions"
     ],
     "pt": {
-      "question": "Cada commit novo num PR dispara uma revisão que repete comentários já postados. Qual é a melhor correção?",
+      "question": "Cada novo commit num pull request dispara a revisão do CI, que repete comentários já publicados. Num PR com seis commits, os desenvolvedores viram os mesmos 9 achados seis vezes. Qual a melhor correção?",
       "options": {
-        "A": "Apagar todos os comentários anteriores antes de cada execução.",
-        "B": "Revisar só o primeiro commit de cada PR.",
-        "C": "Adicionar \"nunca repita um comentário\" ao prompt, sem passar os comentários anteriores.",
-        "D": "Incluir os achados anteriores no contexto e pedir só problemas novos ou ainda não resolvidos."
+        "A": "Apagar os comentários de revisão anteriores antes de cada execução, para cada PR ter um único conjunto atual de achados.",
+        "B": "Revisar o primeiro commit de cada pull request e pular a revisão nos commits seguintes.",
+        "C": "Acrescentar “não repita comentários já publicados” ao prompt da revisão, sem outra mudança.",
+        "D": "Incluir no contexto os achados anteriores e pedir os problemas novos ou ainda não resolvidos."
       },
       "explanation_correct": "Cada execução no CI é uma sessão nova; dê a ela a memória necessária.",
       "explanation_wrong": {
@@ -1136,12 +1136,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "The same Claude session that wrote a feature is then asked to review it in the pipeline and rarely finds problems. What is the better design?",
+    "question": "In the pipeline, the same Claude session that wrote a feature is then asked to review it. In three months it flagged 2 issues, while human reviewers later found 31 in the same changes. What is the better design?",
     "options": {
-      "A": "Enable more thinking in the same session.",
-      "B": "Tell the same session to \"be very critical\".",
-      "C": "Review with an independent instance that receives the diff and review criteria but not the generation reasoning.",
-      "D": "Ask the same session to explain every design decision first and then review the code against its own explanation, so that inconsistencies surface."
+      "A": "Enable more extended thinking in the same session, so it reasons longer about the diff.",
+      "B": "Tell the same session to be very critical and to list at least five possible problems in the diff it wrote.",
+      "C": "Review with an independent instance that gets the diff and criteria, not the generation reasoning.",
+      "D": "Ask the same session to explain each design decision, then check the code against it."
     },
     "correct": [
       "C"
@@ -1160,12 +1160,12 @@
       "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
     ],
     "pt": {
-      "question": "A mesma sessão que escreveu a funcionalidade é pedida para revisá-la e raramente acha problemas. Qual é o melhor desenho?",
+      "question": "No pipeline, a mesma sessão do Claude que escreveu uma funcionalidade é depois chamada para revisá-la. Em três meses ela apontou 2 problemas, enquanto revisores humanos acharam depois 31 nas mesmas mudanças. Qual o melhor desenho?",
       "options": {
-        "A": "Ativar mais raciocínio na mesma sessão.",
-        "B": "Pedir à mesma sessão que seja \"muito crítica\".",
-        "C": "Revisar com uma instância independente que recebe o diff e os critérios, mas não o raciocínio de geração.",
-        "D": "Pedir que a sessão explique cada decisão e depois revise contra a própria explicação."
+        "A": "Ativar mais raciocínio estendido na mesma sessão, para ela pensar mais sobre o diff.",
+        "B": "Pedir à mesma sessão que seja muito crítica e liste pelo menos cinco problemas possíveis.",
+        "C": "Revisar com uma instância independente que recebe o diff e os critérios, não o raciocínio da geração.",
+        "D": "Pedir à mesma sessão que explique cada decisão de projeto e depois confira o código contra isso."
       },
       "explanation_correct": "Autores revisam mal o próprio trabalho. Um contexto novo questiona o que o autor deu como certo.",
       "explanation_wrong": {
@@ -1187,13 +1187,13 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "Generated tests in CI often duplicate existing ones and ignore the project's fixtures. Which TWO changes help? (Choose two.)",
+    "question": "Tests generated by the CI job often duplicate existing ones and ignore the project fixtures in `test/fixtures/`, so reviewers reject about half of them. Which TWO changes help? (Choose two.)",
     "options": {
-      "A": "Provide the existing test files in context.",
-      "B": "Run without any project memory to avoid bias.",
-      "C": "Ask for twice as many tests so some are new.",
-      "D": "Remove existing tests before generation.",
-      "E": "Document testing standards, available fixtures and what makes a valuable test in `CLAUDE.md`."
+      "A": "Provide the existing test files for the changed code in the context of the job.",
+      "B": "Run the job without project memory, so the model is not biased by old conventions.",
+      "C": "Ask for twice as many tests per run, so enough of them turn out to be new.",
+      "D": "Remove the existing tests before generation, so there is nothing left to duplicate.",
+      "E": "Document test standards, available fixtures and what makes a valuable test in `CLAUDE.md`."
     },
     "correct": [
       "A",
@@ -1213,13 +1213,13 @@
       "https://code.claude.com/docs/en/best-practices"
     ],
     "pt": {
-      "question": "Testes gerados no CI costumam duplicar os existentes e ignorar as fixtures do projeto. Quais DUAS mudanças ajudam? (Escolha duas.)",
+      "question": "Os testes gerados pelo job de CI costumam duplicar os existentes e ignorar as fixtures do projeto em `test/fixtures/`, e os revisores recusam cerca de metade. Quais DUAS mudanças ajudam? (Escolha duas.)",
       "options": {
-        "A": "Fornecer os arquivos de teste existentes no contexto.",
-        "B": "Rodar sem memória de projeto para evitar viés.",
-        "C": "Pedir o dobro de testes para alguns serem novos.",
-        "D": "Remover os testes existentes antes de gerar.",
-        "E": "Documentar no `CLAUDE.md` os padrões de teste, as fixtures e o que torna um teste valioso."
+        "A": "Fornecer no contexto do job os arquivos de teste existentes do código alterado.",
+        "B": "Rodar o job sem a memória do projeto, para o modelo não ser enviesado por convenções antigas.",
+        "C": "Pedir o dobro de testes por execução, para uma parte suficiente sair nova.",
+        "D": "Remover os testes existentes antes da geração, para não sobrar nada a duplicar.",
+        "E": "Documentar no `CLAUDE.md` os padrões de teste, as fixtures disponíveis e o que torna um teste valioso."
       },
       "explanation_correct": "O modelo só consegue evitar e reutilizar o que conhece.",
       "explanation_wrong": {
@@ -1241,12 +1241,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A developer wants personal notes about their local sandbox URLs to load only in this project and never reach teammates. Where should they go?",
+    "question": "A developer on the monorepo team wants personal notes about their local sandbox URLs and test accounts to load in this project only, and never reach teammates. Where should the notes go?",
     "options": {
-      "A": "In `~/.claude/CLAUDE.md`.",
+      "A": "In `~/.claude/CLAUDE.md`, the personal memory file in the home directory.",
       "B": "In `CLAUDE.local.md` at the project root, kept out of version control.",
-      "C": "In the project `CLAUDE.md`, under a heading with their name.",
-      "D": "In a file under `.claude/rules/` without `paths`."
+      "C": "In the project `CLAUDE.md`, under a heading with the developer’s name.",
+      "D": "In a file under `.claude/rules/` without `paths`, named after the developer."
     },
     "correct": [
       "B"
@@ -1264,12 +1264,12 @@
       "https://code.claude.com/docs/en/memory"
     ],
     "pt": {
-      "question": "Alguém quer que notas pessoais sobre URLs do seu ambiente local carreguem só neste projeto e nunca cheguem ao time. Onde colocá-las?",
+      "question": "Uma pessoa do time do monorepo quer que anotações pessoais sobre suas URLs de sandbox e contas de teste carreguem só neste projeto e nunca cheguem aos colegas. Onde colocar as anotações?",
       "options": {
-        "A": "Em `~/.claude/CLAUDE.md`.",
-        "B": "Em `CLAUDE.local.md` na raiz do projeto, fora do controle de versão.",
-        "C": "No `CLAUDE.md` do projeto, sob um título com seu nome.",
-        "D": "Em um arquivo em `.claude/rules/` sem `paths`."
+        "A": "No `~/.claude/CLAUDE.md`, o arquivo de memória pessoal no diretório da pessoa.",
+        "B": "No `CLAUDE.local.md` na raiz do projeto, mantido fora do versionamento.",
+        "C": "No `CLAUDE.md` do projeto, sob um título com o nome da pessoa.",
+        "D": "Num arquivo em `.claude/rules/` sem `paths`, com o nome da pessoa."
       },
       "explanation_correct": "Um arquivo local de memória é privado e restrito a este repositório.",
       "explanation_wrong": {
@@ -1293,10 +1293,10 @@
     "status": "ok",
     "question": "A monorepo's root `CLAUDE.md` imports five long standards files with `@`. The team expected this to shrink the context used at startup, but it did not. Why, and what would help?",
     "options": {
-      "A": "Imported files load at launch; move file-type guidance into path-scoped rules and procedures into skills.",
-      "B": "Imports load only on demand, so the measurement must be wrong and should be repeated after several real tasks.",
-      "C": "Rename the imported files to `CLAUDE.md` in the same folder.",
-      "D": "Imports are ignored in monorepos; copy the text into the root file."
+      "A": "Imported files load at launch; move file-type guidance into path rules and procedures into skills.",
+      "B": "Imports load on demand, so the measurement is probably wrong and should be repeated on real tasks.",
+      "C": "Rename the imported files to `CLAUDE.md` in their folders, so each loads with its own area.",
+      "D": "Imports are skipped in monorepos; copy the text into the root file to get consistent loading."
     },
     "correct": [
       "A"
@@ -1316,10 +1316,10 @@
     "pt": {
       "question": "O `CLAUDE.md` raiz de um monorepo importa cinco arquivos longos com `@`. O time esperava reduzir o contexto inicial, mas não reduziu. Por quê e o que ajudaria?",
       "options": {
-        "A": "Arquivos importados carregam no início; mova orientações por tipo de arquivo para regras com `paths` e procedimentos para skills.",
-        "B": "Imports só carregam sob demanda, então a medição está errada e deve ser repetida após várias tarefas reais.",
-        "C": "Renomear os importados para `CLAUDE.md` na mesma pasta.",
-        "D": "Imports são ignorados em monorepos; copie o texto para o arquivo raiz."
+        "A": "Arquivos importados carregam na abertura; leve orientação por tipo de arquivo para regras por caminho e procedimentos para skills.",
+        "B": "Importações carregam sob demanda, então a medição deve estar errada e precisa ser refeita em tarefas reais.",
+        "C": "Renomear os arquivos importados para `CLAUDE.md` nas suas pastas, para cada um carregar com sua área.",
+        "D": "Importações são ignoradas em monorepos; copie o texto para o arquivo da raiz para ter carga consistente."
       },
       "explanation_correct": "Imports com `@` organizam, mas não adiam o carregamento.",
       "explanation_wrong": {
@@ -1341,12 +1341,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "The whole team should be able to run the same release-checklist command after cloning the repository. Where should it be created?",
+    "question": "The monorepo team wants everyone to run the same release-checklist command right after cloning, with no extra setup. Where should it be created?",
     "options": {
-      "A": "In the project's `.claude/skills/` (or `.claude/commands/`) directory, committed to git.",
-      "B": "In each developer's `~/.claude/skills/`, following a setup guide kept in the repository README.",
-      "C": "As a section of the project `CLAUDE.md`.",
-      "D": "In `.mcp.json`."
+      "A": "In the project `.claude/skills/` (or `.claude/commands/`) directory, committed to git.",
+      "B": "In each developer’s `~/.claude/skills/`, following a setup guide in the README.",
+      "C": "As a section of the project `CLAUDE.md` called “release checklist”, loaded at startup.",
+      "D": "In `.mcp.json`, as a prompt that the team’s release MCP server exposes."
     },
     "correct": [
       "A"
@@ -1364,12 +1364,12 @@
       "https://code.claude.com/docs/en/skills"
     ],
     "pt": {
-      "question": "O time inteiro deve poder rodar o mesmo comando de checklist de release depois de clonar o repositório. Onde criá-lo?",
+      "question": "O time do monorepo quer que todos rodem o mesmo comando de checklist de release logo depois de clonar, sem configuração extra. Onde ele deve ser criado?",
       "options": {
-        "A": "No diretório `.claude/skills/` (ou `.claude/commands/`) do projeto, versionado.",
-        "B": "No `~/.claude/skills/` de cada pessoa, seguindo um guia de configuração no README do repositório.",
-        "C": "Como seção do `CLAUDE.md` do projeto.",
-        "D": "No `.mcp.json`."
+        "A": "No diretório `.claude/skills/` (ou `.claude/commands/`) do projeto, versionado no git.",
+        "B": "No `~/.claude/skills/` de cada desenvolvedor, seguindo um guia de configuração no README.",
+        "C": "Como uma seção do `CLAUDE.md` do projeto chamada “checklist de release”.",
+        "D": "No `.mcp.json`, como um prompt exposto pelo servidor de release."
       },
       "explanation_correct": "Skills de projeto viajam com o repositório.",
       "explanation_wrong": {
@@ -1393,10 +1393,10 @@
     "status": "ok",
     "question": "A skill that audits dependencies produces very long exploratory output and should not see or pollute the current conversation. It must return a short summary. What should its frontmatter include?",
     "options": {
-      "A": "`allowed-tools: Read`, so the output stays short, since fewer tools mean the audit writes much less text.",
-      "B": "`context: fork`, so it runs in a subagent and only the result returns.",
-      "C": "`argument-hint: summary`.",
-      "D": "`disable-model-invocation: true`."
+      "A": "`allowed-tools: Read`, so the skill has fewer tools and therefore writes much less text.",
+      "B": "`context: fork`, so it runs in a subagent and the result is what comes back.",
+      "C": "`argument-hint: summary`, so the skill knows to return a summary to the session.",
+      "D": "`disable-model-invocation: true`, so the skill runs apart from the conversation."
     },
     "correct": [
       "B"
@@ -1416,10 +1416,10 @@
     "pt": {
       "question": "Uma skill de auditoria de dependências gera exploração muito longa e não deve ver nem poluir a conversa atual. Deve devolver um resumo curto. O que o frontmatter deve incluir?",
       "options": {
-        "A": "`allowed-tools: Read`, para a saída ficar curta, já que menos ferramentas fazem a auditoria escrever bem menos.",
-        "B": "`context: fork`, para rodar em subagente e só o resultado voltar.",
-        "C": "`argument-hint: summary`.",
-        "D": "`disable-model-invocation: true`."
+        "A": "`allowed-tools: Read`, para a skill ter menos ferramentas e, assim, escrever bem menos texto.",
+        "B": "`context: fork`, para ela rodar num subagente e o resultado ser o que volta.",
+        "C": "`argument-hint: summary`, para a skill saber que deve devolver um resumo à sessão.",
+        "D": "`disable-model-invocation: true`, para a skill rodar separada da conversa."
       },
       "explanation_correct": "A execução em fork mantém o trabalho ruidoso em outro contexto.",
       "explanation_wrong": {
@@ -1441,12 +1441,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A deploy skill must run only when a person types its command, never because Claude decided it was relevant. Which setting achieves this?",
+    "question": "The CI repository has a `deploy-staging` skill. It must run when a person types its command, and not because Claude decided it was relevant during an unrelated task. Which setting achieves this?",
     "options": {
       "A": "`disable-model-invocation: true` in the skill frontmatter.",
-      "B": "`argument-hint: \"[confirm]\"`.",
-      "C": "A description that says \"only when the user asks\".",
-      "D": "`context: fork`."
+      "B": "`argument-hint: \"[confirm]\"` in the skill frontmatter.",
+      "C": "A description that says to use it when the user asks.",
+      "D": "`context: fork`, so it runs in a separate subagent."
     },
     "correct": [
       "A"
@@ -1464,12 +1464,12 @@
       "https://code.claude.com/docs/en/skills"
     ],
     "pt": {
-      "question": "Uma skill de deploy deve rodar somente quando uma pessoa digitar o comando, nunca porque o Claude achou relevante. Qual configuração faz isso?",
+      "question": "O repositório de CI tem uma skill `deploy-staging`. Ela deve rodar quando uma pessoa digita o comando, e não porque o Claude achou que ela era relevante numa tarefa sem relação. Qual configuração consegue isso?",
       "options": {
         "A": "`disable-model-invocation: true` no frontmatter da skill.",
-        "B": "`argument-hint: \"[confirm]\"`.",
-        "C": "Uma descrição dizendo \"somente quando o usuário pedir\".",
-        "D": "`context: fork`."
+        "B": "`argument-hint: \"[confirm]\"` no frontmatter da skill.",
+        "C": "Uma descrição dizendo para usá-la quando o usuário pedir.",
+        "D": "`context: fork`, para ela rodar num subagente separado."
       },
       "explanation_correct": "A configuração tira do modelo a capacidade de acionar sozinho.",
       "explanation_wrong": {
@@ -1493,9 +1493,9 @@
     "status": "ok",
     "question": "API handlers live in `src/api/**`, `services/*/api/**` and `plugins/*/api/**`. Their conventions should load only when such files are being worked on. What is the best solution?",
     "options": {
-      "A": "A skill that developers remember to invoke.",
-      "B": "The conventions in the root `CLAUDE.md`.",
-      "C": "A copy of the conventions in a `CLAUDE.md` inside every API folder.",
+      "A": "A skill with the API conventions, which developers invoke when they work on handlers.",
+      "B": "The conventions in the root `CLAUDE.md`, under a heading for API handlers.",
+      "C": "A copy of the conventions in a `CLAUDE.md` inside each API folder of the monorepo.",
       "D": "One rule file in `.claude/rules/` whose `paths` lists globs covering those locations."
     },
     "correct": [
@@ -1516,10 +1516,10 @@
     "pt": {
       "question": "Handlers de API ficam em `src/api/**`, `services/*/api/**` e `plugins/*/api/**`. As convenções devem carregar só quando se trabalha nesses arquivos. Qual a melhor solução?",
       "options": {
-        "A": "Uma skill que as pessoas lembrem de acionar.",
-        "B": "As convenções no `CLAUDE.md` raiz.",
-        "C": "Uma cópia das convenções em um `CLAUDE.md` dentro de cada pasta de API.",
-        "D": "Um arquivo em `.claude/rules/` cujo `paths` lista globs para esses locais."
+        "A": "Uma skill com as convenções de API, chamada pelos desenvolvedores quando mexem em handlers.",
+        "B": "As convenções no `CLAUDE.md` da raiz, sob um título para handlers de API.",
+        "C": "Uma cópia das convenções num `CLAUDE.md` dentro de cada pasta de API do monorepo.",
+        "D": "Um arquivo de regra em `.claude/rules/` cujo `paths` lista globs que cobrem esses locais."
       },
       "explanation_correct": "Globs expressam em um só lugar uma convenção espalhada.",
       "explanation_wrong": {
@@ -1541,12 +1541,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "You must change a date format string in one function; the expected output is known and a test exists. Which approach fits?",
+    "question": "You must change a date format string in one function of the monorepo; the expected output is known and a test exists for it. Which approach fits?",
     "options": {
-      "A": "Launch subagents to explore the whole repository.",
-      "B": "Use plan mode to compare several architectures first.",
-      "C": "Make the change directly and run the test.",
-      "D": "Write a new skill for date changes before editing."
+      "A": "Launch subagents to explore the repository for other date formats first.",
+      "B": "Use plan mode to compare date-handling architectures before editing.",
+      "C": "Make the change directly and run the existing test to confirm it.",
+      "D": "Write a reusable skill for date changes, then use it for this edit."
     },
     "correct": [
       "C"
@@ -1564,12 +1564,12 @@
       "https://code.claude.com/docs/en/permission-modes"
     ],
     "pt": {
-      "question": "É preciso mudar um formato de data em uma função; a saída esperada é conhecida e há teste. Qual abordagem se encaixa?",
+      "question": "Você precisa mudar o formato de data numa função do monorepo; a saída esperada é conhecida e existe um teste para ela. Qual abordagem se encaixa?",
       "options": {
-        "A": "Disparar subagentes para explorar o repositório todo.",
-        "B": "Usar plan mode para comparar arquiteturas antes.",
-        "C": "Fazer a mudança direto e rodar o teste.",
-        "D": "Criar uma skill para mudanças de data antes de editar."
+        "A": "Lançar subagentes para procurar antes outros formatos de data no repositório.",
+        "B": "Usar o plan mode para comparar arquiteturas de tratamento de datas antes de editar.",
+        "C": "Fazer a mudança diretamente e rodar o teste existente para confirmar.",
+        "D": "Escrever uma skill reutilizável para mudanças de data e usá-la nesta edição."
       },
       "explanation_correct": "Mudanças pequenas, claras e verificáveis são feitas direto.",
       "explanation_wrong": {
@@ -1593,11 +1593,11 @@
     "status": "ok",
     "question": "A migration to a new authentication library touches dozens of files and the team disagrees on whether to adapt call sites or write a compatibility layer. Which TWO actions are appropriate first? (Choose two.)",
     "options": {
-      "A": "Increase `max_turns` so the agent can finish in one go.",
+      "A": "Raise `max_turns`, so the agent can complete the migration in one go.",
       "B": "Produce a plan comparing both approaches for the team to approve.",
-      "C": "Start editing file by file and decide the strategy when problems appear.",
-      "D": "Explore usage in plan mode before any file is modified.",
-      "E": "Run both migrations on the main branch and keep whichever compiles."
+      "C": "Start editing file by file and pick the strategy when problems appear.",
+      "D": "Explore the library usage in plan mode before any file is modified.",
+      "E": "Run both migrations on the main branch and keep the one that compiles."
     },
     "correct": [
       "B",
@@ -1618,11 +1618,11 @@
     "pt": {
       "question": "A migração para uma nova biblioteca de autenticação afeta dezenas de arquivos e o time discorda entre adaptar as chamadas ou criar uma camada de compatibilidade. Quais DUAS ações vêm primeiro? (Escolha duas.)",
       "options": {
-        "A": "Aumentar `max_turns` para terminar de uma vez.",
+        "A": "Aumentar `max_turns`, para o agente concluir a migração de uma vez.",
         "B": "Produzir um plano comparando as duas abordagens para o time aprovar.",
-        "C": "Começar a editar arquivo por arquivo e decidir quando surgirem problemas.",
-        "D": "Explorar o uso em plan mode antes de modificar qualquer arquivo.",
-        "E": "Aplicar as duas na branch principal e ficar com a que compilar."
+        "C": "Começar a editar arquivo por arquivo e escolher a estratégia quando surgirem problemas.",
+        "D": "Explorar o uso da biblioteca no plan mode antes de alterar qualquer arquivo.",
+        "E": "Rodar as duas migrações na branch principal e ficar com a que compilar."
       },
       "explanation_correct": "Complexidade conhecida e decisão em aberto pedem planejamento.",
       "explanation_wrong": {
@@ -1644,12 +1644,12 @@
     "priority": "low",
     "high_yield": false,
     "status": "ok",
-    "question": "Claude's implementation of a parser keeps failing on edge cases you describe in prose after each attempt. Which approach gives the most reliable improvement?",
+    "question": "An internal tool needs a parser for legacy log lines. After each attempt you describe the failing edge cases in prose, and Claude’s next version fixes some and breaks others. Which approach gives the most reliable improvement?",
     "options": {
-      "A": "Ask Claude to try again without further input.",
+      "A": "Ask Claude to try again with no further input, since each attempt gets closer to the goal.",
       "B": "Write tests for the expected behavior, including the edge cases, and iterate on the failures.",
-      "C": "Rewrite the description in capital letters and mark every edge case as mandatory.",
-      "D": "Start a new session for each attempt with the same wording."
+      "C": "Rewrite the description in capitals and mark each edge case in the list as mandatory.",
+      "D": "Start a new session for each attempt with the same wording, so that no earlier attempt biases the result."
     },
     "correct": [
       "B"
@@ -1667,12 +1667,12 @@
       "https://code.claude.com/docs/en/best-practices"
     ],
     "pt": {
-      "question": "A implementação de um parser pelo Claude continua falhando em casos de borda que você descreve em texto a cada tentativa. Qual abordagem melhora de forma mais confiável?",
+      "question": "Uma ferramenta interna precisa de um parser para linhas de log legadas. Depois de cada tentativa você descreve em prosa os casos de borda que falharam, e a versão seguinte do Claude conserta alguns e quebra outros. Qual abordagem dá a melhora mais confiável?",
       "options": {
-        "A": "Pedir nova tentativa sem mais informações.",
-        "B": "Escrever testes do comportamento esperado, com os casos de borda, e iterar sobre as falhas.",
-        "C": "Reescrever a descrição em letras maiúsculas e marcar todo caso de borda como obrigatório.",
-        "D": "Abrir sessão nova a cada tentativa com o mesmo texto."
+        "A": "Pedir ao Claude que tente de novo sem mais informação, já que cada tentativa chega mais perto.",
+        "B": "Escrever testes do comportamento esperado, incluindo os casos de borda, e iterar sobre as falhas.",
+        "C": "Reescrever a descrição em maiúsculas e marcar cada caso de borda da lista como obrigatório.",
+        "D": "Abrir uma sessão nova a cada tentativa com o mesmo texto, para nenhuma tentativa anterior influenciar."
       },
       "explanation_correct": "Testes que falham são feedback preciso e repetível.",
       "explanation_wrong": {
@@ -1694,11 +1694,11 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A pipeline step running `claude \"review this change\"` hangs until the job times out. What is the fix?",
+    "question": "A CI step running `claude \"review this change\"` hangs until the job times out after 60 minutes. What is the fix?",
     "options": {
-      "A": "Add `-p` (`--print`) so it runs non-interactively and exits.",
-      "B": "Redirect the output to a file.",
-      "C": "Increase the job timeout.",
+      "A": "Add `-p` (`--print`), so it runs non-interactively and exits.",
+      "B": "Redirect the output to a file that a later step uploads.",
+      "C": "Raise the job timeout, so the review has time to finish.",
       "D": "Set the environment variable `CLAUDE_HEADLESS=true`."
     },
     "correct": [
@@ -1717,12 +1717,12 @@
       "https://code.claude.com/docs/en/headless"
     ],
     "pt": {
-      "question": "Um passo do pipeline com `claude \"review this change\"` fica parado até o job estourar o tempo. Qual a correção?",
+      "question": "Uma etapa de CI que roda `claude \"revise esta mudança\"` fica parada até o job estourar o tempo de 60 minutos. Qual a correção?",
       "options": {
-        "A": "Adicionar `-p` (`--print`) para rodar sem interação e encerrar.",
-        "B": "Redirecionar a saída para um arquivo.",
-        "C": "Aumentar o timeout do job.",
-        "D": "Definir `CLAUDE_HEADLESS=true`."
+        "A": "Acrescentar `-p` (`--print`), para rodar sem interação e terminar.",
+        "B": "Redirecionar a saída para um arquivo que uma etapa seguinte envia.",
+        "C": "Aumentar o timeout do job, para a revisão ter tempo de terminar.",
+        "D": "Definir a variável de ambiente `CLAUDE_HEADLESS=true`."
       },
       "explanation_correct": "O modo interativo espera uma pessoa; o print não.",
       "explanation_wrong": {
@@ -1744,12 +1744,12 @@
     "priority": "high",
     "high_yield": true,
     "status": "ok",
-    "question": "A script parses the review text with regular expressions to create PR comments, and it breaks whenever the wording changes. What is the most robust fix?",
+    "question": "A CI script turns the review text into PR comments with regular expressions, and it breaks whenever the wording changes; last month it failed on 14% of runs. What is the most robust fix?",
     "options": {
-      "A": "Use `--output-format text` and more tolerant regular expressions.",
-      "B": "Use `--output-format json` with `--json-schema` and read the findings from `structured_output`.",
-      "C": "Post the whole text as a single comment.",
-      "D": "Ask in the prompt for the exact same wording every time, with a sample comment in the prompt showing the format."
+      "A": "Use `--output-format text` and write more tolerant regular expressions for the findings.",
+      "B": "Use `--output-format json` with `--json-schema` and read findings from `structured_output`.",
+      "C": "Post the whole review text as a single PR comment, so nothing needs to be parsed.",
+      "D": "Put a sample comment in the prompt and ask for that exact wording in each run."
     },
     "correct": [
       "B"
@@ -1767,12 +1767,12 @@
       "https://code.claude.com/docs/en/headless"
     ],
     "pt": {
-      "question": "Um script extrai comentários da revisão com expressões regulares e quebra sempre que a redação muda. Qual a correção mais robusta?",
+      "question": "Um script de CI transforma o texto da revisão em comentários no PR com expressões regulares, e quebra sempre que a redação muda; no mês passado falhou em 14% das execuções. Qual a correção mais robusta?",
       "options": {
-        "A": "Usar `--output-format text` e expressões mais tolerantes.",
-        "B": "Usar `--output-format json` com `--json-schema` e ler os achados em `structured_output`.",
-        "C": "Publicar o texto inteiro em um comentário.",
-        "D": "Pedir no prompt sempre a mesma redação, com um comentário modelo no prompt mostrando o formato."
+        "A": "Usar `--output-format text` e escrever expressões regulares mais tolerantes para os achados.",
+        "B": "Usar `--output-format json` com `--json-schema` e ler os achados de `structured_output`.",
+        "C": "Publicar o texto inteiro da revisão como um único comentário no PR, sem precisar ler nada.",
+        "D": "Colocar um comentário de exemplo no prompt e pedir exatamente aquela redação em cada execução."
       },
       "explanation_correct": "Um esquema declarado dá ao script uma estrutura estável.",
       "explanation_wrong": {
@@ -1796,10 +1796,10 @@
     "status": "ok",
     "question": "The same Claude session that implemented a feature in CI is then asked to \"double-check your work\" and approves it, but a serious logic error reaches production. What change best addresses the cause?",
     "options": {
-      "A": "Add \"be very critical\" to the follow-up request.",
-      "B": "Ask the same session to review three times, each time with an instruction to look at a different kind of error.",
-      "C": "Allow more tools in the implementing session.",
-      "D": "Run the review as a separate invocation that receives the diff and review criteria, not the implementation history."
+      "A": "Add “be very critical” to the follow-up request in the same session.",
+      "B": "Ask the same session to review three times, each time looking for a different kind of error.",
+      "C": "Allow more tools in the implementing session, so it can test its own work.",
+      "D": "Run the review as a separate invocation that gets the diff and criteria, not the history."
     },
     "correct": [
       "D"
@@ -1820,10 +1820,10 @@
     "pt": {
       "question": "A mesma sessão que implementou uma funcionalidade no CI é orientada a \"revisar seu trabalho\", aprova, e um erro grave chega à produção. Que mudança trata melhor a causa?",
       "options": {
-        "A": "Acrescentar \"seja muito crítico\".",
-        "B": "Pedir à mesma sessão três revisões, cada vez pedindo atenção a um tipo diferente de erro.",
-        "C": "Liberar mais ferramentas na sessão que implementou.",
-        "D": "Rodar a revisão como invocação separada, com o diff e os critérios, sem o histórico da implementação."
+        "A": "Acrescentar “seja muito crítico” ao pedido seguinte na mesma sessão.",
+        "B": "Pedir à mesma sessão três revisões, cada uma procurando um tipo diferente de erro.",
+        "C": "Liberar mais ferramentas na sessão que implementou, para ela testar o próprio trabalho.",
+        "D": "Fazer a revisão numa execução separada que recebe o diff e os critérios, não o histórico."
       },
       "explanation_correct": "Uma instância nova não compartilha as premissas de quem escreveu.",
       "explanation_wrong": {

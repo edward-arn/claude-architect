@@ -1,0 +1,926 @@
+[
+  {
+    "id": "ccar-d1-050",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "You are writing the agentic loop of an internal code assistant with the Messages API. Claude replies with `stop_reason: \"tool_use\"` and a `tool_use` block for `run_tests`. What should your loop do next?",
+    "options": {
+      "A": "Stop the loop and show the `tool_use` block to the developer as the final answer.",
+      "B": "Run the tool, append a `tool_result` with the matching ID, and call the API again.",
+      "C": "Call the API again with the same messages, so Claude can finish writing its reply first.",
+      "D": "Parse the text before the tool block to decide whether the task is finished."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "`tool_use` means Claude is waiting for a tool result. The loop runs the tool, sends a `tool_result` that references the `tool_use_id`, and continues until a stop reason such as `end_turn`.",
+    "explanation_wrong": {
+      "A": "The task is not finished; Claude asked for a tool.",
+      "C": "Without the result, Claude has nothing new to continue with.",
+      "D": "Termination is decided by `stop_reason`, not by parsing text."
+    },
+    "key_concept": "`stop_reason` drives the loop: `tool_use` continues, `end_turn` ends.",
+    "memory_tip": "Tool asked, tool answered, loop again.",
+    "common_trap": "Deciding termination from the assistant text.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+    ],
+    "pt": {
+      "question": "Você está escrevendo o loop agêntico de um assistente interno de código com a Messages API. O Claude responde com `stop_reason: \"tool_use\"` e um bloco `tool_use` para `run_tests`. O que o loop deve fazer em seguida?",
+      "options": {
+        "A": "Parar o loop e mostrar o bloco `tool_use` ao desenvolvedor como resposta final.",
+        "B": "Executar a ferramenta, anexar um `tool_result` com o ID correspondente e chamar a API de novo.",
+        "C": "Chamar a API de novo com as mesmas mensagens, para o Claude terminar a resposta antes.",
+        "D": "Ler o texto antes do bloco de ferramenta para decidir se a tarefa terminou."
+      },
+      "explanation_correct": "`tool_use` significa que o Claude espera o resultado de uma ferramenta. O loop executa a ferramenta, envia um `tool_result` que referencia o `tool_use_id` e continua até um motivo de parada como `end_turn`.",
+      "explanation_wrong": {
+        "A": "A tarefa não terminou; o Claude pediu uma ferramenta.",
+        "C": "Sem o resultado, o Claude não tem nada novo para continuar.",
+        "D": "O término é decidido pelo `stop_reason`, não pela leitura do texto."
+      },
+      "key_concept": "`stop_reason` conduz o loop: `tool_use` continua, `end_turn` encerra.",
+      "memory_tip": "Pediu ferramenta, devolve resultado, roda de novo.",
+      "common_trap": "Decidir o término pelo texto do assistente."
+    }
+  },
+  {
+    "id": "ccar-d1-051",
+    "domain": 1,
+    "topic": "1.1",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A CI agent that writes migration files sometimes receives `stop_reason: \"max_tokens\"`, and the last content block is a `tool_use` for `write_file` whose input is cut off. Your loop currently executes whatever input arrived. What should it do instead?",
+    "options": {
+      "A": "Execute the partial input and let the next turn repair the file if the tests fail.",
+      "B": "Treat `max_tokens` as `end_turn` and report the job as finished to the pipeline.",
+      "C": "Skip the incomplete tool call and retry the request with a higher `max_tokens`.",
+      "D": "Ask Claude in the next message to write shorter files so the input fits next time."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A response cut by `max_tokens` can end with an incomplete `tool_use` block. The documented handling is to not run it and to retry with a higher `max_tokens`.",
+    "explanation_wrong": {
+      "A": "It writes a truncated migration that may run later.",
+      "B": "The output was cut off; the work is not done.",
+      "D": "It changes the task instead of handling the truncation."
+    },
+    "key_concept": "`max_tokens` means truncation, not completion.",
+    "memory_tip": "Cut-off tool call: do not run, raise the limit.",
+    "common_trap": "Executing a truncated tool input.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+    ],
+    "pt": {
+      "question": "Um agente de CI que escreve arquivos de migração às vezes recebe `stop_reason: \"max_tokens\"`, e o último bloco é um `tool_use` de `write_file` com a entrada cortada. Hoje o loop executa a entrada que chegou. O que ele deve fazer?",
+      "options": {
+        "A": "Executar a entrada parcial e deixar o turno seguinte consertar o arquivo se os testes falharem.",
+        "B": "Tratar `max_tokens` como `end_turn` e informar ao pipeline que o job terminou.",
+        "C": "Não executar a chamada incompleta e repetir o pedido com um `max_tokens` maior.",
+        "D": "Pedir ao Claude na próxima mensagem que escreva arquivos menores para a entrada caber."
+      },
+      "explanation_correct": "Uma resposta cortada por `max_tokens` pode terminar com um bloco `tool_use` incompleto. O tratamento documentado é não executá-lo e repetir com um `max_tokens` maior.",
+      "explanation_wrong": {
+        "A": "Grava uma migração truncada que pode ser executada depois.",
+        "B": "A saída foi cortada; o trabalho não terminou.",
+        "D": "Muda a tarefa em vez de tratar o corte."
+      },
+      "key_concept": "`max_tokens` significa corte, não conclusão.",
+      "memory_tip": "Chamada cortada: não execute, aumente o limite.",
+      "common_trap": "Executar uma entrada de ferramenta truncada."
+    }
+  },
+  {
+    "id": "ccar-d1-052",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Asked to study “the effects of remote work on productivity”, your research system returns a well-cited report that covers only software companies. Logs show the coordinator created three subtasks: tech surveys, tech case studies and tech metrics. What is the root cause?",
+    "options": {
+      "A": "The coordinator’s decomposition was too narrow and left other sectors out of scope.",
+      "B": "The search subagent’s queries were weak and returned articles from a single sector.",
+      "C": "The synthesis subagent dropped findings about other sectors while writing the report.",
+      "D": "The context window was too small to hold sources from several sectors at once."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Each subagent did its assigned task well; the subtasks themselves covered one sector. The gap comes from how the coordinator decomposed the question.",
+    "explanation_wrong": {
+      "B": "The searches matched the narrow subtasks they were given.",
+      "C": "Synthesis cannot include what was never researched.",
+      "D": "Nothing in the logs points to a capacity limit."
+    },
+    "key_concept": "Coverage gaps often start in the coordinator’s decomposition.",
+    "memory_tip": "Check the task list before blaming the workers.",
+    "common_trap": "Blaming the subagents that followed narrow instructions.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Ao estudar “os efeitos do trabalho remoto na produtividade”, seu sistema de pesquisa entrega um relatório bem citado que cobre só empresas de software. Os logs mostram que o coordenador criou três subtarefas: pesquisas de tecnologia, estudos de caso de tecnologia e métricas de tecnologia. Qual a causa raiz?",
+      "options": {
+        "A": "A decomposição do coordenador foi estreita demais e deixou outros setores de fora.",
+        "B": "As buscas do subagente foram fracas e devolveram artigos de um único setor.",
+        "C": "O subagente de síntese descartou achados de outros setores ao escrever o relatório.",
+        "D": "A janela de contexto era pequena demais para fontes de vários setores ao mesmo tempo."
+      },
+      "explanation_correct": "Cada subagente fez bem a tarefa recebida; as próprias subtarefas cobriam um setor. A lacuna vem de como o coordenador decompôs a pergunta.",
+      "explanation_wrong": {
+        "B": "As buscas seguiram as subtarefas estreitas que receberam.",
+        "C": "A síntese não inclui o que nunca foi pesquisado.",
+        "D": "Nada nos logs aponta para limite de capacidade."
+      },
+      "key_concept": "Lacunas de cobertura costumam nascer na decomposição do coordenador.",
+      "memory_tip": "Confira a lista de tarefas antes de culpar quem executou.",
+      "common_trap": "Culpar os subagentes que seguiram instruções estreitas."
+    }
+  },
+  {
+    "id": "ccar-d1-053",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your research coordinator sends each query through the same four subagents in a fixed order, even simple factual questions, and final reports often have gaps the team spots only later. Which TWO changes improve the coordinator? (Choose two.)",
+    "options": {
+      "A": "Add two more subagents to the fixed sequence, so more ground is covered on each query.",
+      "B": "Let the coordinator pick which subagents to run, based on what the query needs.",
+      "C": "Have subagents talk to each other directly, so the coordinator is no longer involved.",
+      "D": "Have the coordinator review the synthesis for gaps and send targeted follow-up tasks.",
+      "E": "Merge the four subagents into one large agent with the combined set of tools."
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation_correct": "A coordinator should select subagents for the query at hand and iterate: evaluate the synthesis for gaps and re-delegate targeted work until coverage is enough.",
+    "explanation_wrong": {
+      "A": "A longer fixed pipeline adds cost and still does not adapt.",
+      "C": "It removes the central point that observes and routes the work.",
+      "E": "It loses specialization and overloads one agent with tools."
+    },
+    "key_concept": "Dynamic selection plus an evaluate-and-refine loop.",
+    "memory_tip": "Pick the workers per query; check the gaps after.",
+    "common_trap": "Running the full pipeline for each query.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Seu coordenador de pesquisa manda cada consulta pelos mesmos quatro subagentes numa ordem fixa, até perguntas factuais simples, e os relatórios finais costumam ter lacunas que o time só percebe depois. Quais DUAS mudanças melhoram o coordenador? (Escolha duas.)",
+      "options": {
+        "A": "Acrescentar mais dois subagentes à sequência fixa, para cobrir mais terreno em cada consulta.",
+        "B": "Deixar o coordenador escolher que subagentes rodar, conforme o que a consulta exige.",
+        "C": "Fazer os subagentes conversarem diretamente, para o coordenador não participar mais.",
+        "D": "Fazer o coordenador revisar a síntese em busca de lacunas e mandar tarefas de complemento.",
+        "E": "Juntar os quatro subagentes num agente grande com o conjunto combinado de ferramentas."
+      },
+      "explanation_correct": "Um coordenador deve escolher os subagentes conforme a consulta e iterar: avaliar a síntese em busca de lacunas e redelegar trabalho dirigido até a cobertura bastar.",
+      "explanation_wrong": {
+        "A": "Um pipeline fixo mais longo custa mais e continua sem se adaptar.",
+        "C": "Tira o ponto central que observa e encaminha o trabalho.",
+        "E": "Perde a especialização e sobrecarrega um agente com ferramentas."
+      },
+      "key_concept": "Seleção dinâmica mais um ciclo de avaliar e refinar.",
+      "memory_tip": "Escolha os trabalhadores por consulta; confira as lacunas depois.",
+      "common_trap": "Rodar o pipeline inteiro para toda consulta."
+    }
+  },
+  {
+    "id": "ccar-d1-054",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "After the search subagent finishes, the coordinator spawns a synthesis subagent with the prompt “Write the report from the findings.” The subagent replies that it has no findings to work with. What is the fix?",
+    "options": {
+      "A": "Resume the search subagent’s session for synthesis, so the findings are in its history.",
+      "B": "Give the synthesis subagent the search tools, so it can collect the findings itself.",
+      "C": "Raise the synthesis subagent’s context window, so it can see the coordinator’s history.",
+      "D": "Include the findings, with their sources and dates, directly in the subagent’s prompt."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Subagents start with a fresh context and do not inherit the coordinator’s conversation. What they need must be passed explicitly in the prompt.",
+    "explanation_wrong": {
+      "A": "It mixes roles and carries the search noise into synthesis.",
+      "B": "It duplicates the research and blurs the subagent’s role.",
+      "C": "Window size does not give access to another agent’s history."
+    },
+    "key_concept": "Subagents receive only what the coordinator passes to them.",
+    "memory_tip": "New subagent, empty memory: hand it the facts.",
+    "common_trap": "Assuming subagents inherit the coordinator’s history.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Depois que o subagente de busca termina, o coordenador cria um subagente de síntese com o prompt “Escreva o relatório a partir dos achados.” O subagente responde que não tem achados para trabalhar. Qual a correção?",
+      "options": {
+        "A": "Retomar a sessão do subagente de busca para a síntese, para os achados estarem no histórico.",
+        "B": "Dar ao subagente de síntese as ferramentas de busca, para ele coletar os achados.",
+        "C": "Aumentar a janela de contexto do subagente de síntese, para ele ver o histórico do coordenador.",
+        "D": "Incluir os achados, com fontes e datas, diretamente no prompt do subagente."
+      },
+      "explanation_correct": "Subagentes começam com contexto novo e não herdam a conversa do coordenador. O que eles precisam deve ir explicitamente no prompt.",
+      "explanation_wrong": {
+        "A": "Mistura papéis e leva o ruído da busca para a síntese.",
+        "B": "Duplica a pesquisa e confunde o papel do subagente.",
+        "C": "O tamanho da janela não dá acesso ao histórico de outro agente."
+      },
+      "key_concept": "Subagentes recebem só o que o coordenador repassa.",
+      "memory_tip": "Subagente novo, memória vazia: entregue os fatos.",
+      "common_trap": "Supor que subagentes herdam o histórico do coordenador."
+    }
+  },
+  {
+    "id": "ccar-d1-055",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "research",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your coordinator needs to research four independent subtopics before synthesis. Today it spawns one subagent, waits for it, then spawns the next. How do you cut the total time?",
+    "options": {
+      "A": "Have the coordinator issue the four subagent calls in a single response.",
+      "B": "Give one subagent the four subtopics and let it handle them in order.",
+      "C": "Raise `max_tokens`, so each subagent writes its findings faster.",
+      "D": "Run the subtopics one after another, but with a smaller model."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Independent subtasks can run in parallel when the coordinator emits several subagent calls in the same turn, instead of one per turn.",
+    "explanation_wrong": {
+      "B": "It keeps the work sequential inside one agent.",
+      "C": "Output limits do not change the sequential wait.",
+      "D": "The waits stay sequential and quality may drop."
+    },
+    "key_concept": "Parallel subagents: several calls in one response.",
+    "memory_tip": "Independent work, same turn.",
+    "common_trap": "Spawning one subagent per turn.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://www.anthropic.com/engineering/multi-agent-research-system"
+    ],
+    "pt": {
+      "question": "Seu coordenador precisa pesquisar quatro subtemas independentes antes da síntese. Hoje ele cria um subagente, espera, e então cria o próximo. Como reduzir o tempo total?",
+      "options": {
+        "A": "Fazer o coordenador emitir as quatro chamadas de subagente numa única resposta.",
+        "B": "Dar os quatro subtemas a um só subagente e deixá-lo tratá-los em ordem.",
+        "C": "Aumentar `max_tokens`, para cada subagente escrever os achados mais rápido.",
+        "D": "Rodar os subtemas um depois do outro, mas com um modelo menor."
+      },
+      "explanation_correct": "Subtarefas independentes podem rodar em paralelo quando o coordenador emite várias chamadas de subagente no mesmo turno, em vez de uma por turno.",
+      "explanation_wrong": {
+        "B": "Mantém o trabalho sequencial dentro de um agente.",
+        "C": "Limites de saída não mudam a espera sequencial.",
+        "D": "As esperas continuam em série e a qualidade pode cair."
+      },
+      "key_concept": "Subagentes em paralelo: várias chamadas numa resposta.",
+      "memory_tip": "Trabalho independente, mesmo turno.",
+      "common_trap": "Criar um subagente por turno."
+    }
+  },
+  {
+    "id": "ccar-d1-056",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Case, part 1. Policy says refunds above $500 need a human. The support agent’s system prompt states this in bold, yet logs show `process_refund` called for $650 and $820 last month. The team must ensure it does not happen again. What should it implement?",
+    "options": {
+      "A": "Repeat the rule at the end of the system prompt and add three examples of escalated refunds.",
+      "B": "Ask the agent to state the amount and confirm it is under $500 before each refund call.",
+      "C": "A hook that blocks `process_refund` above $500 and sends the case to the escalation flow.",
+      "D": "Lower the temperature, so the agent follows the written refund policy more consistently."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "When a business rule must hold every time, enforce it in code. A PreToolUse hook (or a check inside the tool) intercepts the call and redirects it, whatever the model decides.",
+    "explanation_wrong": {
+      "A": "Prompt changes lower the rate but do not ensure compliance.",
+      "B": "The check still depends on the model following it.",
+      "D": "Sampling settings do not enforce a rule."
+    },
+    "key_concept": "Deterministic rules belong in hooks or tool code, not in prompts.",
+    "memory_tip": "Money rule? Code, not prose.",
+    "common_trap": "Strengthening the prompt for a rule that must hold every time.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "case": "support-refund",
+    "pt": {
+      "question": "Caso, parte 1. A política diz que reembolsos acima de US$ 500 precisam de uma pessoa. O system prompt do agente de suporte diz isso em negrito, mas os logs mostram `process_refund` chamado para US$ 650 e US$ 820 no mês passado. O time precisa garantir que não se repita. O que implementar?",
+      "options": {
+        "A": "Repetir a regra no fim do system prompt e acrescentar três exemplos de reembolsos escalados.",
+        "B": "Pedir ao agente que diga o valor e confirme que é menor que US$ 500 antes de cada reembolso.",
+        "C": "Um hook que bloqueia `process_refund` acima de US$ 500 e manda o caso para o fluxo de escalonamento.",
+        "D": "Baixar a temperatura, para o agente seguir a política escrita com mais consistência."
+      },
+      "explanation_correct": "Quando uma regra de negócio precisa valer em todos os casos, imponha-a em código. Um hook PreToolUse (ou uma checagem na ferramenta) intercepta a chamada e a redireciona, independentemente do que o modelo decida.",
+      "explanation_wrong": {
+        "A": "Mudanças no prompt reduzem a taxa, mas não garantem o cumprimento.",
+        "B": "A checagem ainda depende de o modelo segui-la.",
+        "D": "Configurações de amostragem não impõem regras."
+      },
+      "key_concept": "Regras determinísticas ficam em hooks ou no código da ferramenta, não no prompt.",
+      "memory_tip": "Regra de dinheiro? Código, não texto.",
+      "common_trap": "Reforçar o prompt para uma regra que precisa valer sempre."
+    }
+  },
+  {
+    "id": "ccar-d1-057",
+    "domain": 1,
+    "topic": "1.4",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The support agent escalates a damaged-item claim to a human agent, who sees only the customer’s last message and has to ask everything again. What should the handoff include?",
+    "options": {
+      "A": "The full raw transcript, so the human can read the conversation from the start.",
+      "B": "A structured summary: customer ID, order, issue, what was tried and the suggested action.",
+      "C": "A note saying “customer needs help”, so the human starts without any assumptions.",
+      "D": "The agent’s internal reasoning for each turn, so the human can follow its thinking step by step."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A good handoff gives the human what they need to act at once: identifiers, the issue, the steps already taken and a recommendation.",
+    "explanation_wrong": {
+      "A": "Useful as a link, but slow to read as the main handoff.",
+      "C": "It forces the customer to repeat everything.",
+      "D": "Reasoning is not the facts the human needs."
+    },
+    "key_concept": "Handoffs are structured summaries that let a human act without re-asking.",
+    "memory_tip": "Hand over facts, steps and a next move.",
+    "common_trap": "Escalating with no context.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O agente de suporte escala uma reclamação de item danificado para um atendente humano, que vê só a última mensagem do cliente e precisa perguntar tudo de novo. O que a passagem deve incluir?",
+      "options": {
+        "A": "A transcrição bruta completa, para a pessoa ler a conversa desde o começo.",
+        "B": "Um resumo estruturado: ID do cliente, pedido, problema, o que foi tentado e a ação sugerida.",
+        "C": "Uma nota dizendo “cliente precisa de ajuda”, para a pessoa começar sem suposições.",
+        "D": "O raciocínio interno do agente em cada turno, para a pessoa acompanhar o pensamento."
+      },
+      "explanation_correct": "Uma boa passagem dá à pessoa o que ela precisa para agir de imediato: identificadores, o problema, os passos já dados e uma recomendação.",
+      "explanation_wrong": {
+        "A": "Útil como link, mas lenta de ler como passagem principal.",
+        "C": "Obriga o cliente a repetir tudo.",
+        "D": "Raciocínio não são os fatos de que a pessoa precisa."
+      },
+      "key_concept": "Passagens são resumos estruturados que deixam a pessoa agir sem perguntar de novo.",
+      "memory_tip": "Entregue fatos, passos e o próximo movimento.",
+      "common_trap": "Escalar sem contexto."
+    }
+  },
+  {
+    "id": "ccar-d1-058",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In the extraction pipeline, one tool returns dates as Unix timestamps, another as “03/04/2026” and a third as ISO 8601. The agent sometimes compares them wrongly when checking due dates. What is the most reliable fix?",
+    "options": {
+      "A": "Explain the three formats in the system prompt and ask the agent to convert them before comparing.",
+      "B": "Add few-shot examples that show the agent converting each format before comparing.",
+      "C": "Ask the agent to restate each date in ISO format in its reasoning before using it.",
+      "D": "A PostToolUse hook that converts tool-result dates to ISO 8601 before the model sees them."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Normalization is a mechanical step that code does every time. A PostToolUse hook transforms tool results before the model processes them.",
+    "explanation_wrong": {
+      "A": "The model may still convert some dates wrongly.",
+      "B": "Examples improve the rate but do not ensure it.",
+      "C": "It still relies on the model doing the conversion."
+    },
+    "key_concept": "Use PostToolUse hooks to normalize tool output deterministically.",
+    "memory_tip": "Mechanical cleanup goes in code.",
+    "common_trap": "Asking the model to do what code does reliably.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "No pipeline de extração, uma ferramenta devolve datas como timestamp Unix, outra como “03/04/2026” e uma terceira em ISO 8601. O agente às vezes as compara errado ao conferir vencimentos. Qual a correção mais confiável?",
+      "options": {
+        "A": "Explicar os três formatos no system prompt e pedir que o agente os converta antes.",
+        "B": "Acrescentar exemplos few-shot do agente convertendo cada formato antes de comparar.",
+        "C": "Pedir ao agente que reescreva cada data em ISO no raciocínio antes de usá-la.",
+        "D": "Um hook PostToolUse que converte as datas dos resultados para ISO 8601 antes de o modelo vê-las."
+      },
+      "explanation_correct": "Normalizar é um passo mecânico que o código faz em todos os casos. Um hook PostToolUse transforma os resultados antes de o modelo processá-los.",
+      "explanation_wrong": {
+        "A": "O modelo ainda pode converter algumas datas errado.",
+        "B": "Exemplos melhoram a taxa, mas não garantem.",
+        "C": "Continua dependendo do modelo fazer a conversão."
+      },
+      "key_concept": "Use hooks PostToolUse para normalizar a saída das ferramentas de forma determinística.",
+      "memory_tip": "Limpeza mecânica vai no código.",
+      "common_trap": "Pedir ao modelo o que o código faz com confiança."
+    }
+  },
+  {
+    "id": "ccar-d1-059",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A CI agent built with the Agent SDK fixes lint errors and pushes commits to the PR branch. Once it ran `git push --force` and erased a teammate’s commits. How should the team block that command?",
+    "options": {
+      "A": "A PreToolUse hook on Bash that denies commands containing `push --force` or `-f`.",
+      "B": "A line in the system prompt telling the agent that force pushes are not allowed.",
+      "C": "A PostToolUse hook that reports force pushes to the team after they happen.",
+      "D": "A review step where a second agent reads the commands from the log each week."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "PreToolUse hooks run before the tool executes and can deny the call, so the destructive command never runs.",
+    "explanation_wrong": {
+      "B": "The model may still issue the command.",
+      "C": "It acts after the damage is done.",
+      "D": "Weekly review finds the problem far too late."
+    },
+    "key_concept": "PreToolUse hooks can deny a tool call before it runs.",
+    "memory_tip": "Pre to prevent, Post to process.",
+    "common_trap": "Using a post-hook to prevent an action.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://code.claude.com/docs/en/hooks"
+    ],
+    "pt": {
+      "question": "Um agente de CI feito com o Agent SDK corrige erros de lint e envia commits para a branch do PR. Uma vez ele rodou `git push --force` e apagou commits de um colega. Como o time deve bloquear esse comando?",
+      "options": {
+        "A": "Um hook PreToolUse no Bash que nega comandos com `push --force` ou `-f`.",
+        "B": "Uma linha no system prompt dizendo ao agente que force push não é permitido.",
+        "C": "Um hook PostToolUse que avisa o time sobre force pushes depois que acontecem.",
+        "D": "Uma etapa de revisão em que outro agente lê os comandos do log toda semana."
+      },
+      "explanation_correct": "Hooks PreToolUse rodam antes da execução e podem negar a chamada, então o comando destrutivo não roda.",
+      "explanation_wrong": {
+        "B": "O modelo ainda pode emitir o comando.",
+        "C": "Age depois do estrago feito.",
+        "D": "Revisão semanal acha o problema tarde demais."
+      },
+      "key_concept": "Hooks PreToolUse podem negar uma chamada antes de ela rodar.",
+      "memory_tip": "Pre para impedir, Post para processar.",
+      "common_trap": "Usar um hook posterior para impedir uma ação."
+    }
+  },
+  {
+    "id": "ccar-d1-060",
+    "domain": 1,
+    "topic": "1.5",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your developer-productivity agent, built with the Agent SDK, reads logs and edits configuration files. The team lists ideas for hooks. Which TWO are appropriate uses of hooks? (Choose two.)",
+    "options": {
+      "A": "Redacting API keys from log tool results before they enter the model’s context.",
+      "B": "Deciding in the hook whether the agent’s explanation to the engineer sounds friendly.",
+      "C": "Denying edits to files under `prod/` unless the session runs with an approval flag.",
+      "D": "Replacing the tool descriptions in the hook, so selection improves on each call.",
+      "E": "Asking the model inside the hook to rate how risky each tool call seems to it."
+    },
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation_correct": "Hooks fit deterministic rules around tool calls: transforming results (PostToolUse) and allowing or denying calls (PreToolUse).",
+    "explanation_wrong": {
+      "B": "Tone is a judgment for the prompt, not a deterministic rule.",
+      "D": "Tool descriptions belong to the tool definitions.",
+      "E": "It brings back the model judgment the hook is meant to replace."
+    },
+    "key_concept": "Hooks enforce deterministic policy around tool calls.",
+    "memory_tip": "If code can decide it, a hook can enforce it.",
+    "common_trap": "Putting judgment calls into hooks.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Seu agente de produtividade, feito com o Agent SDK, lê logs e edita arquivos de configuração. O time listou ideias de hooks. Quais DUAS são usos adequados de hooks? (Escolha duas.)",
+      "options": {
+        "A": "Remover chaves de API dos resultados de leitura de log antes de entrarem no contexto do modelo.",
+        "B": "Decidir no hook se a explicação do agente ao engenheiro soa amigável.",
+        "C": "Negar edições em arquivos de `prod/` a menos que a sessão rode com uma flag de aprovação.",
+        "D": "Trocar as descrições das ferramentas no hook, para a escolha melhorar a cada chamada.",
+        "E": "Pedir ao modelo, dentro do hook, que avalie quão arriscada parece cada chamada."
+      },
+      "explanation_correct": "Hooks servem para regras determinísticas em volta das chamadas: transformar resultados (PostToolUse) e permitir ou negar chamadas (PreToolUse).",
+      "explanation_wrong": {
+        "B": "Tom é julgamento do prompt, não regra determinística.",
+        "D": "Descrições pertencem às definições das ferramentas.",
+        "E": "Traz de volta o julgamento do modelo que o hook deveria substituir."
+      },
+      "key_concept": "Hooks impõem política determinística em volta das chamadas.",
+      "memory_tip": "Se o código decide, o hook impõe.",
+      "common_trap": "Colocar julgamentos em hooks."
+    }
+  },
+  {
+    "id": "ccar-d1-061",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You ask the agent to “add tests to the legacy payments module”, which has 120 files and almost no coverage. It starts writing tests for the first file in alphabetical order. Which decomposition is better?",
+    "options": {
+      "A": "A fixed pipeline that writes tests file by file in alphabetical order, until the module is covered.",
+      "B": "One large prompt that asks for tests of the 120 files at once, to keep the context consistent.",
+      "C": "First map the module and find high-impact areas, then plan and adapt as dependencies appear.",
+      "D": "Write tests for the files that changed most recently, since those are the riskiest ones now."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Open-ended work benefits from adaptive decomposition: understand the structure, prioritize, and adjust the plan as findings come in.",
+    "explanation_wrong": {
+      "A": "Alphabetical order ignores risk and dependencies.",
+      "B": "One pass over 120 files dilutes attention.",
+      "D": "Recency is a single signal and ignores the structure."
+    },
+    "key_concept": "Open-ended tasks call for adaptive, not fixed, decomposition.",
+    "memory_tip": "Map first, then plan, then adapt.",
+    "common_trap": "A fixed pipeline for open-ended investigation.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Você pede ao agente que “adicione testes ao módulo legado de pagamentos”, com 120 arquivos e quase sem cobertura. Ele começa a escrever testes para o primeiro arquivo em ordem alfabética. Qual decomposição é melhor?",
+      "options": {
+        "A": "Um pipeline fixo que escreve testes arquivo por arquivo em ordem alfabética, até cobrir o módulo.",
+        "B": "Um único prompt grande pedindo testes dos 120 arquivos de uma vez, para manter o contexto consistente.",
+        "C": "Primeiro mapear o módulo e achar as áreas de maior impacto, depois planejar e adaptar conforme surgem dependências.",
+        "D": "Escrever testes para os arquivos alterados mais recentemente, por serem os mais arriscados agora."
+      },
+      "explanation_correct": "Trabalho aberto se beneficia de decomposição adaptativa: entender a estrutura, priorizar e ajustar o plano conforme surgem achados.",
+      "explanation_wrong": {
+        "A": "Ordem alfabética ignora risco e dependências.",
+        "B": "Uma passada sobre 120 arquivos dilui a atenção.",
+        "D": "Recência é um sinal só e ignora a estrutura."
+      },
+      "key_concept": "Tarefas abertas pedem decomposição adaptativa, não fixa.",
+      "memory_tip": "Mapeie, planeje, adapte.",
+      "common_trap": "Pipeline fixo para investigação aberta."
+    }
+  },
+  {
+    "id": "ccar-d1-062",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Each night, every document goes through the same steps: classify the type, extract fields with the matching schema, validate, and load into the ERP. The team debates how to structure this workflow. Which pattern fits best?",
+    "options": {
+      "A": "A coordinator agent that decides at runtime which steps each document needs.",
+      "B": "Prompt chaining: a fixed sequence of focused steps with checks between them.",
+      "C": "A single prompt that classifies, extracts and validates in one long reply.",
+      "D": "Parallel agents that each process the whole document and vote on the result."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "When the steps are known and the same for each input, a fixed chain of focused steps is simpler, cheaper and easier to check than a dynamic agent.",
+    "explanation_wrong": {
+      "A": "Dynamic planning adds cost where nothing varies.",
+      "C": "It mixes steps and makes failures harder to locate.",
+      "D": "Voting adds cost without matching the workflow."
+    },
+    "key_concept": "Predictable steps suit prompt chaining.",
+    "memory_tip": "Known steps, fixed chain.",
+    "common_trap": "Using an autonomous agent for a predictable workflow.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Toda noite, cada documento passa pelos mesmos passos: classificar o tipo, extrair os campos com o schema certo, validar e carregar no ERP. O time discute como estruturar esse fluxo. Qual padrão serve melhor?",
+      "options": {
+        "A": "Um agente coordenador que decide em tempo de execução que passos cada documento precisa.",
+        "B": "Prompt chaining: uma sequência fixa de passos focados, com checagens entre eles.",
+        "C": "Um único prompt que classifica, extrai e valida numa resposta longa.",
+        "D": "Agentes em paralelo que processam o documento inteiro e votam no resultado."
+      },
+      "explanation_correct": "Quando os passos são conhecidos e iguais para toda entrada, uma cadeia fixa de passos focados é mais simples, barata e fácil de conferir que um agente dinâmico.",
+      "explanation_wrong": {
+        "A": "Planejamento dinâmico custa mais onde nada varia.",
+        "C": "Mistura passos e dificulta achar falhas.",
+        "D": "Votação custa mais sem combinar com o fluxo."
+      },
+      "key_concept": "Passos previsíveis combinam com prompt chaining.",
+      "memory_tip": "Passos conhecidos, cadeia fixa.",
+      "common_trap": "Usar agente autônomo em fluxo previsível."
+    }
+  },
+  {
+    "id": "ccar-d1-063",
+    "domain": 1,
+    "topic": "1.6",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "About 15% of nightly CI runs fail on flaky tests spread across 50 services, and nobody knows the causes. The team wants Claude to investigate. Which decomposition fits this task?",
+    "options": {
+      "A": "A fixed checklist per service run in sequence, with the same five checks for each one.",
+      "B": "One pass over the logs of the 50 services together, to see the whole picture of the failures at once.",
+      "C": "A subagent per service with identical prompts, merging their answers at the end.",
+      "D": "Group failures by symptom first, then generate follow-up investigations from the findings."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The causes are unknown, so the next steps depend on what is found. Dynamic decomposition lets each finding shape the following subtasks.",
+    "explanation_wrong": {
+      "A": "A fixed checklist assumes the causes in advance.",
+      "B": "One pass over 50 services dilutes attention.",
+      "C": "Identical prompts ignore what the early findings show."
+    },
+    "key_concept": "Unknown causes call for dynamic decomposition.",
+    "memory_tip": "Let findings choose the next step.",
+    "common_trap": "A fixed pipeline for an open-ended investigation.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Cerca de 15% das execuções noturnas de CI falham por testes instáveis espalhados em 50 serviços, e ninguém sabe as causas. O time quer que o Claude investigue. Que decomposição serve para essa tarefa?",
+      "options": {
+        "A": "Um checklist fixo por serviço rodado em sequência, com as mesmas cinco checagens para cada um.",
+        "B": "Uma passada sobre os logs dos 50 serviços juntos, para ver o quadro todo de uma vez.",
+        "C": "Um subagente por serviço com prompts idênticos, juntando as respostas no fim.",
+        "D": "Agrupar as falhas por sintoma primeiro e depois gerar investigações a partir dos achados."
+      },
+      "explanation_correct": "As causas são desconhecidas, então os próximos passos dependem do que se acha. Decomposição dinâmica deixa cada achado moldar as subtarefas seguintes.",
+      "explanation_wrong": {
+        "A": "Um checklist fixo supõe as causas de antemão.",
+        "B": "Uma passada sobre 50 serviços dilui a atenção.",
+        "C": "Prompts idênticos ignoram o que os primeiros achados mostram."
+      },
+      "key_concept": "Causas desconhecidas pedem decomposição dinâmica.",
+      "memory_tip": "Deixe os achados escolherem o próximo passo.",
+      "common_trap": "Pipeline fixo para investigação aberta."
+    }
+  },
+  {
+    "id": "ccar-d1-064",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "codegen",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Case, part 1. On Monday you mapped the billing package in a Claude Code session named `billing-migration`. On Tuesday you resume it, but overnight a teammate merged changes to 4 of the 30 files you analyzed. What should you do?",
+    "options": {
+      "A": "Resume the session and tell Claude which 4 files changed, so it re-reads and updates them.",
+      "B": "Resume the session and continue, since the earlier analysis covers the files in question.",
+      "C": "Start a new session and repeat the full analysis of the 30 files from the very beginning.",
+      "D": "Fork the session twice and compare which fork notices the changes made overnight."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A resumed session keeps its earlier tool results, which may now be stale. Pointing out the changed files allows a targeted re-analysis without redoing everything.",
+    "explanation_wrong": {
+      "B": "Claude would reason from stale file contents.",
+      "C": "It wastes the 26 files that did not change.",
+      "D": "Forks share the same stale history."
+    },
+    "key_concept": "When resuming, flag what changed for targeted re-analysis.",
+    "memory_tip": "Resume plus what changed.",
+    "common_trap": "Trusting stale tool results after resuming.",
+    "references": [
+      "https://code.claude.com/docs/en/sessions",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "case": "codegen-migration",
+    "pt": {
+      "question": "Caso, parte 1. Na segunda você mapeou o pacote de cobrança numa sessão do Claude Code chamada `billing-migration`. Na terça você a retoma, mas durante a noite um colega fez merge de mudanças em 4 dos 30 arquivos analisados. O que fazer?",
+      "options": {
+        "A": "Retomar a sessão e dizer ao Claude quais 4 arquivos mudaram, para ele relê-los e atualizar a análise.",
+        "B": "Retomar a sessão e seguir, já que a análise anterior cobre os arquivos em questão.",
+        "C": "Abrir uma sessão nova e repetir do zero a análise completa dos 30 arquivos.",
+        "D": "Fazer dois forks da sessão e comparar qual percebe as mudanças da noite."
+      },
+      "explanation_correct": "Uma sessão retomada mantém os resultados antigos das ferramentas, que podem estar desatualizados. Apontar os arquivos alterados permite reanalisar só o necessário.",
+      "explanation_wrong": {
+        "B": "O Claude raciocinaria com conteúdo velho dos arquivos.",
+        "C": "Desperdiça os 26 arquivos que não mudaram.",
+        "D": "Forks compartilham o mesmo histórico velho."
+      },
+      "key_concept": "Ao retomar, aponte o que mudou para reanálise dirigida.",
+      "memory_tip": "Retome e diga o que mudou.",
+      "common_trap": "Confiar em resultados velhos depois de retomar."
+    }
+  },
+  {
+    "id": "ccar-d1-065",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "devprod",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After a long analysis of a slow internal service, you want to try two different caching approaches, each starting from the same analysis, without mixing them. What should you use?",
+    "options": {
+      "A": "`/clear` between the two attempts in the same session.",
+      "B": "`--continue` twice, one attempt after the other.",
+      "C": "`--resume` with `--fork-session` for each approach.",
+      "D": "`/compact` before starting the second approach."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Forking creates a new session that starts from a copy of the existing history, so each approach builds on the same baseline independently.",
+    "explanation_wrong": {
+      "A": "It erases the analysis both attempts need.",
+      "B": "Both attempts would land in the same history.",
+      "D": "Compaction summarizes but does not separate the branches."
+    },
+    "key_concept": "Fork a session to explore alternatives from a shared baseline.",
+    "memory_tip": "Same start, separate branches: fork.",
+    "common_trap": "Mixing two experiments in one history.",
+    "references": [
+      "https://code.claude.com/docs/en/cli-reference",
+      "https://code.claude.com/docs/en/sessions"
+    ],
+    "pt": {
+      "question": "Depois de uma longa análise de um serviço interno lento, você quer testar duas abordagens de cache, cada uma partindo da mesma análise, sem misturá-las. O que usar?",
+      "options": {
+        "A": "`/clear` entre as duas tentativas na mesma sessão.",
+        "B": "`--continue` duas vezes, uma tentativa depois da outra.",
+        "C": "`--resume` com `--fork-session` para cada abordagem.",
+        "D": "`/compact` antes de começar a segunda abordagem."
+      },
+      "explanation_correct": "O fork cria uma sessão nova a partir de uma cópia do histórico, então cada abordagem parte da mesma base de forma independente.",
+      "explanation_wrong": {
+        "A": "Apaga a análise de que as duas tentativas precisam.",
+        "B": "As duas tentativas cairiam no mesmo histórico.",
+        "D": "Compactar resume, mas não separa os caminhos."
+      },
+      "key_concept": "Faça fork da sessão para explorar alternativas a partir da mesma base.",
+      "memory_tip": "Mesmo começo, caminhos separados: fork.",
+      "common_trap": "Misturar dois experimentos num só histórico."
+    }
+  },
+  {
+    "id": "ccar-d1-066",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A session spent two days mapping a service. Since then, the team renamed packages and split three modules. Resuming the session, Claude keeps citing paths that no longer exist. What is the better way to continue?",
+    "options": {
+      "A": "Keep resuming the same session and correct each wrong path as Claude mentions it.",
+      "B": "Start a fresh session with a structured summary of the findings that still hold.",
+      "C": "Fork the old session, so the stale paths stay in the original and not in the fork.",
+      "D": "Run `/compact` in the old session, so the stale tool results are summarized away."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "When much of the history is stale, a new session seeded with a summary of the still-valid findings is more reliable than resuming old tool results.",
+    "explanation_wrong": {
+      "A": "The stale results keep misleading it.",
+      "C": "A fork copies the same stale history.",
+      "D": "A summary may keep the stale paths as facts."
+    },
+    "key_concept": "Major changes: new session plus summary beats resuming.",
+    "memory_tip": "Old map, new city: start over with notes.",
+    "common_trap": "Resuming with stale tool results.",
+    "references": [
+      "https://code.claude.com/docs/en/sessions",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Uma sessão passou dois dias mapeando um serviço. Desde então, o time renomeou pacotes e dividiu três módulos. Ao retomar a sessão, o Claude continua citando caminhos que não existem mais. Qual a melhor forma de seguir?",
+      "options": {
+        "A": "Continuar retomando a mesma sessão e corrigir cada caminho errado quando o Claude o citar.",
+        "B": "Abrir uma sessão nova com um resumo estruturado dos achados que ainda valem.",
+        "C": "Fazer fork da sessão antiga, para os caminhos velhos ficarem no original e não no fork.",
+        "D": "Rodar `/compact` na sessão antiga, para os resultados velhos sumirem no resumo."
+      },
+      "explanation_correct": "Quando boa parte do histórico está desatualizada, uma sessão nova com um resumo dos achados ainda válidos é mais confiável que retomar resultados velhos.",
+      "explanation_wrong": {
+        "A": "Os resultados velhos continuam induzindo ao erro.",
+        "C": "O fork copia o mesmo histórico velho.",
+        "D": "O resumo pode manter os caminhos velhos como fatos."
+      },
+      "key_concept": "Mudanças grandes: sessão nova com resumo vence retomar.",
+      "memory_tip": "Mapa velho, cidade nova: recomece com anotações.",
+      "common_trap": "Retomar com resultados velhos de ferramentas."
+    }
+  },
+  {
+    "id": "ccar-d1-067",
+    "domain": 1,
+    "topic": "1.7",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A CI job runs `claude -p` to diagnose a failing build, and a later step must ask follow-up questions in the same conversation. Each step runs in its own shell. How should the job carry the conversation across steps?",
+    "options": {
+      "A": "Paste the first step’s plain-text output into the second prompt as a quote.",
+      "B": "Use `--continue` in the second step, so it picks the latest session on that runner.",
+      "C": "Run both steps with the same `--model` flag, so the context is shared between them.",
+      "D": "Read `session_id` from `--output-format json` and pass it to `--resume` later."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "In print mode, JSON output includes the session ID. Passing it to `--resume` continues exactly that conversation, even with other sessions on the runner.",
+    "explanation_wrong": {
+      "A": "It loses the tool results and turns of the first step.",
+      "B": "The latest session may belong to another job.",
+      "C": "The model flag does not carry conversation state."
+    },
+    "key_concept": "Capture the session ID and resume it explicitly.",
+    "memory_tip": "Pipeline memory travels as a session ID.",
+    "common_trap": "Relying on “latest session” in shared runners.",
+    "references": [
+      "https://code.claude.com/docs/en/headless",
+      "https://code.claude.com/docs/en/cli-reference"
+    ],
+    "pt": {
+      "question": "Um job de CI roda `claude -p` para diagnosticar um build quebrado, e uma etapa seguinte precisa fazer perguntas na mesma conversa. Cada etapa roda num shell próprio. Como o job deve levar a conversa entre etapas?",
+      "options": {
+        "A": "Colar a saída em texto da primeira etapa no segundo prompt, como citação.",
+        "B": "Usar `--continue` na segunda etapa, para pegar a sessão mais recente daquele runner.",
+        "C": "Rodar as duas etapas com a mesma flag `--model`, para o contexto ser compartilhado.",
+        "D": "Ler o `session_id` de `--output-format json` e passá-lo a `--resume` na segunda etapa."
+      },
+      "explanation_correct": "No modo print, a saída JSON inclui o ID da sessão. Passá-lo a `--resume` continua exatamente aquela conversa, mesmo com outras sessões no runner.",
+      "explanation_wrong": {
+        "A": "Perde os resultados de ferramentas e os turnos da primeira etapa.",
+        "B": "A sessão mais recente pode ser de outro job.",
+        "C": "A flag de modelo não leva o estado da conversa."
+      },
+      "key_concept": "Capture o ID da sessão e retome-o explicitamente.",
+      "memory_tip": "Memória de pipeline viaja como ID de sessão.",
+      "common_trap": "Confiar em “última sessão” em runners compartilhados."
+    }
+  }
+]
