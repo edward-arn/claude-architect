@@ -70,6 +70,14 @@ export function buildPractice(bank: Question[], domains: Domain[], size: number,
   return shuffle([...picked, ...rest].slice(0, size), random);
 }
 
+/** Questions of the given topics, most urgent topic first: picks go round-robin across the topics, unseen questions first. */
+export function buildFocused(bank: Question[], topics: string[], size: number, random: () => number = Math.random, seen = new Set<string>()) {
+  const pools = topics.map(topic => unseenFirst(bank.filter(q => q.topic === topic), seen, random));
+  const picked: Question[] = [];
+  while (picked.length < size && pools.some(p => p.length)) for (const pool of pools) if (pool.length && picked.length < size) picked.push(pool.shift()!);
+  return groupCases(shuffle(picked, random));
+}
+
 /** All-or-nothing: multiple-response items need exactly the right set. */
 export function isCorrect(question: Question, selected: string[]) {
   return selected.length === question.correct.length && question.correct.every(letter => selected.includes(letter));

@@ -3,7 +3,7 @@ import { Module, Controller, Get, Post, Delete, Body, Param, Headers, Injectable
 import { NestFactory } from '@nestjs/core';
 import { PrismaClient } from '@prisma/client';
 import { readFileSync, readdirSync } from 'fs';
-import { Domain, PASS_RATE, Question, buildExam, buildPlainExam, buildPractice, grade, isCorrect, shuffle, unseenFirst, usable } from './exam';
+import { Domain, PASS_RATE, Question, buildExam, buildFocused, buildPlainExam, buildPractice, grade, isCorrect, shuffle, unseenFirst, usable } from './exam';
 import { ARCHITECT, fromRow, toRow } from './bank';
 import { Official, buildFeedback } from './feedback';
 
@@ -22,6 +22,8 @@ function certOf(raw: unknown): Certification {
 /** JSON files that feed the database. Ids already there are never overwritten. */
 const files = (): Question[] => readdirSync(`${DATA}/bank`).filter(f => f.endsWith('.json')).sort().flatMap(f => readJson('bank/' + f));
 type Bank = Map<string, Question>;
+/** How many of the top-ranked topics a plan session draws from. */
+const PLAN_TOPICS = 8;
 
 @Injectable() class Db extends PrismaClient {}
 
@@ -81,11 +83,16 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
   @Get('feedback') async feedback(@Headers('x-user-id') uid: string, @Headers('x-certification') cid: string) {
     const cert = certOf(cid);
     const { id: userId } = await this.user(uid);
+    return { ...(await this.feedbackFor(userId, cert)), studied: await this.studiedTopics(userId) };
+  }
+
+  /** Study priorities from the answers and the latest real exam. */
+  private async feedbackFor(userId: number, cert: Certification) {
     await this.closeExpired(userId);
     const rows = await this.db.attemptAnswer.findMany({ where: { correct: { not: null }, attempt: { userId, certification: cert.id } }, orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }] });
     const answers = rows.map(r => ({ questionId: r.questionId, correct: !!r.correct }));
     const official = await this.latestOfficial(userId, cert.id);
-    return { ...buildFeedback([...(await this.bank(cert.id)).values()], cert.domains, answers, PASS_RATE, official as Official | null), official, studied: await this.studiedTopics(userId) };
+    return { ...buildFeedback([...(await this.bank(cert.id)).values()], cert.domains, answers, PASS_RATE, official as Official | null), official };
   }
 
   private latestOfficial(userId: number, certification: string) {
@@ -210,6 +217,11 @@ const solution = (q: Question) => ({ pt: { explanation_correct: q.pt.explanation
     } else if (mode === 'study') {
       ids = unseenFirst(ready.filter(q => (!f.domain || q.domain === Number(f.domain)) && (!f.scenario || q.scenario === f.scenario) &&
         (!f.difficulty || q.difficulty === f.difficulty) && (!f.highYield || q.high_yield)), seen).map(q => q.id);
+    } else if (mode === 'plan') {
+      // Practice test on the topics that the feedback ranks first (weak in the real exam or missed here).
+      const size = Math.min(Math.max(Number(body.size) || 20, 5), 60);
+      const topics = (await this.feedbackFor(userId, cert)).topics.slice(0, PLAN_TOPICS).map(x => x.topic);
+      ids = buildFocused(ready, topics, size, Math.random, seen).map(q => q.id);
     } else if (mode === 'review') {
       ids = shuffle(await this.wrongIds(userId, byId));
     } else throw new HttpException('Invalid mode', 400);

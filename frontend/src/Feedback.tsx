@@ -17,12 +17,14 @@ type Data = {
 type Domain = { id: number; name: string; name_pt: string };
 
 const TOPICS_SHOWN = 6;
+/** The plan session draws from this many top-ranked topics (same number as the backend). */
+const PLAN_TOPICS = 8;
 const WRONG_SHOWN = 3;
 const percent = (m: Measure) => m.total ? Math.round(m.correct / m.total * 100) : 0;
 const label = (s: Status) => ({ none: t('sem respostas', 'no answers'), few: t('poucas respostas', 'few answers'), study: t('estudar', 'study'), reinforce: t('reforçar', 'reinforce'), good: t('bom', 'good') })[s];
 const Tag = ({ status }: { status: Status }) => <span className={'tag ' + status}>{label(status)}</span>;
 
-export default function Feedback({ domains, passing, openTopic, practice, review }: { domains: Domain[]; passing: number; openTopic: (topic: string) => void; practice: () => void; review: () => void }) {
+export default function Feedback({ domains, passing, openTopic, practice, review, plan }: { domains: Domain[]; passing: number; openTopic: (topic: string) => void; practice: () => void; review: () => void; plan: () => void }) {
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState('');
   const load = () => { setFailed(''); request('feedback').then(setData).catch((e: Error) => setFailed(e.message)); };
@@ -72,6 +74,11 @@ export default function Feedback({ domains, passing, openTopic, practice, review
     </section>
 
     {official}
+
+    {data.topics.length > 0 && <section className="card"><h2>{t('Plano de revisão', 'Review plan')}</h2>
+      <p>{t('Ordem de estudo pelos temas mais urgentes: erros no app e resultado da prova real, ponderados pelo peso do domínio. Estude o tema no guia e depois faça o simulado do plano.', 'Study order by the most urgent topics: mistakes in the app and the real exam result, weighted by domain weight. Study the topic in the guide, then take the plan practice test.')}</p>
+      <ol>{data.topics.slice(0, PLAN_TOPICS).map(x => <li key={x.topic}><button className="text-button" onClick={() => openTopic(x.topic)}>{x.topic} · {title(x.topic)}</button>{x.official !== null && ` · ${t('prova real', 'real exam')} ${x.official}%`}{x.total > 0 && ` · ${t('app', 'app')} ${percent(x)}%`}{data.studied.includes(x.topic) && ` · ${t('marcado como estudado', 'marked as studied')}`}</li>)}</ol>
+      <div className="question-actions"><button className="primary" onClick={plan}>{t('Simulado do plano →', 'Plan practice test →')}</button></div></section>}
 
     {data.topics.length > 0 && <section><h2>{t('Tópicos para revisar, e por quê', 'Topics to review, and why')}</h2>
       {data.topics.slice(0, TOPICS_SHOWN).map(x => <article className="card" key={x.topic}>

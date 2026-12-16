@@ -13,7 +13,7 @@ import { current } from './content';
 
 type Group = { correct: number; total: number };
 type Result = { correct: number; total: number; score: number; passed: boolean; byDomain: Record<string, Group>; byScenario: Record<string, Group>; byTopic?: Record<string, Group> };
-type Mode = 'exam' | 'simulado' | 'study' | 'review';
+type Mode = 'exam' | 'simulado' | 'study' | 'review' | 'plan';
 type Attempt = { id: number; mode: Mode; finished: boolean; result: Result | null; remainingSeconds: number | null; questions: Question[] };
 type Meta = { code: string; domains: { id: number; name: string; name_pt: string; weight: number }[]; scenarios: { id: string; name: string; context: string; name_pt: string; context_pt: string }[]; exam: { questions: number; minutes: number; passingScore: number }; questions: { id: string; domain: number; scenario: string; difficulty: string; high_yield: boolean }[] };
 type Overview = { domains: Record<string, Group>; wrong: number; open: { id: number; mode: Mode; size: number; answered: number }[]; history: { id: number; mode: Mode; startedAt: string; finishedAt: string | null; size: number; answered: number; correct: number; byDomain: Record<string, Group>; score: number | null; passed: boolean | null }[] };
@@ -21,7 +21,7 @@ type StudySet = { flashcards: { domain: number; front: string; back: string }[];
 type Study = Record<Lang, StudySet>;
 type Page = { name: 'home' } | { name: 'practice' } | { name: 'content'; topic?: string } | { name: 'feedback' } | { name: 'attempt'; attempt: Attempt } | { name: 'flashcards' } | { name: 'cheatsheet' };
 
-const modeLabel = (mode: Mode) => ({ exam: t('Prova', 'Exam'), simulado: t('Simulado', 'Practice test'), study: t('Estudo', 'Study'), review: t('Revisão de erros', 'Mistake review') })[mode];
+const modeLabel = (mode: Mode) => ({ exam: t('Prova', 'Exam'), simulado: t('Simulado', 'Practice test'), study: t('Estudo', 'Study'), review: t('Revisão de erros', 'Mistake review'), plan: t('Simulado do plano', 'Plan practice test') })[mode];
 const level = (d: string) => ({ easy: t('fácil', 'easy'), medium: t('média', 'medium'), hard: t('difícil', 'hard') } as Record<string, string>)[d] || d;
 const dName = (d: Meta['domains'][number]) => t(d.name_pt, d.name);
 const sName = (s: Meta['scenarios'][number]) => t(s.name_pt, s.name);
@@ -273,7 +273,7 @@ function App() {
         : page.name === 'attempt' ? <AttemptView key={page.attempt.id} initial={page.attempt} meta={meta} home={practice} openTopic={topic => go({ name: 'content', topic })} />
         : page.name === 'home' ? <Landing name={user.name} meta={meta} go={next => next.name === 'practice' ? practice() : go(next)} />
         : page.name === 'content' ? <Content start={page.topic} openMaterial={kind => go({ name: kind })} practice={practice} />
-        : page.name === 'feedback' ? <Feedback domains={meta.domains} passing={meta.exam.passingScore} openTopic={topic => go({ name: 'content', topic })} practice={practice} review={() => open(() => request('attempts', { mode: 'review' }))} />
+        : page.name === 'feedback' ? <Feedback domains={meta.domains} passing={meta.exam.passingScore} openTopic={topic => go({ name: 'content', topic })} practice={practice} review={() => open(() => request('attempts', { mode: 'review' }))} plan={() => open(() => request('attempts', { mode: 'plan' }))} />
         : page.name === 'practice' ? <Practice meta={meta} overview={overview} start={body => open(() => request('attempts', body))} resume={id => open(() => request('attempts/' + id))}
             remove={id => { if (window.confirm(t('Descartar esta sessão e suas respostas?', 'Discard this session and its answers?'))) request('attempts/' + id, undefined, 'DELETE').then(refresh).catch(fail); }} />
         : study && <Material key={page.name} kind={page.name} meta={meta} data={study} />}

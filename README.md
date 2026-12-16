@@ -96,6 +96,7 @@ O botão **PT / EN** no cabeçalho troca o idioma de interface, guia, questões,
 | Simulado | 10 questões até o tamanho da prova, com feedback imediato. Erro mostra a explicação completa; acerto mostra a resumida (com botão para ver tudo). |
 | Estudo | Filtros por domínio, cenário, dificuldade e high-yield. |
 | Revisão de erros | Questões cuja última resposta foi errada. Histórico por domínio e evolução entre tentativas. |
+| Simulado do plano | Em Meu feedback > Plano de revisão. Sorteia questões dos 8 temas mais urgentes (erros no app e prova real), novas primeiro. |
 | Flashcards e cheat sheets | 40 cartões (Architect) ou 48 (Associate) e um resumo por domínio. |
 
 Detalhes:

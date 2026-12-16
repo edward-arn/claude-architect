@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { buildExam, buildPlainExam, buildPractice, grade, groupCases, isCorrect, scaledScore, usable } from '../backend/src/exam.ts';
+import { buildExam, buildFocused, buildPlainExam, buildPractice, grade, groupCases, isCorrect, scaledScore, usable } from '../backend/src/exam.ts';
 import { report } from '../scripts/quality.mjs';
 
 const data = new URL('../data/', import.meta.url);
@@ -135,4 +135,17 @@ test('certifications do not share ids, topics or questions', () => {
   assert.equal(new Set(everything.map((q: any) => q.id)).size, everything.length);
   assert.ok(associateBank.length >= 210 && associateBank.every((q: any) => /^A[1-6]\.\d$/.test(q.topic)));
   assert.ok(bank.every((q: any) => /^[1-5]\.\d$/.test(q.topic)));
+});
+
+test('buildFocused draws only from the given topics, round-robin, unseen first', () => {
+  const ready = usable(everything.filter((q: any) => !q.cert));
+  const topics = ['5.1', '2.4'];
+  const seen = new Set(ready.filter((q: any) => q.topic === '5.1').slice(0, 3).map((q: any) => q.id));
+  const list = buildFocused(ready, topics, 6, Math.random, seen);
+  assert.equal(list.length, 6);
+  assert.ok(list.every(q => topics.includes(q.topic)));
+  assert.equal(list.filter(q => q.topic === '5.1').length, 3);
+  assert.ok(list.filter(q => q.topic === '5.1').every(q => !seen.has(q.id)));
+  assert.equal(new Set(list.map(q => q.id)).size, list.length);
+  assert.deepEqual(buildFocused(ready, [], 6), []);
 });
