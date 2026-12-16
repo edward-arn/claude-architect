@@ -1,0 +1,1739 @@
+[
+  {
+    "id": "ccao-d3-001",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team works all year for the same client and always needs the same background documents and tone rules. Which capability is the natural home for this?",
+    "options": {
+      "A": "An artifact with the rules written at the top of it.",
+      "B": "An incognito chat for each task.",
+      "C": "Research, so the context is found again on each occasion.",
+      "D": "A Project with instructions and the client's documents."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A Project keeps instructions and knowledge available to each chat in it, which suits ongoing work in one context.",
+    "explanation_wrong": {
+      "A": "It is an output, not a workspace.",
+      "B": "It keeps nothing between sessions.",
+      "C": "It searches for sources; it does not hold the team's rules."
+    },
+    "key_concept": "Ongoing work with shared context belongs in a Project.",
+    "memory_tip": "Same context, many chats: Project.",
+    "common_trap": "Pasting the same background every day.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/12512176-what-are-skills"
+    ],
+    "pt": {
+      "question": "Uma equipe trabalha o ano todo para o mesmo cliente e sempre precisa dos mesmos documentos de base e regras de tom. Qual recurso é o lugar natural para isso?",
+      "options": {
+        "A": "Um artefato com as regras escritas no topo dele.",
+        "B": "Uma conversa incógnita para cada tarefa.",
+        "C": "A pesquisa, para que o contexto seja encontrado de novo a cada vez.",
+        "D": "Um Project com instruções e os documentos do cliente."
+      },
+      "explanation_correct": "Um Project mantém instruções e conhecimento disponíveis em cada conversa dele, o que serve a trabalho contínuo num mesmo contexto.",
+      "explanation_wrong": {
+        "A": "É uma saída, não um espaço de trabalho.",
+        "B": "Não guarda nada entre as sessões.",
+        "C": "Busca fontes; não guarda as regras da equipe."
+      },
+      "key_concept": "Trabalho contínuo com contexto comum fica em um Project.",
+      "memory_tip": "Mesmo contexto, muitas conversas: Project.",
+      "common_trap": "Colar a mesma base todos os dias."
+    }
+  },
+  {
+    "id": "ccao-d3-002",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A quality team writes non-conformity reports in several different Projects. The steps and the layout are always the same, while the content changes by plant. People copy the instructions from one Project to another, and the copies have drifted apart. What should the team adopt?",
+    "options": {
+      "A": "A Skill with the procedure and the layout, available wherever the report is needed.",
+      "B": "One large Project for all plants, so that there is a single copy of the instructions.",
+      "C": "A shared document with the instructions, pasted into the chat by each person.",
+      "D": "Memory, so that Claude remembers the layout, after one person describes it in a long conversation."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A Skill is a reusable procedure that loads when relevant, across Projects. One version to maintain, same result everywhere.",
+    "explanation_wrong": {
+      "B": "It mixes contexts that should remain separate.",
+      "C": "It still depends on manual copies.",
+      "D": "Memory is not a controlled, shared procedure."
+    },
+    "key_concept": "Project = context; Skill = procedure that travels.",
+    "memory_tip": "Same how, different where: Skill.",
+    "common_trap": "Duplicating instructions across Projects.",
+    "references": [
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "pt": {
+      "question": "Uma equipe de qualidade escreve relatórios de não conformidade em vários Projects diferentes. As etapas e o layout são sempre iguais, e o conteúdo muda conforme a fábrica. As pessoas copiam as instruções de um Project para outro, e as cópias ficaram diferentes. O que a equipe deve adotar?",
+      "options": {
+        "A": "Uma Skill com o procedimento e o layout, disponível onde o relatório for necessário.",
+        "B": "Um único Project grande para todas as fábricas, para haver uma só cópia das instruções.",
+        "C": "Um documento compartilhado com as instruções, colado na conversa por cada pessoa.",
+        "D": "A memória, para o Claude se lembrar do layout, depois que uma pessoa o descrever numa conversa longa."
+      },
+      "explanation_correct": "Uma Skill é um procedimento reutilizável que carrega quando é relevante, em vários Projects. Uma versão para manter, o mesmo resultado em todo lugar.",
+      "explanation_wrong": {
+        "B": "Mistura contextos que deveriam ficar separados.",
+        "C": "Continua dependendo de cópias manuais.",
+        "D": "Memória não é um procedimento controlado e compartilhado."
+      },
+      "key_concept": "Project = contexto; Skill = procedimento que viaja.",
+      "memory_tip": "Mesmo como, onde diferente: Skill.",
+      "common_trap": "Duplicar instruções entre Projects."
+    }
+  },
+  {
+    "id": "ccao-d3-003",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A strategy analyst has to write an overview of electric bus adoption in Latin America, with recent data and sources that the director can open. Nothing about it exists in the company's files. Which capability should lead the work?",
+    "options": {
+      "A": "A chat with no search, asking Claude to include the sources it can remember.",
+      "B": "Research, which searches several sources and returns a report with citations.",
+      "C": "Code-executed analysis, since the overview will contain numbers, which means that the sources can be added by hand later.",
+      "D": "A connector to the company's drive, since internal documents are more reliable."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A broad, current question with sources to be checked is what research is for. The analyst still verifies the citations.",
+    "explanation_wrong": {
+      "A": "Recalled sources may be outdated or invented.",
+      "C": "There is no dataset to analyze yet.",
+      "D": "The files have nothing on the topic."
+    },
+    "key_concept": "Broad and current with citations: research.",
+    "memory_tip": "Outside, recent, cited: research.",
+    "common_trap": "Asking for sources from memory.",
+    "references": [
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista de estratégia precisa escrever um panorama da adoção de ônibus elétricos na América Latina, com dados recentes e fontes que o diretor possa abrir. Não há nada sobre isso nos arquivos da empresa. Qual recurso deve conduzir o trabalho?",
+      "options": {
+        "A": "Uma conversa sem busca, pedindo que o Claude inclua as fontes de que se lembra.",
+        "B": "A pesquisa, que consulta várias fontes e devolve um relatório com citações.",
+        "C": "A análise com código, já que o panorama terá números, e as fontes podem ser acrescentadas à mão depois.",
+        "D": "Um conector com o drive da empresa, já que documentos internos são mais confiáveis."
+      },
+      "explanation_correct": "Uma pergunta ampla e atual, com fontes a conferir, é o caso da pesquisa. A analista ainda verifica as citações.",
+      "explanation_wrong": {
+        "A": "Fontes lembradas podem ser antigas ou inventadas.",
+        "C": "Ainda não há um conjunto de dados para analisar.",
+        "D": "Os arquivos não têm nada sobre o tema."
+      },
+      "key_concept": "Amplo, atual e com citações: pesquisa.",
+      "memory_tip": "De fora, recente, citado: pesquisa.",
+      "common_trap": "Pedir fontes de memória."
+    }
+  },
+  {
+    "id": "ccao-d3-004",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A sales operations analyst has a 12,000-row export and needs the average discount by region, outliers included, for a board slide. Which approach is the most suitable?",
+    "options": {
+      "A": "Upload the file and ask for an analysis run with code, with the formula shown.",
+      "B": "Ask for an interactive dashboard as an artifact in which the director can filter the regions by discount.",
+      "C": "Paste the first 500 rows into the chat and ask for a projection of the averages.",
+      "D": "Put the file in a Project and ask for the averages in a normal conversation."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Code runs over all the rows and shows how the number was obtained. Reading and estimating does not.",
+    "explanation_wrong": {
+      "B": "The slide needs a correct number, not an app.",
+      "C": "A partial sample does not give the requested figure.",
+      "D": "Storing the file does not ensure computation."
+    },
+    "key_concept": "Data + exactness: code-executed analysis.",
+    "memory_tip": "Rows to calculate: code.",
+    "common_trap": "Confusing having the file with having calculated it.",
+    "references": [
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista de vendas tem uma exportação de 12.000 linhas e precisa do desconto médio por região, com os valores extremos, para um slide do conselho. Qual abordagem é a mais adequada?",
+      "options": {
+        "A": "Enviar o arquivo e pedir uma análise com execução de código, mostrando a fórmula.",
+        "B": "Pedir um painel interativo como artefato em que o diretor possa filtrar as regiões pelo desconto.",
+        "C": "Colar as primeiras 500 linhas na conversa e pedir uma projeção das médias.",
+        "D": "Colocar o arquivo em um Project e pedir as médias em uma conversa normal."
+      },
+      "explanation_correct": "O código percorre todas as linhas e mostra como o número foi obtido. Ler e estimar, não.",
+      "explanation_wrong": {
+        "B": "O slide precisa de um número certo, não de um aplicativo.",
+        "C": "Uma amostra parcial não dá o número pedido.",
+        "D": "Guardar o arquivo não garante o cálculo."
+      },
+      "key_concept": "Dados + exatidão: análise com código.",
+      "memory_tip": "Linhas para calcular: código.",
+      "common_trap": "Confundir ter o arquivo com ter calculado."
+    }
+  },
+  {
+    "id": "ccao-d3-005",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An account manager prepares a client review each month. It needs the latest emails and the shared folder, must follow the company's eight-step review method, and takes place in the context of that client. Which combination fits best?",
+    "options": {
+      "A": "A Project for the client with the method in the instructions and emails uploaded by hand monthly.",
+      "B": "A Project for the client, connectors for email and folder, and a Skill for the method.",
+      "C": "A chat per month using memory to recall the method, the emails and the client's history.",
+      "D": "Research on the client plus an artifact with the eight steps of the method, to be filled in by hand with the emails of each month."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Each piece covers one need: context in the Project, live data through connectors, procedure in the Skill.",
+    "explanation_wrong": {
+      "A": "Manual uploads get old, and the method stays locked in one Project.",
+      "C": "Memory is not a source of current emails nor a controlled method.",
+      "D": "Research does not replace the client's own emails and folder."
+    },
+    "key_concept": "Combine capabilities by function: context, data, procedure.",
+    "memory_tip": "Where, what, how: Project, connector, Skill.",
+    "common_trap": "Forcing one feature to do it all.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma gerente de contas prepara uma revisão mensal do cliente. Ela precisa dos e-mails recentes e da pasta compartilhada, tem de seguir o método de oito etapas da empresa e trabalha no contexto daquele cliente. Qual combinação serve melhor?",
+      "options": {
+        "A": "Um Project do cliente com o método nas instruções e e-mails enviados à mão todo mês.",
+        "B": "Um Project do cliente, conectores para e-mail e pasta, e uma Skill para o método.",
+        "C": "Uma conversa por mês, usando a memória para lembrar método, e-mails e histórico.",
+        "D": "Pesquisa sobre o cliente e um artefato com as oito etapas do método, a preencher à mão com os e-mails de cada mês."
+      },
+      "explanation_correct": "Cada peça cobre uma necessidade: contexto no Project, dados vivos pelos conectores, procedimento na Skill.",
+      "explanation_wrong": {
+        "A": "Envios manuais envelhecem, e o método fica preso a um Project.",
+        "C": "Memória não é fonte de e-mails atuais nem método controlado.",
+        "D": "A pesquisa não substitui os e-mails e a pasta do cliente."
+      },
+      "key_concept": "Combine recursos pela função: contexto, dados, procedimento.",
+      "memory_tip": "Onde, o quê, como: Project, conector, Skill.",
+      "common_trap": "Forçar um recurso a fazer tudo."
+    }
+  },
+  {
+    "id": "ccao-d3-006",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "What does a connector add to a conversation with Claude?",
+    "options": {
+      "A": "Access to data and tools in another service, with the user's permissions.",
+      "B": "A set of steps that Claude should follow when it does a given kind of task.",
+      "C": "A more capable model for complex work.",
+      "D": "A permanent copy of the files, stored inside the Project for the team."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A connector links Claude to services such as Drive or Gmail, respecting what the user can already access.",
+    "explanation_wrong": {
+      "B": "That describes a Skill.",
+      "C": "The model is chosen in the selector.",
+      "D": "That describes an upload."
+    },
+    "key_concept": "Connector = access to live data and tools.",
+    "memory_tip": "Connector connects, Skill teaches.",
+    "common_trap": "Mixing up connector, Skill and upload.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+    ],
+    "pt": {
+      "question": "O que um conector acrescenta a uma conversa com o Claude?",
+      "options": {
+        "A": "Acesso a dados e ferramentas de outro serviço, com as permissões do usuário.",
+        "B": "Um conjunto de etapas que o Claude deve seguir em certo tipo de tarefa.",
+        "C": "Um modelo mais capaz para trabalhos complexos.",
+        "D": "Uma cópia permanente dos arquivos, guardada dentro do Project da equipe."
+      },
+      "explanation_correct": "Um conector liga o Claude a serviços como Drive ou Gmail, respeitando o que o usuário já pode acessar.",
+      "explanation_wrong": {
+        "B": "Isso descreve uma Skill.",
+        "C": "O modelo é escolhido no seletor.",
+        "D": "Isso descreve um envio de arquivo."
+      },
+      "key_concept": "Conector = acesso a dados e ferramentas vivos.",
+      "memory_tip": "Conector conecta, Skill ensina.",
+      "common_trap": "Confundir conector, Skill e envio de arquivo."
+    }
+  },
+  {
+    "id": "ccao-d3-007",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A coordinator asks Claude to reword a two-sentence notice. A colleague suggests creating a Project, writing a Skill and turning on research \"to do it properly\". What is the best advice?",
+    "options": {
+      "A": "Use research, since rewording depends on knowing how others have written similar notices.",
+      "B": "A plain chat is enough, since the task is short, unique and easy to check.",
+      "C": "Follow the suggestion, since more capabilities tend to result in better answers.",
+      "D": "Create just the Project, since each task deserves its own space."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Capability selection is also about recognizing when the simplest one is right.",
+    "explanation_wrong": {
+      "A": "The content is already defined.",
+      "C": "They add setup without adding value here.",
+      "D": "A one-off task gains nothing from it."
+    },
+    "key_concept": "The best capability is the simplest that solves the task.",
+    "memory_tip": "Small task, plain chat.",
+    "common_trap": "Equating sophistication with quality.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+    ],
+    "pt": {
+      "question": "Uma coordenadora pede ao Claude que reescreva um aviso de duas frases. Um colega sugere criar um Project, escrever uma Skill e ligar a pesquisa \"para fazer direito\". Qual o melhor conselho?",
+      "options": {
+        "A": "Usar a pesquisa, já que reescrever depende de saber como outros escreveram avisos parecidos.",
+        "B": "Uma conversa simples basta, já que a tarefa é curta, única e fácil de conferir.",
+        "C": "Seguir a sugestão, já que mais recursos costumam resultar em respostas melhores.",
+        "D": "Criar só o Project, já que cada tarefa merece um espaço próprio."
+      },
+      "explanation_correct": "Escolher o recurso também é reconhecer quando o mais simples é o certo.",
+      "explanation_wrong": {
+        "A": "O conteúdo já está definido.",
+        "C": "Aqui eles somam preparação, não valor.",
+        "D": "Uma tarefa avulsa não ganha nada com isso."
+      },
+      "key_concept": "O melhor recurso é o mais simples que resolve a tarefa.",
+      "memory_tip": "Tarefa pequena, conversa simples.",
+      "common_trap": "Igualar sofisticação a qualidade."
+    }
+  },
+  {
+    "id": "ccao-d3-008",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A freelancer relies on memory to keep the brand rules of six clients. Last week a proposal for a bakery came out with the slogan of a law firm. What is the best structural correction?",
+    "options": {
+      "A": "Write a longer memory with the rules of the six clients in alphabetical order.",
+      "B": "Delete all memory each Friday so that the week starts clean and no client has an advantage over the others.",
+      "C": "Ask Claude at the start of each chat to ignore what it remembers about the other clients.",
+      "D": "Move each client's rules to its own Project, with its own instructions and files."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Memory is convenient for general preferences. Rules that must not mix need isolation, which Projects provide.",
+    "explanation_wrong": {
+      "A": "It keeps all the contexts together.",
+      "B": "It also deletes what was useful, and the mix returns.",
+      "C": "It depends on remembering it each time and leaves the mix in place."
+    },
+    "key_concept": "Isolate contexts that must not mix.",
+    "memory_tip": "One client, one Project.",
+    "common_trap": "Using memory as a filing system.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um freelancer depende da memória para guardar as regras de marca de seis clientes. Na semana passada, a proposta de uma padaria saiu com o slogan de um escritório de advocacia. Qual a melhor correção estrutural?",
+      "options": {
+        "A": "Escrever uma memória maior, com as regras dos seis clientes em ordem alfabética.",
+        "B": "Apagar toda a memória às sextas, para começar a semana limpa e sem vantagem de um cliente sobre os outros.",
+        "C": "Pedir no início de cada conversa que o Claude ignore o que lembra dos outros clientes.",
+        "D": "Levar as regras de cada cliente para um Project próprio, com instruções e arquivos."
+      },
+      "explanation_correct": "A memória é prática para preferências gerais. Regras que não podem se misturar precisam de isolamento, que os Projects oferecem.",
+      "explanation_wrong": {
+        "A": "Mantém todos os contextos juntos.",
+        "B": "Apaga também o que era útil, e a mistura volta.",
+        "C": "Depende de lembrar sempre e mantém a mistura."
+      },
+      "key_concept": "Isole contextos que não podem se misturar.",
+      "memory_tip": "Um cliente, um Project.",
+      "common_trap": "Usar a memória como arquivo."
+    }
+  },
+  {
+    "id": "ccao-d3-009",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A training lead wants a simple calculator that new employees can open to estimate travel allowances. The rules are fixed and public inside the company. Which capability delivers this most directly?",
+    "options": {
+      "A": "A long document with a table of all the combinations of days and cities.",
+      "B": "An artifact with an interactive calculator, tested against known cases before sharing.",
+      "C": "A Project in which each employee asks Claude for the amount, with the rules stored in its knowledge.",
+      "D": "Memory with the allowance rules, so that Claude can answer from it whenever a new employee asks about a trip."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Artifacts can be interactive and shareable. The test with known cases ensures that the rules were implemented correctly.",
+    "explanation_wrong": {
+      "A": "It is hard to use and to maintain.",
+      "C": "It requires access to the Project and a conversation each time.",
+      "D": "It belongs to one account and is not a tool for others."
+    },
+    "key_concept": "Interactive and shareable: artifact.",
+    "memory_tip": "Tool for others: artifact, then test.",
+    "common_trap": "Sharing without checking the calculation.",
+    "references": [
+      "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma líder de treinamento quer uma calculadora simples que novos funcionários possam abrir para estimar diárias de viagem. As regras são fixas e públicas na empresa. Qual recurso entrega isso de forma mais direta?",
+      "options": {
+        "A": "Um documento longo com a tabela de todas as combinações de dias e cidades.",
+        "B": "Um artefato com uma calculadora interativa, testada com casos conhecidos antes de enviar.",
+        "C": "Um Project em que cada funcionário pergunte o valor ao Claude, com as regras guardadas no conhecimento dele.",
+        "D": "A memória com as regras de diárias, para o Claude responder a partir dela quando um funcionário perguntar."
+      },
+      "explanation_correct": "Artefatos podem ser interativos e compartilháveis. O teste com casos conhecidos garante que as regras foram bem implementadas.",
+      "explanation_wrong": {
+        "A": "É difícil de usar e de manter.",
+        "C": "Exige acesso ao Project e uma conversa a cada vez.",
+        "D": "Pertence a uma conta e não é ferramenta para outros."
+      },
+      "key_concept": "Interativo e compartilhável: artefato.",
+      "memory_tip": "Ferramenta para outros: artefato, e depois teste.",
+      "common_trap": "Compartilhar sem conferir o cálculo."
+    }
+  },
+  {
+    "id": "ccao-d3-010",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A project manager asks: \"What did we decide about the supplier in last month's emails?\" Claude, in a plain chat, answers that it has no access to them. Which two options would solve it? Choose two.",
+    "options": {
+      "A": "Turn on research, since it reaches any content that is available online.",
+      "B": "Connect the email service and ask again, stating the period and the supplier.",
+      "C": "Choose a more capable model, since it will recall more details.",
+      "D": "Rephrase the question with more details about the supplier.",
+      "E": "Attach the exported messages to the chat, if the connector is not allowed."
+    },
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation_correct": "The gap is access to private data. It is closed by a connector or by providing the content.",
+    "explanation_wrong": {
+      "A": "Private email is not on the public web.",
+      "C": "No model knows private emails.",
+      "D": "Details do not give access."
+    },
+    "key_concept": "Without access, neither model nor prompt helps.",
+    "memory_tip": "Private data: connect or attach.",
+    "common_trap": "Expecting the model to know internal facts.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um gerente de projeto pergunta: \"O que decidimos sobre o fornecedor nos e-mails do mês passado?\" O Claude, numa conversa simples, responde que não tem acesso a eles. Quais duas opções resolveriam? Escolha duas.",
+      "options": {
+        "A": "Ligar a pesquisa, já que ela alcança qualquer conteúdo disponível na internet.",
+        "B": "Conectar o serviço de e-mail e perguntar de novo, dizendo o período e o fornecedor.",
+        "C": "Escolher um modelo mais capaz, já que ele lembra mais detalhes.",
+        "D": "Reformular a pergunta com mais detalhes sobre o fornecedor.",
+        "E": "Anexar à conversa as mensagens exportadas, se o conector não for permitido."
+      },
+      "explanation_correct": "A lacuna é o acesso a dados privados. Ela se fecha com um conector ou fornecendo o conteúdo.",
+      "explanation_wrong": {
+        "A": "E-mail privado não está na web pública.",
+        "C": "Nenhum modelo conhece e-mails privados.",
+        "D": "Detalhes não dão acesso."
+      },
+      "key_concept": "Sem acesso, nem modelo nem prompt ajudam.",
+      "memory_tip": "Dado privado: conecte ou anexe.",
+      "common_trap": "Esperar que o modelo saiba fatos internos."
+    }
+  },
+  {
+    "id": "ccao-d3-011",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A finance team has in its Project instructions: company tone, the chart of accounts, a 40-line closing procedure and the current exchange rates. Answers are slow to follow the rules. How should this content be redistributed?",
+    "options": {
+      "A": "Everything in the knowledge, since files carry more weight than the instructions and Claude consults them more often than it consults the rules.",
+      "B": "Everything in a Skill, since procedures include tone and data.",
+      "C": "Tone and rates in memory, the rest as it is, since memory is applied in each conversation and does not need maintenance.",
+      "D": "Tone in the instructions, accounts and rates in the knowledge, closing procedure in a Skill."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Instructions set behavior, knowledge holds reference, Skills hold procedures. Each one is maintained at its own pace.",
+    "explanation_wrong": {
+      "A": "Behavior rules belong in the instructions.",
+      "B": "The Skill would load reference data that changes by itself.",
+      "C": "Rates change, and memory is not a controlled source."
+    },
+    "key_concept": "Rule, reference and procedure have different homes.",
+    "memory_tip": "How to behave, what to consult, how to do.",
+    "common_trap": "Putting everything in the instructions.",
+    "references": [
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe financeira tem nas instruções do Project: o tom da empresa, o plano de contas, um procedimento de fechamento de 40 linhas e as taxas de câmbio atuais. As respostas seguem mal as regras. Como redistribuir esse conteúdo?",
+      "options": {
+        "A": "Tudo no conhecimento, já que arquivos pesam mais do que as instruções e o Claude os consulta mais vezes do que consulta as regras.",
+        "B": "Tudo em uma Skill, já que procedimentos incluem tom e dados.",
+        "C": "Tom e taxas na memória, e o resto como está, já que a memória vale em cada conversa e dispensa manutenção.",
+        "D": "Tom nas instruções, contas e taxas no conhecimento, procedimento de fechamento em uma Skill."
+      },
+      "explanation_correct": "As instruções definem o comportamento, o conhecimento guarda a referência, e as Skills, os procedimentos. Cada um é mantido no seu ritmo.",
+      "explanation_wrong": {
+        "A": "Regras de comportamento ficam nas instruções.",
+        "B": "A Skill carregaria dados de referência que mudam sozinhos.",
+        "C": "Taxas mudam, e a memória não é fonte controlada."
+      },
+      "key_concept": "Regra, referência e procedimento têm lugares diferentes.",
+      "memory_tip": "Como agir, o que consultar, como fazer.",
+      "common_trap": "Pôr tudo nas instruções."
+    }
+  },
+  {
+    "id": "ccao-d3-012",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team needs to label thousands of short comments as \"praise\" or \"complaint\". It is simple, high volume and easy to sample. Which choice makes the most sense?",
+    "options": {
+      "A": "The most capable model at maximum effort, to avoid any rework.",
+      "B": "A faster, lower-cost model, with a sample checked by a person.",
+      "C": "The most capable model, because quality must come first.",
+      "D": "Any model, because they all give identical answers when the categories have been clearly explained."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "For simple, repetitive tasks, the lighter tier is the right choice, not a compromise.",
+    "explanation_wrong": {
+      "A": "It is excessive for two obvious categories.",
+      "C": "It adds cost and time with little gain in a simple task.",
+      "D": "They differ in quality, speed and cost."
+    },
+    "key_concept": "Match the tier to complexity and stakes.",
+    "memory_tip": "Simple and many: light model.",
+    "common_trap": "Using the top model for everything.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+    ],
+    "pt": {
+      "question": "Uma equipe precisa marcar milhares de comentários curtos como \"elogio\" ou \"reclamação\". É simples, em grande volume e fácil de conferir por amostra. Que escolha faz mais sentido?",
+      "options": {
+        "A": "O modelo mais capaz com esforço máximo, para evitar qualquer retrabalho.",
+        "B": "Um modelo mais rápido e barato, com uma amostra conferida por uma pessoa.",
+        "C": "O modelo mais capaz, porque a qualidade deve vir primeiro.",
+        "D": "Qualquer modelo, porque todos dão respostas idênticas quando as categorias foram bem explicadas."
+      },
+      "explanation_correct": "Em tarefas simples e repetitivas, o nível mais leve é a escolha certa, não uma concessão.",
+      "explanation_wrong": {
+        "A": "É excessivo para duas categorias óbvias.",
+        "C": "Soma custo e tempo com pouco ganho numa tarefa simples.",
+        "D": "Eles diferem em qualidade, velocidade e custo."
+      },
+      "key_concept": "Ajuste o nível à complexidade e ao que está em jogo.",
+      "memory_tip": "Simples e muitos: modelo leve.",
+      "common_trap": "Usar o modelo mais caro para tudo."
+    }
+  },
+  {
+    "id": "ccao-d3-013",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A legal team compares three versions of a 70-page contract to find changes in liability that were not marked. There is one day to do it, and a missed change could be expensive. Which setting is justified?",
+    "options": {
+      "A": "A mid-tier model at the lowest effort, repeated three times to compensate.",
+      "B": "The most capable model, with no review, since the highest tier already replaces a second reading by a specialist.",
+      "C": "A more capable model at a higher effort level, with a lawyer's review.",
+      "D": "The fastest model, since comparing texts is mechanical work."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Complexity and consequence are high, and there is time: conditions that justify capability and effort.",
+    "explanation_wrong": {
+      "A": "Repeating shallow readings does not create depth.",
+      "B": "High stakes still require a person.",
+      "D": "Finding subtle changes in meaning is not mechanical."
+    },
+    "key_concept": "Stakes and complexity justify a higher tier and effort.",
+    "memory_tip": "Hard + costly error: go up.",
+    "common_trap": "Saving on the model where the error is expensive.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe jurídica compara três versões de um contrato de 70 páginas para achar mudanças de responsabilidade que não foram marcadas. Há um dia de prazo, e uma mudança não percebida pode sair cara. Que configuração se justifica?",
+      "options": {
+        "A": "Um modelo intermediário no menor esforço, repetido três vezes para compensar.",
+        "B": "O modelo mais capaz, sem revisão, já que o nível mais alto substitui a segunda leitura de um especialista.",
+        "C": "Um modelo mais capaz, com nível de esforço maior e revisão de um advogado.",
+        "D": "O modelo mais rápido, já que comparar textos é trabalho mecânico."
+      },
+      "explanation_correct": "Complexidade e consequência são altas, e há tempo: condições que justificam capacidade e esforço.",
+      "explanation_wrong": {
+        "A": "Repetir leituras rasas não cria profundidade.",
+        "B": "Alto risco ainda exige uma pessoa.",
+        "D": "Achar mudanças sutis de sentido não é mecânico."
+      },
+      "key_concept": "O que está em jogo e a complexidade justificam nível e esforço maiores.",
+      "memory_tip": "Difícil + erro caro: suba o nível.",
+      "common_trap": "Economizar no modelo onde o erro é caro."
+    }
+  },
+  {
+    "id": "ccao-d3-014",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "During a live client call, a consultant uses Claude for short clarifications and gets good answers that take too long. The questions are simple. What should be adjusted first?",
+    "options": {
+      "A": "Lower the effort level or choose a faster model for the duration of the call.",
+      "B": "Prepare each question the day before with the model set to its highest effort level, and keep the answers at hand.",
+      "C": "Raise the effort level, so that each answer needs fewer corrections afterwards.",
+      "D": "Write longer prompts, so that Claude spends less time understanding them."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Quality is sufficient and latency is the constraint. Less effort or a faster model solves it.",
+    "explanation_wrong": {
+      "B": "The questions come up during the call.",
+      "C": "The answers are already good; the problem is the wait.",
+      "D": "It does not address response time and takes time to type."
+    },
+    "key_concept": "Effort trades speed for depth.",
+    "memory_tip": "Waiting too long for simple answers? Go down.",
+    "common_trap": "Raising effort by reflex.",
+    "references": [
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Durante uma reunião ao vivo com o cliente, um consultor usa o Claude para esclarecimentos curtos e recebe boas respostas, mas que demoram. As perguntas são simples. O que ajustar primeiro?",
+      "options": {
+        "A": "Baixar o nível de esforço ou escolher um modelo mais rápido durante a reunião.",
+        "B": "Preparar cada pergunta na véspera com o modelo no nível de esforço mais alto e deixar as respostas à mão.",
+        "C": "Aumentar o nível de esforço, para que cada resposta exija menos correções depois.",
+        "D": "Escrever prompts mais longos, para o Claude gastar menos tempo entendendo."
+      },
+      "explanation_correct": "A qualidade basta, e a latência é a restrição. Menos esforço ou um modelo mais rápido resolve.",
+      "explanation_wrong": {
+        "B": "As perguntas surgem durante a reunião.",
+        "C": "As respostas já são boas; o problema é a espera.",
+        "D": "Não trata o tempo de resposta e ainda toma tempo de digitação."
+      },
+      "key_concept": "Esforço troca velocidade por profundidade.",
+      "memory_tip": "Espera demais em coisa simples? Desça.",
+      "common_trap": "Aumentar o esforço por reflexo."
+    }
+  },
+  {
+    "id": "ccao-d3-015",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A director questions why the team uses a mid-tier model to draft internal notices instead of \"the best one\". The notices are short, follow a template and are read by a supervisor before they go out. Which defense is the strongest?",
+    "options": {
+      "A": "The most capable model should be saved, since using it often makes it worse and the team may need it at its best on another day.",
+      "B": "The team is used to this model, and changing would require retraining everybody who writes notices.",
+      "C": "In a blind test with ten notices, reviewers found no useful difference, and it was faster and cheaper.",
+      "D": "The mid-tier model is newer, and recent models tend to be better, so the team would lose quality by going back to an older one."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The choice is defended with evidence on the task itself: equal useful quality, with gains in speed and cost.",
+    "explanation_wrong": {
+      "A": "Use does not wear out a model.",
+      "B": "Habit is not evidence of quality.",
+      "D": "Release date does not prove fit for the task."
+    },
+    "key_concept": "Defend the choice by comparing results on the real task.",
+    "memory_tip": "Test on your task, then decide.",
+    "common_trap": "Arguing from habit or reputation.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um diretor pergunta por que a equipe usa um modelo intermediário para redigir avisos internos em vez \"do melhor\". Os avisos são curtos, seguem um modelo e são lidos por um supervisor antes de sair. Qual defesa é a mais forte?",
+      "options": {
+        "A": "O modelo mais capaz deve ser poupado, já que o uso frequente o piora e a equipe pode precisar dele na melhor forma em outro dia.",
+        "B": "A equipe está acostumada com este modelo, e mudar exigiria treinar de novo quem escreve os avisos.",
+        "C": "Num teste cego com dez avisos, os revisores não viram diferença útil, e ele foi mais rápido e barato.",
+        "D": "O modelo intermediário é mais novo, e modelos recentes tendem a ser melhores, e a equipe perderia qualidade se voltasse para um anterior."
+      },
+      "explanation_correct": "A escolha se defende com evidência na própria tarefa: mesma qualidade útil, com ganho de velocidade e custo.",
+      "explanation_wrong": {
+        "A": "O uso não desgasta um modelo.",
+        "B": "Hábito não é evidência de qualidade.",
+        "D": "Data de lançamento não prova adequação à tarefa."
+      },
+      "key_concept": "Defenda a escolha comparando resultados na tarefa real.",
+      "memory_tip": "Teste na sua tarefa e decida.",
+      "common_trap": "Argumentar por hábito ou fama."
+    }
+  },
+  {
+    "id": "ccao-d3-016",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Claude's weekly summaries started to miss the decisions made at the end of long meetings. The team's first idea is to move to the most capable model. The prompt says \"summarize the meeting\". What should be tried before that?",
+    "options": {
+      "A": "State in the prompt that decisions, owners and deadlines must be listed, wherever they appear.",
+      "B": "Use two models and merge their summaries, so that what one of them leaves out has a chance of showing up in the other.",
+      "C": "Change the model now, and adjust the prompt if the problem continues in the next weeks.",
+      "D": "Shorten the meetings so that decisions are never more than a few minutes from the beginning."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The instruction does not say that decisions matter. Fixing the specification comes before paying for capability.",
+    "explanation_wrong": {
+      "B": "It doubles the work without defining what matters.",
+      "C": "It pays more before testing the cheaper and more likely cause.",
+      "D": "It changes the business to fit the tool."
+    },
+    "key_concept": "Rule out a specification gap before raising the tier.",
+    "memory_tip": "Prompt first, model later.",
+    "common_trap": "Treating the model as the universal remedy.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Os resumos semanais do Claude passaram a omitir decisões tomadas no fim de reuniões longas. A primeira ideia da equipe é usar o modelo mais capaz. O prompt diz \"resuma a reunião\". O que tentar antes?",
+      "options": {
+        "A": "Dizer no prompt que decisões, responsáveis e prazos devem ser listados, onde quer que apareçam.",
+        "B": "Usar dois modelos e juntar os resumos, para que o que um omitir tenha chance de aparecer no outro.",
+        "C": "Trocar de modelo agora e ajustar o prompt se o problema continuar nas próximas semanas.",
+        "D": "Encurtar as reuniões para que as decisões nunca fiquem longe do começo."
+      },
+      "explanation_correct": "A instrução não diz que as decisões importam. Corrigir a especificação vem antes de pagar por capacidade.",
+      "explanation_wrong": {
+        "B": "Dobra o trabalho sem definir o que importa.",
+        "C": "Paga mais antes de testar a causa mais barata e provável.",
+        "D": "Muda o negócio para caber na ferramenta."
+      },
+      "key_concept": "Descarte a lacuna de especificação antes de subir de nível.",
+      "memory_tip": "Primeiro o prompt, depois o modelo.",
+      "common_trap": "Tratar o modelo como remédio universal."
+    }
+  },
+  {
+    "id": "ccao-d3-017",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An office manager uses the same settings for everything and wants to reserve the higher effort levels for the work that really benefits from them. Which task most clearly justifies raising the effort level?",
+    "options": {
+      "A": "Shortening a paragraph to fit into a slide and choosing a shorter title for it.",
+      "B": "Translating a greeting for an event invitation that goes out to thirty guests.",
+      "C": "Finding contradictions among five policies that refer to one another.",
+      "D": "Turning a list of names into alphabetical order and removing the repeated ones."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "It requires holding several texts in view and reasoning about how they relate, which benefits from more work per answer. The cost is time and usage.",
+    "explanation_wrong": {
+      "A": "A light setting handles it well.",
+      "B": "It is short and direct.",
+      "D": "It needs no depth of reasoning."
+    },
+    "key_concept": "More effort for multi-step reasoning, less for direct tasks.",
+    "memory_tip": "Many pieces that interact: more effort.",
+    "common_trap": "Leaving effort at maximum for everything.",
+    "references": [
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma gerente administrativa usa a mesma configuração para tudo e quer reservar os níveis de esforço mais altos para o trabalho que realmente ganha com isso. Qual tarefa justifica com mais clareza aumentar o nível de esforço?",
+      "options": {
+        "A": "Encurtar um parágrafo para caber em um slide e escolher um título mais curto.",
+        "B": "Traduzir uma saudação para o convite de um evento que vai para trinta convidados.",
+        "C": "Achar contradições entre cinco políticas que fazem referência umas às outras.",
+        "D": "Pôr uma lista de nomes em ordem alfabética e tirar os repetidos."
+      },
+      "explanation_correct": "Exige manter vários textos em vista e raciocinar sobre como se relacionam, o que ganha com mais trabalho por resposta. O custo é tempo e consumo.",
+      "explanation_wrong": {
+        "A": "Uma configuração leve resolve bem.",
+        "B": "É curta e direta.",
+        "D": "Não exige raciocínio profundo."
+      },
+      "key_concept": "Mais esforço para raciocínio em várias etapas, menos para tarefas diretas.",
+      "memory_tip": "Muitas peças que interagem: mais esforço.",
+      "common_trap": "Deixar o esforço no máximo para tudo."
+    }
+  },
+  {
+    "id": "ccao-d3-018",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A publishing house processes 300 manuscripts a month: first a triage by genre, then a detailed opinion on the 15 that go forward. Today it uses the most capable model at high effort in both stages, and the usage limit runs out mid-month. What is the best redesign?",
+    "options": {
+      "A": "A lighter model in both stages, so that the limit lasts the whole month.",
+      "B": "A lighter model for the triage and the most capable one for the 15 opinions.",
+      "C": "The same model in both stages, with triage done every other month, so that consumption is spread out.",
+      "D": "The most capable model for the triage, since a mistake there eliminates a manuscript, and a light one for the opinions."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Different stages have different demands. Reserve capability for where it makes a difference, and check the triage by sampling.",
+    "explanation_wrong": {
+      "A": "The detailed opinions would lose the depth they need.",
+      "C": "It delays the work instead of matching it.",
+      "D": "It inverts the need: the opinion is the complex task."
+    },
+    "key_concept": "Choose the model per stage, not per project.",
+    "memory_tip": "Triage light, judgment deep.",
+    "common_trap": "One setting for the whole workflow.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma editora processa 300 originais por mês: primeiro uma triagem por gênero, depois um parecer detalhado sobre os 15 que avançam. Hoje usa o modelo mais capaz com esforço alto nas duas etapas, e o limite de uso acaba no meio do mês. Qual o melhor redesenho?",
+      "options": {
+        "A": "Um modelo mais leve nas duas etapas, para o limite durar o mês inteiro.",
+        "B": "Um modelo mais leve na triagem e o mais capaz nos 15 pareceres.",
+        "C": "O mesmo modelo nas duas etapas, com triagem em meses alternados, para distribuir o consumo.",
+        "D": "O modelo mais capaz na triagem, já que um erro ali elimina um original, e um leve nos pareceres."
+      },
+      "explanation_correct": "Etapas diferentes têm exigências diferentes. Reserve a capacidade para onde ela faz diferença e confira a triagem por amostra.",
+      "explanation_wrong": {
+        "A": "Os pareceres perderiam a profundidade de que precisam.",
+        "C": "Atrasa o trabalho em vez de ajustá-lo.",
+        "D": "Inverte a necessidade: o parecer é a tarefa complexa."
+      },
+      "key_concept": "Escolha o modelo por etapa, não por projeto.",
+      "memory_tip": "Triagem leve, julgamento profundo.",
+      "common_trap": "Uma só configuração para o fluxo todo."
+    }
+  },
+  {
+    "id": "ccao-d3-019",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A colleague says: \"I used the most capable model, so I do not need to check the numbers.\" The numbers are going into a budget request that will be sent to the finance director this afternoon. What is the best reply?",
+    "options": {
+      "A": "That is right for numbers, but texts still need a review of style and tone.",
+      "B": "It is better to use a lighter model, because it invents less and its mistakes are easier to notice.",
+      "C": "That is right as long as the effort level was set to the maximum and the prompt asked for accuracy.",
+      "D": "A higher tier lowers the chance of error, but the numbers still need to be verified."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Capability changes probability, not responsibility. Figures that will be used need a source or a calculation.",
+    "explanation_wrong": {
+      "A": "Numbers are precisely what must be verified.",
+      "B": "A lighter tier does not mean fewer errors.",
+      "C": "More effort also does not guarantee accuracy."
+    },
+    "key_concept": "No tier removes the need to verify.",
+    "memory_tip": "Better model, same duty.",
+    "common_trap": "Buying capability to skip review.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um colega diz: \"Usei o modelo mais capaz, então não preciso conferir os números.\" Os números vão entrar em um pedido de orçamento que será enviado ao diretor financeiro hoje à tarde. Qual a melhor resposta?",
+      "options": {
+        "A": "Está certo para números, mas textos ainda precisam de revisão de estilo e de tom.",
+        "B": "É melhor usar um modelo mais leve, porque ele inventa menos e seus erros são mais fáceis de notar.",
+        "C": "Está certo, desde que o nível de esforço estivesse no máximo e o prompt pedisse exatidão.",
+        "D": "Um nível acima reduz a chance de erro, mas os números ainda precisam ser verificados."
+      },
+      "explanation_correct": "Capacidade muda a probabilidade, não a responsabilidade. Números que serão usados precisam de fonte ou de cálculo.",
+      "explanation_wrong": {
+        "A": "Números são justamente o que deve ser verificado.",
+        "B": "Nível mais leve não significa menos erros.",
+        "C": "Mais esforço também não garante exatidão."
+      },
+      "key_concept": "Nenhum nível elimina a necessidade de verificar.",
+      "memory_tip": "Modelo melhor, mesmo dever.",
+      "common_trap": "Comprar capacidade para pular a revisão."
+    }
+  },
+  {
+    "id": "ccao-d3-020",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A nonprofit wants a rule to choose models without debating each task. Today the choice depends on who is doing the work, and the monthly usage varies a lot. Which two criteria should be at the center? Choose two.",
+    "options": {
+      "A": "How fast the answer must be and how many times the task is repeated.",
+      "B": "How complex the reasoning is and how costly an error would be.",
+      "C": "How long the person has used Claude and which model they like best.",
+      "D": "How long the prompt is, measured in number of words.",
+      "E": "Which model appeared most recently in the news."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "Quality needed, risk, speed and volume describe the task. They are what separates the tiers.",
+    "explanation_wrong": {
+      "C": "Preference says little about the task.",
+      "D": "A short prompt may hide a complex task.",
+      "E": "Novelty is not a criterion of fit."
+    },
+    "key_concept": "Choose by complexity, stakes, speed and volume.",
+    "memory_tip": "Hard? Risky? Urgent? Many?",
+    "common_trap": "Choosing by preference or novelty.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma ONG quer uma regra para escolher modelos sem debater cada tarefa. Hoje a escolha depende de quem faz o trabalho, e o consumo mensal varia muito. Quais dois critérios devem ficar no centro? Escolha duas.",
+      "options": {
+        "A": "A rapidez necessária e quantas vezes a tarefa se repete.",
+        "B": "O quanto o raciocínio é complexo e quanto custaria um erro.",
+        "C": "Há quanto tempo a pessoa usa o Claude e de qual modelo ela gosta mais.",
+        "D": "O tamanho do prompt, medido em número de palavras.",
+        "E": "Qual modelo apareceu nas notícias mais recentemente."
+      },
+      "explanation_correct": "Qualidade necessária, risco, velocidade e volume descrevem a tarefa. São eles que separam os níveis.",
+      "explanation_wrong": {
+        "C": "Preferência diz pouco sobre a tarefa.",
+        "D": "Um prompt curto pode esconder uma tarefa complexa.",
+        "E": "Novidade não é critério de adequação."
+      },
+      "key_concept": "Escolha por complexidade, risco, velocidade e volume.",
+      "memory_tip": "Difícil? Arriscado? Urgente? Muitos?",
+      "common_trap": "Escolher por preferência ou novidade."
+    }
+  },
+  {
+    "id": "ccao-d3-021",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "What does raising the effort level generally do?",
+    "options": {
+      "A": "It gives Claude access to more recent information on the web.",
+      "B": "It makes answers more thorough, at the cost of time and usage.",
+      "C": "It ensures that answers contain no factual errors.",
+      "D": "It makes Claude remember previous conversations in greater detail."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Effort controls how much work goes into the answer. It is useful in complex tasks and wasteful in simple ones.",
+    "explanation_wrong": {
+      "A": "Recency depends on search, not on effort.",
+      "C": "Nothing offers that guarantee.",
+      "D": "That relates to memory."
+    },
+    "key_concept": "Effort = depth versus time and usage.",
+    "memory_tip": "More thinking, more waiting.",
+    "common_trap": "Expecting effort to bring new facts.",
+    "references": [
+      "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+    ],
+    "pt": {
+      "question": "O que aumentar o nível de esforço costuma fazer?",
+      "options": {
+        "A": "Dá ao Claude acesso a informações mais recentes da web.",
+        "B": "Torna as respostas mais completas, ao custo de tempo e consumo.",
+        "C": "Assegura que as respostas não tenham erros factuais.",
+        "D": "Faz o Claude lembrar conversas anteriores com mais detalhes."
+      },
+      "explanation_correct": "O esforço controla quanto trabalho vai para a resposta. É útil em tarefas complexas e desperdício nas simples.",
+      "explanation_wrong": {
+        "A": "Atualidade depende de busca, não de esforço.",
+        "C": "Nada oferece essa garantia.",
+        "D": "Isso diz respeito à memória."
+      },
+      "key_concept": "Esforço = profundidade em troca de tempo e consumo.",
+      "memory_tip": "Pensa mais, espera mais.",
+      "common_trap": "Esperar que o esforço traga fatos novos."
+    }
+  },
+  {
+    "id": "ccao-d3-022",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An events team tests two models with the same five real requests. The lighter one equals the more capable one in four; in the fifth, a seating plan with many restrictions, it fails. What is the most sensible decision?",
+    "options": {
+      "A": "Use the more capable one for everything, since a single failure shows that the other is not reliable.",
+      "B": "Use the lighter one for everything, since four out of five is a good result.",
+      "C": "Repeat the test until both tie, changing the wording of the fifth request until the lighter one passes.",
+      "D": "Use the lighter model by default and the more capable one for tasks like the fifth."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The test showed where the difference matters. A default with a defined exception uses each one well.",
+    "explanation_wrong": {
+      "A": "It pays more in four of five cases without gain.",
+      "B": "It accepts a known failure.",
+      "C": "It looks for a result instead of learning from it."
+    },
+    "key_concept": "Define a default and the exceptions that go up a tier.",
+    "memory_tip": "Light by default, heavy by exception.",
+    "common_trap": "Deciding all or nothing.",
+    "references": [
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe de eventos testa dois modelos com os mesmos cinco pedidos reais. O mais leve empata com o mais capaz em quatro; no quinto, um mapa de assentos com muitas restrições, ele falha. Qual a decisão mais sensata?",
+      "options": {
+        "A": "Usar o mais capaz para tudo, já que uma falha mostra que o outro não é confiável.",
+        "B": "Usar o mais leve para tudo, já que quatro em cinco é um bom resultado.",
+        "C": "Repetir o teste até os dois empatarem, mudando a redação do quinto pedido até o mais leve passar.",
+        "D": "Usar o modelo mais leve como padrão e o mais capaz em tarefas como a quinta."
+      },
+      "explanation_correct": "O teste mostrou onde a diferença importa. Um padrão com exceção definida usa bem cada um.",
+      "explanation_wrong": {
+        "A": "Paga mais em quatro de cinco casos sem ganho.",
+        "B": "Aceita uma falha conhecida.",
+        "C": "Busca um resultado em vez de aprender com ele."
+      },
+      "key_concept": "Defina um padrão e as exceções que sobem de nível.",
+      "memory_tip": "Leve por padrão, pesado por exceção.",
+      "common_trap": "Decidir tudo ou nada."
+    }
+  },
+  {
+    "id": "ccao-d3-023",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A user deletes a chat that contained an old address. Weeks later, Claude still uses that address. What explains this?",
+    "options": {
+      "A": "The model guessed the address by chance.",
+      "B": "Deleted chats come back when the app is updated or opened on another device.",
+      "C": "Memories generated from a chat can remain after the chat is deleted.",
+      "D": "Claude learned the address by training on that chat before it was deleted by the user."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The memory must be reviewed and deleted in its own settings. Deleting the conversation is not enough.",
+    "explanation_wrong": {
+      "A": "A match with an old fact points to memory.",
+      "B": "Updates do not restore deleted chats.",
+      "D": "Memory is a separate feature from training."
+    },
+    "key_concept": "Deleting a chat does not delete its memories.",
+    "memory_tip": "Two places, two deletions.",
+    "common_trap": "Thinking that the chat and the memory are the same thing.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "pt": {
+      "question": "Uma pessoa apaga uma conversa que continha um endereço antigo. Semanas depois, o Claude ainda usa esse endereço. O que explica isso?",
+      "options": {
+        "A": "O modelo adivinhou o endereço por acaso.",
+        "B": "Conversas apagadas voltam quando o aplicativo é atualizado ou aberto em outro aparelho.",
+        "C": "Memórias geradas por uma conversa podem continuar depois que ela é apagada.",
+        "D": "O Claude aprendeu o endereço treinando com aquela conversa antes que ela fosse apagada."
+      },
+      "explanation_correct": "A memória precisa ser revista e apagada nas configurações dela. Apagar a conversa não basta.",
+      "explanation_wrong": {
+        "A": "Coincidir com um fato antigo aponta para a memória.",
+        "B": "Atualizações não restauram conversas apagadas.",
+        "D": "Memória é um recurso separado do treinamento."
+      },
+      "key_concept": "Apagar a conversa não apaga as memórias.",
+      "memory_tip": "Dois lugares, duas exclusões.",
+      "common_trap": "Achar que conversa e memória são a mesma coisa."
+    }
+  },
+  {
+    "id": "ccao-d3-024",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A researcher has used one chat for three weeks to write a report. Answers now forget the agreed definitions and repeat sections that were already rejected. The researcher still has four chapters to write. What is the best plan?",
+    "options": {
+      "A": "Continue in the same chat and repeat the definitions in each message until the end.",
+      "B": "Ask for a summary of the whole conversation and continue in the same chat, right below the summary.",
+      "C": "Start a new chat and write from scratch, with no reference to the old one.",
+      "D": "Save the decisions and approved text to a Project and write each chapter in a new chat."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "What is stable should leave the conversation and go to the Project. New chats start clean and with the right base.",
+    "explanation_wrong": {
+      "A": "It spends context and the rejected versions remain.",
+      "B": "The old content is still in the conversation.",
+      "C": "It loses decisions that are still valid."
+    },
+    "key_concept": "Persist what is stable; restart what is worn out.",
+    "memory_tip": "Decisions out, chat new.",
+    "common_trap": "Stretching a chat until it breaks.",
+    "references": [
+      "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma pesquisadora usa a mesma conversa há três semanas para escrever um relatório. As respostas já esquecem as definições combinadas e repetem seções rejeitadas. Ainda faltam quatro capítulos. Qual o melhor plano?",
+      "options": {
+        "A": "Continuar na mesma conversa e repetir as definições em cada mensagem até o fim.",
+        "B": "Pedir um resumo da conversa inteira e continuar na mesma conversa, logo abaixo do resumo.",
+        "C": "Abrir uma conversa nova e escrever do zero, sem referência à antiga.",
+        "D": "Salvar decisões e textos aprovados em um Project e escrever cada capítulo numa conversa nova."
+      },
+      "explanation_correct": "O que é estável deve sair da conversa e ir para o Project. Conversas novas começam limpas e com a base certa.",
+      "explanation_wrong": {
+        "A": "Gasta contexto, e as versões rejeitadas permanecem.",
+        "B": "O conteúdo antigo segue na conversa.",
+        "C": "Perde decisões que ainda valem."
+      },
+      "key_concept": "Persista o que é estável; recomece o que está desgastado.",
+      "memory_tip": "Decisões fora, conversa nova.",
+      "common_trap": "Esticar a conversa até quebrar."
+    }
+  },
+  {
+    "id": "ccao-d3-025",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A manager changed roles two months ago. Claude keeps suggesting examples from the old team and signing with the old title. The wrong title has already gone out in two emails to suppliers. What should the manager do?",
+    "options": {
+      "A": "Review the saved memories, correct the role and delete what no longer applies.",
+      "B": "Wait until the new chats outweigh the old information and Claude adapts by itself to the new role.",
+      "C": "Turn off memory for good, since it becomes outdated over time.",
+      "D": "State the new role at the beginning of each conversation from now on, before asking for anything else."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Memory needs maintenance. Editing the incorrect item solves the cause and keeps the rest useful.",
+    "explanation_wrong": {
+      "B": "Meanwhile, errors go on.",
+      "C": "It gives up a useful feature that just needs upkeep.",
+      "D": "It works each time and leaves the cause in place."
+    },
+    "key_concept": "Memory quality depends on review, edits and deletions.",
+    "memory_tip": "New role, memory updated.",
+    "common_trap": "Working around a wrong memory.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma gerente mudou de função há dois meses. O Claude continua sugerindo exemplos da equipe antiga e assinando com o cargo anterior. O cargo errado já saiu em dois e-mails para fornecedores. O que ela deve fazer?",
+      "options": {
+        "A": "Rever as memórias salvas, corrigir a função e apagar o que já não vale.",
+        "B": "Esperar até que as conversas novas pesem mais que a informação antiga e o Claude se adapte sozinho à nova função.",
+        "C": "Desligar a memória de vez, já que ela fica desatualizada com o tempo.",
+        "D": "Informar a nova função no começo de cada conversa daqui em diante, antes de pedir qualquer outra coisa."
+      },
+      "explanation_correct": "A memória precisa de manutenção. Editar o item incorreto resolve a causa e mantém o resto útil.",
+      "explanation_wrong": {
+        "B": "Enquanto isso, os erros continuam.",
+        "C": "Abre mão de um recurso útil que só precisa de manutenção.",
+        "D": "Funciona a cada vez e mantém a causa."
+      },
+      "key_concept": "A qualidade da memória depende de revisão, edição e exclusão.",
+      "memory_tip": "Função nova, memória atualizada.",
+      "common_trap": "Contornar uma memória errada."
+    }
+  },
+  {
+    "id": "ccao-d3-026",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An employee wants help to think through a sensitive career question and does not want it to influence future work chats. Company policy allows the topic. Which option fits?",
+    "options": {
+      "A": "A normal chat with a request that Claude forget it at the end of the conversation and confirm that it did.",
+      "B": "A chat inside the team's Project, so that it does not mix with personal chats.",
+      "C": "An incognito chat, which stays out of the history and of memory.",
+      "D": "A normal chat, deleted right after it ends."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Incognito prevents the chat from feeding memory and from appearing in the history. It does not mean that nothing is retained: there is a standard retention period.",
+    "explanation_wrong": {
+      "A": "The request does not replace the proper setting.",
+      "B": "It would put the topic near colleagues' work.",
+      "D": "Memories may already have been generated from it."
+    },
+    "key_concept": "Incognito controls history and memory, not what is disclosed.",
+    "memory_tip": "Do not want it remembered? Incognito.",
+    "common_trap": "Believing that incognito leaves no record at all.",
+    "references": [
+      "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "pt": {
+      "question": "Uma pessoa quer ajuda para pensar em uma questão delicada de carreira e não quer que isso influencie futuras conversas de trabalho. A política da empresa permite o assunto. Qual opção serve?",
+      "options": {
+        "A": "Uma conversa normal, pedindo no fim que o Claude a esqueça e confirme que esqueceu.",
+        "B": "Uma conversa no Project da equipe, para não se misturar com as pessoais.",
+        "C": "Uma conversa incógnita, que fica fora do histórico e da memória.",
+        "D": "Uma conversa normal, apagada logo depois de terminar."
+      },
+      "explanation_correct": "O modo incógnito impede que a conversa alimente a memória e apareça no histórico. Não quer dizer que nada seja retido: há um prazo padrão de retenção.",
+      "explanation_wrong": {
+        "A": "O pedido não substitui a configuração adequada.",
+        "B": "Poria o assunto perto do trabalho dos colegas.",
+        "D": "Memórias já podem ter sido geradas a partir dela."
+      },
+      "key_concept": "Incógnito controla histórico e memória, não o que é revelado.",
+      "memory_tip": "Não quer que seja lembrado? Incógnito.",
+      "common_trap": "Achar que o modo incógnito não deixa registro nenhum."
+    }
+  },
+  {
+    "id": "ccao-d3-027",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A planner hits a message saying that the conversation is too long. The plan is at 80% and there are many useful decisions. Which action preserves the work best?",
+    "options": {
+      "A": "Wait until the next day, when the limit will be renewed and the conversation can go on as usual from the same point.",
+      "B": "Delete the first messages of the chat and carry on, since older content matters less.",
+      "C": "Copy the last answer into a new chat, since it holds the most up-to-date version of the plan that they built together.",
+      "D": "Ask for a structured handoff with decisions, open items and current text, check it and use it in a new chat."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A checked handoff takes the state of the work, not the whole conversation. Length limit and usage limit are different things.",
+    "explanation_wrong": {
+      "A": "Length per conversation is not the usage limit over time.",
+      "B": "The initial decisions may be the most important.",
+      "C": "Earlier decisions and open items get lost."
+    },
+    "key_concept": "Before changing chats, extract and check the state.",
+    "memory_tip": "Decisions, pending items, current version.",
+    "common_trap": "Confusing length limit with usage limit.",
+    "references": [
+      "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um planejador recebe o aviso de que a conversa está longa demais. O plano está 80% pronto, e há muitas decisões úteis. Que ação preserva melhor o trabalho?",
+      "options": {
+        "A": "Esperar até o dia seguinte, quando o limite será renovado e a conversa puder seguir normalmente do mesmo ponto.",
+        "B": "Apagar as primeiras mensagens e continuar, já que o conteúdo antigo importa menos.",
+        "C": "Copiar a última resposta para uma conversa nova, já que ela traz a versão mais atualizada do plano que construíram juntos.",
+        "D": "Pedir uma passagem estruturada com decisões, pendências e texto atual, conferi-la e usá-la numa conversa nova."
+      },
+      "explanation_correct": "Uma passagem conferida leva o estado do trabalho, não a conversa inteira. Limite de tamanho e limite de uso são coisas diferentes.",
+      "explanation_wrong": {
+        "A": "Tamanho por conversa não é o limite de uso ao longo do tempo.",
+        "B": "As decisões iniciais podem ser as mais importantes.",
+        "C": "Decisões anteriores e pendências se perdem."
+      },
+      "key_concept": "Antes de trocar de conversa, extraia e confira o estado.",
+      "memory_tip": "Decisões, pendências, versão atual.",
+      "common_trap": "Confundir limite de tamanho com limite de uso."
+    }
+  },
+  {
+    "id": "ccao-d3-028",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An analyst wants Claude to know the definitions of the company's indicators in each new chat about reports. Three colleagues also write reports, and the definitions are revised twice a year. Where should they be stored?",
+    "options": {
+      "A": "In a note on the analyst's computer, to be pasted when necessary.",
+      "B": "In the first chat about the reports, which is reopened whenever needed.",
+      "C": "In the knowledge of the reports Project, as a document with an owner and a date.",
+      "D": "In memory, by repeating the definitions until Claude keeps them and starts to use them without being asked."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Reference content shared by several chats belongs in the Project, where it can be reviewed and updated.",
+    "explanation_wrong": {
+      "A": "It depends on remembering and on having the latest copy.",
+      "B": "The chat grows and the definitions get buried.",
+      "D": "It is not controlled or visible to the team."
+    },
+    "key_concept": "Stable shared reference: Project knowledge.",
+    "memory_tip": "Shared definition, shared place.",
+    "common_trap": "Trusting memory with official definitions.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista quer que o Claude conheça as definições dos indicadores da empresa em cada nova conversa sobre relatórios. Três colegas também escrevem relatórios, e as definições são revistas duas vezes por ano. Onde guardá-las?",
+      "options": {
+        "A": "Em uma nota no computador da analista, para colar quando necessário.",
+        "B": "Na primeira conversa sobre os relatórios, reaberta sempre que preciso.",
+        "C": "No conhecimento do Project de relatórios, como documento com responsável e data.",
+        "D": "Na memória, repetindo as definições até o Claude guardá-las e passar a usá-las sem que se peça."
+      },
+      "explanation_correct": "Conteúdo de referência usado por várias conversas fica no Project, onde pode ser revisto e atualizado.",
+      "explanation_wrong": {
+        "A": "Depende de lembrar e de ter a cópia mais recente.",
+        "B": "A conversa cresce, e as definições ficam enterradas.",
+        "D": "Não é controlada nem visível para a equipe."
+      },
+      "key_concept": "Referência estável e comum: conhecimento do Project.",
+      "memory_tip": "Definição comum, lugar comum.",
+      "common_trap": "Confiar definições oficiais à memória."
+    }
+  },
+  {
+    "id": "ccao-d3-029",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "When is it better to stay in the same conversation instead of opening a new one?",
+    "options": {
+      "A": "When the next step depends on what has just been discussed and the context is still clean.",
+      "B": "When answers begin to contradict earlier decisions, even after they have been restated by the user.",
+      "C": "When the subject changes completely and nothing said so far will be useful for the new request.",
+      "D": "When the chat has accumulated many rejected versions."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Continuity is valuable while the context helps. When it starts to get in the way, restart.",
+    "explanation_wrong": {
+      "B": "It is a sign that the context is worn out.",
+      "C": "A new subject gains from a clean context.",
+      "D": "The rejected versions keep interfering."
+    },
+    "key_concept": "Continue while the context helps; restart when it hinders.",
+    "memory_tip": "Same thread, clean context: stay.",
+    "common_trap": "Opening or keeping chats out of habit.",
+    "references": [
+      "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Quando é melhor continuar na mesma conversa em vez de abrir outra?",
+      "options": {
+        "A": "Quando o próximo passo depende do que acabou de ser discutido e o contexto está limpo.",
+        "B": "Quando as respostas começam a contradizer decisões anteriores, mesmo depois de repetidas por quem pergunta.",
+        "C": "Quando o assunto muda por completo e nada do que foi dito servirá ao novo pedido.",
+        "D": "Quando a conversa acumulou muitas versões rejeitadas."
+      },
+      "explanation_correct": "A continuidade vale enquanto o contexto ajuda. Quando ele atrapalha, recomece.",
+      "explanation_wrong": {
+        "B": "É sinal de contexto desgastado.",
+        "C": "Um assunto novo ganha com contexto limpo.",
+        "D": "As versões rejeitadas continuam interferindo."
+      },
+      "key_concept": "Continue enquanto o contexto ajuda; recomece quando atrapalha.",
+      "memory_tip": "Mesmo fio, contexto limpo: fique.",
+      "common_trap": "Abrir ou manter conversas por hábito."
+    }
+  },
+  {
+    "id": "ccao-d3-030",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A consultant handles a confidential merger in one Project and ordinary clients in others. Which two practices keep the merger from surfacing elsewhere? Choose two.",
+    "options": {
+      "A": "Ask Claude at the end of each chat to keep the merger secret.",
+      "B": "Keep the merger's work inside its own Project, with memory scoped to it.",
+      "C": "Use a faster model for the merger, since it stores less information.",
+      "D": "Review the account's memories periodically and delete anything related to the merger.",
+      "E": "Use the same Project for everybody and label each message with the client's name."
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation_correct": "Isolation by Project and memory upkeep address where information lives. Labels and requests do not.",
+    "explanation_wrong": {
+      "A": "A request is not an isolation mechanism.",
+      "C": "Storage does not depend on the model tier.",
+      "E": "Labels do not isolate contexts."
+    },
+    "key_concept": "Confidentiality depends on scope and on memory maintenance.",
+    "memory_tip": "Separate and review.",
+    "common_trap": "Trusting requests for secrecy.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma consultora cuida de uma fusão confidencial em um Project e de clientes comuns em outros. Quais duas práticas evitam que a fusão apareça em outros lugares? Escolha duas.",
+      "options": {
+        "A": "Pedir ao Claude, no fim de cada conversa, que guarde segredo sobre a fusão.",
+        "B": "Manter o trabalho da fusão em um Project próprio, com memória limitada a ele.",
+        "C": "Usar um modelo mais rápido na fusão, já que ele guarda menos informação.",
+        "D": "Rever as memórias da conta de tempos em tempos e apagar o que tratar da fusão.",
+        "E": "Usar o mesmo Project para todos e marcar cada mensagem com o nome do cliente."
+      },
+      "explanation_correct": "Isolar por Project e manter a memória tratam de onde a informação fica. Rótulos e pedidos, não.",
+      "explanation_wrong": {
+        "A": "Um pedido não é mecanismo de isolamento.",
+        "C": "O armazenamento não depende do nível do modelo.",
+        "E": "Rótulos não isolam contextos."
+      },
+      "key_concept": "Confidencialidade depende de escopo e de manutenção da memória.",
+      "memory_tip": "Separar e rever.",
+      "common_trap": "Confiar em pedidos de sigilo."
+    }
+  },
+  {
+    "id": "ccao-d3-031",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A content team pastes the complete 90-page style manual into each chat, even to review a caption. Answers have become slower and sometimes apply rules from the wrong chapter. What should they change?",
+    "options": {
+      "A": "Give just the sections that the task needs, or keep the manual in a Project's knowledge.",
+      "B": "Ask Claude to read more carefully and to confirm that it read the manual.",
+      "C": "Paste the manual twice, so that the rules stand out more and Claude gives them more weight than the rest of the conversation.",
+      "D": "Rewrite the manual in capital letters, so that each rule looks equally important when Claude reads it."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "More context is not better context. Relevant excerpts focus attention and reduce wrong associations.",
+    "explanation_wrong": {
+      "B": "It does not reduce irrelevant content.",
+      "C": "It increases the noise.",
+      "D": "Form does not solve excess."
+    },
+    "key_concept": "Relevant context beats abundant context.",
+    "memory_tip": "Enough, not everything.",
+    "common_trap": "Pasting everything \"just in case\".",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+    ],
+    "pt": {
+      "question": "Uma equipe de conteúdo cola o manual de estilo completo, de 90 páginas, em cada conversa, até para revisar uma legenda. As respostas ficaram lentas e às vezes aplicam regras do capítulo errado. O que mudar?",
+      "options": {
+        "A": "Dar só as seções de que a tarefa precisa, ou manter o manual no conhecimento de um Project.",
+        "B": "Pedir ao Claude que leia com mais cuidado e confirme que leu o manual.",
+        "C": "Colar o manual duas vezes, para as regras se destacarem mais e o Claude lhes dê mais peso que ao resto da conversa.",
+        "D": "Reescrever o manual em letras maiúsculas, para que cada regra pareça igualmente importante na leitura."
+      },
+      "explanation_correct": "Mais contexto não é contexto melhor. Trechos relevantes focam a atenção e reduzem associações erradas.",
+      "explanation_wrong": {
+        "B": "Não reduz o conteúdo irrelevante.",
+        "C": "Aumenta o ruído.",
+        "D": "A forma não resolve o excesso."
+      },
+      "key_concept": "Contexto relevante vale mais que contexto abundante.",
+      "memory_tip": "O suficiente, não tudo.",
+      "common_trap": "Colar tudo \"por garantia\"."
+    }
+  },
+  {
+    "id": "ccao-d3-032",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A team lead leaves for a month and hands a recurring report to a colleague. For a year, the lead has relied on personal memory and a long chat. The colleague's results come out different. What explains this best?",
+    "options": {
+      "A": "Memory takes about a month to be transferred between accounts.",
+      "B": "The colleague uses a less capable model, which makes the reports come out different.",
+      "C": "The knowledge lived in the lead's account and chat, where the colleague cannot use it.",
+      "D": "Reports vary by nature, and the difference will disappear with time as the colleague gains practice with the report."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Personal memory does not serve teamwork. Instructions, references and procedure must be in a shared Project or Skill.",
+    "explanation_wrong": {
+      "A": "Personal memory is not transferred to colleagues like that.",
+      "B": "Nothing indicates it; what is missing is the context.",
+      "D": "The cause is known and can be fixed."
+    },
+    "key_concept": "What the team needs cannot live in personal memory.",
+    "memory_tip": "Shared work, shared context.",
+    "common_trap": "Building a team process on one person's memory.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma líder sai por um mês e passa um relatório recorrente a um colega. Há um ano ela depende da memória pessoal e de uma conversa longa. Os resultados do colega saem diferentes. O que melhor explica isso?",
+      "options": {
+        "A": "A memória leva cerca de um mês para ser transferida entre contas.",
+        "B": "O colega usa um modelo menos capaz, o que faz os relatórios saírem diferentes.",
+        "C": "O conhecimento estava na conta e na conversa da líder, onde o colega não pode usá-lo.",
+        "D": "Relatórios variam por natureza, e a diferença vai sumir com o tempo conforme o colega pegar prática."
+      },
+      "explanation_correct": "Memória pessoal não serve ao trabalho em equipe. Instruções, referências e procedimento devem estar em um Project ou Skill compartilhado.",
+      "explanation_wrong": {
+        "A": "A memória pessoal não é transferida assim para colegas.",
+        "B": "Nada indica isso; o que falta é o contexto.",
+        "D": "A causa é conhecida e tem conserto."
+      },
+      "key_concept": "O que a equipe precisa não pode viver na memória de uma pessoa.",
+      "memory_tip": "Trabalho comum, contexto comum.",
+      "common_trap": "Construir um processo de equipe sobre a memória de um só."
+    }
+  },
+  {
+    "id": "ccao-d3-033",
+    "cert": "ccao-f",
+    "domain": 3,
+    "topic": "A3.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A grants writer is in the middle of a proposal and needs a quick translation of an unrelated invoice. The proposal chat is focused and working well. What should the writer do about the translation?",
+    "options": {
+      "A": "Do it in a separate chat and come back to the proposal afterwards.",
+      "B": "Save the invoice in the Project's knowledge and ask for the translation there.",
+      "C": "Do it in the same chat, since switching between chats breaks concentration.",
+      "D": "Do it in the same chat and then ask Claude to disregard the invoice."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A separate chat protects a context that is working. One subject per conversation makes maintenance easier.",
+    "explanation_wrong": {
+      "B": "It would pollute a reference that other chats use.",
+      "C": "Unrelated content adds noise to a chat that works well.",
+      "D": "The content stays in the conversation."
+    },
+    "key_concept": "One conversation, one subject.",
+    "memory_tip": "Side task, side chat.",
+    "common_trap": "Mixing subjects for convenience.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+    ],
+    "pt": {
+      "question": "Uma redatora de projetos está no meio de uma proposta e precisa traduzir rápido uma fatura sem relação com ela. A conversa da proposta está focada e funcionando bem. O que fazer com a tradução?",
+      "options": {
+        "A": "Fazê-la em uma conversa separada e depois voltar à proposta.",
+        "B": "Salvar a fatura no conhecimento do Project e pedir a tradução ali.",
+        "C": "Fazê-la na mesma conversa, já que trocar de conversa quebra a concentração.",
+        "D": "Fazê-la na mesma conversa e depois pedir ao Claude que desconsidere a fatura."
+      },
+      "explanation_correct": "Uma conversa separada protege um contexto que está funcionando. Um assunto por conversa facilita a manutenção.",
+      "explanation_wrong": {
+        "B": "Poluiria uma referência que outras conversas usam.",
+        "C": "Conteúdo sem relação gera ruído numa conversa que funciona.",
+        "D": "O conteúdo permanece na conversa."
+      },
+      "key_concept": "Uma conversa, um assunto.",
+      "memory_tip": "Tarefa paralela, conversa paralela.",
+      "common_trap": "Misturar assuntos por conveniência."
+    }
+  }
+]

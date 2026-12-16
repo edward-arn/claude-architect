@@ -17,7 +17,7 @@ const json = value => `${quote(value)}::jsonb`;
 console.log('BEGIN;');
 for (const q of questions) {
   const set = {
-    domain: q.domain, topic: quote(q.topic), scenario: quote(q.scenario), difficulty: quote(q.difficulty), priority: quote(q.priority),
+    certification: quote(q.cert ?? 'ccar-f'), domain: q.domain, topic: quote(q.topic), scenario: quote(q.scenario), difficulty: quote(q.difficulty), priority: quote(q.priority),
     highYield: q.high_yield, status: quote(q.status), question: quote(q.question), options: json(q.options), correct: json(q.correct),
     explanationCorrect: quote(q.explanation_correct), explanationWrong: json(q.explanation_wrong), keyConcept: quote(q.key_concept),
     memoryTip: quote(q.memory_tip), commonTrap: quote(q.common_trap), references: json(q.references), pt: json(q.pt),

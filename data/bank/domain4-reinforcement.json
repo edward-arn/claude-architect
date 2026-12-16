@@ -1,0 +1,313 @@
+[
+  {
+    "id": "ccar-d4-051",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An extraction asks for 120 line items per document in one JSON. In long documents, the response ends with `stop_reason: \"max_tokens\"` and the JSON is cut off. `max_tokens` is already at the model's maximum. What is the appropriate design?",
+    "options": {
+      "A": "Ask the model to continue the JSON from the cut-off point and join the two texts.",
+      "B": "Close the brackets in code and accept the items that came before the cut.",
+      "C": "Retry the same request until the model manages to finish the JSON within the limit.",
+      "D": "Split the document into sections, extract each one and merge the results with a count check."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The output does not fit in one response. Smaller tasks with complete outputs are reliable, and the count shows whether anything is missing.",
+    "explanation_wrong": {
+      "A": "It is fragile: the join may break or repeat items.",
+      "B": "It silently loses the remaining items.",
+      "C": "The size of the task has not changed."
+    },
+    "key_concept": "Truncated output: divide the task, do not insist.",
+    "memory_tip": "Does not fit? Split, merge, count.",
+    "common_trap": "Treating truncation as a random error.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Uma extração pede 120 itens de linha por documento em um só JSON. Em documentos longos, a resposta termina com `stop_reason: \"max_tokens\"` e o JSON fica cortado. O `max_tokens` já está no máximo do modelo. Qual o desenho adequado?",
+      "options": {
+        "A": "Pedir ao modelo que continue o JSON do ponto do corte e juntar os dois textos.",
+        "B": "Fechar os colchetes no código e aceitar os itens que vieram antes do corte.",
+        "C": "Repetir o mesmo pedido até o modelo conseguir terminar o JSON dentro do limite.",
+        "D": "Dividir o documento em seções, extrair cada uma e unir os resultados com checagem de contagem."
+      },
+      "explanation_correct": "A saída não cabe em uma resposta. Tarefas menores com saídas completas são confiáveis, e a contagem mostra se algo falta.",
+      "explanation_wrong": {
+        "A": "É frágil: a emenda pode quebrar ou repetir itens.",
+        "B": "Perde em silêncio os itens restantes.",
+        "C": "O tamanho da tarefa não mudou."
+      },
+      "key_concept": "Saída truncada: divida a tarefa, não insista.",
+      "memory_tip": "Não cabe? Divida, una, conte.",
+      "common_trap": "Tratar o truncamento como erro aleatório."
+    }
+  },
+  {
+    "id": "ccar-d4-052",
+    "domain": 4,
+    "topic": "4.4",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A CI job parses Claude's structured findings. Once a week, the parser fails with “unexpected end of input”. The team is going to add “return valid JSON” to the prompt. What should be checked first?",
+    "options": {
+      "A": "The `stop_reason` of those responses, which may show a cut by the token limit.",
+      "B": "The version of the JSON parser, which may not support long answers.",
+      "C": "The temperature, which should be reduced so that the format becomes more stable.",
+      "D": "The wording of the instruction, which should be repeated at the end of the prompt."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "An unexpected end suggests truncation. `stop_reason: \"max_tokens\"` confirms it and changes the fix: reduce or split the output.",
+    "explanation_wrong": {
+      "B": "The text itself ends before it should.",
+      "C": "It does not prevent an output from being cut.",
+      "D": "It does not explain an output that ends halfway."
+    },
+    "key_concept": "Check `stop_reason` before blaming the format.",
+    "memory_tip": "Cut in the middle? Look at stop_reason.",
+    "common_trap": "Fixing the prompt with no diagnosis.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um job de CI interpreta os achados estruturados do Claude. Uma vez por semana, o parser falha com “unexpected end of input”. O time vai acrescentar “retorne JSON válido” ao prompt. O que verificar primeiro?",
+      "options": {
+        "A": "O `stop_reason` dessas respostas, que pode indicar corte pelo limite de tokens.",
+        "B": "A versão do parser de JSON, que pode não suportar respostas longas.",
+        "C": "A temperatura, que deveria ser reduzida para o formato ficar mais estável.",
+        "D": "A redação da instrução, que deveria ser repetida no fim do prompt."
+      },
+      "explanation_correct": "Um fim inesperado sugere truncamento. `stop_reason: \"max_tokens\"` confirma e muda a correção: reduzir ou dividir a saída.",
+      "explanation_wrong": {
+        "B": "O próprio texto termina antes da hora.",
+        "C": "Não evita que uma saída seja cortada.",
+        "D": "Não explica uma saída que termina pela metade."
+      },
+      "key_concept": "Confira o `stop_reason` antes de culpar o formato.",
+      "memory_tip": "Cortou no meio? Veja o stop_reason.",
+      "common_trap": "Corrigir o prompt sem diagnóstico."
+    }
+  },
+  {
+    "id": "ccar-d4-053",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An extraction schema has `contract_type` as an enum of five values and `renewal_date` as a required string. In 400 contracts, unusual types were forced into the nearest category, and contracts without renewal received invented dates. Which TWO schema changes address these failures?",
+    "options": {
+      "A": "Add “do not invent dates” to the description and keep the field required.",
+      "B": "Make `renewal_date` nullable, with null when the contract does not state it.",
+      "C": "Add “other” to the enum, with a text field that describes the type.",
+      "D": "Replace null with the date of signature when there is no renewal clause.",
+      "E": "Remove the enum and let the model write the contract type freely."
+    },
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation_correct": "The schema was forcing an answer. “Other” with detail and nullable fields give the model an honest way out.",
+    "explanation_wrong": {
+      "A": "The schema still demands a value.",
+      "D": "It records a false fact as if it were extracted.",
+      "E": "It loses the standard needed for grouping."
+    },
+    "key_concept": "Give the schema an honest exit: nullable and “other” + detail.",
+    "memory_tip": "Required without data = invention.",
+    "common_trap": "Solving in the prompt what the schema imposes.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um schema de extração tem `contract_type` como enum de cinco valores e `renewal_date` como string obrigatória. Em 400 contratos, tipos incomuns foram forçados para a categoria mais próxima, e contratos sem renovação receberam datas inventadas. Quais DUAS mudanças no schema tratam essas falhas?",
+      "options": {
+        "A": "Acrescentar “não invente datas” à descrição e manter o campo obrigatório.",
+        "B": "Tornar `renewal_date` anulável, com null quando o contrato não a informar.",
+        "C": "Acrescentar “other” ao enum, com um campo de texto que descreva o tipo.",
+        "D": "Trocar null pela data de assinatura quando não houver cláusula de renovação.",
+        "E": "Retirar o enum e deixar o modelo escrever o tipo de contrato livremente."
+      },
+      "explanation_correct": "O schema estava forçando uma resposta. “Other” com detalhe e campos anuláveis dão ao modelo uma saída honesta.",
+      "explanation_wrong": {
+        "A": "O schema continua exigindo um valor.",
+        "D": "Registra um fato falso como se fosse extraído.",
+        "E": "Perde o padrão necessário para agrupar."
+      },
+      "key_concept": "Dê ao schema uma saída honesta: anulável e “other” + detalhe.",
+      "memory_tip": "Obrigatório sem dado = invenção.",
+      "common_trap": "Resolver no prompt o que o schema impõe."
+    }
+  },
+  {
+    "id": "ccar-d4-054",
+    "domain": 4,
+    "topic": "4.3",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Subagents return dates as “March 5”, “05/03/2025” and “Q1 2025”, all valid strings in the schema. The synthesis step then orders events incorrectly. What is the best correction?",
+    "options": {
+      "A": "Ask the synthesis step to interpret the dates according to the country of each source.",
+      "B": "Discard the findings whose dates are not written with day, month and year.",
+      "C": "Make the date field required, so that the subagents pay more attention to it.",
+      "D": "Define ISO 8601 in the field and instruct how to normalize partial or ambiguous dates."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A schema guarantees the type, not the convention. Format rules next to the schema make the values comparable.",
+    "explanation_wrong": {
+      "A": "It guesses at the end what could be settled at the start.",
+      "B": "It loses valid information.",
+      "C": "The field is filled in; the format is what varies."
+    },
+    "key_concept": "Schema for structure, normalization rules for values.",
+    "memory_tip": "Valid string ≠ comparable date.",
+    "common_trap": "Leaving normalization to the last step.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Subagentes devolvem datas como “5 de março”, “05/03/2025” e “1º tri de 2025”, todas strings válidas no schema. A etapa de síntese então ordena os eventos de forma errada. Qual a melhor correção?",
+      "options": {
+        "A": "Pedir à síntese que interprete as datas de acordo com o país de cada fonte.",
+        "B": "Descartar os achados cujas datas não estejam escritas com dia, mês e ano.",
+        "C": "Tornar o campo de data obrigatório, para os subagentes darem mais atenção a ele.",
+        "D": "Definir ISO 8601 no campo e instruir como normalizar datas parciais ou ambíguas."
+      },
+      "explanation_correct": "Um schema garante o tipo, não a convenção. Regras de formato junto ao schema tornam os valores comparáveis.",
+      "explanation_wrong": {
+        "A": "Adivinha no fim o que poderia ser resolvido no início.",
+        "B": "Perde informação válida.",
+        "C": "O campo está preenchido; o formato é que varia."
+      },
+      "key_concept": "Schema para a estrutura, regras de normalização para os valores.",
+      "memory_tip": "String válida ≠ data comparável.",
+      "common_trap": "Deixar a normalização para a última etapa."
+    }
+  },
+  {
+    "id": "ccar-d4-055",
+    "domain": 4,
+    "topic": "4.5",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A productivity team has two jobs: an answer shown to a developer who is waiting in the editor, and a nightly analysis of 5,000 commits, read the next morning. Someone proposes the Message Batches API for both, for the 50% savings. What do you recommend?",
+    "options": {
+      "A": "Batch for the nightly analysis and synchronous calls for the editor.",
+      "B": "Batch for the editor and synchronous calls for the analysis of the commits.",
+      "C": "Synchronous calls for both, since batches do not accept that volume of requests.",
+      "D": "Batch for both, with the editor consulting the result every few seconds."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The criterion is whether someone is blocked waiting. The nightly job tolerates latency and gains from the lower cost.",
+    "explanation_wrong": {
+      "B": "It reverses the needs: someone is waiting in the editor.",
+      "C": "Volume is precisely what batches are for.",
+      "D": "A batch may take up to 24 hours, with no guaranteed latency."
+    },
+    "key_concept": "Blocking: synchronous. Tolerates hours: batch.",
+    "memory_tip": "Is someone waiting?",
+    "common_trap": "Deciding by cost alone.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um time de produtividade tem dois trabalhos: uma resposta mostrada ao desenvolvedor que espera no editor e uma análise noturna de 5.000 commits, lida na manhã seguinte. Alguém propõe a Message Batches API para os dois, pela economia de 50%. O que você recomenda?",
+      "options": {
+        "A": "Batch para a análise noturna e chamadas síncronas para o editor.",
+        "B": "Batch para o editor e chamadas síncronas para a análise dos commits.",
+        "C": "Chamadas síncronas para os dois, já que batches não aceitam esse volume de pedidos.",
+        "D": "Batch para os dois, com o editor consultando o resultado a cada poucos segundos."
+      },
+      "explanation_correct": "O critério é se alguém está bloqueado esperando. O trabalho noturno tolera latência e ganha com o custo menor.",
+      "explanation_wrong": {
+        "B": "Inverte as necessidades: há alguém esperando no editor.",
+        "C": "Volume é justamente para o que os batches servem.",
+        "D": "Um batch pode levar até 24 horas, sem latência garantida."
+      },
+      "key_concept": "Bloqueia: síncrono. Tolera horas: batch.",
+      "memory_tip": "Tem alguém esperando?",
+      "common_trap": "Decidir só pelo custo."
+    }
+  },
+  {
+    "id": "ccar-d4-056",
+    "domain": 4,
+    "topic": "4.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The support agent classifies messages as “refund”, “exchange” or “complaint”. It gets clear cases right, but messages such as “it came broken, I want another one or my money” vary between runs. The prompt has three examples, all of them obvious. What is the best improvement?",
+    "options": {
+      "A": "Add ten more clear examples of each class, to reinforce the pattern that it has learned.",
+      "B": "Write “think carefully about ambiguous messages” before the list of examples.",
+      "C": "Run each message three times and adopt the most frequent class.",
+      "D": "Replace some examples with ambiguous cases, showing the chosen class and the reason."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Few-shot examples are most valuable at the border between classes, with the reasoning that should be generalized.",
+    "explanation_wrong": {
+      "A": "The clear cases are already right.",
+      "B": "It does not say how to decide.",
+      "C": "It triples the cost and keeps the criterion undefined."
+    },
+    "key_concept": "Examples should cover the ambiguous cases, with the reason.",
+    "memory_tip": "Teach the border, not the center.",
+    "common_trap": "Multiplying obvious examples.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O agente de suporte classifica mensagens em “reembolso”, “troca” ou “reclamação”. Acerta os casos claros, mas mensagens como “chegou quebrado, quero outro ou meu dinheiro” variam entre execuções. O prompt tem três exemplos, todos óbvios. Qual a melhor melhoria?",
+      "options": {
+        "A": "Acrescentar mais dez exemplos claros de cada classe, para reforçar o padrão aprendido.",
+        "B": "Escrever “pense com cuidado nas mensagens ambíguas” antes da lista de exemplos.",
+        "C": "Rodar cada mensagem três vezes e adotar a classe mais frequente.",
+        "D": "Trocar parte dos exemplos por casos ambíguos, mostrando a classe escolhida e o motivo."
+      },
+      "explanation_correct": "Exemplos few-shot valem mais na fronteira entre as classes, com o raciocínio a ser generalizado.",
+      "explanation_wrong": {
+        "A": "Os casos claros já estão certos.",
+        "B": "Não diz como decidir.",
+        "C": "Triplica o custo e mantém o critério indefinido."
+      },
+      "key_concept": "Exemplos devem cobrir os casos ambíguos, com o motivo.",
+      "memory_tip": "Ensine a fronteira, não o centro.",
+      "common_trap": "Multiplicar exemplos óbvios."
+    }
+  }
+]

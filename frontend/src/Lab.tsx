@@ -1,12 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { lab } from './content/lab';
-import type { Block } from './content/types';
-import { lang, t } from './i18n';
+import type { Block, Guide } from './content/types';
+import { t } from './i18n';
 
-const STORAGE = 'ccarf-lab';
 type Position = { tab: number; steps: number[] };
-const read = (): Position => {
-  try { const saved = JSON.parse(localStorage.getItem(STORAGE) || 'null'); if (saved && Array.isArray(saved.steps)) return saved; } catch { /* ignore */ }
+const read = (storage: string): Position => {
+  try { const saved = JSON.parse(localStorage.getItem(storage) || 'null'); if (saved && Array.isArray(saved.steps)) return saved; } catch { /* ignore */ }
   return { tab: 0, steps: [] };
 };
 
@@ -20,11 +18,10 @@ function toSteps(blocks: Block[], opening: string) {
   return steps.filter(step => step.blocks.length);
 }
 
-export default function Lab({ render }: { render: (blocks: Block[]) => React.ReactNode }) {
-  const sections = lab(lang);
+export default function Lab({ lab, render }: { lab: Guide['lab']; render: (blocks: Block[]) => React.ReactNode }) {
+  const { sections, names, storage } = lab;
   const intro = sections[0], trouble = sections[sections.length - 1], tabs = sections.slice(1, -1);
-  const names = [t('Passo 0 · Preparação', 'Step 0 · Setup'), t('Agente 1 · Atendimento', 'Agent 1 · Support'), t('Agente 2 · Revisor', 'Agent 2 · Reviewer'), t('Agente 3 · Extrator', 'Agent 3 · Extractor')];
-  const [position, setPosition] = useState(read);
+  const [position, setPosition] = useState(() => read(storage));
   const top = useRef<HTMLDivElement>(null);
 
   const tab = Math.min(position.tab, tabs.length - 1);
@@ -34,7 +31,7 @@ export default function Lab({ render }: { render: (blocks: Block[]) => React.Rea
   function go(nextTab: number, nextStep = position.steps[nextTab] || 0) {
     const next = { tab: nextTab, steps: tabs.map((_, i) => i === nextTab ? nextStep : position.steps[i] || 0) };
     setPosition(next);
-    try { localStorage.setItem(STORAGE, JSON.stringify(next)); } catch { /* private mode: keep in memory */ }
+    try { localStorage.setItem(storage, JSON.stringify(next)); } catch { /* private mode: keep in memory */ }
     if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView();
   }
 

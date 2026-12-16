@@ -3,7 +3,7 @@ import { Explanation, Question, rich } from './Explanation';
 import { lang, t } from './i18n';
 
 const SIZE = 3;
-type Item = Question & { context: { name: string; name_pt: string; context: string; context_pt: string } };
+type Item = Question & { context: { name: string; name_pt: string; context: string; context_pt: string } | null };
 
 /** Random pick that prefers questions not shown in the previous round. */
 function draw(all: Item[], previous: Item[]) {
@@ -55,7 +55,7 @@ export default function Quiz({ topic }: { topic: string }) {
         <div className="question-actions"><button className="primary" onClick={() => start(all, round)}>{all.length > SIZE ? t('Outras perguntas', 'Other questions') : t('Tentar de novo', 'Try again')}</button></div>
       </div>
       : <div>
-        <p className="quiz-count">{t('Pergunta', 'Question')} {index + 1} {t('de', 'of')} {round.length} · {t('Cenário', 'Scenario')}: {t(q.context.name_pt, q.context.name)}. {t(q.context.context_pt, q.context.context)}</p>
+        <p className="quiz-count">{t('Pergunta', 'Question')} {index + 1} {t('de', 'of')} {round.length}{q.context && <> · {t('Cenário', 'Scenario')}: {t(q.context.name_pt, q.context.name)}. {t(q.context.context_pt, q.context.context)}</>}</p>
         <p className="question-prose">{rich(text.question)}</p>
         {q.choose > 1 && <p className="choose">{t(`Marque ${q.choose} respostas.`, `Select ${q.choose} answers.`)}</p>}
         <div className="alternative-list" role="group" aria-label={t('Alternativas', 'Options')}>{Object.entries(text.options).sort().map(([letter, option]) => {

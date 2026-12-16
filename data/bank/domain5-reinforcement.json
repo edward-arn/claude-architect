@@ -1,0 +1,415 @@
+[
+  {
+    "id": "ccar-d5-039",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "support",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Support conversations reach 80 turns. The team will compact old turns. Which content needs to be kept outside the summary, word for word, in a persistent block?",
+    "options": {
+      "A": "The agent's messages explaining the policy, so that they are not repeated later.",
+      "B": "The customer's greetings and expressions of frustration, to preserve the tone of the conversation.",
+      "C": "The complete results of the first tools called, since they were the basis of the diagnosis.",
+      "D": "Order numbers, amounts, dates and commitments already made to the customer."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Summaries tend to blur exact values. A “case facts” block, sent on each turn, keeps what cannot change.",
+    "explanation_wrong": {
+      "A": "The policy can be consulted again at any time.",
+      "B": "The tone can be summarized without harm.",
+      "C": "They are long; the relevant facts can be extracted."
+    },
+    "key_concept": "Exact facts outside the summary; the rest may be condensed.",
+    "memory_tip": "Numbers and promises are not summarized.",
+    "common_trap": "Progressive summarization of exact values.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Conversas de suporte chegam a 80 turnos. O time vai compactar os turnos antigos. Que conteúdo precisa ficar fora do resumo, palavra por palavra, em um bloco persistente?",
+      "options": {
+        "A": "As mensagens do agente explicando a política, para não serem repetidas mais tarde.",
+        "B": "Os cumprimentos e as expressões de frustração do cliente, para preservar o tom da conversa.",
+        "C": "Os resultados completos das primeiras ferramentas, já que serviram de base ao diagnóstico.",
+        "D": "Números de pedido, valores, datas e compromissos já assumidos com o cliente."
+      },
+      "explanation_correct": "Resumos tendem a borrar valores exatos. Um bloco de “fatos do caso”, enviado em cada turno, guarda o que não pode mudar.",
+      "explanation_wrong": {
+        "A": "A política pode ser consultada de novo a qualquer momento.",
+        "B": "O tom pode ser resumido sem prejuízo.",
+        "C": "São longos; os fatos relevantes podem ser extraídos."
+      },
+      "key_concept": "Fatos exatos fora do resumo; o resto pode ser condensado.",
+      "memory_tip": "Números e promessas não se resumem.",
+      "common_trap": "Resumo progressivo de valores exatos."
+    }
+  },
+  {
+    "id": "ccar-d5-040",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An agent built on the API runs tasks of 200 turns. A sliding window keeps the last 30 messages. At turn 90, the agent redoes a step completed at turn 12 and ignores a restriction given at the start. What is the best complement to the window?",
+    "options": {
+      "A": "A window with twice the size, so that the first messages stay available for longer and can be consulted by the agent.",
+      "B": "A window that keeps the first 30 messages instead of the last 30.",
+      "C": "A structured state object, updated at each step, with restrictions and completed steps.",
+      "D": "A prompt that reminds the agent to check whether the step has already been done."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The window discards by age, not by importance. A state object maintains what matters regardless of age.",
+    "explanation_wrong": {
+      "A": "It postpones the loss to a later turn.",
+      "B": "It would lose the current work.",
+      "D": "It has no record in which to check."
+    },
+    "key_concept": "Sliding window + persistent state.",
+    "memory_tip": "The window forgets; the state remembers.",
+    "common_trap": "Increasing the window as the only answer.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um agente feito sobre a API executa tarefas de 200 turnos. Uma janela deslizante mantém as últimas 30 mensagens. No turno 90, o agente refaz uma etapa concluída no turno 12 e ignora uma restrição dada no início. Qual o melhor complemento à janela?",
+      "options": {
+        "A": "Uma janela com o dobro do tamanho, para as primeiras mensagens ficarem disponíveis por mais tempo e possam ser consultadas pelo agente.",
+        "B": "Uma janela que mantenha as primeiras 30 mensagens em vez das últimas 30.",
+        "C": "Um objeto de estado estruturado, atualizado a cada etapa, com restrições e etapas feitas.",
+        "D": "Um prompt que lembre o agente de verificar se a etapa já foi feita."
+      },
+      "explanation_correct": "A janela descarta por idade, não por importância. Um objeto de estado mantém o que importa, seja qual for a idade.",
+      "explanation_wrong": {
+        "A": "Adia a perda para um turno posterior.",
+        "B": "Perderia o trabalho atual.",
+        "D": "Ele não tem registro em que verificar."
+      },
+      "key_concept": "Janela deslizante + estado persistente.",
+      "memory_tip": "A janela esquece; o estado lembra.",
+      "common_trap": "Aumentar a janela como única resposta."
+    }
+  },
+  {
+    "id": "ccar-d5-041",
+    "domain": 5,
+    "topic": "5.1",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A productivity agent calls a build tool that returns 15,000 tokens of log per run. The next decisions use just the failed steps and their messages. After five runs, the quality of the answers drops. What should be done?",
+    "options": {
+      "A": "Filter the output in code before it enters the context, keeping failures and messages.",
+      "B": "Change to a model with a larger context window, in which the five logs fit and where the older ones remain available.",
+      "C": "Summarize the whole conversation after each run, to make room for the next log.",
+      "D": "Run the build fewer times, so that the logs take longer to fill the context."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Trimming tool outputs to the relevant fields deals with the growth at its origin.",
+    "explanation_wrong": {
+      "B": "Irrelevant content still competes for attention.",
+      "C": "It also condenses what should be preserved and pays to read each log.",
+      "D": "It limits the work instead of handling the output."
+    },
+    "key_concept": "Trim tool results before they enter the context.",
+    "memory_tip": "Failures in, log out.",
+    "common_trap": "Solving noise with a bigger window.",
+    "references": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um agente de produtividade chama uma ferramenta de build que devolve 15.000 tokens de log por execução. As decisões seguintes usam só as etapas que falharam e as mensagens delas. Depois de cinco execuções, a qualidade das respostas cai. O que fazer?",
+      "options": {
+        "A": "Filtrar a saída no código antes de entrar no contexto, mantendo falhas e mensagens.",
+        "B": "Mudar para um modelo com janela de contexto maior, em que os cinco logs caibam e os mais antigos continuem disponíveis.",
+        "C": "Resumir a conversa inteira após cada execução, para abrir espaço para o próximo log.",
+        "D": "Rodar o build menos vezes, para os logs demorarem mais a encher o contexto."
+      },
+      "explanation_correct": "Reduzir as saídas de ferramentas aos campos relevantes trata o crescimento na origem.",
+      "explanation_wrong": {
+        "B": "O conteúdo irrelevante continua disputando atenção.",
+        "C": "Também condensa o que deveria ser preservado e paga para ler cada log.",
+        "D": "Limita o trabalho em vez de tratar a saída."
+      },
+      "key_concept": "Reduza os resultados de ferramentas antes de entrarem no contexto.",
+      "memory_tip": "Falhas entram, log fica fora.",
+      "common_trap": "Resolver ruído com janela maior."
+    }
+  },
+  {
+    "id": "ccar-d5-042",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You have to understand how a 3,000-file monorepo calculates taxes before changing a rule. Nobody on the team wrote the original code. Which sequence makes the best use of context?",
+    "options": {
+      "A": "Read the folders in alphabetical order, noting in a file what seems related to taxes.",
+      "B": "Load the billing package completely, since the tax rules are probably in it.",
+      "C": "Ask for a general summary of the repository and then change the rule where it indicates.",
+      "D": "Grep for tax terms, read the files found, follow their imports and note findings in a file."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Targeted search finds the entry points; reading follows the real flow; notes survive compaction.",
+    "explanation_wrong": {
+      "A": "It spends context on irrelevant files.",
+      "B": "It assumes the location and fills the context.",
+      "C": "A general summary does not show the real calculation path."
+    },
+    "key_concept": "Search, targeted reading, follow the flow, write it down.",
+    "memory_tip": "Grep → Read → trace → note.",
+    "common_trap": "Reading everything “to get context”.",
+    "references": [
+      "https://code.claude.com/docs/en/context-window",
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Você precisa entender como um monorepo de 3.000 arquivos calcula impostos antes de mudar uma regra. Ninguém do time escreveu o código original. Que sequência usa melhor o contexto?",
+      "options": {
+        "A": "Ler as pastas em ordem alfabética, anotando em um arquivo o que parecer ligado a impostos.",
+        "B": "Carregar o pacote de cobrança completo, já que as regras de imposto devem estar nele.",
+        "C": "Pedir um resumo geral do repositório e então mudar a regra onde ele indicar.",
+        "D": "Grep por termos de imposto, ler os arquivos achados, seguir os imports e anotar em um arquivo."
+      },
+      "explanation_correct": "A busca dirigida acha os pontos de entrada; a leitura segue o fluxo real; as anotações sobrevivem à compactação.",
+      "explanation_wrong": {
+        "A": "Gasta contexto em arquivos irrelevantes.",
+        "B": "Supõe o local e enche o contexto.",
+        "C": "Um resumo geral não mostra o caminho real do cálculo."
+      },
+      "key_concept": "Buscar, ler o alvo, seguir o fluxo, anotar.",
+      "memory_tip": "Grep → Read → rastrear → anotar.",
+      "common_trap": "Ler tudo “para ter contexto”."
+    }
+  },
+  {
+    "id": "ccar-d5-043",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "While mapping a legacy extraction pipeline, Claude Code compacted the session twice. Now it describes a module differently from what it had found an hour before. Which practice would have prevented the loss?",
+    "options": {
+      "A": "Asking Claude to repeat the main findings aloud at each ten messages.",
+      "B": "Exploring the modules in a single message, so that there is no time for a compaction.",
+      "C": "Recording findings in a notes file during the exploration and consulting it later.",
+      "D": "Postponing the compaction as long as possible, so that the findings stay in the session."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A scratchpad is outside the context, so it survives compaction and new sessions.",
+    "explanation_wrong": {
+      "A": "It takes up context and is also compacted.",
+      "B": "The volume of reading would fill the context just the same.",
+      "D": "Quality falls as the context fills, and the loss comes anyway."
+    },
+    "key_concept": "Scratchpad file: memory that survives compaction.",
+    "memory_tip": "In the file, not in the head.",
+    "common_trap": "Trusting the session as storage.",
+    "references": [
+      "https://code.claude.com/docs/en/context-window",
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Ao mapear um pipeline de extração legado, o Claude Code compactou a sessão duas vezes. Agora ele descreve um módulo de forma diferente do que tinha achado uma hora antes. Que prática teria evitado a perda?",
+      "options": {
+        "A": "Pedir ao Claude que repita os principais achados a cada dez mensagens.",
+        "B": "Explorar os módulos em uma única mensagem, para não haver tempo de compactar.",
+        "C": "Registrar os achados em um arquivo de anotações durante a exploração e consultá-lo depois.",
+        "D": "Adiar a compactação o máximo possível, para os achados continuarem na sessão."
+      },
+      "explanation_correct": "Um arquivo de rascunho fica fora do contexto e, por isso, sobrevive à compactação e a novas sessões.",
+      "explanation_wrong": {
+        "A": "Ocupa contexto e também é compactado.",
+        "B": "O volume de leitura encheria o contexto da mesma forma.",
+        "D": "A qualidade cai conforme o contexto enche, e a perda vem do mesmo jeito."
+      },
+      "key_concept": "Arquivo de rascunho: memória que sobrevive à compactação.",
+      "memory_tip": "No arquivo, não na cabeça.",
+      "common_trap": "Confiar na sessão como armazenamento."
+    }
+  },
+  {
+    "id": "ccar-d5-044",
+    "domain": 5,
+    "topic": "5.4",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In a CI analysis, the main agent must answer three separate questions about the code: where authentication happens, which tests cover it and which jobs deploy it. Each one requires reading about 40 files. Which strategy preserves the main context?",
+    "options": {
+      "A": "The main agent reads the 120 files and then compacts the session before answering the three questions one by one.",
+      "B": "Three parallel sessions, with the transcripts joined at the end in the main one.",
+      "C": "One subagent for the three questions, returning the content of the files that it read.",
+      "D": "One subagent per question, each returning a short answer with file paths."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The reading happens in isolated contexts; the main agent receives conclusions and locations to act on.",
+    "explanation_wrong": {
+      "A": "It fills the context and may lose details.",
+      "B": "The transcripts bring the whole noise.",
+      "C": "The volume goes back to the main context."
+    },
+    "key_concept": "Subagents isolate reading; they return conclusions and paths.",
+    "memory_tip": "Read there, conclude here.",
+    "common_trap": "Delegating and bringing all the content back.",
+    "references": [
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://code.claude.com/docs/en/context-window",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Numa análise de CI, o agente principal precisa responder a três perguntas separadas sobre o código: onde acontece a autenticação, quais testes a cobrem e quais jobs fazem o deploy. Cada uma exige ler cerca de 40 arquivos. Que estratégia preserva o contexto principal?",
+      "options": {
+        "A": "O agente principal lê os 120 arquivos e depois compacta a sessão antes de responder às três perguntas uma a uma.",
+        "B": "Três sessões paralelas, com as transcrições unidas no fim dentro da principal.",
+        "C": "Um subagente para as três perguntas, devolvendo o conteúdo dos arquivos que leu.",
+        "D": "Um subagente por pergunta, cada um devolvendo uma resposta curta com caminhos de arquivo."
+      },
+      "explanation_correct": "A leitura acontece em contextos isolados; o agente principal recebe conclusões e locais em que agir.",
+      "explanation_wrong": {
+        "A": "Enche o contexto e pode perder detalhes.",
+        "B": "As transcrições trazem todo o ruído.",
+        "C": "O volume volta para o contexto principal."
+      },
+      "key_concept": "Subagentes isolam a leitura; devolvem conclusões e caminhos.",
+      "memory_tip": "Leia lá, conclua aqui.",
+      "common_trap": "Delegar e trazer todo o conteúdo de volta."
+    }
+  },
+  {
+    "id": "ccar-d5-045",
+    "domain": 5,
+    "topic": "5.6",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Three subagents feed the final report: one collects prices, another reads news and the third evaluates studies. Today, the three return free prose, and the report loses figures and sources. Which output contract is the most suitable?",
+    "options": {
+      "A": "Common fields for claim and confidence, with the sources listed at the end of each answer.",
+      "B": "Common fields for claim, source, date and confidence, with prices in tables and news in short prose.",
+      "C": "A table for the three, so that the synthesis step receives one uniform format.",
+      "D": "Free prose for the three, with a request to mention the sources whenever it is possible."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The contract fixes what cannot be lost, claim tied to source, and lets each type of content keep its natural format.",
+    "explanation_wrong": {
+      "A": "The link between each claim and its source is lost.",
+      "C": "News and study evaluations lose nuance in cells.",
+      "D": "It is what exists today, with a weaker wording of the same request."
+    },
+    "key_concept": "Structured claim-source mapping + format suited to the content.",
+    "memory_tip": "Claim carries its source.",
+    "common_trap": "Standardizing format and losing provenance.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Três subagentes alimentam o relatório final: um coleta preços, outro lê notícias e o terceiro avalia estudos. Hoje os três devolvem prosa livre, e o relatório perde números e fontes. Qual contrato de saída é o mais adequado?",
+      "options": {
+        "A": "Campos comuns de afirmação e confiança, com as fontes listadas no fim de cada resposta.",
+        "B": "Campos comuns de afirmação, fonte, data e confiança, com preços em tabela e notícias em prosa curta.",
+        "C": "Uma tabela para os três, para a etapa de síntese receber um formato uniforme.",
+        "D": "Prosa livre para os três, com um pedido para citar as fontes sempre que for possível."
+      },
+      "explanation_correct": "O contrato fixa o que não pode se perder, a afirmação ligada à fonte, e deixa cada tipo de conteúdo no formato natural.",
+      "explanation_wrong": {
+        "A": "Perde-se a ligação entre cada afirmação e a fonte.",
+        "C": "Notícias e avaliações de estudos perdem nuance em células.",
+        "D": "É o que existe hoje, com uma redação mais fraca do mesmo pedido."
+      },
+      "key_concept": "Mapeamento estruturado afirmação-fonte + formato adequado ao conteúdo.",
+      "memory_tip": "A afirmação carrega a fonte.",
+      "common_trap": "Padronizar o formato e perder a proveniência."
+    }
+  },
+  {
+    "id": "ccar-d5-046",
+    "domain": 5,
+    "topic": "5.6",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A web subagent returns “the sector grew 12% [source 3]” and the synthesis step merges the findings of four subagents, each with its own numbering. In the final report, several citations point to the wrong document. What fix goes to the cause?",
+    "options": {
+      "A": "Have each finding carry the source's URL, title and date, and number them after the merge.",
+      "B": "Have each subagent start its numbering at a different hundred: 100, 200, 300, 400.",
+      "C": "Have the report list the sources at the end, without linking them to each claim.",
+      "D": "Have the synthesis step check the numbering of the citations once again before delivery."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Local numbers lose meaning outside the subagent. The full identity of the source has to travel with the claim.",
+    "explanation_wrong": {
+      "B": "It is fragile and still separates the claim from the source data.",
+      "C": "It gives up traceability.",
+      "D": "Without the original link, it cannot know which one is right."
+    },
+    "key_concept": "Pass the source itself, not a local reference.",
+    "memory_tip": "Number at the end, source from the start.",
+    "common_trap": "Numbering before merging.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um subagente de web devolve “o setor cresceu 12% [fonte 3]”, e a síntese une os achados de quatro subagentes, cada um com sua numeração. No relatório final, várias citações apontam para o documento errado. Que correção vai à causa?",
+      "options": {
+        "A": "Cada achado levar URL, título e data da fonte, com a numeração feita depois da união.",
+        "B": "Cada subagente começar a numeração em uma centena diferente: 100, 200, 300, 400.",
+        "C": "O relatório listar as fontes no fim, sem ligá-las a cada afirmação.",
+        "D": "A síntese conferir mais uma vez a numeração das citações antes da entrega."
+      },
+      "explanation_correct": "Números locais perdem o sentido fora do subagente. A identidade completa da fonte precisa viajar com a afirmação.",
+      "explanation_wrong": {
+        "B": "É frágil e ainda separa a afirmação dos dados da fonte.",
+        "C": "Abre mão da rastreabilidade.",
+        "D": "Sem o vínculo original, ela não sabe qual é a certa."
+      },
+      "key_concept": "Passe a própria fonte, não uma referência local.",
+      "memory_tip": "Numere no fim, leve a fonte desde o início.",
+      "common_trap": "Numerar antes de unir."
+    }
+  }
+]

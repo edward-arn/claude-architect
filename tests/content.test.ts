@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TOPICS } from '../scripts/topics.mjs';
+import { ASSOCIATE, TOPICS } from '../scripts/topics.mjs';
 
 // The study guide must cover every task statement with the same priority used by the bank.
 test('study guide covers all task statements', () => {
@@ -77,5 +77,31 @@ test('guide topics have the same blocks in both languages, and code tabs match',
         if ('diff' in b) assert.deepEqual(b.diff.variants.map((x: any) => x.label), other[j].diff.variants.map((x: any) => x.label), topic.id);
       });
     });
+  }
+});
+
+test('associate guide covers the 21 skills in both languages', async () => {
+  const { default: associate } = await import('../frontend/src/content/associate/index.ts');
+  const meta = JSON.parse(readFileSync(new URL('../data/meta.json', import.meta.url), 'utf8')).certifications.find((c: any) => c.id === 'ccao-f');
+  const ids = ASSOCIATE.map(t => t.id);
+  for (const lang of ['pt', 'en'] as const) {
+    const guide = associate[lang];
+    const topics = guide.domains.flatMap(d => d.topics);
+    assert.deepEqual(topics.map(x => `${x.id} ${x.priority}`), ASSOCIATE.map(t => `${t.id} ${t.priority}`));
+    assert.deepEqual(guide.weights, meta.domains.map((d: any) => d.weight));
+    assert.equal(guide.names.length, guide.domains.length);
+    // No pair of languages may be left unresolved.
+    assert.ok(!/"pt":"|"en":"/.test(JSON.stringify({ ...guide, videos: {} })), lang);
+    for (const id of ids) {
+      assert.equal(guide.concepts[id].filter(Boolean).length, 3, id);
+      const questions = guide.practice[id].flatMap(b => 'scenario' in b ? [b.scenario] : []);
+      assert.ok(questions.length >= 2, `${id}: at least two worked questions`);
+      for (const s of questions) { assert.equal(s.options.length, 4, id); assert.ok(s.answer >= 0 && s.answer < 4, id); }
+      assert.ok(guide.practice[id].some(b => 'check' in b), `${id}: reflection check`);
+      for (const b of guide.practice[id]) if ('see' in b) for (const ref of b.see) assert.ok(ids.includes(ref) && ref !== id, `${id} → ${ref}`);
+      for (const video of guide.videos[id]) assert.match(video.id, /^[\w-]{11}$/);
+    }
+    // The lab needs an introduction, one tab per name and a troubleshooting section.
+    assert.equal(guide.lab.sections.length, guide.lab.names.length + 2);
   }
 });

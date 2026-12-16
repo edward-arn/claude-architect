@@ -10,6 +10,7 @@ export const LIMITS = {
   'absolute-tell': 0.15,    // share where only wrong options use words like "always" or "never"
   'short-stem': 0.10,       // share of medium and hard questions with a stem under 160 characters
   guess: 0.30,              // accuracy of "drop absolute words, then pick the longest"
+  shortest: 0.35,           // accuracy of "pick the shortest", in the language where it works best
 };
 
 /** Tells found in one question (English text, which is what the checks were calibrated on). */
@@ -33,6 +34,12 @@ export function guess(q) {
   return (kept.length ? kept : entries).sort((a, b) => b[1].length - a[1].length)[0][0];
 }
 
+/** Share of questions whose right option is the shortest one. */
+const shortest = (questions, options) => questions.filter(q => {
+  const entries = Object.entries(options(q));
+  return entries.sort((a, b) => a[1].length - b[1].length)[0][0] === q.correct[0];
+}).length / questions.length;
+
 /** Aggregate report for the bank, with the limits that fail validation. */
 export function report(bank) {
   const flagged = Object.fromEntries(bank.map(q => [q.id, tells(q)]).filter(([, t]) => t.length));
@@ -45,6 +52,7 @@ export function report(bank) {
     'long-correct': share('long-correct'), 'short-distractor': share('short-distractor'),
     'absolute-tell': share('absolute-tell'), 'short-stem': share('short-stem'),
     guess: single.filter(q => guess(q) === q.correct[0]).length / single.length,
+    shortest: Math.max(shortest(single, q => q.options), shortest(single, q => q.pt?.options ?? q.options)),
   };
   const failures = Object.entries(LIMITS).filter(([k, limit]) => rates[k] > limit).map(([k, limit]) => `${k} ${(rates[k] * 100).toFixed(0)}% (limit ${limit * 100}%)`);
   return { flagged, rates, failures };

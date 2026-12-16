@@ -4,7 +4,7 @@ Instruções para agentes de IA (Claude Code e outros) que forem instalar, rodar
 
 ## O que é
 
-App local de estudo para a certificação Claude Certified Architect – Foundations (CCAR-F): guia de conteúdos, 250 questões no estilo da prova, simulados e prova cronometrada. Material **não oficial**, sem questões reais da prova.
+App local de estudo para duas certificações, Claude Certified Associate – Foundations (CCAO-F) e Claude Certified Architect – Foundations (CCAR-F): guia de conteúdos, 500 questões no estilo da prova (210 + 290), simulados e prova cronometrada. A pessoa escolhe o nome e depois a certificação. Material **não oficial**, sem questões reais da prova.
 
 ## Instalar e rodar
 
@@ -54,7 +54,7 @@ docker compose ps
 curl http://localhost:3090/api/health
 ```
 
-Esperado: `postgres`, `backend` e `frontend` saudáveis e `{"ok":true,"questions":250}` (o número cresce se alguém adicionar questões). No PowerShell use `curl.exe` ou `Invoke-RestMethod`. Os serviços podem levar até um minuto.
+Esperado: `postgres`, `backend` e `frontend` saudáveis e `{"ok":true,"questions":500}` (o número cresce se alguém adicionar questões). No PowerShell use `curl.exe` ou `Invoke-RestMethod`. Os serviços podem levar até um minuto.
 
 ### 5. Entregar
 
@@ -75,13 +75,15 @@ Informe a URL local e, se a pessoa quiser usar tablet ou celular, o endereço `h
 | Caminho | Conteúdo |
 |---|---|
 | `frontend/src/main.tsx` | Telas de início, simulados, prova e resultado |
+| `frontend/src/Certifications.tsx`, `cert.ts`, `Official.tsx` | Escolha da certificação e resultado da prova real. O navegador envia `x-certification` em cada pedido |
+| `frontend/src/content/associate/` | Guia do Associate, com português e inglês lado a lado (`b('pt', 'en')`) |
 | `frontend/src/Content.tsx`, `frontend/src/content/` | Guia de estudo. Questões comentadas, reflexões e temas ligados ficam em `content/practice/` (e `content/en/practice/`) |
 | `backend/src/main.ts`, `backend/src/exam.ts` | API; sorteio da prova e nota |
 | `backend/prisma/schema.prisma` | Usuários, temas estudados, questões, tentativas e respostas (PostgreSQL) |
 | `backend/src/feedback.ts` | Regras do feedback de estudo |
 | `data/bank/*.json` | Carga de questões novas (schema no README). A fonte oficial é a tabela `Question` |
 | `labs/` | Agentes do Laboratório (Python). Após editar, regenere `frontend/src/content/labCode.ts`; `npm test` compara. Nunca rode com a conta da pessoa sem pedido |
-| `data/study/`, `data/meta.json` | Flashcards, cheat sheets, domínios e cenários |
+| `data/study/`, `data/study/ccao-f/`, `data/meta.json` | Flashcards e cheat sheets (Architect e Associate); certificações, domínios e cenários |
 | `scripts/` | Validador, detector de pistas nas opções (`quality.mjs`), sincronização de questões com o banco (`sync-questions.mjs`), reescrita em lote mantendo as letras (`apply-rewrites.py`) e priorização de temas |
 | `docs/` | Fontes e temas high-yield |
 
@@ -90,6 +92,8 @@ Stack: React + Vite + Tailwind (nginx), NestJS + Prisma, PostgreSQL, Docker Comp
 ## Ao alterar o projeto
 
 - Questões novas: adicionar em `data/bank/` com `id` inédito, rodar `npm run validate` e `docker compose restart backend`.
+- Questão do Associate: `"cert": "ccao-f"`, `scenario` vazio e tópico `A1.1` a `A6.3`. Sem `cert`, a questão é do Architect.
+- O relatório oficial de nota tem foto e dados pessoais: nunca versione o PDF nem escreva a nota da pessoa em arquivos do repositório.
 - Correção de questão existente: editar o JSON, `npm run validate` e `node scripts/sync-questions.mjs | docker compose exec -T postgres psql -U ccarf -d ccarf -v ON_ERROR_STOP=1` (o JSON sozinho não sobrescreve o banco). Peça autorização antes de alterar dados. Não troque a letra correta de questão já respondida.
 - Estilo de prova: enunciado concreto no cenário, opções de tamanho parecido, sem palavras absolutas só nas erradas. O validador falha se as pistas passarem dos limites.
 - Código ou conteúdo do guia: `npm test` e `docker compose up -d --build`.

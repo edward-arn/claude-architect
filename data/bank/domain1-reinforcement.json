@@ -1,0 +1,522 @@
+[
+  {
+    "id": "ccar-d1-068",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your research system receives three kinds of work: translating a finished report into four languages, checking a claim whose next query depends on the last finding, and surveying a broad topic whose subtopics are unknown until a first search. Which assignment of patterns fits?",
+    "options": {
+      "A": "Translation with a coordinator that delegates, claim checking in parallel, broad survey in sequence.",
+      "B": "A fixed sequence for the three, so that each result can be reviewed before the next step begins.",
+      "C": "A coordinator with parallel subagents for the three, so that a single architecture has to be maintained.",
+      "D": "Translation in parallel, claim checking in sequence, broad survey with a coordinator that delegates."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Independent units run in parallel; dependent steps run in sequence; when the subtasks are not known in advance, a coordinator decides them at run time.",
+    "explanation_wrong": {
+      "A": "Checking depends on prior findings, and the survey needs dynamic decomposition.",
+      "B": "It wastes time on independent translations and cannot adapt to an unknown topic.",
+      "C": "It adds cost and latency to work with a known structure."
+    },
+    "key_concept": "Dependencies choose the pattern: none = parallel, chained = sequential, unknown = coordinator.",
+    "memory_tip": "Independent, dependent, unknown.",
+    "common_trap": "Choosing one architecture for all workloads.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Seu sistema de pesquisa recebe três tipos de trabalho: traduzir um relatório pronto para quatro idiomas, checar uma afirmação cuja próxima busca depende do último achado e mapear um tema amplo cujos subtemas só aparecem depois de uma primeira busca. Que atribuição de padrões se encaixa?",
+      "options": {
+        "A": "Tradução com um coordenador que delega, checagem em paralelo, mapeamento amplo em sequência.",
+        "B": "Uma sequência fixa para os três, para revisar cada resultado antes de a próxima etapa começar.",
+        "C": "Um coordenador com subagentes paralelos para os três, para manter uma única arquitetura.",
+        "D": "Tradução em paralelo, checagem em sequência, mapeamento amplo com um coordenador que delega."
+      },
+      "explanation_correct": "Unidades independentes rodam em paralelo; etapas dependentes, em sequência; quando as subtarefas não são conhecidas de antemão, um coordenador as decide durante a execução.",
+      "explanation_wrong": {
+        "A": "A checagem depende de achados anteriores, e o mapeamento pede decomposição dinâmica.",
+        "B": "Perde tempo em traduções independentes e não se adapta a um tema desconhecido.",
+        "C": "Acrescenta custo e latência a trabalho de estrutura conhecida."
+      },
+      "key_concept": "As dependências escolhem o padrão: nenhuma = paralelo, encadeada = sequência, desconhecida = coordenador.",
+      "memory_tip": "Independente, dependente, desconhecido.",
+      "common_trap": "Escolher uma só arquitetura para todo trabalho."
+    }
+  },
+  {
+    "id": "ccar-d1-069",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Each invoice goes through the same three steps: extract the fields, validate them against the order, and write a summary for the accountant. Each step needs the output of the previous one. A developer proposes a coordinator with three subagents. What do you recommend?",
+    "options": {
+      "A": "Three parallel calls over the invoice, merged by a fourth call.",
+      "B": "One call with the three steps, repeated until two runs agree.",
+      "C": "A sequential chain with a check between steps.",
+      "D": "The coordinator, since three steps call for three specialized agents."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The steps are fixed and dependent, so a chain is simpler, cheaper and easier to check than a coordinator.",
+    "explanation_wrong": {
+      "A": "Validation and summary depend on the previous output.",
+      "B": "It loses the intermediate check and pays for repetition.",
+      "D": "The number of steps does not create a need for dynamic delegation."
+    },
+    "key_concept": "Known, dependent steps: prompt chaining.",
+    "memory_tip": "Fixed path, no coordinator needed.",
+    "common_trap": "Using multi-agent for a fixed pipeline.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Cada fatura passa pelas mesmas três etapas: extrair os campos, validá-los contra o pedido e escrever um resumo para a contabilidade. Cada etapa precisa da saída da anterior. Um desenvolvedor propõe um coordenador com três subagentes. O que você recomenda?",
+      "options": {
+        "A": "Três chamadas paralelas sobre a fatura, unidas por uma quarta.",
+        "B": "Uma chamada com as três etapas, repetida até duas execuções coincidirem.",
+        "C": "Uma cadeia sequencial com checagem entre as etapas.",
+        "D": "O coordenador, já que três etapas pedem três agentes especializados."
+      },
+      "explanation_correct": "As etapas são fixas e dependentes, e uma cadeia é mais simples, barata e fácil de checar que um coordenador.",
+      "explanation_wrong": {
+        "A": "Validação e resumo dependem da saída anterior.",
+        "B": "Perde a checagem intermediária e paga pela repetição.",
+        "D": "O número de etapas não cria necessidade de delegação dinâmica."
+      },
+      "key_concept": "Etapas conhecidas e dependentes: encadeamento.",
+      "memory_tip": "Caminho fixo dispensa coordenador.",
+      "common_trap": "Usar multiagente num pipeline fixo."
+    }
+  },
+  {
+    "id": "ccar-d1-070",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A customer message can contain up to three unrelated issues, for example a late parcel, a double charge and a password problem. Today, one agent handles them one after the other, and replies take 40 seconds. Which change reduces latency and still gives the customer one coherent reply?",
+    "options": {
+      "A": "Split the message into issues, investigate them in parallel with shared customer facts, then write one reply.",
+      "B": "Keep one agent in sequence and shorten its system prompt until the replies are faster.",
+      "C": "Investigate the issues in parallel and send the customer each answer as soon as it is ready.",
+      "D": "Answer the first issue and ask the customer to open a new conversation for the others."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The issues are independent, so they can be investigated together. A final synthesis keeps the reply coherent.",
+    "explanation_wrong": {
+      "B": "The time is spent in serial tool calls.",
+      "C": "The customer would get fragmented and possibly conflicting replies.",
+      "D": "It harms first-contact resolution."
+    },
+    "key_concept": "Parallel investigation, single synthesis.",
+    "memory_tip": "Split, look up together, answer once.",
+    "common_trap": "Parallelizing the answer instead of the investigation.",
+    "references": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Uma mensagem de cliente pode trazer até três problemas sem relação, como uma entrega atrasada, uma cobrança dupla e um problema de senha. Hoje um agente trata um depois do outro, e a resposta leva 40 segundos. Que mudança reduz a latência e ainda dá ao cliente uma resposta coerente?",
+      "options": {
+        "A": "Separar a mensagem em problemas, investigá-los em paralelo com os dados do cliente e redigir uma só resposta.",
+        "B": "Manter um agente em sequência e encurtar o prompt de sistema até as respostas ficarem mais rápidas.",
+        "C": "Investigar os problemas em paralelo e enviar ao cliente cada resposta assim que ficar pronta.",
+        "D": "Responder ao primeiro problema e pedir que o cliente abra outra conversa para os demais."
+      },
+      "explanation_correct": "Os problemas são independentes e podem ser investigados juntos. Uma síntese final mantém a resposta coerente.",
+      "explanation_wrong": {
+        "B": "O tempo é gasto em chamadas de ferramenta em série.",
+        "C": "O cliente receberia respostas fragmentadas e talvez conflitantes.",
+        "D": "Prejudica a resolução no primeiro contato."
+      },
+      "key_concept": "Investigação paralela, síntese única.",
+      "memory_tip": "Separe, consulte junto, responda uma vez.",
+      "common_trap": "Paralelizar a resposta em vez da investigação."
+    }
+  },
+  {
+    "id": "ccar-d1-071",
+    "domain": 1,
+    "topic": "1.2",
+    "scenario": "devprod",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An engineering-productivity coordinator delegates to an API subagent and a database subagent. Both finish well, but the API code expects `customerId` and the migration creates `client_ref`. Each subagent made a reasonable choice on its own. What fix addresses the cause?",
+    "options": {
+      "A": "Have the subagents message each other while they work, so that they can agree on the names.",
+      "B": "Give each subagent the complete transcript of the other one after it has finished.",
+      "C": "Add a final subagent that compares the two results and renames whatever is different.",
+      "D": "Have the coordinator settle the shared interface first and pass it to both subagents."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Parallel workers cannot see each other's decisions. Shared decisions have to be made before the split and sent to both.",
+    "explanation_wrong": {
+      "A": "It bypasses the coordinator and makes decisions hard to trace.",
+      "B": "It arrives too late to guide the work.",
+      "C": "It repairs each mismatch after the fact; the cause remains."
+    },
+    "key_concept": "Decide shared contracts before parallel delegation.",
+    "memory_tip": "Contract first, then split.",
+    "common_trap": "Expecting isolated subagents to converge.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um coordenador de produtividade de engenharia delega a um subagente de API e a um de banco de dados. Os dois terminam bem, mas o código da API espera `customerId` e a migração cria `client_ref`. Cada um fez uma escolha razoável sozinho. Que correção trata a causa?",
+      "options": {
+        "A": "Os subagentes trocarem mensagens enquanto trabalham, para entrarem em acordo sobre os nomes.",
+        "B": "Cada subagente receber a transcrição completa do outro depois de ele terminar.",
+        "C": "Um subagente final comparar os dois resultados e renomear o que estiver diferente.",
+        "D": "O coordenador definir antes a interface comum e passá-la aos dois subagentes."
+      },
+      "explanation_correct": "Trabalhadores paralelos não veem as decisões uns dos outros. Decisões comuns precisam ser tomadas antes da divisão e enviadas aos dois.",
+      "explanation_wrong": {
+        "A": "Contorna o coordenador e torna as decisões difíceis de rastrear.",
+        "B": "Chega tarde demais para orientar o trabalho.",
+        "C": "Conserta cada divergência depois; a causa permanece."
+      },
+      "key_concept": "Defina contratos comuns antes de delegar em paralelo.",
+      "memory_tip": "Contrato primeiro, divisão depois.",
+      "common_trap": "Esperar que subagentes isolados convirjam."
+    }
+  },
+  {
+    "id": "ccar-d1-072",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In your research system, the `AgentDefinition` of the synthesis subagent omits the `tools` field. In the logs, it runs new web searches instead of writing from the findings it was given. Why does this happen, and what is the fix?",
+    "options": {
+      "A": "The findings are too long; shorten them so that the subagent has no need to search.",
+      "B": "Without `tools`, it has none and improvises the searches; declare web search in the list.",
+      "C": "Without `tools`, it inherits all of them; list just the ones that synthesis needs.",
+      "D": "The `description` is too vague; rewrite it so that the coordinator delegates less to it."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "When `tools` is omitted, the subagent inherits the available tools. An explicit list gives it least privilege and keeps it in its role.",
+    "explanation_wrong": {
+      "A": "It would still have access to search.",
+      "B": "Omitting the field means inheriting, not having none.",
+      "D": "The description affects when it is chosen, not which tools it can use."
+    },
+    "key_concept": "Omitted `tools` = inherits all. Declare the minimum.",
+    "memory_tip": "No list, full inheritance.",
+    "common_trap": "Believing that omission means restriction.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "No seu sistema de pesquisa, o `AgentDefinition` do subagente de síntese omite o campo `tools`. Nos logs, ele faz novas buscas na web em vez de escrever a partir dos achados recebidos. Por que isso acontece, e qual a correção?",
+      "options": {
+        "A": "Os achados estão longos; encurte-os para o subagente não ter necessidade de buscar.",
+        "B": "Sem `tools`, ele não tem nenhuma e improvisa as buscas; declare a busca na web na lista.",
+        "C": "Sem `tools`, ele herda todas; liste apenas as que a síntese precisa.",
+        "D": "A `description` está vaga; reescreva-a para o coordenador delegar menos a ele."
+      },
+      "explanation_correct": "Quando `tools` é omitido, o subagente herda as ferramentas disponíveis. Uma lista explícita lhe dá o privilégio mínimo e o mantém no papel.",
+      "explanation_wrong": {
+        "A": "Ele continuaria com acesso à busca.",
+        "B": "Omitir o campo significa herdar, não ficar sem nenhuma.",
+        "D": "A descrição afeta quando ele é escolhido, não quais ferramentas pode usar."
+      },
+      "key_concept": "`tools` omitido = herda todas. Declare o mínimo.",
+      "memory_tip": "Sem lista, herança total.",
+      "common_trap": "Achar que omitir é restringir."
+    }
+  },
+  {
+    "id": "ccar-d1-073",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Your CI pipeline has a `test-analyst` subagent. It should read code and run the test suite, but it once “fixed” a failing test by editing the source. Its prompt already says “do not edit files”. Which definition prevents this and still lets it do its job?",
+    "options": {
+      "A": "The same `tools`, with “do not edit files” moved to the first line and written in capitals.",
+      "B": "`tools` with Read, Grep and Glob, so that it has no way to change a file or run a command.",
+      "C": "The same `tools`, with a second subagent that undoes the edits after each of its runs.",
+      "D": "`tools` with Read, Grep, Glob and Bash, and a hook or rule that limits Bash to the test command."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Removing Edit and Write takes away direct editing, but Bash could still write files. Limiting the commands closes that path.",
+    "explanation_wrong": {
+      "A": "It is still a request, not a restriction.",
+      "B": "It could no longer run the test suite.",
+      "C": "It repairs the effect and leaves the permission."
+    },
+    "key_concept": "Restrict by tools and permissions, not by prompt; remember that Bash can write.",
+    "memory_tip": "Edit removed? Look at Bash.",
+    "common_trap": "Forgetting that Bash bypasses the removal of Edit.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Seu pipeline de CI tem um subagente `test-analyst`. Ele deve ler código e rodar a suíte de testes, mas uma vez “corrigiu” um teste que falhava editando o código-fonte. O prompt já diz “não edite arquivos”. Que definição impede isso e ainda permite que ele trabalhe?",
+      "options": {
+        "A": "As mesmas `tools`, com “não edite arquivos” na primeira linha e escrito em maiúsculas.",
+        "B": "`tools` com Read, Grep e Glob, para ele não ter como alterar um arquivo nem rodar comandos.",
+        "C": "As mesmas `tools`, com um segundo subagente que desfaça as edições depois de cada execução.",
+        "D": "`tools` com Read, Grep, Glob e Bash, e um hook ou regra que limite o Bash ao comando de testes."
+      },
+      "explanation_correct": "Retirar Edit e Write elimina a edição direta, mas o Bash ainda poderia gravar arquivos. Limitar os comandos fecha esse caminho.",
+      "explanation_wrong": {
+        "A": "Continua sendo um pedido, não uma restrição.",
+        "B": "Ele deixaria de conseguir rodar a suíte de testes.",
+        "C": "Conserta o efeito e mantém a permissão."
+      },
+      "key_concept": "Restrinja por ferramentas e permissões, não por prompt; lembre que o Bash grava.",
+      "memory_tip": "Tirou o Edit? Olhe o Bash.",
+      "common_trap": "Esquecer que o Bash contorna a retirada do Edit."
+    }
+  },
+  {
+    "id": "ccar-d1-074",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "extraction",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A coordinator sends its validation subagent the whole conversation history, 90,000 tokens, “so that nothing is missing”. The subagent only needs to check ten extracted values against one contract page. It is slow and sometimes validates values from another contract. What should it receive?",
+    "options": {
+      "A": "The whole history, with a request to concentrate on the last contract mentioned in it.",
+      "B": "The ten values, the contract page, the validation rules and the expected output format.",
+      "C": "A summary of the history, written by the coordinator in one paragraph of prose.",
+      "D": "The ten values, since it can ask the coordinator for anything else that it needs."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Context for a subagent should be complete for its task and free of everything else.",
+    "explanation_wrong": {
+      "A": "The noise that causes the mix-up remains.",
+      "C": "Exact values and the page may be lost.",
+      "D": "A subagent has no back-and-forth dialogue during its run."
+    },
+    "key_concept": "Scope the context: complete for the task, nothing more.",
+    "memory_tip": "Enough to work, nothing to confuse.",
+    "common_trap": "Treating more context as safer context.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um coordenador envia ao subagente de validação todo o histórico da conversa, 90.000 tokens, “para não faltar nada”. O subagente só precisa conferir dez valores extraídos contra uma página de contrato. É lento e às vezes valida valores de outro contrato. O que ele deve receber?",
+      "options": {
+        "A": "O histórico completo, com um pedido para se concentrar no último contrato citado nele.",
+        "B": "Os dez valores, a página do contrato, as regras de validação e o formato de saída esperado.",
+        "C": "Um resumo do histórico, escrito pelo coordenador em um parágrafo de prosa.",
+        "D": "Os dez valores, já que ele pode pedir ao coordenador qualquer outra coisa de que precise."
+      },
+      "explanation_correct": "O contexto de um subagente deve ser completo para a tarefa dele e livre do resto.",
+      "explanation_wrong": {
+        "A": "O ruído que causa a confusão permanece.",
+        "C": "Valores exatos e a página podem se perder.",
+        "D": "Um subagente não dialoga com o coordenador durante a execução."
+      },
+      "key_concept": "Delimite o contexto: completo para a tarefa, nada além.",
+      "memory_tip": "O bastante para trabalhar, nada para confundir.",
+      "common_trap": "Tratar mais contexto como contexto mais seguro."
+    }
+  },
+  {
+    "id": "ccar-d1-075",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The team defines a `migration-expert` subagent with the prompt “You are a world-class expert in migrations.” The coordinator seldom chooses it, and when it does, the answers come in a different structure each time. Which TWO changes address these two problems?",
+    "options": {
+      "A": "State in its prompt the role's scope, the steps and the output structure.",
+      "B": "Write a `description` that says which tasks it handles and when to use it.",
+      "C": "Give it all the tools of the coordinator, so that it becomes a more attractive choice.",
+      "D": "Switch it to the most capable model, which would standardize the answers by itself.",
+      "E": "Strengthen the praise in the prompt, citing the best-known migration specialists."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "The coordinator selects by `description`; the subagent's behavior comes from its prompt. Each symptom has its own field.",
+    "explanation_wrong": {
+      "C": "Selection depends on the description, not on the number of tools.",
+      "D": "The output structure has not been specified.",
+      "E": "Reputation does not define scope or format."
+    },
+    "key_concept": "`description` = when to use; `prompt` = how to act.",
+    "memory_tip": "Not chosen? Description. Inconsistent? Prompt.",
+    "common_trap": "Fixing selection problems in the prompt.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O time define um subagente `migration-expert` com o prompt “Você é um especialista de nível mundial em migrações.” O coordenador raramente o escolhe e, quando escolhe, as respostas vêm com uma estrutura diferente a cada vez. Quais DUAS mudanças tratam esses dois problemas?",
+      "options": {
+        "A": "Definir no prompt o escopo do papel, as etapas e a estrutura da saída.",
+        "B": "Escrever uma `description` que diga quais tarefas ele trata e quando usá-lo.",
+        "C": "Dar a ele todas as ferramentas do coordenador, para ser uma escolha mais atraente.",
+        "D": "Passá-lo ao modelo mais capaz, que padronizaria as respostas por conta própria.",
+        "E": "Reforçar o elogio no prompt, citando os especialistas em migração mais conhecidos."
+      },
+      "explanation_correct": "O coordenador seleciona pela `description`; o comportamento do subagente vem do prompt. Cada sintoma tem seu campo.",
+      "explanation_wrong": {
+        "C": "A seleção depende da descrição, não do número de ferramentas.",
+        "D": "A estrutura da saída não foi especificada.",
+        "E": "Reputação não define escopo nem formato."
+      },
+      "key_concept": "`description` = quando usar; `prompt` = como agir.",
+      "memory_tip": "Não é escolhido? Descrição. Inconsistente? Prompt.",
+      "common_trap": "Corrigir a seleção mexendo no prompt."
+    }
+  },
+  {
+    "id": "ccar-d1-076",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A refunds subagent in your support system receives only “Process the refund for this customer.” It then calls `get_customer` again, asks for the order number that the customer has already given, and once picked the wrong order. What should the coordinator change?",
+    "options": {
+      "A": "Add to the refunds subagent's prompt that it must not ask for information twice.",
+      "B": "Let the subagent read the coordinator's conversation, where the order number has already been given.",
+      "C": "Pass the verified customer ID, the order ID, the amount, the reason and the policy limits in the prompt.",
+      "D": "Raise the subagent's turn limit, so that it has time to find the correct order."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Subagents start with an isolated context. Structured facts in the delegation prompt avoid repeated calls and wrong guesses.",
+    "explanation_wrong": {
+      "A": "It would still lack the data.",
+      "B": "A subagent does not see that history; the data must be passed.",
+      "D": "More attempts do not supply the missing facts."
+    },
+    "key_concept": "Delegation = task + facts + limits.",
+    "memory_tip": "What you do not pass, it does not know.",
+    "common_trap": "Assuming shared memory with the coordinator.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um subagente de reembolsos do seu suporte recebe apenas “Processe o reembolso deste cliente.” Ele então chama `get_customer` de novo, pede o número do pedido que o cliente já informou e uma vez escolheu o pedido errado. O que o coordenador deve mudar?",
+      "options": {
+        "A": "Acrescentar ao prompt do subagente de reembolsos que ele não deve pedir dados duas vezes.",
+        "B": "Deixar o subagente ler a conversa do coordenador, em que o número do pedido já foi informado.",
+        "C": "Passar no prompt o ID verificado do cliente, o ID do pedido, o valor, o motivo e os limites da política.",
+        "D": "Aumentar o limite de turnos do subagente, para ele ter tempo de achar o pedido certo."
+      },
+      "explanation_correct": "Subagentes começam com contexto isolado. Fatos estruturados no prompt de delegação evitam chamadas repetidas e palpites errados.",
+      "explanation_wrong": {
+        "A": "Os dados continuariam faltando.",
+        "B": "Um subagente não vê esse histórico; os dados precisam ser passados.",
+        "D": "Mais tentativas não fornecem os fatos que faltam."
+      },
+      "key_concept": "Delegação = tarefa + fatos + limites.",
+      "memory_tip": "O que você não passa, ele não sabe.",
+      "common_trap": "Supor memória comum com o coordenador."
+    }
+  },
+  {
+    "id": "ccar-d1-077",
+    "domain": 1,
+    "topic": "1.3",
+    "scenario": "devprod",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "For a productivity tool, you need a subagent that explores the code and answers questions about it, with no risk of changes. Which set of tools gives it what it needs and nothing else?",
+    "options": {
+      "A": "Read, Edit and Write.",
+      "B": "Read, Grep, Glob and Bash.",
+      "C": "The same set as the main agent.",
+      "D": "Read, Grep and Glob."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Reading and searching are enough to explore. Least privilege rules out accidental changes.",
+    "explanation_wrong": {
+      "A": "Edit and Write change files, and search is missing.",
+      "B": "Bash can change files and run commands.",
+      "C": "It includes tools that make changes."
+    },
+    "key_concept": "Explorer subagent: read-only tools.",
+    "memory_tip": "Read, search, stop there.",
+    "common_trap": "Including Bash “just in case”.",
+    "references": [
+      "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Para uma ferramenta de produtividade, você precisa de um subagente que explore o código e responda a perguntas sobre ele, sem risco de alterações. Que conjunto de ferramentas lhe dá o necessário e nada além?",
+      "options": {
+        "A": "Read, Edit e Write.",
+        "B": "Read, Grep, Glob e Bash.",
+        "C": "O mesmo conjunto do agente principal.",
+        "D": "Read, Grep e Glob."
+      },
+      "explanation_correct": "Ler e buscar bastam para explorar. O privilégio mínimo descarta alterações acidentais.",
+      "explanation_wrong": {
+        "A": "Edit e Write alteram arquivos, e falta a busca.",
+        "B": "O Bash pode alterar arquivos e rodar comandos.",
+        "C": "Inclui ferramentas que fazem alterações."
+      },
+      "key_concept": "Subagente explorador: ferramentas só de leitura.",
+      "memory_tip": "Ler, buscar e parar aí.",
+      "common_trap": "Incluir o Bash “por garantia”."
+    }
+  }
+]

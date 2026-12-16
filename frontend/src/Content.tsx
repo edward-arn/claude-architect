@@ -1,9 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { request } from './api';
-import { guide } from './content';
+import { current } from './content';
 import { lang, t } from './i18n';
-import type { Block, Topic } from './content/types';
-import { videos, type Video } from './content/videos';
+import type { Block, Topic, Video } from './content/types';
 import Quiz from './Quiz';
 import Lab from './Lab';
 import './content.css';
@@ -14,10 +13,7 @@ const rich = (text: string) => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part,
 
 const callout = () => ({ key: t('🔑 Conceito-chave', '🔑 Key concept'), trap: t('⚠️ Pegadinha', '⚠️ Trap'), tip: t('💡 Dica', '💡 Tip'), note: t('📌 Atenção', '📌 Note') });
 const priority = () => ({ high: t('Prioridade alta', 'High priority'), medium: t('Prioridade média', 'Medium priority'), low: t('Prioridade baixa', 'Low priority') });
-const WEIGHTS = [27, 18, 20, 20, 15];
-const COLORS = ['#c6613f', '#7a6a9b', '#4d7a8c', '#6b8043', '#b08a2e'];
-const names = () => lang === 'pt' ? ['Arquitetura agêntica', 'Ferramentas e MCP', 'Claude Code', 'Prompt e saída estruturada', 'Contexto e confiabilidade']
-  : ['Agentic architecture', 'Tools and MCP', 'Claude Code', 'Prompting and structured output', 'Context and reliability'];
+const COLORS = ['#c6613f', '#7a6a9b', '#4d7a8c', '#6b8043', '#b08a2e', '#a34a6b'];
 
 /** Opens another page of the guide; used by 'see also' links. */
 const OpenPage = createContext<(page: string) => void>(() => {});
@@ -61,7 +57,7 @@ function Scenario({ s }: { s: Extract<Block, { scenario: unknown }>['scenario'] 
 
 function See({ ids }: { ids: string[] }) {
   const open = useContext(OpenPage);
-  const { domains } = guide[lang];
+  const { domains } = current(lang);
   const title = (id: string) => domains.flatMap(d => d.topics).find(x => x.id === id)?.title ?? id;
   return <p className="see"><b>{t('Ligado a', 'Related')}:</b> {ids.map(id => <button key={id} className="badge link" onClick={() => open(id)}>{id} · {title(id)}</button>)}</p>;
 }
@@ -96,13 +92,13 @@ const Blocks = ({ blocks }: { blocks: Block[] }) => <>{blocks.map((b, i) => <Vie
 
 function WeightChart() {
   let offset = 25;
-  const NAMES = names();
+  const { names: NAMES, weights: WEIGHTS, items } = current(lang);
   return <section className="card chart"><h2>{t('Peso de cada domínio', 'Weight of each domain')}</h2><div className="chart-body">
     <svg viewBox="0 0 42 42" role="img" aria-label={WEIGHTS.map((w, i) => `${NAMES[i]} ${w}%`).join(', ')}>
       {WEIGHTS.map((w, i) => { const segment = <circle key={i} cx="21" cy="21" r="15.915" fill="none" stroke={COLORS[i]} strokeWidth="7" strokeDasharray={`${w - 0.6} ${100 - w + 0.6}`} strokeDashoffset={offset} />; offset -= w; return segment; })}
-      <text x="21" y="22" textAnchor="middle" fontSize="5">{t('60 itens', '60 items')}</text>
+      <text x="21" y="22" textAnchor="middle" fontSize="5">{items} {t('itens', 'items')}</text>
     </svg>
-    <ul>{WEIGHTS.map((w, i) => <li key={i}><i style={{ background: COLORS[i] }} />D{i + 1} · {NAMES[i]} <b>{w}%</b> <small>≈ {Math.round(w * 0.6)} {t('questões', 'questions')}</small></li>)}</ul>
+    <ul>{WEIGHTS.map((w, i) => <li key={i}><i style={{ background: COLORS[i] }} />D{i + 1} · {NAMES[i]} <b>{w}%</b> <small>≈ {Math.round(w * items / 100)} {t('questões', 'questions')}</small></li>)}</ul>
   </div></section>;
 }
 
@@ -111,13 +107,13 @@ function VideoCard({ video }: { video: Video }) {
   const [open, setOpen] = useState(false);
   const captions = lang === 'pt' ? '&hl=pt-BR&cc_load_policy=1&cc_lang_pref=pt' : '';
   return <div className="video">
-    <button aria-expanded={open} onClick={() => setOpen(!open)}><i aria-hidden="true">{open ? '✕' : '▶'}</i><span>{video.title}<small>{video.channel} · {video.min} min · {t('áudio em inglês', 'in English')}</small></span></button>
+    <button aria-expanded={open} onClick={() => setOpen(!open)}><i aria-hidden="true">{open ? '✕' : '▶'}</i><span>{video.title}<small>{video.channel} · {video.min} min · {video.pt ? t('em português', 'in Portuguese') : t('áudio em inglês', 'in English')}</small></span></button>
     {video.note && <p>{t(...video.note)}</p>}
     {open && <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0${captions}`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
   </div>;
 }
 
-function TopicCard({ topic, concept, practice, done, toggle }: { topic: Topic; concept: [string, string, string]; practice: Block[]; done: boolean; toggle: () => void }) {
+function TopicCard({ topic, concept, practice, videos, done, toggle }: { videos: Video[]; topic: Topic; concept: [string, string, string]; practice: Block[]; done: boolean; toggle: () => void }) {
   return <article className={'card topic' + (done ? ' done' : '')}>
     <header><span className="topic-id">{topic.id}</span><div><h2>{topic.title}</h2><span className={'badge ' + topic.priority}>{priority()[topic.priority]}</span></div></header>
     <p className="summary">{rich(topic.summary)}</p>
@@ -125,9 +121,9 @@ function TopicCard({ topic, concept, practice, done, toggle }: { topic: Topic; c
       {[t('O que é e por quê', 'What it is and why'), t('Quando usar (e quando não)', 'When to use it (and when not)'), t('No dia a dia', 'In everyday life')].map((title, i) => <p key={title}><b>{title}</b>{rich(concept[i])}</p>)}
     </section>
     <Blocks blocks={topic.blocks} />
-    {videos[topic.id] && <section className="videos"><h3>{t('Depois de ler, assista', 'After reading, watch')}</h3>
+    {videos.length > 0 && <section className="videos"><h3>{t('Depois de ler, assista', 'After reading, watch')}</h3>
       <p>{t('Vídeos complementares, não são material oficial da prova. Precisam de internet.', 'Complementary videos, not official exam material. They need internet access.')}</p>
-      {videos[topic.id].map(video => <VideoCard key={video.id} video={video} />)}
+      {videos.map(video => <VideoCard key={video.id} video={video} />)}
     </section>}
     {practice.length > 0 && <section className="practice"><h3>{t('Pratique como na prova', 'Practice like the exam')}</h3>
       <p>{t('Situações inéditas no estilo da prova. Pense antes de escolher: as alternativas erradas costumam funcionar, mas não são as mais confiáveis.', 'New exam-style situations. Think before you pick: the wrong options usually work, but they are not the most reliable.')}</p>
@@ -148,10 +144,9 @@ export default function Content({ start, openMaterial, practice }: { start?: str
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState('');
   const [query, setQuery] = useState('');
-  const { domains, concepts, practice: worked, overview, scenarios, glossary, tips } = guide[lang];
-  const NAMES = names();
+  const { domains, concepts, practice: worked, overview, scenarios, glossary, tips, videos, lab, code, weights: WEIGHTS, names: NAMES } = current(lang);
   const topics = domains.flatMap(d => d.topics);
-  const load = () => { request('studied').then((list: string[]) => { setStudied(list); setLoaded(true); setFailed(''); })
+  const load = () => { request('studied').then((list: string[]) => { setStudied(list.filter(id => topics.some(topic => topic.id === id))); setLoaded(true); setFailed(''); })
     .catch((error: Error) => setFailed(t('Não foi possível carregar seu progresso: ', 'Could not load your progress: ') + error.message)); };
   useEffect(load, []);
   // Shown at once; undone if the server did not record it.
@@ -168,12 +163,12 @@ export default function Content({ start, openMaterial, practice }: { start?: str
   const topic = domain?.topics.find(x => x.id === page);
   const labels: Record<string, string> = { overview: t('Visão geral', 'Overview'), scenarios: t('Cenários', 'Scenarios'), lab: t('Laboratório', 'Lab'), glossary: t('Glossário', 'Glossary'), tips: t('Dicas de quem fez', 'Exam-taker tips') };
   const label = (key: Page) => labels[key] ?? `${key} ${topics.find(x => x.id === key)?.title}`;
-  const order: Page[] = ['overview', ...topics.map(x => x.id), 'scenarios', 'lab', 'glossary', 'tips'];
+  const order: Page[] = ['overview', ...topics.map(x => x.id), ...(scenarios.length ? ['scenarios'] : []), 'lab', 'glossary', 'tips'];
   const at = order.indexOf(page);
   const item = (key: Page) => <button className={'side-item' + (page === key ? ' on' : '')} aria-current={page === key ? 'page' : undefined} onClick={() => open(key)}>{labels[key]}</button>;
   return <>
     <p className="eyebrow">{t('CONTEÚDOS', 'STUDY GUIDE')}</p>
-    <h1>{t('Guia de estudo CCAR-F', 'CCAR-F study guide')}</h1>
+    <h1>{t(`Guia de estudo ${code}`, `${code} study guide`)}</h1>
     <div className="study-progress"><div className="mini-track"><div style={{ width: studied.length / topics.length * 100 + '%' }} /></div><span>{loaded ? t(`${studied.length} de ${topics.length} temas estudados`, `${studied.length} of ${topics.length} topics studied`) : t('Carregando seu progresso…', 'Loading your progress…')}</span></div>
     {failed && <p className="warning" role="alert">{failed} {!loaded && <button className="text-button" onClick={load}>{t('Tentar de novo', 'Try again')}</button>}</p>}
 
@@ -189,7 +184,7 @@ export default function Content({ start, openMaterial, practice }: { start?: str
             </button>
             {active && <ul>{d.topics.map(x => <li key={x.id}><button className={page === x.id ? 'on' : ''} aria-current={page === x.id ? 'page' : undefined} onClick={() => open(x.id)}><b>{x.id}</b><span>{x.title}</span>{studied.includes(x.id) && <em aria-label={t('estudado', 'studied')}>✓</em>}</button></li>)}</ul>}
           </div>; })}
-        {item('scenarios')}
+        {scenarios.length > 0 && item('scenarios')}
         {item('lab')}
         {item('glossary')}
         {item('tips')}
@@ -202,12 +197,12 @@ export default function Content({ start, openMaterial, practice }: { start?: str
         {domain && topic && <>
           <p className="crumb">{t('Domínio', 'Domain')} {domain.domain} · {NAMES[domain.domain - 1]} · {WEIGHTS[domain.domain - 1]}%</p>
           {topic === domain.topics[0] && <section className="domain-hero" style={{ borderColor: COLORS[domain.domain - 1] }}><p>{domain.intro}</p><p className="mantra">“{domain.mantra}”</p></section>}
-          <TopicCard key={topic.id} topic={topic} concept={concepts[topic.id]} practice={worked[topic.id] ?? []} done={studied.includes(topic.id)} toggle={() => { if (loaded) toggle(topic.id); }} />
+          <TopicCard key={topic.id} topic={topic} concept={concepts[topic.id]} practice={worked[topic.id] ?? []} videos={videos[topic.id] ?? []} done={studied.includes(topic.id)} toggle={() => { if (loaded) toggle(topic.id); }} />
         </>}
 
         {page === 'scenarios' && <div className="scenario-grid">{scenarios.map((s, i) => <section className="card topic" key={s.name}><p className="eyebrow">{t('CENÁRIO', 'SCENARIO')} {i + 1}</p><h2>{s.name}</h2><p>{s.story}</p><p><b>{t('Ferramentas', 'Tools')}:</b> {rich(s.tools)}</p><p>{s.domains.map(d => <button className="badge link" key={d} onClick={() => open(domains[d - 1].topics[0].id)}>D{d} · {NAMES[d - 1]}</button>)}</p><b>{t('Foque em', 'Focus on')}:</b><ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul></section>)}</div>}
 
-        {page === 'lab' && <Lab render={blocks => <Blocks blocks={blocks} />} />}
+        {page === 'lab' && <Lab lab={lab} render={blocks => <Blocks blocks={blocks} />} />}
 
         {page === 'glossary' && <section className="card topic"><label className="field">{t('Buscar termo', 'Search term')}<input type="search" value={query} onChange={e => setQuery(e.target.value)} /></label><dl className="glossary">{glossary.filter(([term, text]) => (term + ' ' + text).toLowerCase().includes(query.toLowerCase())).map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{rich(text)}</dd></div>)}</dl></section>}
 

@@ -3,7 +3,7 @@ import type { Block } from './types';
 export const overview: { title: string; blocks: Block[] }[] = [
   { title: 'A prova em uma página', blocks: [
     { table: [['Item', 'Detalhe'], ['Código', 'CCAR-F'], ['Questões', '60 (múltipla escolha e múltipla resposta)'], ['Tempo', '120 minutos (cerca de 2 min por questão)'], ['Cenários', '4 sorteados de 6'], ['Aprovação', '720 em uma escala de 100 a 1000'], ['Validade', '12 meses'], ['Taxa', 'US$ 125'], ['Entrega', 'Fiscalizada, via Pearson VUE']] },
-    { note: 'Dados do exam guide v1.0 (julho/2026) obtido por link de terceiros; confirme na sua conta da Anthropic Partner Academy.' },
+    { note: 'Conferido com o exam guide v1.1 (novembro/2026): domínios, pesos, cenários e questões de exemplo são os mesmos da v1.0. Mudou a logística: inscrição pela Partner Academy, que leva à Pearson; remarcar ou cancelar até 1 hora antes (online) ou 48 horas antes (centro de testes); o nome no perfil só pode ser corrigido uma vez; óculos inteligentes são proibidos. Confirme na sua conta antes de agendar.' },
   ] },
   { title: 'Como responder: 7 regras de ouro', blocks: [
     { list: ['**Garantia obrigatória** (dinheiro, segurança) → hook ou portão em código, não prompt.', '**"Primeiro passo"** → a correção proporcional e barata (descrição, critério explícito), não infraestrutura nova.', 'Ataque a **causa raiz** mostrada nos logs do enunciado.', 'Desconfie de **sentimento** e **autoconfiança** como critério.', '**Janela maior** não resolve atenção diluída.', 'Falhas devem ser **visíveis e estruturadas**.', 'Alternativas com flags ou variáveis estranhas costumam ser **inventadas**.'] },

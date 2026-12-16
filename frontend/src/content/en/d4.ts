@@ -25,6 +25,8 @@ const content: DomainContent = {
       { flow: ['Extract', 'Validate (schema + rules)', 'Failed? resend document + output + error', 'Passed: continue'], loop: 'a few attempts', title: 'Validation loop' },
       { tree: [['Format or structure error', 'Retry with the error message'], ['Information is not in the document', 'Do not retry: mark absent or human review'], ['Contradictory source', 'Flag `conflict_detected`']], title: 'Is it worth retrying?' },
       { list: ['`calculated_total` next to `stated_total` reveals inconsistencies.', '`detected_pattern` on each finding lets you measure what causes false positives.'] },
+      { table: [['Sign', 'Cause', 'Fix'], ['`stop_reason: "max_tokens"` and cut-off JSON', 'The output does not fit', 'Split the task, merge and check the count'], ['Complete JSON, wrong field', 'Content error', 'Retry with the specific error'], ['Missing field because the source lacks it', 'Nothing to extract', 'Nullable field; do not retry'], ['Invalid JSON with no cut', 'Format requested in prose alone', 'Tool use or structured outputs']] },
+      { trap: 'Truncated output is not solved by repeating the same request or by closing brackets in code. Check `stop_reason` **before** touching the prompt.' },
     ] },
     { id: '4.5', title: 'Batch processing (Message Batches)', priority: 'high', summary: 'Half the price in exchange for asynchronous responses.', blocks: [
       { table: [['Feature', 'Value'], ['Discount', '50%'], ['Window', 'up to 24 h, no latency guarantee'], ['Correlation', '`custom_id` (order is not guaranteed)'], ['Results', '`succeeded`, `errored`, `canceled`, `expired`'], ['Limitation', 'No client-side tool loop within one request']] },

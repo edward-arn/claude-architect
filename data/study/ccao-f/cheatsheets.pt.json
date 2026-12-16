@@ -1,0 +1,179 @@
+[
+  {
+    "domain": 1,
+    "sections": [
+      {
+        "title": "Montar o prompt",
+        "points": [
+          "Contexto, tarefa, fontes, limites, formato.",
+          "Dê o motivo do limite.",
+          "Um exemplo calibra melhor que um adjetivo.",
+          "Delimite o material com marcas; pedido no fim."
+        ]
+      },
+      {
+        "title": "Dividir o trabalho",
+        "points": [
+          "Divida quando há dependência, risco de propagação ou saída longa.",
+          "Aprove cada etapa antes da próxima.",
+          "Tarefa simples cabe em um pedido."
+        ]
+      },
+      {
+        "title": "Diagnosticar",
+        "points": [
+          "Genérico: falta contexto. Formato errado: falta especificar. Inventado: falta fonte.",
+          "Uma mudança por vez.",
+          "Conversa cheia de tentativas: recomece com um pedido completo."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 2,
+    "sections": [
+      {
+        "title": "Avaliar",
+        "points": [
+          "Critérios antes de ler: exatidão, completude, público, raciocínio, formato.",
+          "Peça falhas, não elogio."
+        ]
+      },
+      {
+        "title": "Verificar",
+        "points": [
+          "Existe? Diz isso? Vale hoje?",
+          "Comece pelo que causaria mais dano se falso.",
+          "Link não é prova; \"tem certeza?\" não é verificação."
+        ]
+      },
+      {
+        "title": "Revisar e adaptar",
+        "points": [
+          "Profundidade = quem é afetado × gravidade × reversibilidade.",
+          "Fora do seu conhecimento: escale com contexto.",
+          "Adapte a forma, preserve os fatos; cálculos por código."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 3,
+    "sections": [
+      {
+        "title": "Qual recurso?",
+        "points": [
+          "Regras e documentos repetidos: Project.",
+          "Procedimento repetido: Skill.",
+          "Dado vivo: conector.",
+          "Muitas fontes com citações: Pesquisa.",
+          "Algo para usar ou compartilhar: artefato."
+        ]
+      },
+      {
+        "title": "Qual modelo?",
+        "points": [
+          "O mais leve que passa no teste com casos reais.",
+          "Muitas restrições ou ambiguidade: mais esforço ou modelo mais forte.",
+          "Confira prompt e fontes antes."
+        ]
+      },
+      {
+        "title": "Contexto e memória",
+        "points": [
+          "Um assunto por conversa.",
+          "Degradou: conversa nova com resumo conferido.",
+          "Apagar a conversa não apaga memórias."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 4,
+    "sections": [
+      {
+        "title": "Do pedido ao plano",
+        "points": [
+          "Requisitos → pesquisa → análise → síntese.",
+          "Verifique na fronteira entre etapas.",
+          "Termine com ação, responsável, prazo."
+        ]
+      },
+      {
+        "title": "Delegar",
+        "points": [
+          "Reversível e de baixo risco: IA.",
+          "Rascunho útil, erro caro: IA com revisão.",
+          "Irreversível, sensível ou com responsabilidade: pessoa."
+        ]
+      },
+      {
+        "title": "Repetir e explicar",
+        "points": [
+          "Critério explícito, dado da origem, regra de exceção.",
+          "Teste com outras pessoas e casos estranhos; guia de passagem.",
+          "Comunique ganho, limite e supervisão."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 5,
+    "sections": [
+      {
+        "title": "Onde fica?",
+        "points": [
+          "Comportamento: instruções. Referência: conhecimento. Procedimento: Skill. Temporário: prompt.",
+          "Preferências gerais: conta. Regras de um trabalho: Project.",
+          "Um Project por frente de trabalho."
+        ]
+      },
+      {
+        "title": "Fontes",
+        "points": [
+          "Estável: envio. Muda: conector.",
+          "Atual, relevante, sem duplicata, com responsável.",
+          "Conector não amplia permissões."
+        ]
+      },
+      {
+        "title": "Manutenção",
+        "points": [
+          "O que mudou, quando, em qual camada?",
+          "Altere uma camada e teste com os mesmos casos.",
+          "Casos de teste fixos de tempos em tempos."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 6,
+    "sections": [
+      {
+        "title": "Posso usar?",
+        "points": [
+          "Adequado, com salvaguardas, inadequado.",
+          "Alto impacto: revisão qualificada e aviso.",
+          "Finalidade enganosa: nenhuma salvaguarda resolve.",
+          "Skills e conectores de terceiros: avalie origem, ações e acesso."
+        ]
+      },
+      {
+        "title": "Posso enviar?",
+        "points": [
+          "Classifique, confira a política, minimize, anonimize, envie.",
+          "Identificadores indiretos contam.",
+          "Incógnito e acesso restrito não são anonimização."
+        ]
+      },
+      {
+        "title": "Posso assinar?",
+        "points": [
+          "Quem entrega responde.",
+          "Falta regra: política. Regra desconhecida: treinamento. Erro passou: controle.",
+          "Conter, reparar, achar a causa, prevenir."
+        ]
+      }
+    ]
+  }
+]

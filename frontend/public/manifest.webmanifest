@@ -1,6 +1,6 @@
 {
-  "name": "CCAR-F Study",
-  "short_name": "CCAR-F",
+  "name": "Claude Cert Study",
+  "short_name": "Claude Cert",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#c6613f",

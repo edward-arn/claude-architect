@@ -1,0 +1,2039 @@
+[
+  {
+    "id": "ccao-d4-001",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "What should come first when Claude will support a market study from start to finish?",
+    "options": {
+      "A": "Choosing the colors and the layout of the slides.",
+      "B": "Asking for a first version of the final report to see what it looks like.",
+      "C": "Defining the question, the audience and what the study must decide.",
+      "D": "Running a broad search and deciding later what it is good for."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Requirements guide research, analysis and synthesis. Without them, each stage runs in a different direction.",
+    "explanation_wrong": {
+      "A": "Form comes last.",
+      "B": "It anchors the work in a text with no defined question.",
+      "D": "It gathers material with no criterion."
+    },
+    "key_concept": "Requirements come before research.",
+    "memory_tip": "What do we need to decide?",
+    "common_trap": "Starting with the final text.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "O que deve vir primeiro quando o Claude vai apoiar um estudo de mercado do começo ao fim?",
+      "options": {
+        "A": "Escolher as cores e o layout dos slides.",
+        "B": "Pedir uma primeira versão do relatório final para ver como ele fica.",
+        "C": "Definir a pergunta, o público e o que o estudo precisa decidir.",
+        "D": "Fazer uma busca ampla e decidir depois para que ela serve."
+      },
+      "explanation_correct": "Os requisitos guiam pesquisa, análise e síntese. Sem eles, cada etapa segue uma direção.",
+      "explanation_wrong": {
+        "A": "A forma vem por último.",
+        "B": "Ancora o trabalho num texto sem pergunta definida.",
+        "D": "Junta material sem critério."
+      },
+      "key_concept": "Requisitos vêm antes da pesquisa.",
+      "memory_tip": "O que precisamos decidir?",
+      "common_trap": "Começar pelo texto final."
+    }
+  },
+  {
+    "id": "ccao-d4-002",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An expansion team wants a recommendation on which of five cities should get the next store. It has three years of sales data and needs public data on rents and population. Which sequence is the most reliable?",
+    "options": {
+      "A": "Analyze sales with code, choose the city with the best result, then set the criteria to explain it.",
+      "B": "Write the recommendation, then look for rents, population and sales figures that support the chosen city.",
+      "C": "Ask for research on the five cities and adopt the city that the report mentions most.",
+      "D": "Set the criteria, research with sources, analyze sales with code, then write the recommendation."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Criteria first keep the analysis honest. Sourced facts and computed numbers feed the synthesis.",
+    "explanation_wrong": {
+      "A": "Criteria set afterwards justify instead of guiding.",
+      "B": "It looks for confirmation, not for an answer.",
+      "C": "Frequency of mention is not a criterion."
+    },
+    "key_concept": "Criteria, evidence, analysis, synthesis, plan.",
+    "memory_tip": "Rule first, winner later.",
+    "common_trap": "Setting criteria after seeing the result.",
+    "references": [
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe de expansão quer uma recomendação sobre qual de cinco cidades receberá a próxima loja. Ela tem três anos de dados de vendas e precisa de dados públicos de aluguel e população. Qual sequência é a mais confiável?",
+      "options": {
+        "A": "Analisar as vendas com código, escolher a cidade de melhor resultado e fixar critérios que a expliquem.",
+        "B": "Escrever a recomendação e depois buscar aluguel, população e vendas que apoiem a cidade escolhida.",
+        "C": "Pedir uma pesquisa sobre as cinco cidades e adotar a que o relatório citar mais.",
+        "D": "Fixar os critérios, pesquisar com fontes, analisar as vendas com código e então recomendar."
+      },
+      "explanation_correct": "Critérios definidos antes mantêm a análise honesta. Fatos com fonte e números calculados alimentam a síntese.",
+      "explanation_wrong": {
+        "A": "Critério definido depois justifica em vez de guiar.",
+        "B": "Busca confirmação, não resposta.",
+        "C": "Frequência de menção não é critério."
+      },
+      "key_concept": "Critérios, evidências, análise, síntese, plano.",
+      "memory_tip": "Primeiro a regra, depois o vencedor.",
+      "common_trap": "Definir critérios depois de ver o resultado."
+    }
+  },
+  {
+    "id": "ccao-d4-003",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A director receives a solid analysis of customer complaints made with Claude: themes, volumes and quotes. The reaction is \"So what do I do on Monday?\". Which stage is missing?",
+    "options": {
+      "A": "Another round of research, with complaints from competitors included.",
+      "B": "A shorter version of the same analysis, with the quotes removed.",
+      "C": "A synthesis into actions, with owners, deadlines and expected effect.",
+      "D": "A review of the analysis by a more capable model to confirm the themes and the volumes in it."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A deliverable ends when it supports action. Findings need to turn into prioritized decisions.",
+    "explanation_wrong": {
+      "A": "The director did not ask for more data.",
+      "B": "Shorter, it still does not say what to do.",
+      "D": "The analysis is solid; the problem is what comes next."
+    },
+    "key_concept": "Analysis answers \"what\"; a plan answers \"what now\".",
+    "memory_tip": "Finding, action, owner, date.",
+    "common_trap": "Delivering a diagnosis as if it were a plan.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma diretora recebe uma boa análise de reclamações de clientes feita com o Claude: temas, volumes e citações. A reação dela é: \"E o que eu faço na segunda-feira?\". Que etapa está faltando?",
+      "options": {
+        "A": "Outra rodada de pesquisa, incluindo as reclamações de concorrentes.",
+        "B": "Uma versão mais curta da mesma análise, sem as citações.",
+        "C": "Uma síntese em ações, com responsáveis, prazos e efeito esperado.",
+        "D": "Uma revisão da análise por um modelo mais capaz, para confirmar os temas e os volumes citados."
+      },
+      "explanation_correct": "Uma entrega termina quando apoia a ação. Os achados precisam virar decisões priorizadas.",
+      "explanation_wrong": {
+        "A": "A diretora não pediu mais dados.",
+        "B": "Mais curta, ela ainda não diz o que fazer.",
+        "D": "A análise é boa; o problema é o que vem depois."
+      },
+      "key_concept": "A análise responde \"o quê\"; o plano responde \"e agora\".",
+      "memory_tip": "Achado, ação, responsável, data.",
+      "common_trap": "Entregar um diagnóstico como se fosse um plano."
+    }
+  },
+  {
+    "id": "ccao-d4-004",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A think tank uses research in Claude and gets a report with 35 citations. The next step is a data analysis and, after that, a policy recommendation. Verification takes time, and the team asks when it should happen. What is the best answer?",
+    "options": {
+      "A": "Verify the facts that feed the analysis before running it, and the rest before publishing.",
+      "B": "Verify at the very end, when it will be clear which citations remained in the text and can be checked all at once.",
+      "C": "Verify the 35 citations in order of appearance before going on to any other activity.",
+      "D": "Verify nothing in the research, since citations are added by the tool itself."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Verification is placed where an error would propagate. The inputs of the next stage come first.",
+    "explanation_wrong": {
+      "B": "The analysis may already be built on a wrong fact.",
+      "C": "It treats decisive and secondary facts alike.",
+      "D": "Citations may be outdated or may not support the claim."
+    },
+    "key_concept": "Verify at the boundary between stages, starting with what feeds the next.",
+    "memory_tip": "Does the next step depend on it? Check now.",
+    "common_trap": "Leaving all verification for the end.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "pt": {
+      "question": "Um centro de estudos usa a pesquisa do Claude e recebe um relatório com 35 citações. O próximo passo é uma análise de dados e, depois, uma recomendação de política. Verificar leva tempo, e a equipe pergunta quando fazê-lo. Qual a melhor resposta?",
+      "options": {
+        "A": "Verificar antes da análise os fatos que a alimentam, e o restante antes de publicar.",
+        "B": "Verificar só no final, quando estará claro quais citações permaneceram no texto e puderem ser conferidas de uma vez.",
+        "C": "Verificar as 35 citações pela ordem em que aparecem antes de passar a qualquer outra atividade.",
+        "D": "Não verificar a pesquisa, já que as citações são incluídas pela própria ferramenta."
+      },
+      "explanation_correct": "A verificação fica onde um erro se propagaria. As entradas da próxima etapa vêm primeiro.",
+      "explanation_wrong": {
+        "B": "A análise pode já estar apoiada num fato errado.",
+        "C": "Trata igual os fatos decisivos e os secundários.",
+        "D": "As citações podem estar velhas ou não sustentar a afirmação."
+      },
+      "key_concept": "Verifique na fronteira entre etapas, começando pelo que alimenta a próxima.",
+      "memory_tip": "O próximo passo depende disso? Confira já.",
+      "common_trap": "Deixar toda a verificação para o fim."
+    }
+  },
+  {
+    "id": "ccao-d4-005",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An IT manager asks Claude for a rollout plan for a new tool. Before writing, Claude asks about the number of users, the deadline and the support team. The manager is in a hurry. What is the most productive response?",
+    "options": {
+      "A": "Open another chat and repeat the request, hoping for a direct answer this time.",
+      "B": "Answer the three questions briefly and mark what is still undefined.",
+      "C": "Attach the tool's full manual so that Claude finds the answers by itself.",
+      "D": "Tell Claude to skip the questions and assume whatever is most common in the market."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Requirements analysis is part of the workflow. Two minutes now avoid a plan for another company.",
+    "explanation_wrong": {
+      "A": "The gaps would become hidden assumptions.",
+      "C": "The manual does not know the company's context.",
+      "D": "The plan would be generic, and the rework would come later."
+    },
+    "key_concept": "Clarifying requirements is work, not delay.",
+    "memory_tip": "Answer now or redo later.",
+    "common_trap": "Skipping requirements because of the rush.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Um gerente de TI pede ao Claude um plano de implantação de uma nova ferramenta. Antes de escrever, o Claude pergunta o número de usuários, o prazo e a equipe de suporte. O gerente está com pressa. Qual a resposta mais produtiva?",
+      "options": {
+        "A": "Abrir outra conversa e repetir o pedido, esperando uma resposta direta desta vez.",
+        "B": "Responder às três perguntas em poucas palavras e marcar o que falta definir.",
+        "C": "Anexar o manual completo da ferramenta, para o Claude achar as respostas sozinho.",
+        "D": "Dizer ao Claude que pule as perguntas e suponha o que for mais comum no mercado."
+      },
+      "explanation_correct": "Levantar requisitos faz parte do fluxo. Dois minutos agora evitam um plano feito para outra empresa.",
+      "explanation_wrong": {
+        "A": "As lacunas virariam suposições escondidas.",
+        "C": "O manual não conhece o contexto da empresa.",
+        "D": "O plano sairia genérico, e o retrabalho viria depois."
+      },
+      "key_concept": "Esclarecer requisitos é trabalho, não atraso.",
+      "memory_tip": "Responda agora ou refaça depois.",
+      "common_trap": "Pular os requisitos por causa da pressa."
+    }
+  },
+  {
+    "id": "ccao-d4-006",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In a survey analysis, Claude wrote that \"most clients are satisfied\". The dataset has 1,800 answers on a scale from 1 to 5. The statement will open the annual report. What does the workflow still need at this point?",
+    "options": {
+      "A": "A stronger synonym for \"satisfied\", since the sentence opens the annual report.",
+      "B": "A quote from a happy client to illustrate the statement.",
+      "C": "The exact share computed with code, along with the definition of \"satisfied\".",
+      "D": "A search for articles on customer satisfaction in the same sector of activity, to compare with this result."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "\"Most\" and \"satisfied\" hide two decisions: the cut-off on the scale and the calculation. Both must be explicit.",
+    "explanation_wrong": {
+      "A": "It worsens the lack of precision.",
+      "B": "An example does not measure a majority.",
+      "D": "It does not say anything about these clients."
+    },
+    "key_concept": "Quantitative claims need a calculation and a definition.",
+    "memory_tip": "How many, by which rule?",
+    "common_trap": "Publishing vague quantifiers.",
+    "references": [
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Numa análise de pesquisa, o Claude escreveu que \"a maioria dos clientes está satisfeita\". A base tem 1.800 respostas em escala de 1 a 5. A frase vai abrir o relatório anual. O que ainda falta ao fluxo neste ponto?",
+      "options": {
+        "A": "Um sinônimo mais forte para \"satisfeita\", já que a frase abre o relatório anual.",
+        "B": "Uma citação de um cliente contente, para ilustrar a afirmação.",
+        "C": "O percentual exato calculado com código, junto com a definição de \"satisfeito\".",
+        "D": "Uma busca por artigos sobre satisfação de clientes no mesmo setor de atividade, para comparar com este resultado."
+      },
+      "explanation_correct": "\"Maioria\" e \"satisfeita\" escondem duas decisões: o corte na escala e o cálculo. As duas precisam estar explícitas.",
+      "explanation_wrong": {
+        "A": "Piora a falta de precisão.",
+        "B": "Um exemplo não mede uma maioria.",
+        "D": "Não diz nada sobre estes clientes."
+      },
+      "key_concept": "Afirmações quantitativas pedem cálculo e definição.",
+      "memory_tip": "Quantos, por qual regra?",
+      "common_trap": "Publicar quantificadores vagos."
+    }
+  },
+  {
+    "id": "ccao-d4-007",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A consultant has two reliable sources that disagree: one says that the segment grew 4%, the other 9%. Claude's synthesis states 6.5%. The plan depends on this figure. What should the consultant do?",
+    "options": {
+      "A": "Use 9%, since growth plans need an ambitious number to get approval.",
+      "B": "Show both figures, find out why they differ and test the plan with each of them.",
+      "C": "Ask Claude to choose the more plausible figure and to remove the other one from the text.",
+      "D": "Keep 6.5%, since the midpoint balances the two sources in a neutral way."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A divergence is information: it may come from scope, period or method. Testing the plan on both shows if the decision changes.",
+    "explanation_wrong": {
+      "A": "It chooses by convenience.",
+      "C": "It hides a relevant disagreement.",
+      "D": "It is a number that neither source supports."
+    },
+    "key_concept": "Synthesis preserves disagreement and its reasons.",
+    "memory_tip": "Two sources, two numbers, one explanation.",
+    "common_trap": "Averaging to make a conflict disappear.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+    ],
+    "pt": {
+      "question": "Um consultor tem duas fontes confiáveis que discordam: uma diz que o segmento cresceu 4%, a outra, 9%. A síntese do Claude afirma 6,5%. O plano depende desse número. O que o consultor deve fazer?",
+      "options": {
+        "A": "Usar 9%, já que planos de crescimento precisam de um número ambicioso para passar.",
+        "B": "Mostrar os dois números, descobrir por que diferem e testar o plano com cada um.",
+        "C": "Pedir ao Claude que escolha o número mais plausível e retire o outro do texto.",
+        "D": "Manter 6,5%, já que o ponto médio equilibra as duas fontes de forma neutra."
+      },
+      "explanation_correct": "Uma divergência é informação: pode vir do escopo, do período ou do método. Testar o plano com os dois mostra se a decisão muda.",
+      "explanation_wrong": {
+        "A": "Escolhe por conveniência.",
+        "C": "Esconde uma divergência relevante.",
+        "D": "É um número que nenhuma fonte sustenta."
+      },
+      "key_concept": "A síntese preserva a divergência e seus motivos.",
+      "memory_tip": "Duas fontes, dois números, uma explicação.",
+      "common_trap": "Tirar a média para o conflito sumir."
+    }
+  },
+  {
+    "id": "ccao-d4-008",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A foundation produces a yearly study with the same stages: requirements, research, data, plan. Last year's edition took twice as long because nobody knew which version of each stage was valid. Which two measures fix this? Choose two.",
+    "options": {
+      "A": "Start with the final plan, so that the stages before it can be adapted to it.",
+      "B": "Define who approves each stage and which criteria the output has to meet.",
+      "C": "Produce the four stages in the same conversation so that nothing is left outside.",
+      "D": "Record the approved output of each stage in the Project before the next one begins.",
+      "E": "Give each stage to a different model to obtain a variety of styles and opinions."
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation_correct": "Approved outputs and clear owners make it evident what is valid and when the work can go on.",
+    "explanation_wrong": {
+      "A": "It inverts the logic of the study.",
+      "C": "The valid version would remain unclear.",
+      "E": "Variety does not solve version control."
+    },
+    "key_concept": "Each stage has an approved output and an owner.",
+    "memory_tip": "Who approved, which version?",
+    "common_trap": "Moving on with stages that are not closed.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "Uma fundação produz um estudo anual com as mesmas etapas: requisitos, pesquisa, dados, plano. A última edição levou o dobro do tempo porque ninguém sabia qual versão de cada etapa valia. Quais duas medidas resolvem isso? Escolha duas.",
+      "options": {
+        "A": "Começar pelo plano final, para as etapas anteriores serem adaptadas a ele.",
+        "B": "Definir quem aprova cada etapa e quais critérios a saída precisa cumprir.",
+        "C": "Produzir as quatro etapas na mesma conversa, para nada ficar de fora dela.",
+        "D": "Registrar no Project a saída aprovada de cada etapa antes de a próxima começar.",
+        "E": "Dar cada etapa a um modelo diferente, para ter variedade de estilos e opiniões."
+      },
+      "explanation_correct": "Saídas aprovadas e responsáveis claros mostram o que vale e quando o trabalho pode seguir.",
+      "explanation_wrong": {
+        "A": "Inverte a lógica do estudo.",
+        "C": "A versão válida continuaria incerta.",
+        "E": "Variedade não resolve controle de versão."
+      },
+      "key_concept": "Cada etapa tem uma saída aprovada e um responsável.",
+      "memory_tip": "Quem aprovou, qual versão?",
+      "common_trap": "Avançar com etapas que não foram fechadas."
+    }
+  },
+  {
+    "id": "ccao-d4-009",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An analyst has an hour to prepare a briefing on a new regulation. Claude's research brings 18 sources. The briefing will guide the questions that the company sends to its lawyers tomorrow. What use of the time gives the best result?",
+    "options": {
+      "A": "Confirm the key points in the official text and use the other sources for context.",
+      "B": "Discard the research and write what is already known about similar regulations.",
+      "C": "Use the report as it is, since 18 sources make an error improbable in what the regulation says.",
+      "D": "Read the 18 sources with the same attention, following the order of the report."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The primary source decides what the regulation says. The others help to interpret its effects.",
+    "explanation_wrong": {
+      "B": "It ignores the new content.",
+      "C": "Quantity does not replace checking the primary source.",
+      "D": "There is no time, and they do not have the same weight."
+    },
+    "key_concept": "Primary source first, commentary later.",
+    "memory_tip": "The law itself, then the opinions.",
+    "common_trap": "Giving the same weight to all sources.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude"
+    ],
+    "pt": {
+      "question": "Uma analista tem uma hora para preparar um briefing sobre uma nova norma. A pesquisa do Claude traz 18 fontes. O briefing vai orientar as perguntas que a empresa enviará aos advogados amanhã. Que uso do tempo dá o melhor resultado?",
+      "options": {
+        "A": "Confirmar os pontos centrais no texto oficial e usar as outras fontes como contexto.",
+        "B": "Descartar a pesquisa e escrever o que já se sabe de normas parecidas.",
+        "C": "Usar o relatório como está, já que 18 fontes tornam um erro improvável no que se diz sobre a norma.",
+        "D": "Ler as 18 fontes com a mesma atenção, seguindo a ordem em que estão no relatório."
+      },
+      "explanation_correct": "A fonte primária decide o que a norma diz. As outras ajudam a interpretar os efeitos.",
+      "explanation_wrong": {
+        "B": "Ignora o conteúdo novo.",
+        "C": "Quantidade não substitui conferir a fonte primária.",
+        "D": "Não há tempo, e elas não têm o mesmo peso."
+      },
+      "key_concept": "Fonte primária primeiro, comentário depois.",
+      "memory_tip": "A norma em si, depois as opiniões.",
+      "common_trap": "Dar o mesmo peso a todas as fontes."
+    }
+  },
+  {
+    "id": "ccao-d4-010",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A product team finished a launch plan with Claude. It has goals, channels and a schedule. Before approving it, the lead asks Claude to list the assumptions behind it. What is the main benefit of this step?",
+    "options": {
+      "A": "It transfers the responsibility for the assumptions to the tool that listed them.",
+      "B": "It proves that the plan is correct, since its assumptions have been written down.",
+      "C": "It shows what has to be confirmed by people before the plan is executed.",
+      "D": "It makes the document longer, which conveys more credibility to the board."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Plans fail on hidden assumptions. Making them explicit allows the team to check the most critical ones.",
+    "explanation_wrong": {
+      "A": "The team still answers for the plan.",
+      "B": "Writing down is not confirming.",
+      "D": "Length does not convey validity."
+    },
+    "key_concept": "Expose assumptions before acting on a plan.",
+    "memory_tip": "What has to be true?",
+    "common_trap": "Treating a list of assumptions as validation.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe de produto concluiu um plano de lançamento com o Claude, com metas, canais e cronograma. Antes de aprovar, a líder pede ao Claude que liste as premissas do plano. Qual o principal benefício dessa etapa?",
+      "options": {
+        "A": "Transfere a responsabilidade pelas premissas à ferramenta que as listou.",
+        "B": "Prova que o plano está correto, já que suas premissas foram escritas.",
+        "C": "Mostra o que precisa ser confirmado por pessoas antes de executar o plano.",
+        "D": "Deixa o documento mais longo, o que passa mais credibilidade ao conselho."
+      },
+      "explanation_correct": "Planos falham em premissas escondidas. Torná-las explícitas permite conferir as mais críticas.",
+      "explanation_wrong": {
+        "A": "A equipe continua respondendo pelo plano.",
+        "B": "Escrever não é confirmar.",
+        "D": "Tamanho não transmite validade."
+      },
+      "key_concept": "Exponha as premissas antes de agir sobre um plano.",
+      "memory_tip": "O que precisa ser verdade?",
+      "common_trap": "Tratar a lista de premissas como validação."
+    }
+  },
+  {
+    "id": "ccao-d4-011",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Which step in a hiring process should stay with a person?",
+    "options": {
+      "A": "Formatting the interview schedule in a table for the panel and sending it to each interviewer by email.",
+      "B": "Telling a finalist that they were not selected and answering their questions.",
+      "C": "Drafting a first version of the job advertisement, based on the description of the previous one.",
+      "D": "Grouping the panel's notes by competency for later reading."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The conversation calls for empathy and responsibility. The other steps are reversible and reviewable.",
+    "explanation_wrong": {
+      "A": "It is mechanical and easy to check.",
+      "C": "A person can review the draft.",
+      "D": "It organizes; it does not decide."
+    },
+    "key_concept": "Empathy and accountability are human-retained.",
+    "memory_tip": "Would you want to hear it from a machine?",
+    "common_trap": "Delegating by technical feasibility alone.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Qual etapa de um processo seletivo deve ficar com uma pessoa?",
+      "options": {
+        "A": "Formatar a agenda de entrevistas em uma tabela para a banca e enviá-la por e-mail a cada entrevistador.",
+        "B": "Dizer a uma finalista que ela não foi escolhida e responder às suas perguntas.",
+        "C": "Redigir a primeira versão do anúncio da vaga, com base na descrição da vaga anterior.",
+        "D": "Agrupar as anotações da banca por competência para leitura posterior."
+      },
+      "explanation_correct": "A conversa pede empatia e responsabilidade. As outras etapas são reversíveis e revisáveis.",
+      "explanation_wrong": {
+        "A": "É mecânico e fácil de conferir.",
+        "C": "Uma pessoa pode revisar o rascunho.",
+        "D": "Organiza; não decide."
+      },
+      "key_concept": "Empatia e responsabilidade ficam com pessoas.",
+      "memory_tip": "Você gostaria de ouvir isso de uma máquina?",
+      "common_trap": "Delegar só porque é tecnicamente possível."
+    }
+  },
+  {
+    "id": "ccao-d4-012",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An accounts-payable team wants Claude to help with invoices: read the data, compare with the order, flag differences and release payment. Payments cannot be undone after release. How should the steps be assigned?",
+    "options": {
+      "A": "Claude reads, compares and flags; a person reviews the flags and releases the payment.",
+      "B": "A person performs the four steps, since money is involved in each one of them.",
+      "C": "Claude releases the payment, and a person reads the data from the invoices.",
+      "D": "Claude performs the four steps, and a person checks a sample at the end of each month, when the accounts are closed."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Reversibility separates the steps. Reading and comparing can be corrected; releasing cannot.",
+    "explanation_wrong": {
+      "B": "It discards the safe help in the first three.",
+      "C": "It gives the irreversible step to the AI and the mechanical one to the person.",
+      "D": "A wrong payment would be found after it is irreversible."
+    },
+    "key_concept": "Irreversible step: human decision.",
+    "memory_tip": "Can it be undone? Then delegate.",
+    "common_trap": "Delegating the whole chain at once.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma equipe de contas a pagar quer a ajuda do Claude com faturas: ler os dados, comparar com o pedido, apontar diferenças e liberar o pagamento. Pagamentos não podem ser desfeitos após a liberação. Como distribuir as etapas?",
+      "options": {
+        "A": "O Claude lê, compara e aponta; uma pessoa revisa os apontamentos e libera o pagamento.",
+        "B": "Uma pessoa faz as quatro etapas, já que há dinheiro envolvido em cada uma delas.",
+        "C": "O Claude libera o pagamento, e uma pessoa lê os dados das faturas recebidas.",
+        "D": "O Claude faz as quatro etapas, e uma pessoa confere uma amostra no fim de cada mês, no fechamento das contas."
+      },
+      "explanation_correct": "A reversibilidade separa as etapas. Ler e comparar se corrige; liberar, não.",
+      "explanation_wrong": {
+        "B": "Dispensa a ajuda segura nas três primeiras.",
+        "C": "Dá a etapa irreversível à IA e a mecânica à pessoa.",
+        "D": "Um pagamento errado seria descoberto já irreversível."
+      },
+      "key_concept": "Etapa irreversível: decisão humana.",
+      "memory_tip": "Dá para desfazer? Então delegue.",
+      "common_trap": "Delegar a cadeia inteira de uma vez."
+    }
+  },
+  {
+    "id": "ccao-d4-013",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A support department automated replies to complaints. The volume handled tripled, but long-time customers began to cancel, citing \"robotic answers\" to serious problems. What does this pattern indicate?",
+    "options": {
+      "A": "A tone problem: adding warmer expressions to the replies would keep the customers.",
+      "B": "Under-delegation: customers would stay if answers were given even faster and at any time of the day or night.",
+      "C": "Over-delegation: cases that call for judgment and empathy were treated like routine.",
+      "D": "A volume problem: with fewer complaints, the same replies would be well received."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The efficiency metric hid the loss. Serious cases should go to people, and routine ones may stay assisted.",
+    "explanation_wrong": {
+      "A": "Serious cases need judgment, not nicer words.",
+      "B": "Speed has tripled and the cancellations began.",
+      "D": "The complaint is about how serious cases are handled."
+    },
+    "key_concept": "Over-delegation shows in trust, not in volume.",
+    "memory_tip": "Fast is not cared for.",
+    "common_trap": "Measuring success by volume alone.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Um departamento de suporte automatizou as respostas a reclamações. O volume atendido triplicou, mas clientes antigos passaram a cancelar, citando \"respostas robóticas\" para problemas sérios. O que esse padrão indica?",
+      "options": {
+        "A": "Problema de tom: acrescentar expressões calorosas às respostas manteria os clientes.",
+        "B": "Delegação insuficiente: os clientes ficariam se as respostas fossem ainda mais rápidas e a qualquer hora do dia ou da noite.",
+        "C": "Delegação excessiva: casos que pedem julgamento e empatia foram tratados como rotina.",
+        "D": "Problema de volume: com menos reclamações, as mesmas respostas seriam bem recebidas."
+      },
+      "explanation_correct": "A métrica de eficiência escondeu a perda. Casos sérios devem ir para pessoas, e a rotina pode continuar assistida.",
+      "explanation_wrong": {
+        "A": "Casos sérios pedem julgamento, não palavras mais gentis.",
+        "B": "A velocidade triplicou, e os cancelamentos começaram.",
+        "D": "A queixa é sobre como os casos sérios são tratados."
+      },
+      "key_concept": "Delegar demais aparece na confiança, não no volume.",
+      "memory_tip": "Rápido não é o mesmo que cuidado.",
+      "common_trap": "Medir o sucesso só pelo volume."
+    }
+  },
+  {
+    "id": "ccao-d4-014",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A school wants to use Claude to support essay correction. Teachers fear losing control over grades. Which division respects both the time savings and the teacher's responsibility?",
+    "options": {
+      "A": "Claude grades half of the class and the teacher the other half, so as to share the work.",
+      "B": "Claude suggests comments by criterion, and the teacher adjusts them and sets the grade.",
+      "C": "Claude sets the grade, and the teacher deals with the students who decide to appeal.",
+      "D": "The teacher sets the grade, and Claude is not told about the criteria for correction."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Claude prepares, the teacher decides. The step with judgment and consequence remains human.",
+    "explanation_wrong": {
+      "A": "Students would be evaluated by different rules.",
+      "C": "The decision would leave the person accountable for it.",
+      "D": "Without criteria, its comments would be of little use."
+    },
+    "key_concept": "AI prepares; whoever is accountable decides.",
+    "memory_tip": "Suggestion yes, verdict no.",
+    "common_trap": "Splitting by quantity and not by the nature of the step.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma escola quer usar o Claude para apoiar a correção de redações. Os professores temem perder o controle das notas. Que divisão respeita a economia de tempo e a responsabilidade do professor?",
+      "options": {
+        "A": "O Claude corrige metade da turma, e o professor, a outra, para dividir o trabalho.",
+        "B": "O Claude sugere comentários por critério, e o professor os ajusta e dá a nota.",
+        "C": "O Claude dá a nota, e o professor atende os alunos que decidirem recorrer dela.",
+        "D": "O professor dá a nota, e o Claude não é informado dos critérios de correção."
+      },
+      "explanation_correct": "O Claude prepara, o professor decide. A etapa com julgamento e consequência continua humana.",
+      "explanation_wrong": {
+        "A": "Os alunos seriam avaliados por regras diferentes.",
+        "C": "A decisão sairia de quem responde por ela.",
+        "D": "Sem critérios, os comentários seriam pouco úteis."
+      },
+      "key_concept": "A IA prepara; quem responde decide.",
+      "memory_tip": "Sugestão sim, veredito não.",
+      "common_trap": "Dividir pela quantidade e não pela natureza da etapa."
+    }
+  },
+  {
+    "id": "ccao-d4-015",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An insurance team maps a claims workflow: (1) summarize documents, (2) check whether mandatory papers are missing, (3) decide on denial, (4) write the letter. A manager proposes to automate 1, 2 and 4 and keep 3 with a person. What adjustment is still needed?",
+    "options": {
+      "A": "The decision could also be automated, since the first two steps prepare it well.",
+      "B": "The summary should return to a person, since reading documents requires judgment of the facts in each case.",
+      "C": "The letter needs human review, since it communicates a denial and commits the company.",
+      "D": "The check for missing papers should be removed, since the decision comes later."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Each step has its own risk. The letter is a draft by AI, but its delivery has a legal effect.",
+    "explanation_wrong": {
+      "A": "It affects rights and requires accountability.",
+      "B": "A summary can be checked against the documents.",
+      "D": "It is useful and easy to verify."
+    },
+    "key_concept": "There are three options: AI, human, or AI with human review.",
+    "memory_tip": "Executed, retained, reviewed.",
+    "common_trap": "Thinking only in \"AI or human\".",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma equipe de seguros mapeia um fluxo de sinistros: (1) resumir documentos, (2) ver se faltam papéis obrigatórios, (3) decidir a negativa, (4) escrever a carta. Um gerente propõe automatizar 1, 2 e 4 e manter a 3 com uma pessoa. Que ajuste ainda falta?",
+      "options": {
+        "A": "A decisão também poderia ser automatizada, já que as duas primeiras etapas a preparam.",
+        "B": "O resumo deveria voltar para uma pessoa, já que ler documentos exige julgamento dos fatos de cada caso.",
+        "C": "A carta precisa de revisão humana, já que comunica uma negativa e compromete a empresa.",
+        "D": "A checagem de papéis deveria ser retirada, já que a decisão vem depois."
+      },
+      "explanation_correct": "Cada etapa tem seu risco. A carta pode ser rascunhada por IA, mas o envio tem efeito jurídico.",
+      "explanation_wrong": {
+        "A": "Afeta direitos e exige responsabilidade.",
+        "B": "Um resumo pode ser conferido com os documentos.",
+        "D": "É útil e fácil de verificar."
+      },
+      "key_concept": "Há três opções: IA, pessoa, ou IA com revisão humana.",
+      "memory_tip": "Executada, retida, revisada.",
+      "common_trap": "Pensar só em \"IA ou pessoa\"."
+    }
+  },
+  {
+    "id": "ccao-d4-016",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A team lead wants to redesign a weekly process with Claude and asks where to begin. The process involves four people, two approvals and a report that goes to a client. Which first step gives the best basis for delegation decisions?",
+    "options": {
+      "A": "List the steps with their purpose, risk and whoever is accountable for each.",
+      "B": "Copy the division of tasks used by another company in the same sector.",
+      "C": "Choose the step that takes the longest and automate it right away.",
+      "D": "Ask Claude to carry out the whole process once and see where it fails along the way, correcting it as needed."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Delegating well requires seeing the process: what each step is for, what happens if it fails and who answers for it.",
+    "explanation_wrong": {
+      "B": "Risks and responsibilities differ.",
+      "C": "The longest one may be the riskiest.",
+      "D": "It tests without knowing the consequences of a failure."
+    },
+    "key_concept": "Map before delegating.",
+    "memory_tip": "Step, risk, owner.",
+    "common_trap": "Automating the longest step by default.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma líder quer redesenhar um processo semanal com o Claude e pergunta por onde começar. O processo envolve quatro pessoas, duas aprovações e um relatório que vai para um cliente. Que primeiro passo dá a melhor base para decidir o que delegar?",
+      "options": {
+        "A": "Listar as etapas com o propósito, o risco e quem responde por cada uma.",
+        "B": "Copiar a divisão de tarefas usada por outra empresa do mesmo setor.",
+        "C": "Escolher a etapa mais demorada e automatizá-la de imediato.",
+        "D": "Pedir ao Claude que faça o processo inteiro uma vez e ver onde ele falha no caminho, corrigindo conforme necessário."
+      },
+      "explanation_correct": "Delegar bem exige enxergar o processo: para que serve cada etapa, o que acontece se falhar e quem responde.",
+      "explanation_wrong": {
+        "B": "Riscos e responsabilidades são diferentes.",
+        "C": "A mais demorada pode ser a mais arriscada.",
+        "D": "Testa sem conhecer as consequências de uma falha."
+      },
+      "key_concept": "Mapeie antes de delegar.",
+      "memory_tip": "Etapa, risco, responsável.",
+      "common_trap": "Automatizar a etapa mais longa por padrão."
+    }
+  },
+  {
+    "id": "ccao-d4-017",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An administrative team is choosing its first task to delegate and wants a low-risk start that shows results quickly. Which task is the best candidate to be executed by Claude with light checking?",
+    "options": {
+      "A": "Approving exceptions to the travel policy for company employees who have submitted a justification for them.",
+      "B": "Deciding which supplier will lose its contract at the end of the year.",
+      "C": "Standardizing the format of dates and names in an internal contact list.",
+      "D": "Mediating a conflict between two members of the same team."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "It is low risk, reversible and easy to check: the three signs of a good candidate.",
+    "explanation_wrong": {
+      "A": "It requires judgment and has financial impact.",
+      "B": "It has high impact and is hard to reverse.",
+      "D": "It requires empathy and trust."
+    },
+    "key_concept": "Delegate what is reversible, low stakes and verifiable.",
+    "memory_tip": "Easy to undo, easy to check.",
+    "common_trap": "Delegating what is annoying instead of what is safe.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma equipe administrativa está escolhendo a primeira tarefa para delegar e quer um começo de baixo risco, com resultado rápido. Qual tarefa é a melhor candidata a ser executada pelo Claude com checagem leve?",
+      "options": {
+        "A": "Aprovar exceções à política de viagens para funcionários da empresa que tenham enviado uma justificativa.",
+        "B": "Decidir qual fornecedor perderá o contrato no fim do ano.",
+        "C": "Padronizar o formato de datas e nomes em uma lista interna de contatos.",
+        "D": "Mediar um conflito entre duas pessoas da mesma equipe."
+      },
+      "explanation_correct": "Tem baixo risco, é reversível e fácil de conferir: os três sinais de uma boa candidata.",
+      "explanation_wrong": {
+        "A": "Exige julgamento e tem impacto financeiro.",
+        "B": "Tem alto impacto e é difícil de reverter.",
+        "D": "Exige empatia e confiança."
+      },
+      "key_concept": "Delegue o que é reversível, de baixo risco e verificável.",
+      "memory_tip": "Fácil de desfazer, fácil de conferir.",
+      "common_trap": "Delegar o que é chato em vez do que é seguro."
+    }
+  },
+  {
+    "id": "ccao-d4-018",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Six months after adopting Claude, a team no longer reviews the monthly risk report because \"it has always been right\". A new analyst cannot explain how the indicators are calculated. Which two risks does this reveal? Choose two.",
+    "options": {
+      "A": "The review became automatic trust, so an error may go unnoticed for months.",
+      "B": "The team is losing the knowledge needed to judge the report's content.",
+      "C": "The analyst should not have access to the report before completing a year on the team.",
+      "D": "The team is spending too much, since a recurring report should use a lighter model.",
+      "E": "The report will get worse by itself, since models lose quality as they are used."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "Repeated success lowers vigilance, and without mastery of the content no one can detect an error.",
+    "explanation_wrong": {
+      "C": "Access is not the problem.",
+      "D": "Nothing points to a cost problem.",
+      "E": "Use does not degrade a model."
+    },
+    "key_concept": "Complacency and loss of skill are risks of over-delegation.",
+    "memory_tip": "Always right until it is not.",
+    "common_trap": "Taking past success as a guarantee.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Seis meses depois de adotar o Claude, uma equipe já não revisa o relatório mensal de riscos porque \"sempre esteve certo\". Uma analista nova não consegue explicar como os indicadores são calculados. Quais dois riscos isso revela? Escolha duas.",
+      "options": {
+        "A": "A revisão virou confiança automática, e um erro pode passar meses sem ser notado.",
+        "B": "A equipe está perdendo o conhecimento necessário para julgar o relatório.",
+        "C": "A analista não deveria ter acesso ao relatório antes de completar um ano na equipe.",
+        "D": "A equipe está gastando demais, já que um relatório recorrente pede um modelo mais leve.",
+        "E": "O relatório vai piorar sozinho, já que modelos perdem qualidade conforme são usados."
+      },
+      "explanation_correct": "O sucesso repetido reduz a vigilância, e sem domínio do conteúdo ninguém percebe um erro.",
+      "explanation_wrong": {
+        "C": "O acesso não é o problema.",
+        "D": "Nada aponta para um problema de custo.",
+        "E": "O uso não degrada um modelo."
+      },
+      "key_concept": "Complacência e perda de competência são riscos de delegar demais.",
+      "memory_tip": "Sempre certo, até não estar.",
+      "common_trap": "Tomar o sucesso passado como garantia."
+    }
+  },
+  {
+    "id": "ccao-d4-019",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "What makes a step a good candidate for \"AI with human review\" rather than \"AI alone\"?",
+    "options": {
+      "A": "The step is boring, and the team would rather not do it.",
+      "B": "AI does it well, but an error would have relevant consequences.",
+      "C": "AI does it badly, but the review would correct everything.",
+      "D": "The step is irreversible, and nobody can check the result."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Review makes sense when the draft is useful and the consequence justifies a human check.",
+    "explanation_wrong": {
+      "A": "Boredom is not a criterion of risk.",
+      "C": "Redoing it all is not a gain.",
+      "D": "In that case, it should remain with a person."
+    },
+    "key_concept": "Human review fits useful drafts with relevant consequences.",
+    "memory_tip": "Good draft, costly mistake: review.",
+    "common_trap": "Using review to save a bad delegation.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "O que faz de uma etapa uma boa candidata a \"IA com revisão humana\", e não \"só IA\"?",
+      "options": {
+        "A": "A etapa é chata, e a equipe prefere não ter de fazê-la.",
+        "B": "A IA a faz bem, mas um erro teria consequências relevantes.",
+        "C": "A IA a faz mal, mas a revisão corrigiria tudo depois.",
+        "D": "A etapa é irreversível, e ninguém pode conferir o resultado."
+      },
+      "explanation_correct": "A revisão faz sentido quando o rascunho é útil e a consequência justifica a checagem humana.",
+      "explanation_wrong": {
+        "A": "Tédio não é critério de risco.",
+        "C": "Refazer tudo não é ganho.",
+        "D": "Nesse caso, ela deve ficar com uma pessoa."
+      },
+      "key_concept": "Revisão humana serve a rascunhos úteis com consequência relevante.",
+      "memory_tip": "Bom rascunho, erro caro: revise.",
+      "common_trap": "Usar a revisão para salvar uma delegação ruim."
+    }
+  },
+  {
+    "id": "ccao-d4-020",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A museum uses Claude to answer visitors' emails. The team considers letting it also decide on free admission for people in vulnerable situations, based on what they write. What is the best decision?",
+    "options": {
+      "A": "Claude organizes the requests, and a person decides and replies in those cases.",
+      "B": "Claude decides, and whoever is refused may write again to ask for a review.",
+      "C": "The museum stops using Claude for emails, since some of them are sensitive.",
+      "D": "Claude decides, as long as the rule for free admission is written in the prompt."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The task has a routine part and a part that requires empathy. It is possible to separate them.",
+    "explanation_wrong": {
+      "B": "The burden falls on the person in a fragile position.",
+      "C": "It gives up safe help in routine messages.",
+      "D": "Vulnerable situations call for judgment beyond a rule."
+    },
+    "key_concept": "Split the task and keep the sensitive part with people.",
+    "memory_tip": "Sort with AI, decide with people.",
+    "common_trap": "Treating the whole task as a single block.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Um museu usa o Claude para responder a e-mails de visitantes. A equipe pensa em deixá-lo decidir também a gratuidade para pessoas em situação vulnerável, com base no que elas escrevem. Qual a melhor decisão?",
+      "options": {
+        "A": "O Claude organiza os pedidos, e uma pessoa decide e responde nesses casos.",
+        "B": "O Claude decide, e quem tiver o pedido negado pode escrever de novo.",
+        "C": "O museu deixa de usar o Claude nos e-mails, já que alguns são delicados.",
+        "D": "O Claude decide, desde que a regra de gratuidade esteja escrita no prompt."
+      },
+      "explanation_correct": "A tarefa tem uma parte de rotina e outra que exige empatia. Dá para separá-las.",
+      "explanation_wrong": {
+        "B": "O ônus recai sobre quem está em posição frágil.",
+        "C": "Abre mão de ajuda segura nas mensagens de rotina.",
+        "D": "Situações vulneráveis pedem julgamento além da regra."
+      },
+      "key_concept": "Divida a tarefa e deixe a parte sensível com pessoas.",
+      "memory_tip": "Triar com IA, decidir com gente.",
+      "common_trap": "Tratar a tarefa toda como um bloco só."
+    }
+  },
+  {
+    "id": "ccao-d4-021",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An analyst writes a weekly sales report by typing a new prompt from memory every Monday. The structure changes each week, and the manager complains. What is the best way to make it repeatable?",
+    "options": {
+      "A": "Ask the manager to accept variations, since they are normal in AI outputs and tend to decrease as the analyst gains experience.",
+      "B": "Keep writing the prompt from memory, but always on the same day and at the same time.",
+      "C": "Save last week's report and ask Claude to \"do something similar\" each Monday.",
+      "D": "Turn the best version into a Skill, or into Project instructions, with a fixed structure."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "What is recurring should leave the person's memory and go into a reusable configuration.",
+    "explanation_wrong": {
+      "A": "Much of the variation comes from the prompt.",
+      "B": "Schedule does not standardize content.",
+      "C": "It is open to interpretation and repeats past errors."
+    },
+    "key_concept": "Recurring task: persistent configuration.",
+    "memory_tip": "Third time by hand? Standardize.",
+    "common_trap": "Improvising a task that repeats.",
+    "references": [
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista escreve o relatório semanal de vendas digitando de memória um novo prompt a cada segunda. A estrutura muda toda semana, e o gerente reclama. Qual a melhor forma de torná-lo repetível?",
+      "options": {
+        "A": "Pedir ao gerente que aceite variações, já que são normais em saídas de IA e tendem a diminuir conforme a analista ganha experiência.",
+        "B": "Continuar escrevendo o prompt de memória, mas sempre no mesmo dia e horário.",
+        "C": "Guardar o relatório da semana anterior e pedir \"algo parecido\" a cada segunda-feira.",
+        "D": "Transformar a melhor versão em uma Skill, ou em instruções do Project, com estrutura fixa."
+      },
+      "explanation_correct": "O que é recorrente deve sair da memória da pessoa e ir para uma configuração reutilizável.",
+      "explanation_wrong": {
+        "A": "Boa parte da variação vem do prompt.",
+        "B": "Horário não padroniza conteúdo.",
+        "C": "Fica aberto a interpretação e repete erros passados."
+      },
+      "key_concept": "Tarefa recorrente: configuração persistente.",
+      "memory_tip": "Terceira vez à mão? Padronize.",
+      "common_trap": "Improvisar uma tarefa que se repete."
+    }
+  },
+  {
+    "id": "ccao-d4-022",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The creator of a successful workflow is leaving the area. The colleague who takes over has never used it. Besides access to the Project, what matters most in the handoff?",
+    "options": {
+      "A": "A promise from the creator to answer questions whenever they come up.",
+      "B": "A meeting in which the creator shows the workflow once from start to finish.",
+      "C": "A short guide with inputs, steps, checks, known failures and how to update it.",
+      "D": "The history of chats, so that the colleague can read how it was all built and tested from the beginning."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The new owner needs to run, check and maintain the workflow. Documentation makes that possible.",
+    "explanation_wrong": {
+      "A": "It keeps the dependence on one person.",
+      "B": "A single demonstration is soon forgotten.",
+      "D": "It is long and mixes attempts with decisions."
+    },
+    "key_concept": "A workflow is ready when someone else can own it.",
+    "memory_tip": "Run, check, maintain.",
+    "common_trap": "Handing over access without knowledge.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "A criadora de um fluxo bem-sucedido vai mudar de área. O colega que assume nunca o usou. Além do acesso ao Project, o que mais importa na passagem?",
+      "options": {
+        "A": "A promessa da criadora de responder às dúvidas sempre que aparecerem.",
+        "B": "Uma reunião em que a criadora mostre o fluxo uma vez, do começo ao fim.",
+        "C": "Um guia curto com entradas, etapas, checagens, falhas conhecidas e como atualizar.",
+        "D": "O histórico de conversas, para o colega ler como tudo foi construído e testado desde o começo."
+      },
+      "explanation_correct": "O novo responsável precisa rodar, conferir e manter o fluxo. A documentação torna isso possível.",
+      "explanation_wrong": {
+        "A": "Mantém a dependência de uma pessoa.",
+        "B": "Uma única demonstração logo é esquecida.",
+        "D": "É longo e mistura tentativas com decisões."
+      },
+      "key_concept": "Um fluxo está pronto quando outra pessoa pode assumi-lo.",
+      "memory_tip": "Rodar, conferir, manter.",
+      "common_trap": "Entregar o acesso sem o conhecimento."
+    }
+  },
+  {
+    "id": "ccao-d4-023",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Two people run the same workflow with the same data and get different priority lists. The instructions say \"rank the requests by importance\". What change most improves consistency across users?",
+    "options": {
+      "A": "Switch both to the most capable model, which interprets importance better.",
+      "B": "Ask both to run it three times and choose the list that appears most often.",
+      "C": "Have the same person run it from now on, so that results become comparable.",
+      "D": "Replace \"importance\" with defined criteria, weights and an example of a ranked list."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The variation comes from an open term. Explicit criteria make the result depend on the data, not on the interpretation.",
+    "explanation_wrong": {
+      "A": "It still has to guess what matters to the team.",
+      "B": "It measures frequency and keeps the vague criterion.",
+      "C": "It removes the user and not the ambiguity."
+    },
+    "key_concept": "Consistency across people requires explicit criteria.",
+    "memory_tip": "Same data, same rule, same list.",
+    "common_trap": "Standardizing the person instead of the rule.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/12512176-what-are-skills"
+    ],
+    "pt": {
+      "question": "Duas pessoas rodam o mesmo fluxo com os mesmos dados e obtêm listas de prioridade diferentes. As instruções dizem \"ordene os pedidos por importância\". Que mudança mais melhora a consistência entre usuários?",
+      "options": {
+        "A": "Passar ambas ao modelo mais capaz, que interpreta melhor o que é importante.",
+        "B": "Pedir que ambas rodem três vezes e escolham a lista que aparecer mais vezes.",
+        "C": "Deixar a mesma pessoa rodar daqui em diante, para os resultados serem comparáveis.",
+        "D": "Trocar \"importância\" por critérios definidos, pesos e um exemplo de lista ordenada."
+      },
+      "explanation_correct": "A variação vem de um termo aberto. Critérios explícitos fazem o resultado depender dos dados, não da interpretação.",
+      "explanation_wrong": {
+        "A": "Ele ainda precisa adivinhar o que importa à equipe.",
+        "B": "Mede frequência e mantém o critério vago.",
+        "C": "Elimina o usuário, não a ambiguidade."
+      },
+      "key_concept": "Consistência entre pessoas exige critérios explícitos.",
+      "memory_tip": "Mesmos dados, mesma regra, mesma lista.",
+      "common_trap": "Padronizar a pessoa em vez da regra."
+    }
+  },
+  {
+    "id": "ccao-d4-024",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A monthly indicators workflow depends on someone exporting a spreadsheet, adding up columns by hand and pasting the totals into Claude. Errors occur in the sums. Which redesign reduces them most?",
+    "options": {
+      "A": "Ask Claude to review the pasted totals and say whether they seem reasonable.",
+      "B": "Have Claude read the source file and calculate the totals with code, with a check total.",
+      "C": "Have two people add up the columns and paste the totals if their sums coincide.",
+      "D": "Reduce the number of indicators so that there are fewer columns to add up."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The error arises in manual copying and adding. Reading from the source and calculating with code removes both.",
+    "explanation_wrong": {
+      "A": "Without the data, it cannot recalculate.",
+      "C": "It doubles manual work in an automatable step.",
+      "D": "It cuts information to avoid fixing the process."
+    },
+    "key_concept": "Replace manual transcription with source data and code.",
+    "memory_tip": "From the source, by code, with a check.",
+    "common_trap": "Adding reviews to a step that should not exist.",
+    "references": [
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um fluxo mensal de indicadores depende de alguém exportar uma planilha, somar colunas à mão e colar os totais no Claude. Há erros nas somas. Que redesenho mais os reduz?",
+      "options": {
+        "A": "O Claude revisar os totais colados e dizer se eles parecem razoáveis.",
+        "B": "O Claude ler o arquivo de origem e calcular os totais com código e um total de controle.",
+        "C": "Duas pessoas somarem as colunas e colarem os totais se as somas coincidirem.",
+        "D": "A equipe reduzir o número de indicadores, para haver menos colunas a somar."
+      },
+      "explanation_correct": "O erro nasce na cópia e na soma manuais. Ler da origem e calcular com código elimina as duas.",
+      "explanation_wrong": {
+        "A": "Sem os dados, ele não consegue recalcular.",
+        "C": "Dobra o trabalho manual numa etapa automatizável.",
+        "D": "Corta informação para não consertar o processo."
+      },
+      "key_concept": "Troque a transcrição manual por dados de origem e código.",
+      "memory_tip": "Da origem, por código, com controle.",
+      "common_trap": "Acrescentar revisões a uma etapa que não deveria existir."
+    }
+  },
+  {
+    "id": "ccao-d4-025",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A workflow to write product sheets worked in the five tests run by its author. Before releasing it to 20 colleagues, what test gives the most useful information?",
+    "options": {
+      "A": "Release it to the 20 colleagues and correct problems as they are reported, starting with the most serious ones.",
+      "B": "Have Claude evaluate the instructions and confirm that they are clear.",
+      "C": "Have the author repeat the same five tests to make sure the results still hold.",
+      "D": "Have two colleagues use it with real cases, including unusual ones, and no help."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Other users and atypical cases reveal what the author takes for granted.",
+    "explanation_wrong": {
+      "A": "It exposes everybody to avoidable failures.",
+      "B": "It does not reveal how people use them.",
+      "C": "It confirms what is known, with the one who knows it best."
+    },
+    "key_concept": "Test with other people and edge cases.",
+    "memory_tip": "Can someone else do it without you?",
+    "common_trap": "Testing only with the author and easy cases.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um fluxo para escrever fichas de produto funcionou nos cinco testes do autor. Antes de liberá-lo a 20 colegas, que teste traz a informação mais útil?",
+      "options": {
+        "A": "Liberar aos 20 colegas e corrigir os problemas conforme forem relatados, começando pelos mais graves.",
+        "B": "O Claude avaliar as instruções e confirmar que elas estão claras.",
+        "C": "O autor repetir os mesmos cinco testes, para ver se os resultados se mantêm.",
+        "D": "Dois colegas usarem com casos reais, inclusive incomuns, e sem ajuda."
+      },
+      "explanation_correct": "Outros usuários e casos atípicos revelam o que o autor dá como óbvio.",
+      "explanation_wrong": {
+        "A": "Expõe todos a falhas evitáveis.",
+        "B": "Não revela como as pessoas as usam.",
+        "C": "Confirma o que já se sabe, com quem mais conhece."
+      },
+      "key_concept": "Teste com outras pessoas e casos de borda.",
+      "memory_tip": "Outra pessoa consegue sem você?",
+      "common_trap": "Testar só com o autor e casos fáceis."
+    }
+  },
+  {
+    "id": "ccao-d4-026",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "What is the main sign that a task deserves a repeatable workflow?",
+    "options": {
+      "A": "It was requested by a director with an urgent deadline.",
+      "B": "It comes up often, with the same steps and the same expected result.",
+      "C": "It is being done for the first time, and nobody knows the steps it should have in the end.",
+      "D": "It requires a different creative solution on each occasion and is done in a new way each time."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Repetition and stability pay back the effort of building and maintaining the workflow.",
+    "explanation_wrong": {
+      "A": "Urgency does not mean repetition.",
+      "C": "First understand the task, then standardize it.",
+      "D": "Standardizing would limit what makes it valuable."
+    },
+    "key_concept": "Standardize what is frequent and stable.",
+    "memory_tip": "Same steps, many times.",
+    "common_trap": "Creating a workflow for a one-off task.",
+    "references": [
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Qual o principal sinal de que uma tarefa merece um fluxo repetível?",
+      "options": {
+        "A": "Ela foi pedida por uma diretora com prazo urgente.",
+        "B": "Ela aparece com frequência, com as mesmas etapas e o mesmo resultado esperado.",
+        "C": "Ela está sendo feita pela primeira vez, e ninguém conhece as etapas ou como deve ficar no fim.",
+        "D": "Ela exige uma solução criativa diferente a cada ocasião e é feita de um jeito novo a cada vez."
+      },
+      "explanation_correct": "Repetição e estabilidade compensam o esforço de criar e manter o fluxo.",
+      "explanation_wrong": {
+        "A": "Urgência não significa repetição.",
+        "C": "Primeiro entenda a tarefa, depois padronize.",
+        "D": "Padronizar limitaria o que a torna valiosa."
+      },
+      "key_concept": "Padronize o que é frequente e estável.",
+      "memory_tip": "Mesmas etapas, muitas vezes.",
+      "common_trap": "Criar um fluxo para uma tarefa avulsa."
+    }
+  },
+  {
+    "id": "ccao-d4-027",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A real estate agency wants a repeatable workflow for property listings: photos and data are in a shared folder, the text must follow house rules, and a broker has to approve it. Which two design choices make it sturdy? Choose two.",
+    "options": {
+      "A": "Include an approval step with a checklist before any listing is published.",
+      "B": "Ask for the longest possible text so that no property detail is left out.",
+      "C": "Read the data from the folder with a connector, instead of having it typed in.",
+      "D": "Let each broker adapt the house rules in their own chat, as they see fit.",
+      "E": "Publish automatically and correct the listing if a client complains about it."
+    },
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation_correct": "Data from the source avoids typing errors, and the human approval catches what matters before it is public.",
+    "explanation_wrong": {
+      "B": "Length does not ensure correct data.",
+      "D": "The result would vary from one broker to another.",
+      "E": "A public error comes before the check."
+    },
+    "key_concept": "Reliable input plus a check before output.",
+    "memory_tip": "Right data in, approval out.",
+    "common_trap": "Automating publication without a control.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/12512176-what-are-skills"
+    ],
+    "pt": {
+      "question": "Uma imobiliária quer um fluxo repetível de anúncios: fotos e dados ficam em uma pasta compartilhada, o texto segue regras da casa e um corretor precisa aprovar. Quais duas escolhas de desenho o tornam sólido? Escolha duas.",
+      "options": {
+        "A": "Incluir uma etapa de aprovação com lista de checagem antes de publicar.",
+        "B": "Pedir o texto mais longo possível, para nenhum detalhe do imóvel ficar de fora.",
+        "C": "Ler os dados da pasta com um conector, em vez de digitá-los de novo.",
+        "D": "Deixar cada corretor adaptar as regras da casa na própria conversa, como quiser.",
+        "E": "Publicar automaticamente e corrigir o anúncio se um cliente reclamar dele."
+      },
+      "explanation_correct": "Dados da origem evitam erros de digitação, e a aprovação humana pega o que importa antes de ir a público.",
+      "explanation_wrong": {
+        "B": "Tamanho não assegura dados corretos.",
+        "D": "O resultado variaria de um corretor para outro.",
+        "E": "O erro público vem antes da checagem."
+      },
+      "key_concept": "Entrada confiável mais checagem antes da saída.",
+      "memory_tip": "Dado certo entra, aprovação na saída.",
+      "common_trap": "Automatizar a publicação sem controle."
+    }
+  },
+  {
+    "id": "ccao-d4-028",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A team's Skill for meeting minutes was copied by several colleagues, and each one edited their copy. Now there are six versions. What should be done to regain control?",
+    "options": {
+      "A": "Keep the six versions, since each one reflects the needs of a different colleague.",
+      "B": "Choose one official version with an owner, and route change requests to that person.",
+      "C": "Merge the six versions into a single one containing all the instructions from each.",
+      "D": "Delete the six versions and go back to writing the minutes without a Skill, each in their own way, as they did before."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Shared workflows need an owner and a source of truth. Improvements come in through it and reach everybody.",
+    "explanation_wrong": {
+      "A": "The minutes would keep coming out different.",
+      "C": "Contradictory instructions would be put together.",
+      "D": "It throws away the procedure because of poor management."
+    },
+    "key_concept": "One source of truth, one owner.",
+    "memory_tip": "Who maintains the official version?",
+    "common_trap": "Letting copies multiply.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "pt": {
+      "question": "A Skill de atas de uma equipe foi copiada por vários colegas, e cada um editou a sua cópia. Agora há seis versões. O que fazer para retomar o controle?",
+      "options": {
+        "A": "Manter as seis versões, já que cada uma reflete as necessidades de um colega.",
+        "B": "Escolher uma versão oficial com responsável e encaminhar a ele os pedidos de mudança.",
+        "C": "Unir as seis versões em uma só, com todas as instruções de cada uma delas.",
+        "D": "Apagar as seis versões e voltar a escrever as atas sem usar uma Skill, cada um do seu jeito, como era antes."
+      },
+      "explanation_correct": "Fluxos compartilhados precisam de responsável e de uma fonte única. As melhorias entram por ela e chegam a todos.",
+      "explanation_wrong": {
+        "A": "As atas continuariam saindo diferentes.",
+        "C": "Juntaria instruções contraditórias.",
+        "D": "Joga fora o procedimento por falha de gestão."
+      },
+      "key_concept": "Uma fonte única, um responsável.",
+      "memory_tip": "Quem mantém a versão oficial?",
+      "common_trap": "Deixar as cópias se multiplicarem."
+    }
+  },
+  {
+    "id": "ccao-d4-029",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A compliance area runs a monthly check on 400 contracts with Claude. An auditor asks how it can be shown that March and April were checked by the same rules. What should the workflow have had from the beginning?",
+    "options": {
+      "A": "The chats saved as screenshots by the person who carried out the check.",
+      "B": "A statement by the team saying that the process has not changed in the period.",
+      "C": "A versioned procedure, with criteria, inputs, outputs and reviewer recorded in each run.",
+      "D": "A more capable model, whose results can be accepted without additional records of how the check was made."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Auditable means reproducible: which version, with which data, with which result and who approved it.",
+    "explanation_wrong": {
+      "A": "They are hard to search and do not fix the criteria.",
+      "B": "A statement is not evidence.",
+      "D": "Capability does not prove which rules were applied."
+    },
+    "key_concept": "Recurring and audited work needs versions and records.",
+    "memory_tip": "Which version, which data, who signed?",
+    "common_trap": "Recording results without recording the rule.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+    ],
+    "pt": {
+      "question": "Uma área de compliance faz com o Claude uma checagem mensal de 400 contratos. Um auditor pergunta como provar que março e abril seguiram as mesmas regras. O que o fluxo deveria ter desde o começo?",
+      "options": {
+        "A": "As conversas salvas em capturas de tela pela pessoa que fez a checagem do mês.",
+        "B": "Uma declaração da equipe dizendo que o processo não mudou no período.",
+        "C": "Um procedimento versionado, com critérios, entradas, saídas e revisor registrados por execução.",
+        "D": "Um modelo mais capaz, cujos resultados possam ser aceitos sem registros adicionais de como a checagem foi feita."
+      },
+      "explanation_correct": "Auditável quer dizer reproduzível: qual versão, com quais dados, com qual resultado e quem aprovou.",
+      "explanation_wrong": {
+        "A": "São difíceis de consultar e não fixam os critérios.",
+        "B": "Declaração não é evidência.",
+        "D": "Capacidade não prova quais regras foram aplicadas."
+      },
+      "key_concept": "Trabalho recorrente e auditado precisa de versões e registros.",
+      "memory_tip": "Qual versão, quais dados, quem assinou?",
+      "common_trap": "Registrar resultados sem registrar a regra."
+    }
+  },
+  {
+    "id": "ccao-d4-030",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A workflow for replying to suppliers works well for common questions. When a question falls outside the pattern, Claude improvises conditions that the company does not offer. What should be added to the workflow?",
+    "options": {
+      "A": "A request for more creative replies, since exceptions call for flexibility.",
+      "B": "A rule for exceptions: when the case is not covered, say so and pass it to a person.",
+      "C": "A longer list of common questions, so that fewer of them fall outside the pattern and fewer of them need improvisation.",
+      "D": "A notice to suppliers saying that the replies may contain incorrect conditions."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "No workflow foresees everything. Defining what to do with the unexpected is part of the design.",
+    "explanation_wrong": {
+      "A": "It encourages precisely the improvisation.",
+      "C": "There will still be cases that were not foreseen.",
+      "D": "It shifts the problem to the supplier."
+    },
+    "key_concept": "Design the exit for exceptions.",
+    "memory_tip": "Not covered? Escalate.",
+    "common_trap": "Designing just for the common case.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "Um fluxo de respostas a fornecedores funciona bem em perguntas comuns. Quando a pergunta foge do padrão, o Claude improvisa condições que a empresa não oferece. O que acrescentar ao fluxo?",
+      "options": {
+        "A": "Um pedido de respostas mais criativas, já que exceções pedem flexibilidade.",
+        "B": "Uma regra para exceções: se o caso não estiver previsto, dizer isso e passar a uma pessoa.",
+        "C": "Uma lista maior de perguntas comuns, para que menos delas fujam do padrão e menos delas exijam improviso.",
+        "D": "Um aviso aos fornecedores de que as respostas podem ter condições incorretas."
+      },
+      "explanation_correct": "Nenhum fluxo prevê tudo. Definir o que fazer com o inesperado faz parte do desenho.",
+      "explanation_wrong": {
+        "A": "Incentiva justamente o improviso.",
+        "C": "Continuará havendo casos não previstos.",
+        "D": "Transfere o problema ao fornecedor."
+      },
+      "key_concept": "Desenhe a saída para as exceções.",
+      "memory_tip": "Não previsto? Escale.",
+      "common_trap": "Desenhar só para o caso comum."
+    }
+  },
+  {
+    "id": "ccao-d4-031",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A colleague who has never used AI asks whether Claude \"always gives the right answer\". What is the most adequate reply?",
+    "options": {
+      "A": "It gives the right answer whenever the question is asked in the correct way and with enough detail about the subject.",
+      "B": "It is a complex technology, and the explanation would take too long for someone who is just starting to use it.",
+      "C": "It helps a lot with drafts and analysis, but it can make mistakes, so we check what matters.",
+      "D": "It makes so many mistakes that it is better not to use it for work, and most teams end up giving up on it."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "It is honest about value and limits and says what is done about them.",
+    "explanation_wrong": {
+      "A": "Good prompts reduce errors; they do not eliminate them.",
+      "B": "It avoids the question and creates distrust.",
+      "D": "It understates a useful capability."
+    },
+    "key_concept": "Communicate value, limit and safeguard together.",
+    "memory_tip": "Helps, may err, we check.",
+    "common_trap": "Overstating or understating.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations"
+    ],
+    "pt": {
+      "question": "Uma colega que nunca usou IA pergunta se o Claude \"sempre dá a resposta certa\". Qual a resposta mais adequada?",
+      "options": {
+        "A": "Ele dá a resposta certa sempre que a pergunta é feita da maneira correta e com detalhes suficientes sobre o assunto.",
+        "B": "É uma tecnologia complexa, e a explicação tomaria tempo demais agora para quem está só começando a usar.",
+        "C": "Ele ajuda muito com rascunhos e análises, mas pode errar, e por isso conferimos o que importa.",
+        "D": "Ele erra tanto que é melhor não usá-lo em coisas de trabalho, e a maioria das equipes acaba desistindo."
+      },
+      "explanation_correct": "É honesta sobre o valor e os limites, e diz o que se faz a respeito deles.",
+      "explanation_wrong": {
+        "A": "Bons prompts reduzem erros; não os eliminam.",
+        "B": "Foge da pergunta e gera desconfiança.",
+        "D": "Subestima um recurso útil."
+      },
+      "key_concept": "Comunique valor, limite e salvaguarda juntos.",
+      "memory_tip": "Ajuda, pode errar, a gente confere.",
+      "common_trap": "Exagerar ou subestimar."
+    }
+  },
+  {
+    "id": "ccao-d4-032",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An executive wants to announce that \"AI will analyze contracts with no human involvement\". The pilot showed that Claude found 90% of the risky clauses in a set with known answers. How should the project lead advise the executive?",
+    "options": {
+      "A": "Suggest announcing it without the pilot figure, to avoid technical questions.",
+      "B": "Suggest cancelling the project, since a tool that misses 10% has no place in legal work, where mistakes cost far too much.",
+      "C": "Support the announcement, since 90% is better than the average of many reviewers.",
+      "D": "Say that it speeds up the analysis, misses some clauses, and that a lawyer still reviews."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The stakeholder needs a realistic expectation: the gain, the known failure and the oversight that is kept.",
+    "explanation_wrong": {
+      "A": "It hides a relevant limitation.",
+      "B": "It ignores the gain with review.",
+      "C": "The missed 10% may be the most serious."
+    },
+    "key_concept": "Turn pilot results into realistic expectations.",
+    "memory_tip": "Gain + failure + oversight.",
+    "common_trap": "Transforming a good pilot into a promise of autonomy.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations"
+    ],
+    "pt": {
+      "question": "Um executivo quer anunciar que \"a IA vai analisar contratos sem participação humana\". O piloto mostrou que o Claude achou 90% das cláusulas de risco em um conjunto com respostas conhecidas. Como o líder do projeto deve orientá-lo?",
+      "options": {
+        "A": "Sugerir um anúncio sem o número do piloto, para evitar perguntas técnicas.",
+        "B": "Sugerir cancelar o projeto, já que errar 10% não é aceitável em trabalho jurídico, em que errar custa caro demais.",
+        "C": "Apoiar o anúncio, já que 90% é melhor que a média de muitos revisores humanos.",
+        "D": "Dizer que acelera a análise, deixa passar algumas cláusulas, e que um advogado ainda revisa."
+      },
+      "explanation_correct": "O interessado precisa de uma expectativa realista: o ganho, a falha conhecida e a supervisão mantida.",
+      "explanation_wrong": {
+        "A": "Esconde uma limitação relevante.",
+        "B": "Ignora o ganho com revisão.",
+        "C": "Os 10% que passaram podem ser os mais graves."
+      },
+      "key_concept": "Transforme resultados de piloto em expectativas realistas.",
+      "memory_tip": "Ganho + falha + supervisão.",
+      "common_trap": "Transformar um bom piloto em promessa de autonomia."
+    }
+  },
+  {
+    "id": "ccao-d4-033",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The customer service staff resists a new Claude workflow. In conversation, it becomes clear that people think it will decide on refunds by itself. In fact, it just drafts replies for approval. What should the communication emphasize?",
+    "options": {
+      "A": "The date on which the use of the workflow will become mandatory for all.",
+      "B": "The technical details of the model, to show that it is safe and modern and was built by a company that is concerned with safety.",
+      "C": "What Claude does, what stays with the staff and where they give approval.",
+      "D": "The number of companies in the sector that already use artificial intelligence."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The resistance comes from a mistaken idea of the division of work. Making it explicit resolves the doubt.",
+    "explanation_wrong": {
+      "A": "It increases resistance without clarifying.",
+      "B": "It is information that does not address their fear.",
+      "D": "It does not answer the concern."
+    },
+    "key_concept": "Explain who does what and who decides.",
+    "memory_tip": "Drafts here, decisions there.",
+    "common_trap": "Answering fear with technical data.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "A equipe de atendimento resiste a um novo fluxo com o Claude. Na conversa, fica claro que as pessoas acham que ele vai decidir reembolsos sozinho. Na verdade, ele só redige respostas para aprovação. O que a comunicação deve enfatizar?",
+      "options": {
+        "A": "A data em que o uso do fluxo passará a ser obrigatório para todos.",
+        "B": "Os detalhes técnicos do modelo, para mostrar que é seguro e moderno e foi criado por uma empresa preocupada com segurança.",
+        "C": "O que o Claude faz, o que continua com a equipe e onde ela dá a aprovação.",
+        "D": "O número de empresas do setor que já usam inteligência artificial."
+      },
+      "explanation_correct": "A resistência vem de uma ideia errada da divisão do trabalho. Torná-la explícita resolve a dúvida.",
+      "explanation_wrong": {
+        "A": "Aumenta a resistência sem esclarecer.",
+        "B": "É informação que não trata do receio.",
+        "D": "Não responde à preocupação."
+      },
+      "key_concept": "Explique quem faz o quê e quem decide.",
+      "memory_tip": "Rascunho aqui, decisão ali.",
+      "common_trap": "Responder ao receio com dados técnicos."
+    }
+  },
+  {
+    "id": "ccao-d4-034",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A hospital manager asks whether Claude could \"read the exams and give the diagnosis\" to reduce the waiting list. Which answer is the most responsible and still useful?",
+    "options": {
+      "A": "Claude can give the diagnosis in simple cases, and doctors can take care of the others.",
+      "B": "Claude can give the diagnosis, as long as patients are told that it was produced by an AI.",
+      "C": "Claude has no possible use in a hospital, since any error there would be serious.",
+      "D": "Diagnosis stays with doctors; Claude can help to organize records and draft texts they review."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "It rules out the inadequate use, explains who decides and offers an alternative with real gain.",
+    "explanation_wrong": {
+      "A": "Deciding what is simple is already a clinical judgment.",
+      "B": "A notice does not replace a qualified professional.",
+      "C": "There are safe administrative uses."
+    },
+    "key_concept": "Say no to the use and yes to the viable part.",
+    "memory_tip": "Not this, but that.",
+    "common_trap": "Answering with a plain yes or no.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations"
+    ],
+    "pt": {
+      "question": "Uma gestora de hospital pergunta se o Claude poderia \"ler os exames e dar o diagnóstico\" para reduzir a fila. Qual resposta é a mais responsável e ainda útil?",
+      "options": {
+        "A": "O Claude pode dar o diagnóstico nos casos simples, e os médicos cuidam dos demais.",
+        "B": "O Claude pode dar o diagnóstico, desde que os pacientes saibam que foi produzido por uma IA.",
+        "C": "O Claude não tem uso possível em um hospital, já que qualquer erro ali seria grave.",
+        "D": "O diagnóstico fica com os médicos; o Claude pode organizar registros e redigir textos que eles revisem."
+      },
+      "explanation_correct": "Descarta o uso inadequado, explica quem decide e oferece uma alternativa com ganho real.",
+      "explanation_wrong": {
+        "A": "Decidir o que é simples já é um julgamento clínico.",
+        "B": "Um aviso não substitui um profissional habilitado.",
+        "C": "Há usos administrativos seguros."
+      },
+      "key_concept": "Diga não ao uso inadequado e sim à parte viável.",
+      "memory_tip": "Isso não, mas aquilo sim.",
+      "common_trap": "Responder com um simples sim ou não."
+    }
+  },
+  {
+    "id": "ccao-d4-035",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After a pilot, a project lead must report results to the board: drafts were ready in half the time, but review time rose by 20%. The sponsor suggests showing just the first number. What should be reported?",
+    "options": {
+      "A": "Neither of them, until the review time goes back to its previous level.",
+      "B": "An average of the two percentages, so that the message becomes simpler.",
+      "C": "Both numbers and the net gain, with what is being done about the review time.",
+      "D": "The first number, with the second available if somebody on the board asks for it during the meeting or sends a question later."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The board decides well with the complete picture. Hiding the cost undermines trust when it comes up.",
+    "explanation_wrong": {
+      "A": "It delays a decision that can be made now.",
+      "B": "It mixes different measures and confuses.",
+      "D": "It withholds information needed for the decision."
+    },
+    "key_concept": "Report gains and costs together.",
+    "memory_tip": "Net gain, not just the pretty half.",
+    "common_trap": "Selecting the favorable metric.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Depois de um piloto, um líder precisa apresentar os resultados ao conselho: os rascunhos ficaram prontos na metade do tempo, mas o tempo de revisão subiu 20%. O patrocinador sugere mostrar só o primeiro número. O que apresentar?",
+      "options": {
+        "A": "Nenhum dos dois, até que o tempo de revisão volte ao nível anterior.",
+        "B": "Uma média dos dois percentuais, para a mensagem ficar mais simples.",
+        "C": "Os dois números e o ganho líquido, com o que está sendo feito sobre a revisão.",
+        "D": "O primeiro número, com o segundo disponível se alguém do conselho perguntar na reunião ou mandar uma pergunta depois."
+      },
+      "explanation_correct": "O conselho decide bem com o quadro completo. Esconder o custo abala a confiança quando ele aparecer.",
+      "explanation_wrong": {
+        "A": "Adia uma decisão que pode ser tomada agora.",
+        "B": "Mistura medidas diferentes e confunde.",
+        "D": "Retém informação necessária para a decisão."
+      },
+      "key_concept": "Apresente ganhos e custos juntos.",
+      "memory_tip": "Ganho líquido, não só a metade bonita.",
+      "common_trap": "Escolher a métrica favorável."
+    }
+  },
+  {
+    "id": "ccao-d4-036",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A client asks a consultancy whether the report was made with AI. Claude was used to organize interviews and draft sections, which the consultants verified and rewrote. What is the best answer?",
+    "options": {
+      "A": "No, since the consultants rewrote the sections before the delivery.",
+      "B": "Yes, in these stages; the team verified the content and is responsible for it.",
+      "C": "Yes, and any error should therefore be attributed to the tool.",
+      "D": "That is internal information, since the method belongs to the consultancy, as do the tools that it chooses to use."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Transparency about the use and clarity about who answers go together.",
+    "explanation_wrong": {
+      "A": "It omits a fact that the client asked about directly.",
+      "C": "It evades responsibility.",
+      "D": "It avoids a legitimate question and harms trust."
+    },
+    "key_concept": "Disclose the use and keep the accountability.",
+    "memory_tip": "Used it, checked it, we own it.",
+    "common_trap": "Hiding the use, or hiding behind it.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations"
+    ],
+    "pt": {
+      "question": "Um cliente pergunta a uma consultoria se o relatório foi feito com IA. O Claude foi usado para organizar entrevistas e redigir seções, que os consultores verificaram e reescreveram. Qual a melhor resposta?",
+      "options": {
+        "A": "Não, já que os consultores reescreveram as seções antes da entrega.",
+        "B": "Sim, nessas etapas; a equipe verificou o conteúdo e responde por ele.",
+        "C": "Sim, e qualquer erro deve, portanto, ser atribuído à ferramenta.",
+        "D": "É informação interna, já que o método pertence à consultoria, assim como as ferramentas que ela escolhe."
+      },
+      "explanation_correct": "Transparência sobre o uso e clareza sobre quem responde andam juntas.",
+      "explanation_wrong": {
+        "A": "Omite um fato que o cliente perguntou diretamente.",
+        "C": "Foge da responsabilidade.",
+        "D": "Evita uma pergunta legítima e abala a confiança."
+      },
+      "key_concept": "Informe o uso e mantenha a responsabilidade.",
+      "memory_tip": "Usamos, conferimos, respondemos.",
+      "common_trap": "Esconder o uso, ou se esconder atrás dele."
+    }
+  },
+  {
+    "id": "ccao-d4-037",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A logistics director saw Claude write an excellent text and concludes that it can also \"calculate the best routes for 300 trucks in real time\". What is the best way to adjust the expectation?",
+    "options": {
+      "A": "Disagree and say that Claude is good for texts and is no use for anything with numbers.",
+      "B": "Agree, since a model that masters language also masters calculations of the same level.",
+      "C": "Explain that good writing does not prove route optimization, and suggest a test on a real case.",
+      "D": "Agree, and ask for a budget to put it into operation in the 300 trucks next month."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Performance in one task does not predict another. A small test with a real case replaces opinion with evidence.",
+    "explanation_wrong": {
+      "A": "It can analyze data with code; it understates capability.",
+      "B": "Abilities do not transfer so directly.",
+      "D": "It commits to a capability that was not tested."
+    },
+    "key_concept": "Capability is specific to the task: test it.",
+    "memory_tip": "Good at this ≠ good at that.",
+    "common_trap": "Generalizing from an impressive demonstration.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations"
+    ],
+    "pt": {
+      "question": "Um diretor de logística viu o Claude escrever um texto excelente e conclui que ele também pode \"calcular as melhores rotas de 300 caminhões em tempo real\". Qual a melhor forma de ajustar a expectativa?",
+      "options": {
+        "A": "Discordar e dizer que o Claude serve para textos e não ajuda em nada que tenha números.",
+        "B": "Concordar, já que um modelo que domina a linguagem também domina cálculos do mesmo nível.",
+        "C": "Explicar que escrever bem não prova otimização de rotas e propor um teste com um caso real.",
+        "D": "Concordar e pedir orçamento para colocá-lo em operação nos 300 caminhões no mês que vem."
+      },
+      "explanation_correct": "O desempenho em uma tarefa não prevê outra. Um teste pequeno com um caso real troca opinião por evidência.",
+      "explanation_wrong": {
+        "A": "Ele analisa dados com código; subestima a capacidade.",
+        "B": "Habilidades não se transferem de forma tão direta.",
+        "D": "Compromete-se com uma capacidade não testada."
+      },
+      "key_concept": "Capacidade é específica da tarefa: teste.",
+      "memory_tip": "Bom nisto ≠ bom naquilo.",
+      "common_trap": "Generalizar a partir de uma demonstração impressionante."
+    }
+  },
+  {
+    "id": "ccao-d4-038",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "When presenting a Claude workflow to people with little familiarity with AI, what helps them most?",
+    "options": {
+      "A": "A comparison of prices among the AI tools on the market, with the plans that each of them offers.",
+      "B": "An example from their routine, showing the result and what they need to check.",
+      "C": "A list of the model versions released over the last two years, with the changes that each one brought.",
+      "D": "An explanation of how neural networks are trained and of what the parameters of a model are."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A concrete case makes the gain, the limit and the person's role visible.",
+    "explanation_wrong": {
+      "A": "It does not explain what will change in their work.",
+      "C": "It is not relevant to their use.",
+      "D": "It is technical and distant from the practice."
+    },
+    "key_concept": "Explain with the audience's own work.",
+    "memory_tip": "Your task, before and after.",
+    "common_trap": "Teaching technology instead of use.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Ao apresentar um fluxo com o Claude a pessoas com pouca familiaridade com IA, o que mais ajuda?",
+      "options": {
+        "A": "Uma comparação de preços entre as ferramentas de IA do mercado, com os planos que cada uma oferece.",
+        "B": "Um exemplo da rotina delas, com o resultado e o que precisam conferir.",
+        "C": "Uma lista das versões de modelo lançadas nos últimos dois anos, com as mudanças que cada uma trouxe.",
+        "D": "Uma explicação de como as redes neurais são treinadas e do que são os parâmetros de um modelo."
+      },
+      "explanation_correct": "Um caso concreto torna visíveis o ganho, o limite e o papel da pessoa.",
+      "explanation_wrong": {
+        "A": "Não explica o que vai mudar no trabalho.",
+        "C": "Não é relevante para o uso delas.",
+        "D": "É técnica e distante da prática."
+      },
+      "key_concept": "Explique com o trabalho do próprio público.",
+      "memory_tip": "A sua tarefa, antes e depois.",
+      "common_trap": "Ensinar a tecnologia em vez do uso."
+    }
+  },
+  {
+    "id": "ccao-d4-039",
+    "cert": "ccao-f",
+    "domain": 4,
+    "topic": "A4.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A manager must explain to the union a Claude workflow that suggests work schedules. The suggestion is reviewed by a supervisor before it is published, and some employees distrust it. Which two pieces of information are essential? Choose two.",
+    "options": {
+      "A": "How many parameters the language model behind the tool has.",
+      "B": "Which other companies in the region have adopted the same workflow.",
+      "C": "How much the company expects to save in the first year of use.",
+      "D": "Who makes the final decision and how an employee can contest it.",
+      "E": "Which data is used and what the suggestion takes into account."
+    },
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation_correct": "Those affected need to understand the basis of the suggestion and where human judgment and appeal come in.",
+    "explanation_wrong": {
+      "A": "It is a technical detail with no use for the audience.",
+      "B": "It is context, not an explanation of the process.",
+      "C": "It may come up, but it does not explain the impact on people."
+    },
+    "key_concept": "To those affected: data, criteria, decision, appeal.",
+    "memory_tip": "What it uses, who decides, how to contest.",
+    "common_trap": "Communicating benefits and omitting the decision path.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma gerente precisa explicar ao sindicato um fluxo com o Claude que sugere escalas de trabalho. A sugestão é revista por um supervisor antes de ser publicada, e parte dos funcionários desconfia dela. Quais duas informações são essenciais? Escolha duas.",
+      "options": {
+        "A": "Quantos parâmetros tem o modelo de linguagem por trás da ferramenta.",
+        "B": "Quais outras empresas da região adotaram o mesmo tipo de fluxo.",
+        "C": "Quanto a empresa espera economizar no primeiro ano de uso.",
+        "D": "Quem toma a decisão final e como um funcionário pode contestá-la.",
+        "E": "Quais dados são usados e o que a sugestão leva em conta."
+      },
+      "explanation_correct": "Quem é afetado precisa entender a base da sugestão e onde entram o julgamento humano e o recurso.",
+      "explanation_wrong": {
+        "A": "É detalhe técnico sem uso para o público.",
+        "B": "É contexto, não explicação do processo.",
+        "C": "Pode surgir, mas não explica o impacto nas pessoas."
+      },
+      "key_concept": "A quem é afetado: dados, critérios, decisão, recurso.",
+      "memory_tip": "O que usa, quem decide, como contestar.",
+      "common_trap": "Comunicar benefícios e omitir o caminho da decisão."
+    }
+  }
+]

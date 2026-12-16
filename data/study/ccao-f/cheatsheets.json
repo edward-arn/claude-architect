@@ -1,0 +1,179 @@
+[
+  {
+    "domain": 1,
+    "sections": [
+      {
+        "title": "Building the prompt",
+        "points": [
+          "Context, task, sources, constraints, format.",
+          "Give the reason for a constraint.",
+          "One example calibrates better than an adjective.",
+          "Delimit material with tags; request at the end."
+        ]
+      },
+      {
+        "title": "Splitting work",
+        "points": [
+          "Split when there is dependency, risk of spreading or long output.",
+          "Approve each stage before the next.",
+          "A simple task fits in one request."
+        ]
+      },
+      {
+        "title": "Diagnosing",
+        "points": [
+          "Generic: context is missing. Wrong format: spec is missing. Invented: source is missing.",
+          "One change at a time.",
+          "Chat full of failed attempts: start again with a complete request."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 2,
+    "sections": [
+      {
+        "title": "Evaluating",
+        "points": [
+          "Criteria before reading: accuracy, completeness, audience, reasoning, format.",
+          "Ask for flaws, not praise."
+        ]
+      },
+      {
+        "title": "Verifying",
+        "points": [
+          "Exists? Says that? Valid today?",
+          "Start with what would do most harm if false.",
+          "A link is not proof; \"are you sure?\" is not verification."
+        ]
+      },
+      {
+        "title": "Reviewing and adapting",
+        "points": [
+          "Depth = who is affected × seriousness × reversibility.",
+          "Outside your knowledge: escalate with context.",
+          "Adapt the form, preserve the facts; calculations by code."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 3,
+    "sections": [
+      {
+        "title": "Which feature?",
+        "points": [
+          "Repeated rules and documents: Project.",
+          "Repeated procedure: Skill.",
+          "Live data: connector.",
+          "Many sources with citations: Research.",
+          "Something to use or share: artifact."
+        ]
+      },
+      {
+        "title": "Which model?",
+        "points": [
+          "The lightest one that passes the test with real cases.",
+          "Many constraints or ambiguity: more effort or a stronger model.",
+          "Check prompt and sources first."
+        ]
+      },
+      {
+        "title": "Context and memory",
+        "points": [
+          "One subject per chat.",
+          "Degraded: new chat with a reviewed summary.",
+          "Deleting a chat does not delete memories."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 4,
+    "sections": [
+      {
+        "title": "From request to plan",
+        "points": [
+          "Requirements → research → analysis → synthesis.",
+          "Verify at the boundary between stages.",
+          "End with action, owner, deadline."
+        ]
+      },
+      {
+        "title": "Delegating",
+        "points": [
+          "Reversible and low risk: AI.",
+          "Useful draft, costly error: AI with review.",
+          "Irreversible, sensitive or accountable: person."
+        ]
+      },
+      {
+        "title": "Repeating and explaining",
+        "points": [
+          "Explicit criteria, data from the source, exception rule.",
+          "Test with others and odd cases; handoff guide.",
+          "Communicate gain, limit and oversight."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 5,
+    "sections": [
+      {
+        "title": "Where does it go?",
+        "points": [
+          "Behavior: instructions. Reference: knowledge. Procedure: Skill. Temporary: prompt.",
+          "General preferences: account. Rules of a job: Project.",
+          "One Project per work stream."
+        ]
+      },
+      {
+        "title": "Sources",
+        "points": [
+          "Stable: upload. Changes: connector.",
+          "Current, relevant, no duplicates, with an owner.",
+          "A connector does not expand permissions."
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "points": [
+          "What changed, when, in which layer?",
+          "Change one layer and test with the same cases.",
+          "Fixed test cases from time to time."
+        ]
+      }
+    ]
+  },
+  {
+    "domain": 6,
+    "sections": [
+      {
+        "title": "May I use it?",
+        "points": [
+          "Appropriate, with safeguards, inappropriate.",
+          "High impact: qualified review and disclosure.",
+          "Deceptive purpose: no safeguard fixes it.",
+          "Third-party Skills and connectors: assess origin, actions and access."
+        ]
+      },
+      {
+        "title": "May I send it?",
+        "points": [
+          "Classify, check policy, minimize, anonymize, upload.",
+          "Indirect identifiers count.",
+          "Incognito and restricted access are not anonymization."
+        ]
+      },
+      {
+        "title": "May I sign it?",
+        "points": [
+          "Whoever delivers is accountable.",
+          "Rule missing: policy. Rule unknown: training. Error got through: control.",
+          "Contain, repair, find the cause, prevent."
+        ]
+      }
+    ]
+  }
+]

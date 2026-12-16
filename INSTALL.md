@@ -1,6 +1,6 @@
 # Como instalar
 
-App de estudo para a certificação **Claude Certified Architect – Foundations (CCAR-F)**: conteúdo ilustrado, questões, simulados e prova cronometrada, tudo rodando no seu computador (Windows, macOS ou Linux). Material não oficial.
+App de estudo para as certificações **Claude Certified Associate – Foundations (CCAO-F)** e **Claude Certified Architect – Foundations (CCAR-F)**: conteúdo ilustrado, questões, simulados e prova cronometrada, tudo rodando no seu computador (Windows, macOS ou Linux). Material não oficial.
 
 ## Pré-requisitos
 
