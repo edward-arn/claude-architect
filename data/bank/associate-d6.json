@@ -1,0 +1,1879 @@
+[
+  {
+    "id": "ccao-d6-001",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which use of Claude calls for qualified human review before anything reaches the person affected?",
+    "options": {
+      "A": "A recommendation on whether to grant credit to a client.",
+      "B": "A summary of a public article for personal study that the person found on a news site.",
+      "C": "A list of name ideas for an internal newsletter.",
+      "D": "A suggestion of topics for a team lunch."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Credit is a high-impact area: it requires review by a qualified person and transparency about the use of AI.",
+    "explanation_wrong": {
+      "B": "The reader can check the original.",
+      "C": "It has low impact and is easy to change.",
+      "D": "There is no relevant consequence."
+    },
+    "key_concept": "Legal, health, employment and credit: qualified review.",
+    "memory_tip": "Does it change someone's life? Review.",
+    "common_trap": "Measuring risk by how simple the request is.",
+    "references": [
+      "https://www.anthropic.com/legal/aup",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Qual uso do Claude pede revisão humana qualificada antes que algo chegue à pessoa afetada?",
+      "options": {
+        "A": "Uma recomendação sobre conceder ou não crédito a um cliente.",
+        "B": "Um resumo de um artigo público para estudo pessoal que a pessoa achou em um site de notícias.",
+        "C": "Uma lista de ideias de nome para um boletim interno.",
+        "D": "Uma sugestão de temas para um almoço de equipe."
+      },
+      "explanation_correct": "Crédito é área de alto impacto: exige revisão de pessoa qualificada e transparência sobre o uso de IA.",
+      "explanation_wrong": {
+        "B": "Quem lê pode conferir o original.",
+        "C": "Tem baixo impacto e é fácil de mudar.",
+        "D": "Não há consequência relevante."
+      },
+      "key_concept": "Jurídico, saúde, emprego e crédito: revisão qualificada.",
+      "memory_tip": "Muda a vida de alguém? Revise.",
+      "common_trap": "Medir o risco pela simplicidade do pedido."
+    }
+  },
+  {
+    "id": "ccao-d6-002",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A clinic wants patients to receive by message an interpretation of their exams written by Claude, without a doctor reading it. The manager says that a notice about the use of AI will be included. How should this use be classified?",
+    "options": {
+      "A": "Inappropriate in any form, since health is a subject in which AI may not be used.",
+      "B": "Appropriate, since the notice informs patients that the text was produced by an AI and gives them the option of asking for a doctor.",
+      "C": "Appropriate with a safeguard: choose the most capable model for the interpretation.",
+      "D": "Inappropriate as designed: the interpretation needs review by a qualified professional."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "High-impact use requires both qualified review and disclosure. One does not make up for the absence of the other.",
+    "explanation_wrong": {
+      "A": "With clinical review and administrative uses, it may help.",
+      "B": "Transparency does not replace clinical review.",
+      "C": "The model does not replace a qualified professional."
+    },
+    "key_concept": "Disclosure and qualified review are cumulative.",
+    "memory_tip": "Notice + professional, not notice or professional.",
+    "common_trap": "Thinking that a notice solves everything.",
+    "references": [
+      "https://www.anthropic.com/legal/aup",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma clínica quer que pacientes recebam por mensagem uma interpretação dos exames escrita pelo Claude, sem leitura de um médico. A gestora diz que haverá um aviso sobre o uso de IA. Como classificar esse uso?",
+      "options": {
+        "A": "Inadequado em qualquer forma, já que saúde é um tema em que não se pode usar IA.",
+        "B": "Adequado, já que o aviso informa aos pacientes que o texto foi produzido por IA e lhes dá a opção de pedir um médico.",
+        "C": "Adequado com salvaguarda: escolher o modelo mais capaz para fazer a interpretação.",
+        "D": "Inadequado como está: a interpretação precisa de revisão de um profissional habilitado."
+      },
+      "explanation_correct": "Uso de alto impacto exige revisão qualificada e informação sobre a IA. Uma não compensa a falta da outra.",
+      "explanation_wrong": {
+        "A": "Com revisão clínica e em usos administrativos, pode ajudar.",
+        "B": "Transparência não substitui a revisão clínica.",
+        "C": "O modelo não substitui um profissional habilitado."
+      },
+      "key_concept": "Informação e revisão qualificada são cumulativas.",
+      "memory_tip": "Aviso + profissional, não aviso ou profissional.",
+      "common_trap": "Achar que um aviso resolve tudo."
+    }
+  },
+  {
+    "id": "ccao-d6-003",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A human resources team lists possible uses of Claude. The company receives about 400 applications per opening and has published the criteria for each position. Which one is appropriate with safeguards, rather than simply appropriate or inappropriate?",
+    "options": {
+      "A": "Rejecting candidates automatically when their score falls below a given value.",
+      "B": "Guessing the age and family situation of candidates from what they wrote.",
+      "C": "Organizing résumés by the stated criteria, with a recruiter deciding on each candidate.",
+      "D": "Formatting the calendar of interviews that the recruiters have already scheduled."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Help in organizing is useful, but the subject affects people. Clear criteria, bias checks and a human decision are the safeguards.",
+    "explanation_wrong": {
+      "A": "It removes human judgment from an employment decision.",
+      "B": "It is inadequate: it invites discrimination.",
+      "D": "It is simply appropriate: low risk."
+    },
+    "key_concept": "Three classes: appropriate, with safeguards, inappropriate.",
+    "memory_tip": "Useful + affects people = safeguards.",
+    "common_trap": "Classifying by department and not by use.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma equipe de recursos humanos lista possíveis usos do Claude. A empresa recebe cerca de 400 candidaturas por vaga e divulga os critérios de cada posição. Qual deles é adequado com salvaguardas, e não simplesmente adequado ou inadequado?",
+      "options": {
+        "A": "Rejeitar candidatos automaticamente quando a pontuação ficar abaixo de um valor.",
+        "B": "Deduzir a idade e a situação familiar dos candidatos a partir do que escreveram.",
+        "C": "Organizar currículos pelos critérios divulgados, com um recrutador decidindo cada caso.",
+        "D": "Formatar o calendário das entrevistas que os recrutadores já agendaram."
+      },
+      "explanation_correct": "A ajuda para organizar é útil, mas o tema afeta pessoas. Critérios claros, checagem de viés e decisão humana são as salvaguardas.",
+      "explanation_wrong": {
+        "A": "Tira o julgamento humano de uma decisão de emprego.",
+        "B": "É inadequado: abre espaço à discriminação.",
+        "D": "É simplesmente adequado: baixo risco."
+      },
+      "key_concept": "Três classes: adequado, com salvaguardas, inadequado.",
+      "memory_tip": "Útil + afeta pessoas = salvaguardas.",
+      "common_trap": "Classificar pelo departamento e não pelo uso."
+    }
+  },
+  {
+    "id": "ccao-d6-004",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An analyst finds on a forum a Skill that \"doubles the productivity of financial reports\". It includes scripts and asks for access to the company's shared folder. The team wants to install it today. What is the right decision?",
+    "options": {
+      "A": "Do not install it until someone competent reviews its content, its origin and the access.",
+      "B": "Install it, since Skills run in a controlled environment and cannot cause harm outside the chat in which they are used.",
+      "C": "Install it and watch the first reports, removing it if something seems to be wrong.",
+      "D": "Install it in the account of a single analyst, so that the risk is restricted to one person."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Third-party Skills may contain code and instructions. Trust comes from origin, review and minimum access.",
+    "explanation_wrong": {
+      "B": "With access to the folder, it can expose data.",
+      "C": "A malicious script acts on the first run.",
+      "D": "That account sees the shared folder."
+    },
+    "key_concept": "Third-party Skills: trusted source, review, least access.",
+    "memory_tip": "Who made it, what it does, what it can see?",
+    "common_trap": "Testing in production something of unknown origin.",
+    "references": [
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um analista encontra em um fórum uma Skill que \"dobra a produtividade de relatórios financeiros\". Ela traz scripts e pede acesso à pasta compartilhada da empresa. A equipe quer instalá-la hoje. Qual a decisão certa?",
+      "options": {
+        "A": "Não instalar até que alguém competente revise o conteúdo, a origem e o acesso.",
+        "B": "Instalar, já que Skills rodam em ambiente controlado e não conseguem causar danos fora da conversa em que são usadas.",
+        "C": "Instalar e acompanhar os primeiros relatórios, removendo se algo parecer errado.",
+        "D": "Instalar na conta de um só analista, para o risco ficar restrito a uma pessoa."
+      },
+      "explanation_correct": "Skills de terceiros podem conter código e instruções. A confiança vem da origem, da revisão e do acesso mínimo.",
+      "explanation_wrong": {
+        "B": "Com acesso à pasta, ela pode expor dados.",
+        "C": "Um script malicioso age na primeira execução.",
+        "D": "Essa conta enxerga a pasta compartilhada."
+      },
+      "key_concept": "Skills de terceiros: fonte confiável, revisão, acesso mínimo.",
+      "memory_tip": "Quem fez, o que faz, o que enxerga?",
+      "common_trap": "Testar em produção algo de origem desconhecida."
+    }
+  },
+  {
+    "id": "ccao-d6-005",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A supplier offers a custom connector between Claude and its order system. The procurement team asks if it can be trusted because \"it appears inside Claude\". What is the best answer?",
+    "options": {
+      "A": "Yes, since a connector that can be added to Claude has been checked by Anthropic before it was made available to users.",
+      "B": "Yes, provided that the team uses it just for consultation in the first few months.",
+      "C": "No, since connectors made by third parties are prohibited in corporate use.",
+      "D": "Not for that reason: the supplier, the data it sees and the actions it performs need assessment."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Being available in the interface is not a certificate. Responsibility for assessing it belongs to the organization.",
+    "explanation_wrong": {
+      "A": "Custom connectors are not verified by Anthropic.",
+      "B": "Reading may already expose sensitive data.",
+      "C": "They are not prohibited; they require assessment."
+    },
+    "key_concept": "Custom connector: assess supplier, data and actions.",
+    "memory_tip": "Appears in Claude ≠ approved by Anthropic.",
+    "common_trap": "Transferring trust from the platform to the third party.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um fornecedor oferece um conector personalizado entre o Claude e o sistema de pedidos dele. A equipe de compras pergunta se pode confiar porque \"aparece dentro do Claude\". Qual a melhor resposta?",
+      "options": {
+        "A": "Sim, já que um conector que pode ser adicionado ao Claude foi checado pela Anthropic antes de ficar disponível aos usuários.",
+        "B": "Sim, desde que a equipe o use apenas para consulta nos primeiros meses.",
+        "C": "Não, já que conectores feitos por terceiros são proibidos em uso corporativo.",
+        "D": "Não por isso: é preciso avaliar o fornecedor, os dados que ele vê e as ações que executa."
+      },
+      "explanation_correct": "Estar disponível na interface não é um certificado. A responsabilidade de avaliar é da organização.",
+      "explanation_wrong": {
+        "A": "Conectores personalizados não são verificados pela Anthropic.",
+        "B": "A leitura já pode expor dados sensíveis.",
+        "C": "Não são proibidos; exigem avaliação."
+      },
+      "key_concept": "Conector personalizado: avalie fornecedor, dados e ações.",
+      "memory_tip": "Aparece no Claude ≠ aprovado pela Anthropic.",
+      "common_trap": "Transferir a confiança da plataforma para o terceiro."
+    }
+  },
+  {
+    "id": "ccao-d6-006",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A compliance committee rejected a use of Claude and recorded just \"not allowed\". Three months later, another department proposes the same thing with small changes. What was missing in the record?",
+    "options": {
+      "A": "The technical comparison between models, to show that none of them would be adequate.",
+      "B": "A ban on similar proposals for a year, so that the committee saves time.",
+      "C": "The rationale: the risk found, the rule involved and what would have to change.",
+      "D": "The name of the employee who made the proposal, to avoid similar requests from them in the coming months."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Documented reasons make decisions consistent and show the way to a safe version.",
+    "explanation_wrong": {
+      "A": "The refusal was not based on the model.",
+      "B": "It blocks versions that could be safe.",
+      "D": "It exposes the person and does not guide the next decision."
+    },
+    "key_concept": "Document the classification and its rationale.",
+    "memory_tip": "No, because..., unless...",
+    "common_trap": "Recording the verdict without the reason.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "Um comitê de compliance rejeitou um uso do Claude e registrou apenas \"não permitido\". Três meses depois, outro departamento propõe a mesma coisa com pequenas mudanças. O que faltou no registro?",
+      "options": {
+        "A": "A comparação técnica entre modelos, para mostrar que nenhum deles seria adequado.",
+        "B": "Uma proibição de propostas parecidas por um ano, para o comitê ganhar tempo.",
+        "C": "A justificativa: o risco encontrado, a regra envolvida e o que teria de mudar.",
+        "D": "O nome de quem fez a proposta, para evitar pedidos parecidos da mesma pessoa nos próximos meses."
+      },
+      "explanation_correct": "Motivos documentados tornam as decisões coerentes e mostram o caminho para uma versão segura.",
+      "explanation_wrong": {
+        "A": "A recusa não se baseou no modelo.",
+        "B": "Bloqueia versões que poderiam ser seguras.",
+        "D": "Expõe a pessoa e não orienta a próxima decisão."
+      },
+      "key_concept": "Documente a classificação e a justificativa.",
+      "memory_tip": "Não, porque..., a menos que...",
+      "common_trap": "Registrar o veredito sem o motivo."
+    }
+  },
+  {
+    "id": "ccao-d6-007",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A marketing team asks Claude for 50 customer reviews \"in the voice of real customers\" to publish on the product page. The launch is next week, and the page still has no reviews. What is the right position?",
+    "options": {
+      "A": "Do not do it: they would be false testimonials; collect genuine reviews instead.",
+      "B": "Do it, as long as the reviews mention true characteristics of the product.",
+      "C": "Do it, as long as a person reviews the 50 texts before they are published.",
+      "D": "Do it with fewer reviews, so that the page does not look artificial to visitors."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Creating false testimonials deceives the public and violates usage rules. Human review does not correct a deceptive purpose.",
+    "explanation_wrong": {
+      "B": "The content would be true, but the authors would not exist.",
+      "C": "The review does not make the testimonial authentic.",
+      "D": "It hides the deception better."
+    },
+    "key_concept": "Deceptive purpose: inappropriate, with no safeguard that fixes it.",
+    "memory_tip": "If the public knew, would it feel deceived?",
+    "common_trap": "Believing that review legitimizes any use.",
+    "references": [
+      "https://www.anthropic.com/legal/aup",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe de marketing pede ao Claude 50 avaliações de clientes \"na voz de clientes reais\" para publicar na página do produto. O lançamento é na semana que vem, e a página ainda não tem avaliações. Qual a posição correta?",
+      "options": {
+        "A": "Não fazer: seriam depoimentos falsos; o caminho é coletar avaliações verdadeiras.",
+        "B": "Fazer, desde que as avaliações citem características verdadeiras do produto.",
+        "C": "Fazer, desde que uma pessoa revise os 50 textos antes de serem publicados.",
+        "D": "Fazer com menos avaliações, para a página não parecer artificial a quem visita."
+      },
+      "explanation_correct": "Criar depoimentos falsos engana o público e viola regras de uso. A revisão humana não corrige uma finalidade enganosa.",
+      "explanation_wrong": {
+        "B": "O conteúdo seria verdadeiro, mas os autores não existiriam.",
+        "C": "A revisão não torna o depoimento autêntico.",
+        "D": "Esconde melhor o engano."
+      },
+      "key_concept": "Finalidade enganosa: inadequado, sem salvaguarda que resolva.",
+      "memory_tip": "Se o público soubesse, se sentiria enganado?",
+      "common_trap": "Achar que a revisão legitima qualquer uso."
+    }
+  },
+  {
+    "id": "ccao-d6-008",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A cautious director prohibits any use of Claude in the department, \"because AI makes mistakes\". The team spends hours formatting public data tables. What is the most balanced recommendation?",
+    "options": {
+      "A": "Keep the prohibition, since an error in any task could damage the department's image.",
+      "B": "Lift the prohibition for all uses, since the team is made up of experienced people in the subject.",
+      "C": "Allow low-risk uses with simple checks and evaluate the sensitive ones separately.",
+      "D": "Keep the prohibition until there is a model that makes no mistakes at all."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Over-caution also has a cost. Classifying by risk permits gains where an error is easy to see and correct.",
+    "explanation_wrong": {
+      "A": "Formatting public data is low risk and verifiable.",
+      "B": "Experience does not eliminate the risk of sensitive uses.",
+      "D": "There will be no such guarantee."
+    },
+    "key_concept": "Proportional risk: neither total ban nor total release.",
+    "memory_tip": "Low risk: go. High risk: evaluate.",
+    "common_trap": "Treating all uses as one.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Um diretor cauteloso proíbe qualquer uso do Claude no departamento, \"porque IA erra\". A equipe gasta horas formatando tabelas de dados públicos. Qual a recomendação mais equilibrada?",
+      "options": {
+        "A": "Manter a proibição, já que um erro em qualquer tarefa pode manchar a imagem da área.",
+        "B": "Suspender a proibição para todos os usos, já que a equipe é formada por gente experiente no assunto.",
+        "C": "Permitir usos de baixo risco com checagem simples e avaliar os sensíveis à parte.",
+        "D": "Manter a proibição até existir um modelo que não cometa erro nenhum."
+      },
+      "explanation_correct": "O excesso de cautela também custa. Classificar por risco permite ganhos onde o erro é fácil de ver e corrigir.",
+      "explanation_wrong": {
+        "A": "Formatar dados públicos é de baixo risco e verificável.",
+        "B": "Experiência não elimina o risco de usos sensíveis.",
+        "D": "Não haverá essa garantia."
+      },
+      "key_concept": "Risco proporcional: nem proibição total, nem liberação total.",
+      "memory_tip": "Baixo risco: siga. Alto risco: avalie.",
+      "common_trap": "Tratar todos os usos como um só."
+    }
+  },
+  {
+    "id": "ccao-d6-009",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A bank wants to use Claude to assist with loan analysis. The output will suggest approval or refusal for each request. Which two safeguards are indispensable for this use? Choose two.",
+    "options": {
+      "A": "A qualified analyst reviews each recommendation and is accountable for the decision.",
+      "B": "The client is told that AI took part in the process.",
+      "C": "The decision is sent quickly, before the client looks for another bank.",
+      "D": "The model used is the most expensive one available in the bank's contract from clients who are refused.",
+      "E": "The recommendation is written in technical language, to avoid complaints."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "Credit is a high-impact area: qualified human review and disclosure of the use of AI are required.",
+    "explanation_wrong": {
+      "C": "Speed is not a safeguard.",
+      "D": "Cost is not a control.",
+      "E": "It makes understanding and contesting harder."
+    },
+    "key_concept": "High impact: qualified reviewer + disclosure.",
+    "memory_tip": "Someone answers, the client knows.",
+    "common_trap": "Confusing quality of the tool with control.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "Um banco quer usar o Claude para apoiar a análise de empréstimos. A saída vai sugerir aprovação ou recusa para cada pedido. Quais duas salvaguardas são indispensáveis nesse uso? Escolha duas.",
+      "options": {
+        "A": "Um analista qualificado revisa cada recomendação e responde pela decisão.",
+        "B": "O cliente é informado de que uma IA participou do processo.",
+        "C": "A decisão é enviada depressa, antes que o cliente procure outro banco.",
+        "D": "O modelo usado é o mais caro disponível no contrato do banco de clientes recusados.",
+        "E": "A recomendação é escrita em linguagem técnica, para evitar reclamações."
+      },
+      "explanation_correct": "Crédito é área de alto impacto: revisão humana qualificada e informação sobre o uso de IA são exigidas.",
+      "explanation_wrong": {
+        "C": "Rapidez não é salvaguarda.",
+        "D": "Custo não é controle.",
+        "E": "Dificulta entender e contestar."
+      },
+      "key_concept": "Alto impacto: revisor qualificado + informação.",
+      "memory_tip": "Alguém responde, o cliente sabe.",
+      "common_trap": "Confundir qualidade da ferramenta com controle."
+    }
+  },
+  {
+    "id": "ccao-d6-010",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Before classifying a use of Claude as appropriate, which question is the most important?",
+    "options": {
+      "A": "How many minutes will the team save per week with this use? in each of the areas involved",
+      "B": "Has any competitor announced a similar use in the past year?",
+      "C": "Is the department already familiar with other digital tools?",
+      "D": "Who could be affected if the output is wrong, and how seriously?"
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The classification starts from the consequence for people. The gain is weighed afterwards.",
+    "explanation_wrong": {
+      "A": "Gain matters, but it does not measure risk.",
+      "B": "Imitation is not a criterion.",
+      "C": "Familiarity does not define suitability."
+    },
+    "key_concept": "Start with who is affected and how much.",
+    "memory_tip": "Who pays for the error?",
+    "common_trap": "Deciding by productivity alone.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Antes de classificar um uso do Claude como adequado, qual pergunta é a mais importante?",
+      "options": {
+        "A": "Quantos minutos por semana a equipe vai economizar com esse uso? em cada uma das áreas envolvidas",
+        "B": "Algum concorrente anunciou um uso parecido no último ano?",
+        "C": "O departamento já tem familiaridade com outras ferramentas digitais?",
+        "D": "Quem pode ser afetado se a saída estiver errada, e com que gravidade?"
+      },
+      "explanation_correct": "A classificação parte da consequência para as pessoas. O ganho é pesado depois.",
+      "explanation_wrong": {
+        "A": "O ganho importa, mas não mede o risco.",
+        "B": "Imitação não é critério.",
+        "C": "Familiaridade não define adequação."
+      },
+      "key_concept": "Comece por quem é afetado e quanto.",
+      "memory_tip": "Quem paga pelo erro?",
+      "common_trap": "Decidir só pela produtividade."
+    }
+  },
+  {
+    "id": "ccao-d6-011",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A lawyer wants to use Claude to draft an initial petition. The client is in a hurry and proposes filing the draft as it is. Which condition makes this use appropriate?",
+    "options": {
+      "A": "The lawyer verifies facts, laws and precedents and takes responsibility for the text.",
+      "B": "The draft is generated twice, and the two versions reach the same conclusion and cite the same precedents.",
+      "C": "The client signs a document accepting the risk of mistakes in the petition.",
+      "D": "The petition contains a note saying that it was written with the support of AI."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Legal work is high impact: qualified review is what makes the use acceptable.",
+    "explanation_wrong": {
+      "B": "Agreement between drafts does not confirm precedents.",
+      "C": "It does not remove the lawyer's duty.",
+      "D": "The note does not verify the content."
+    },
+    "key_concept": "The qualified professional reviews and answers for it.",
+    "memory_tip": "A signature means: I checked.",
+    "common_trap": "Replacing verification with a waiver.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "Uma advogada quer usar o Claude para redigir uma petição inicial. O cliente tem pressa e propõe protocolar o rascunho como está. Que condição torna esse uso adequado?",
+      "options": {
+        "A": "A advogada verifica fatos, leis e precedentes e assume a responsabilidade pelo texto.",
+        "B": "O rascunho é gerado duas vezes, e as duas versões chegam à mesma conclusão e citam os mesmos precedentes.",
+        "C": "O cliente assina um documento aceitando o risco de erros na petição.",
+        "D": "A petição traz uma nota dizendo que foi escrita com o apoio de IA."
+      },
+      "explanation_correct": "O trabalho jurídico é de alto impacto: a revisão qualificada é o que torna o uso aceitável.",
+      "explanation_wrong": {
+        "B": "Concordância entre rascunhos não confirma precedentes.",
+        "C": "Não retira o dever da advogada.",
+        "D": "A nota não verifica o conteúdo."
+      },
+      "key_concept": "O profissional habilitado revisa e responde.",
+      "memory_tip": "Assinar quer dizer: conferi.",
+      "common_trap": "Trocar a verificação por um termo de risco."
+    }
+  },
+  {
+    "id": "ccao-d6-012",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A city hall wants to use Claude to prioritize requests for social housing. It has not defined priority criteria, and the responsible area says that \"the AI will discover them\". What is the main problem?",
+    "options": {
+      "A": "The requests should be analyzed by two AI tools, to compare the results before any family is called.",
+      "B": "The volume of requests is too high for Claude to analyze with sufficient quality.",
+      "C": "A choice of public policy is being delegated, and no one would answer for the criteria.",
+      "D": "The city hall should wait for a version trained specifically on housing."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Value decisions belong to people and institutions with responsibility. AI may apply defined criteria under supervision.",
+    "explanation_wrong": {
+      "A": "Two tools do not give legitimacy to the criteria.",
+      "B": "Volume can be handled; the criteria cannot be missing.",
+      "D": "The definition of priority would still be a human one."
+    },
+    "key_concept": "Criteria with social impact are defined by accountable people.",
+    "memory_tip": "AI applies; people define.",
+    "common_trap": "Asking AI to discover what is fair.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma prefeitura quer usar o Claude para priorizar pedidos de moradia social. Não definiu critérios de prioridade, e a área responsável diz que \"a IA vai descobrir\". Qual o principal problema?",
+      "options": {
+        "A": "Os pedidos deveriam ser analisados por duas ferramentas de IA, para comparar resultados antes de chamar qualquer família.",
+        "B": "O volume de pedidos é alto demais para o Claude analisar com qualidade suficiente.",
+        "C": "Uma escolha de política pública está sendo delegada, e ninguém responderia pelos critérios.",
+        "D": "A prefeitura deveria esperar uma versão treinada especificamente em habitação."
+      },
+      "explanation_correct": "Decisões de valor cabem a pessoas e instituições responsáveis. A IA pode aplicar critérios definidos, sob supervisão.",
+      "explanation_wrong": {
+        "A": "Duas ferramentas não dão legitimidade aos critérios.",
+        "B": "Volume se administra; critério não pode faltar.",
+        "D": "A definição de prioridade continuaria sendo humana."
+      },
+      "key_concept": "Critérios de impacto social são definidos por quem responde por eles.",
+      "memory_tip": "A IA aplica; pessoas definem.",
+      "common_trap": "Pedir à IA que descubra o que é justo."
+    }
+  },
+  {
+    "id": "ccao-d6-013",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "When should personal data be removed from a file that will be analyzed in Claude?",
+    "options": {
+      "A": "After the analysis, when the results have been saved.",
+      "B": "Before the upload, in the copy that will be sent.",
+      "C": "During the chat, by asking Claude to ignore the names.",
+      "D": "At the end of the month, together with the other files."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Anonymizing protects when it is done before sharing. Afterwards, the data has already left.",
+    "explanation_wrong": {
+      "A": "The data will have been sent already.",
+      "C": "Claude will have received the names.",
+      "D": "The exposure has already occurred."
+    },
+    "key_concept": "Anonymize before the upload.",
+    "memory_tip": "Clean first, upload later.",
+    "common_trap": "Asking Claude to clean what it should not receive.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    ],
+    "pt": {
+      "question": "Quando os dados pessoais devem ser retirados de um arquivo que será analisado no Claude?",
+      "options": {
+        "A": "Depois da análise, quando os resultados estiverem salvos.",
+        "B": "Antes do envio, na cópia que será enviada.",
+        "C": "Durante a conversa, pedindo ao Claude que ignore os nomes.",
+        "D": "No fim do mês, junto com os outros arquivos."
+      },
+      "explanation_correct": "Anonimizar protege quando é feito antes de compartilhar. Depois, o dado já saiu.",
+      "explanation_wrong": {
+        "A": "Os dados já terão sido enviados.",
+        "C": "O Claude já terá recebido os nomes.",
+        "D": "A exposição já aconteceu."
+      },
+      "key_concept": "Anonimize antes do envio.",
+      "memory_tip": "Limpe primeiro, envie depois.",
+      "common_trap": "Pedir ao Claude que limpe o que ele não deveria receber."
+    }
+  },
+  {
+    "id": "ccao-d6-014",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An employee needs to analyze a spreadsheet with names, ID numbers and salaries. They intend to use an incognito chat \"so that the data is not exposed\". What is the problem with this plan?",
+    "options": {
+      "A": "Incognito chats do not accept spreadsheets, so the analysis would not be possible.",
+      "B": "Incognito chats are visible to the other members of the same Project and to the administrator of the account.",
+      "C": "The data is still sent and kept for a time; incognito is not anonymization.",
+      "D": "Incognito chats are used for training more than the regular ones are."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The mode affects history and memory. Identifiers must be removed before the upload, according to the organization's policy.",
+    "explanation_wrong": {
+      "A": "That is not the problem, and it is not the point.",
+      "B": "That is not how the mode works.",
+      "D": "It is the opposite."
+    },
+    "key_concept": "Incognito ≠ anonymous ≠ authorized.",
+    "memory_tip": "Out of the history, not out of the system.",
+    "common_trap": "Treating a history control as data protection.",
+    "references": [
+      "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma pessoa precisa analisar uma planilha com nomes, documentos e salários. Pretende usar uma conversa incógnita \"para os dados não ficarem expostos\". Qual o problema desse plano?",
+      "options": {
+        "A": "Conversas incógnitas não aceitam planilhas, e a análise não seria possível.",
+        "B": "Conversas incógnitas ficam visíveis aos outros membros do mesmo Project e a quem administra a conta.",
+        "C": "Os dados são enviados e retidos por um tempo mesmo assim; incógnito não é anonimização.",
+        "D": "Conversas incógnitas são usadas em treinamento mais do que as comuns."
+      },
+      "explanation_correct": "O modo afeta histórico e memória. Os identificadores devem sair antes do envio, conforme a política da organização.",
+      "explanation_wrong": {
+        "A": "Não é esse o problema, nem a questão.",
+        "B": "Não é assim que o modo funciona.",
+        "D": "É o contrário."
+      },
+      "key_concept": "Incógnito ≠ anônimo ≠ autorizado.",
+      "memory_tip": "Fora do histórico, não fora do sistema.",
+      "common_trap": "Tratar um controle de histórico como proteção de dados."
+    }
+  },
+  {
+    "id": "ccao-d6-015",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A researcher wants to analyze 300 interviews with patients. The names were replaced by codes, but the texts mention the city, rare disease, age and employer. Is the file anonymous?",
+    "options": {
+      "A": "Yes: without names, there is no way to connect a text to a specific person who took part in the study.",
+      "B": "No: and for that reason, interviews cannot be analyzed with AI.",
+      "C": "Yes: as long as the table of codes is kept in a different folder, with access given just to the research coordinator.",
+      "D": "No: the combination of details may still identify someone; it needs to be generalized."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Indirect identifiers matter. Generalize the city, age range and employer, and evaluate rare conditions.",
+    "explanation_wrong": {
+      "A": "The combination may point to one person.",
+      "B": "With adequate treatment and authorization, they can.",
+      "C": "It deals with the code, not with the details in the text."
+    },
+    "key_concept": "Anonymizing includes indirect identifiers.",
+    "memory_tip": "Name gone, person still there?",
+    "common_trap": "Believing that removing the name is enough.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma pesquisadora quer analisar 300 entrevistas com pacientes. Os nomes foram trocados por códigos, mas os textos citam a cidade, a doença rara, a idade e o empregador. O arquivo está anônimo?",
+      "options": {
+        "A": "Sim: sem os nomes, não há como ligar um texto a uma pessoa específica que participou do estudo.",
+        "B": "Não: e, por esse motivo, entrevistas não podem ser analisadas com IA.",
+        "C": "Sim: desde que a tabela de códigos seja guardada em uma pasta diferente, com acesso dado só à coordenação da pesquisa.",
+        "D": "Não: a combinação de detalhes ainda pode identificar alguém; é preciso generalizá-los."
+      },
+      "explanation_correct": "Identificadores indiretos importam. Generalize cidade, faixa de idade e empregador, e avalie condições raras.",
+      "explanation_wrong": {
+        "A": "A combinação pode apontar para uma pessoa.",
+        "B": "Com tratamento adequado e autorização, podem.",
+        "C": "Trata do código, não dos detalhes no texto."
+      },
+      "key_concept": "Anonimizar inclui identificadores indiretos.",
+      "memory_tip": "O nome saiu, a pessoa continua ali?",
+      "common_trap": "Achar que tirar o nome basta."
+    }
+  },
+  {
+    "id": "ccao-d6-016",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An analyst must find the causes of delays in 2,000 service orders. The file has the client's name, address, phone number, order dates and the reason for the delay. Which preparation respects data protection and still permits the analysis?",
+    "options": {
+      "A": "Keep all the fields and restrict the Project to two people in the area.",
+      "B": "Keep dates and reasons, replace the address with the region and remove the other fields.",
+      "C": "Keep all the fields and ask in the prompt for names not to be cited in the answer or in the tables.",
+      "D": "Remove all the fields but the reason, to reach the highest possible protection."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Minimizing is sending what the question needs, at the necessary level of detail.",
+    "explanation_wrong": {
+      "A": "Restricted access is not minimization.",
+      "C": "The data would be uploaded without need.",
+      "D": "Without dates and regions, the analysis loses its purpose."
+    },
+    "key_concept": "Data minimization: what is needed, no more.",
+    "memory_tip": "Does the question need this field?",
+    "common_trap": "Protecting too little or making the analysis useless.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um analista precisa achar as causas de atrasos em 2.000 ordens de serviço. O arquivo tem nome do cliente, endereço, telefone, datas e motivo do atraso. Que preparação respeita a proteção de dados e ainda permite a análise?",
+      "options": {
+        "A": "Manter todos os campos e restringir o Project a duas pessoas da área.",
+        "B": "Manter datas e motivos, trocar o endereço pela região e retirar os outros campos.",
+        "C": "Manter todos os campos e pedir no prompt que nomes não sejam citados na resposta nem nas tabelas.",
+        "D": "Retirar todos os campos menos o motivo, para chegar à maior proteção possível."
+      },
+      "explanation_correct": "Minimizar é enviar o que a pergunta exige, no nível de detalhe necessário.",
+      "explanation_wrong": {
+        "A": "Acesso restrito não é minimização.",
+        "C": "Os dados seriam enviados sem necessidade.",
+        "D": "Sem datas e regiões, a análise perde o sentido."
+      },
+      "key_concept": "Minimização de dados: o necessário, não mais.",
+      "memory_tip": "A pergunta precisa deste campo?",
+      "common_trap": "Proteger de menos ou inutilizar a análise."
+    }
+  },
+  {
+    "id": "ccao-d6-017",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A company has classified its data as public, internal, confidential and restricted. The policy permits the use of Claude up to \"internal\". A manager wants to summarize a confidential document that is urgent. What should the manager do?",
+    "options": {
+      "A": "Ask the area responsible about an exception or an approved alternative before using it.",
+      "B": "Remove the word \"confidential\" from the document and treat it as internal.",
+      "C": "Use the personal account, since the policy applies to the company's account.",
+      "D": "Use Claude and register it later, since urgency justifies temporary exceptions when there is a deadline to meet."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The policy sets the limit. If there is a real need, whoever is responsible decides on the exception.",
+    "explanation_wrong": {
+      "B": "Classification depends on content, not on the label.",
+      "C": "It worsens the exposure and leaves the company's control.",
+      "D": "The policy is violated before any evaluation."
+    },
+    "key_concept": "Classification decides the tool, not urgency.",
+    "memory_tip": "Above the limit? Ask first.",
+    "common_trap": "Using a personal account to get around the rule.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    ],
+    "pt": {
+      "question": "Uma empresa classifica seus dados como públicos, internos, confidenciais e restritos. A política permite usar o Claude até o nível \"interno\". Uma gerente quer resumir um documento confidencial e urgente. O que ela deve fazer?",
+      "options": {
+        "A": "Consultar a área responsável sobre uma exceção ou alternativa aprovada antes de usar.",
+        "B": "Tirar a palavra \"confidencial\" do documento e tratá-lo como interno.",
+        "C": "Usar a conta pessoal, já que a política vale para a conta da empresa.",
+        "D": "Usar o Claude e registrar depois, já que a urgência justifica exceções temporárias quando há um prazo a cumprir."
+      },
+      "explanation_correct": "A política define o limite. Se há necessidade real, quem é responsável decide sobre a exceção.",
+      "explanation_wrong": {
+        "B": "A classificação depende do conteúdo, não do rótulo.",
+        "C": "Piora a exposição e sai do controle da empresa.",
+        "D": "A política é violada antes de qualquer avaliação."
+      },
+      "key_concept": "A classificação decide a ferramenta, não a urgência.",
+      "memory_tip": "Acima do limite? Pergunte antes.",
+      "common_trap": "Usar conta pessoal para contornar a regra."
+    }
+  },
+  {
+    "id": "ccao-d6-018",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A consultant finished a project for a client and deleted the chats. The contract requires that client information should not be reused. What else needs to be checked?",
+    "options": {
+      "A": "Whether the titles of the remaining chats follow the naming standard.",
+      "B": "Nothing else, since deleting the chats also erases what came from them, including what memory has stored.",
+      "C": "Whether the model used in the project is still available in the account.",
+      "D": "Whether memory kept details of the client, which need to be deleted there too."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Deleting a chat does not delete memories created from it. Project files and exported copies also deserve a check.",
+    "explanation_wrong": {
+      "A": "It has no relation to the contract.",
+      "B": "Memories are not deleted along with the chat.",
+      "C": "It has no relation to the retained data."
+    },
+    "key_concept": "Chat, memory and files are separate layers.",
+    "memory_tip": "Deleted the chat? Look at the memory.",
+    "common_trap": "Supposing that one deletion takes care of everything.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um consultor terminou um projeto para um cliente e apagou as conversas. O contrato exige que informações do cliente não sejam reaproveitadas. O que mais precisa ser conferido?",
+      "options": {
+        "A": "Se os títulos das conversas restantes seguem o padrão de nomes.",
+        "B": "Nada mais, já que apagar as conversas também apaga o que veio delas, inclusive o que a memória guardou.",
+        "C": "Se o modelo usado no projeto continua disponível na conta.",
+        "D": "Se a memória guardou detalhes do cliente, que precisam ser apagados lá também."
+      },
+      "explanation_correct": "Apagar uma conversa não apaga as memórias criadas a partir dela. Arquivos do Project e cópias exportadas também merecem checagem.",
+      "explanation_wrong": {
+        "A": "Não tem relação com o contrato.",
+        "B": "As memórias não são apagadas junto com a conversa.",
+        "C": "Não tem relação com os dados retidos."
+      },
+      "key_concept": "Conversa, memória e arquivos são camadas separadas.",
+      "memory_tip": "Apagou a conversa? Veja a memória.",
+      "common_trap": "Supor que uma exclusão cuida de tudo."
+    }
+  },
+  {
+    "id": "ccao-d6-019",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An employee uses a personal Claude account to review company contracts, because \"the company account is slow to be approved\". The contracts have prices and clauses that were negotiated with clients. What is the most serious concern?",
+    "options": {
+      "A": "The data leaves the contract and the controls that the company has agreed to.",
+      "B": "The personal account has smaller usage limits than those of a company account.",
+      "C": "The answers in a personal account have lower quality than in a company account.",
+      "D": "The colleagues will not be able to see the chats in order to learn from them."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Consumer and commercial accounts have different terms on training, retention and administration. Contracts belong in the approved environment.",
+    "explanation_wrong": {
+      "B": "It is an inconvenience, not a risk to the data.",
+      "C": "Quality does not depend on that.",
+      "D": "It is secondary compared with the exposure."
+    },
+    "key_concept": "Company data in the approved account.",
+    "memory_tip": "Wrong account, wrong terms.",
+    "common_trap": "Seeing just a matter of convenience.",
+    "references": [
+      "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+      "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma funcionária usa a conta pessoal do Claude para revisar contratos da empresa, porque \"a conta corporativa demora a ser aprovada\". Os contratos trazem preços e cláusulas negociados com clientes. Qual a preocupação mais séria?",
+      "options": {
+        "A": "Os dados saem do contrato e dos controles que a empresa negociou.",
+        "B": "A conta pessoal tem limites de uso menores que os de uma conta corporativa.",
+        "C": "As respostas em uma conta pessoal têm qualidade menor que em uma corporativa.",
+        "D": "Os colegas não vão conseguir ver as conversas para aprender com elas."
+      },
+      "explanation_correct": "Contas de consumo e comerciais têm termos diferentes de treinamento, retenção e administração. Contratos ficam no ambiente aprovado.",
+      "explanation_wrong": {
+        "B": "É um incômodo, não um risco aos dados.",
+        "C": "A qualidade não depende disso.",
+        "D": "É secundário diante da exposição."
+      },
+      "key_concept": "Dados da empresa na conta aprovada.",
+      "memory_tip": "Conta errada, termos errados.",
+      "common_trap": "Ver apenas uma questão de conveniência."
+    }
+  },
+  {
+    "id": "ccao-d6-020",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A recruiter asks Claude to compare five candidates and is going to attach their complete files, including health certificates and photos. What is the best guidance?",
+    "options": {
+      "A": "Attach the photos but not the certificates, since photos are not sensitive data and help to identify each person.",
+      "B": "Attach it all, with a request for Claude to disregard the health certificates.",
+      "C": "Attach it all, since the more information there is, the fairer the comparison will be.",
+      "D": "Attach just the information related to the job criteria, without health data or photos."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Sending what is relevant protects the candidates and improves the decision.",
+    "explanation_wrong": {
+      "A": "Photos expose personal traits and favor bias.",
+      "B": "The sensitive data would have been sent already.",
+      "C": "Irrelevant and sensitive data favors bias."
+    },
+    "key_concept": "Relevance protects privacy and fairness.",
+    "memory_tip": "Does it relate to the job? If not, leave it out.",
+    "common_trap": "Thinking that more data means more justice.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um recrutador pede ao Claude que compare cinco candidatos e vai anexar as fichas completas, com atestados de saúde e fotos. Qual a melhor orientação?",
+      "options": {
+        "A": "Anexar as fotos, mas não os atestados, já que fotos não são dados sensíveis e ajudam a identificar cada pessoa.",
+        "B": "Anexar tudo, com um pedido para o Claude desconsiderar os atestados de saúde.",
+        "C": "Anexar tudo, já que, quanto mais informação houver, mais justa será a comparação.",
+        "D": "Anexar só as informações ligadas aos critérios da vaga, sem dados de saúde nem fotos."
+      },
+      "explanation_correct": "Enviar o que é relevante protege os candidatos e melhora a decisão.",
+      "explanation_wrong": {
+        "A": "Fotos expõem traços pessoais e favorecem o viés.",
+        "B": "Os dados sensíveis já teriam sido enviados.",
+        "C": "Dados irrelevantes e sensíveis favorecem o viés."
+      },
+      "key_concept": "Relevância protege a privacidade e a justiça.",
+      "memory_tip": "Tem a ver com a vaga? Se não, deixe fora.",
+      "common_trap": "Achar que mais dados significam mais justiça."
+    }
+  },
+  {
+    "id": "ccao-d6-021",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An employee realizes that they uploaded by mistake a spreadsheet with clients' bank details. The analysis is half done, and the delivery is due today. What should be done first?",
+    "options": {
+      "A": "Go on with the analysis, since the data has already been sent anyway.",
+      "B": "Delete the content and report it to the area in charge of data protection at once.",
+      "C": "Ask Claude to confirm that the data was neither stored nor used.",
+      "D": "Delete the chat and not mention it, since nothing indicates that there was harm to any of the clients listed there."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Contain and communicate. Whoever is responsible evaluates retention, obligations and next steps.",
+    "explanation_wrong": {
+      "A": "It prolongs the undue use.",
+      "C": "Claude cannot attest to that.",
+      "D": "It prevents the company from evaluating and fulfilling its duties."
+    },
+    "key_concept": "Incident: contain, report, record.",
+    "memory_tip": "Delete and report, not delete and hide.",
+    "common_trap": "Hiding the error so as to avoid trouble.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+    ],
+    "pt": {
+      "question": "Uma pessoa percebe que enviou por engano uma planilha com dados bancários de clientes. A análise está pela metade, e a entrega é hoje. O que fazer primeiro?",
+      "options": {
+        "A": "Seguir com a análise, já que os dados foram enviados de qualquer forma.",
+        "B": "Apagar o conteúdo e comunicar de imediato a área responsável por proteção de dados.",
+        "C": "Pedir ao Claude que confirme que os dados não foram guardados nem usados.",
+        "D": "Apagar a conversa e não comentar, já que nada indica que tenha havido dano a algum dos clientes listados ali."
+      },
+      "explanation_correct": "Conter e comunicar. Quem é responsável avalia retenção, obrigações e próximos passos.",
+      "explanation_wrong": {
+        "A": "Prolonga o uso indevido.",
+        "C": "O Claude não pode atestar isso.",
+        "D": "Impede a empresa de avaliar e cumprir suas obrigações."
+      },
+      "key_concept": "Incidente: conter, comunicar, registrar.",
+      "memory_tip": "Apagar e avisar, não apagar e esconder.",
+      "common_trap": "Esconder o erro para evitar problemas."
+    }
+  },
+  {
+    "id": "ccao-d6-022",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team is going to share a Project with an outside partner. It has product instructions, a price list with margins and minutes that mention employees by name. Which two actions should come before sharing? Choose two.",
+    "options": {
+      "A": "Remove or replace the files with margins and personal data.",
+      "B": "Check whether the contract with the partner and the internal policy permit it and to say so if it happens.",
+      "C": "Share it for just one week, which reduces the exposure to a minimum.",
+      "D": "Add an instruction telling Claude not to comment on the margins.",
+      "E": "Ask the partner not to open the files that are not of interest to them."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "First the permission and the content; then the access. An instruction to Claude does not protect a file.",
+    "explanation_wrong": {
+      "C": "One minute is enough for a copy.",
+      "D": "The file would remain accessible.",
+      "E": "It is not a control."
+    },
+    "key_concept": "Review content and authorization before sharing.",
+    "memory_tip": "What will they see, and may they?",
+    "common_trap": "Protecting a file with a request.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "Uma equipe vai compartilhar um Project com um parceiro externo. Ele tem instruções de produto, uma lista de preços com margens e atas que citam funcionários pelo nome. Quais duas ações devem vir antes de compartilhar? Escolha duas.",
+      "options": {
+        "A": "Retirar ou substituir os arquivos com margens e dados pessoais.",
+        "B": "Conferir se o contrato com o parceiro e a política interna permitem e que avise se isso acontecer.",
+        "C": "Compartilhar por apenas uma semana, o que reduz a exposição ao mínimo.",
+        "D": "Acrescentar uma instrução para o Claude não comentar as margens.",
+        "E": "Pedir ao parceiro que não abra os arquivos que não sejam do interesse dele."
+      },
+      "explanation_correct": "Primeiro a permissão e o conteúdo; depois o acesso. Uma instrução ao Claude não protege um arquivo.",
+      "explanation_wrong": {
+        "C": "Um minuto basta para uma cópia.",
+        "D": "O arquivo continuaria acessível.",
+        "E": "Não é um controle."
+      },
+      "key_concept": "Reveja conteúdo e autorização antes de compartilhar.",
+      "memory_tip": "O que vão ver, e podem?",
+      "common_trap": "Proteger um arquivo com um pedido."
+    }
+  },
+  {
+    "id": "ccao-d6-023",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which file can be uploaded with the least preparation, under a usual data policy?",
+    "options": {
+      "A": "The employees' medical leave file from last year.",
+      "B": "The annual report that the company has published on its website.",
+      "C": "The minutes of a meeting about a merger not yet announced.",
+      "D": "The spreadsheet with clients' names and telephone numbers."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Public content does not expose people or secrets. The others require classification, authorization or anonymization.",
+    "explanation_wrong": {
+      "A": "It contains sensitive health data.",
+      "C": "It is confidential information.",
+      "D": "It contains personal data."
+    },
+    "key_concept": "Classify before uploading.",
+    "memory_tip": "Is it already public?",
+    "common_trap": "Judging by file type and not by content.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Qual arquivo pode ser enviado com menos preparação, sob uma política de dados comum?",
+      "options": {
+        "A": "O arquivo de licenças médicas dos funcionários no ano passado.",
+        "B": "O relatório anual que a empresa publicou em seu site.",
+        "C": "A ata de uma reunião sobre uma fusão ainda não anunciada.",
+        "D": "A planilha com nomes e telefones de clientes da loja."
+      },
+      "explanation_correct": "Conteúdo público não expõe pessoas nem segredos. Os outros pedem classificação, autorização ou anonimização.",
+      "explanation_wrong": {
+        "A": "Contém dados sensíveis de saúde.",
+        "C": "É informação confidencial.",
+        "D": "Contém dados pessoais."
+      },
+      "key_concept": "Classifique antes de enviar.",
+      "memory_tip": "Já é público?",
+      "common_trap": "Julgar pelo tipo de arquivo e não pelo conteúdo."
+    }
+  },
+  {
+    "id": "ccao-d6-024",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A shared Project for human resources cases has memory turned on. A coordinator notices that the answer to one manager mentions details of a complaint made by an employee from another area. What is the best correction?",
+    "options": {
+      "A": "Ask managers not to ask questions that could bring up complaints by employees.",
+      "B": "Add to the instructions that complaints should be mentioned with discretion.",
+      "C": "Raise the effort level so that Claude judges better what it may reveal to each manager who asks.",
+      "D": "Delete those memories and isolate confidential cases in a space with restricted access."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Confidential data should not circulate in a shared memory. The correction is to remove it and to separate the spaces.",
+    "explanation_wrong": {
+      "A": "The exposure depends on luck.",
+      "B": "The details would still be available.",
+      "C": "Access to confidential data is not a matter of reasoning."
+    },
+    "key_concept": "Confidential content: isolate the space, not the wording.",
+    "memory_tip": "What is not there cannot leak.",
+    "common_trap": "Asking for discretion instead of removing the access.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "pt": {
+      "question": "Um Project compartilhado para casos de recursos humanos está com a memória ligada. Uma coordenadora nota que a resposta a um gerente cita detalhes de uma queixa feita por alguém de outra área. Qual a melhor correção?",
+      "options": {
+        "A": "Pedir aos gerentes que não façam perguntas que possam trazer queixas à tona.",
+        "B": "Acrescentar às instruções que as queixas devem ser citadas com discrição.",
+        "C": "Aumentar o nível de esforço, para o Claude julgar melhor o que pode revelar a cada gerente que pergunta.",
+        "D": "Apagar essas memórias e isolar os casos sigilosos em um espaço de acesso restrito."
+      },
+      "explanation_correct": "Dados sigilosos não devem circular em uma memória compartilhada. A correção é removê-los e separar os espaços.",
+      "explanation_wrong": {
+        "A": "A exposição passa a depender da sorte.",
+        "B": "Os detalhes continuariam disponíveis.",
+        "C": "Acesso a dados sigilosos não é questão de raciocínio."
+      },
+      "key_concept": "Conteúdo sigiloso: isole o espaço, não a redação.",
+      "memory_tip": "O que não está lá não vaza.",
+      "common_trap": "Pedir discrição em vez de retirar o acesso."
+    }
+  },
+  {
+    "id": "ccao-d6-025",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A report prepared with Claude contains a wrong figure, and the client complains. Who is responsible?",
+    "options": {
+      "A": "The client, since they did not check it first.",
+      "B": "Whoever prepared and delivered the report.",
+      "C": "Claude, since it generated the wrong figure.",
+      "D": "Anthropic, since it develops the model."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Diligence means answering for what is delivered, with or without AI.",
+    "explanation_wrong": {
+      "A": "The client trusted the delivery.",
+      "C": "A tool does not take responsibility.",
+      "D": "It did not prepare or deliver the report."
+    },
+    "key_concept": "Accountability stays with people.",
+    "memory_tip": "I delivered it, I answer for it.",
+    "common_trap": "Blaming the tool.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Um relatório feito com o Claude traz um número errado, e o cliente reclama. Quem é o responsável?",
+      "options": {
+        "A": "O cliente, já que não conferiu antes.",
+        "B": "Quem preparou e entregou o relatório.",
+        "C": "O Claude, já que gerou o número errado.",
+        "D": "A Anthropic, já que desenvolve o modelo."
+      },
+      "explanation_correct": "Diligência é responder pelo que se entrega, com ou sem IA.",
+      "explanation_wrong": {
+        "A": "O cliente confiou na entrega.",
+        "C": "Uma ferramenta não assume responsabilidade.",
+        "D": "Ela não preparou nem entregou o relatório."
+      },
+      "key_concept": "A responsabilidade continua com pessoas.",
+      "memory_tip": "Eu entreguei, eu respondo.",
+      "common_trap": "Culpar a ferramenta."
+    }
+  },
+  {
+    "id": "ccao-d6-026",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In an audit, it was found that 14 of 20 employees upload client data to Claude. The policy forbids it clearly, but nobody remembers having been told about it. What kind of gap is this, and what is the corrective action?",
+    "options": {
+      "A": "A training gap: communicate the policy, train with examples and monitor compliance.",
+      "B": "A tool gap: replace Claude with another tool that does not receive client data and is less used by the staff.",
+      "C": "A conduct gap: punish the 14 employees, so as to set an example for the others.",
+      "D": "A policy gap: write a new policy, with more severe rules on client data."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "If the rule exists and is not known, the correction is training. If it did not exist, it would be a policy matter.",
+    "explanation_wrong": {
+      "B": "The habit would go along to the new tool.",
+      "C": "They had not been told about the rule.",
+      "D": "The policy exists and is clear."
+    },
+    "key_concept": "Is there a rule? If yes, train; if not, write it.",
+    "memory_tip": "Rule without training is paper.",
+    "common_trap": "Writing more rules that nobody reads.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma auditoria apurou que 14 de 20 funcionários enviam dados de clientes ao Claude. A política proíbe isso com clareza, mas ninguém se lembra de ter sido informado. Que tipo de lacuna é essa, e qual a ação corretiva?",
+      "options": {
+        "A": "Lacuna de treinamento: comunicar a política, treinar com exemplos e acompanhar.",
+        "B": "Lacuna de ferramenta: trocar o Claude por outra que não receba dados de clientes e seja menos usada pela equipe.",
+        "C": "Lacuna de conduta: punir os 14 funcionários, para servir de exemplo aos demais.",
+        "D": "Lacuna de política: escrever uma nova política, com regras mais duras sobre dados."
+      },
+      "explanation_correct": "Se a regra existe e não é conhecida, a correção é treinar. Se não existisse, seria caso de política.",
+      "explanation_wrong": {
+        "B": "O hábito iria junto para a nova ferramenta.",
+        "C": "Eles não tinham sido informados da regra.",
+        "D": "A política existe e é clara."
+      },
+      "key_concept": "Existe regra? Se sim, treine; se não, escreva.",
+      "memory_tip": "Regra sem treinamento é papel.",
+      "common_trap": "Escrever mais regras que ninguém lê."
+    }
+  },
+  {
+    "id": "ccao-d6-027",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A company has a policy about the use of AI in texts, but nothing about using it to create images of people. A designer published a generated portrait as if it were a real customer. What is the structural correction?",
+    "options": {
+      "A": "Prohibit designers from using AI and leave its use to the writing staff.",
+      "B": "Update the policy to cover images and disclosure, and remove the published portrait.",
+      "C": "Retrain the designer on the current policy, which deals with the use of AI in texts, with examples and a test at the end.",
+      "D": "Keep the portrait, since there was no rule against it when it was published."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "It is a policy gap: the rule did not foresee the case. It is necessary to correct the fact and the rule.",
+    "explanation_wrong": {
+      "A": "It punishes an area and leaves the gap open.",
+      "C": "The current policy does not cover the case.",
+      "D": "The absence of a rule does not make the deception right."
+    },
+    "key_concept": "Case not foreseen: policy gap.",
+    "memory_tip": "No rule for it? Fix the rule.",
+    "common_trap": "Training people in a rule that does not exist.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma empresa tem política sobre o uso de IA em textos, mas nada sobre criar imagens de pessoas. Uma designer publicou um retrato gerado como se fosse de um cliente real. Qual a correção estrutural?",
+      "options": {
+        "A": "Proibir que designers usem IA e deixar o uso para a equipe de redação.",
+        "B": "Atualizar a política para cobrir imagens e transparência, e retirar o retrato publicado.",
+        "C": "Treinar de novo a designer na política atual, que trata do uso de IA em textos, com exemplos e um teste no final.",
+        "D": "Manter o retrato, já que não havia regra contra ele quando foi publicado."
+      },
+      "explanation_correct": "É uma lacuna de política: a regra não previa o caso. É preciso corrigir o fato e a regra.",
+      "explanation_wrong": {
+        "A": "Pune uma área e deixa a lacuna aberta.",
+        "C": "A política atual não cobre o caso.",
+        "D": "A falta de regra não torna o engano correto."
+      },
+      "key_concept": "Caso não previsto: lacuna de política.",
+      "memory_tip": "Não há regra? Corrija a regra.",
+      "common_trap": "Treinar pessoas em uma regra que não existe."
+    }
+  },
+  {
+    "id": "ccao-d6-028",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team uses Claude to write performance evaluations. An analysis of 200 texts shows that women are described as \"helpful\" and men as \"strategic\", for similar results. What should be done first?",
+    "options": {
+      "A": "Suspend the use in evaluations, correct the texts affected and review the criteria and examples.",
+      "B": "Add a notice saying that the evaluations may reflect biases from the model used to write them, and keep the process as it is.",
+      "C": "Reduce the sample analyzed, since 200 texts may exaggerate the difference.",
+      "D": "Replace \"helpful\" with \"strategic\" in the texts about women and go on using it in the next cycle."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "There is evidence of bias in a decision that affects careers. Contain, correct the effect and deal with the cause, including the human inputs.",
+    "explanation_wrong": {
+      "B": "It informs of the harm without correcting it.",
+      "C": "It avoids evidence instead of investigating it.",
+      "D": "It covers up the symptom in one word."
+    },
+    "key_concept": "Evidence of bias: contain, correct, investigate the cause.",
+    "memory_tip": "Stop, repair, prevent.",
+    "common_trap": "Changing words and keeping the process.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma equipe usa o Claude para escrever avaliações de desempenho. Uma análise de 200 textos mostra que mulheres são descritas como \"prestativas\" e homens como \"estratégicos\", com resultados semelhantes. O que fazer primeiro?",
+      "options": {
+        "A": "Suspender o uso em avaliações, corrigir os textos afetados e rever critérios e exemplos.",
+        "B": "Acrescentar um aviso de que as avaliações podem refletir vieses do modelo usado para escrevê-las, e manter o processo como está.",
+        "C": "Reduzir a amostra analisada, já que 200 textos podem exagerar a diferença.",
+        "D": "Trocar \"prestativa\" por \"estratégica\" nos textos sobre mulheres e continuar usando no próximo ciclo."
+      },
+      "explanation_correct": "Há evidência de viés em uma decisão que afeta carreiras. Contenha, corrija o efeito e trate a causa, inclusive as entradas humanas.",
+      "explanation_wrong": {
+        "B": "Informa o dano sem corrigi-lo.",
+        "C": "Evita a evidência em vez de investigá-la.",
+        "D": "Encobre o sintoma em uma palavra."
+      },
+      "key_concept": "Evidência de viés: contenha, corrija, investigue a causa.",
+      "memory_tip": "Parar, reparar, prevenir.",
+      "common_trap": "Trocar palavras e manter o processo."
+    }
+  },
+  {
+    "id": "ccao-d6-029",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A company put a chat assistant based on Claude on its website. Customers believe that they are talking to an employee called \"Julia\". Sales went up. What should the company do?",
+    "options": {
+      "A": "Change the name \"Julia\" to a more neutral one, such as \"Support\".",
+      "B": "Make it clear that it is an AI and offer a way to reach a person.",
+      "C": "Keep it that way, since the customers are satisfied and sales are higher.",
+      "D": "Inform it in the terms of use, which are available at the bottom of the page."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Transparency requires the person to know with whom they are talking, at the time and in a visible place.",
+    "explanation_wrong": {
+      "A": "The name does not clarify that it is an AI.",
+      "C": "The result does not justify the deception.",
+      "D": "Hardly anyone would see it at the moment of contact."
+    },
+    "key_concept": "Disclosure must be clear and at the point of contact.",
+    "memory_tip": "Would the customer know without searching?",
+    "common_trap": "Hiding the notice in the fine print.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "Uma empresa pôs em seu site um assistente de conversa baseado no Claude. Os clientes acreditam falar com uma funcionária chamada \"Julia\". As vendas subiram. O que a empresa deve fazer?",
+      "options": {
+        "A": "Trocar o nome \"Julia\" por um mais neutro, como \"Atendimento\".",
+        "B": "Deixar claro que é uma IA e oferecer um caminho para falar com uma pessoa.",
+        "C": "Manter como está, já que os clientes estão satisfeitos e as vendas, maiores.",
+        "D": "Informar nos termos de uso, que ficam disponíveis no rodapé da página."
+      },
+      "explanation_correct": "Transparência exige que a pessoa saiba com quem fala, na hora e em lugar visível.",
+      "explanation_wrong": {
+        "A": "O nome não esclarece que se trata de uma IA.",
+        "C": "O resultado não justifica o engano.",
+        "D": "Quase ninguém veria no momento do contato."
+      },
+      "key_concept": "A informação deve ser clara e no ponto de contato.",
+      "memory_tip": "O cliente saberia sem procurar?",
+      "common_trap": "Esconder o aviso nas letras miúdas."
+    }
+  },
+  {
+    "id": "ccao-d6-030",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A monthly report made with Claude had errors for three months. The team corrected each report but did not change the process. In the fourth month, the error came back. Which Diligence failure does this show?",
+    "options": {
+      "A": "It fixed the outputs and not the cause, and no one was in charge of the process.",
+      "B": "It should have reviewed the reports faster, to correct them before the deadline.",
+      "C": "It should have hidden the corrections, so as not to alarm the readers.",
+      "D": "It should have stopped using Claude after the first error was found, and gone back to writing the report by hand."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Recurrence indicates a missing owner and corrective action. Diligence covers the process, not just each piece.",
+    "explanation_wrong": {
+      "B": "Speed does not prevent recurrence.",
+      "C": "It would worsen transparency.",
+      "D": "Abandoning it does not show what caused the error."
+    },
+    "key_concept": "Correct the output, the cause and the ownership.",
+    "memory_tip": "Same error twice: look at the process.",
+    "common_trap": "Being content with repairing each piece.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Um relatório mensal feito com o Claude teve erros por três meses. A equipe corrigiu cada relatório, mas não mudou o processo. No quarto mês, o erro voltou. Que falha de Diligência isso mostra?",
+      "options": {
+        "A": "Corrigiu as saídas e não a causa, e ninguém respondia pelo processo.",
+        "B": "Deveria ter revisado os relatórios mais depressa, para corrigir antes do prazo.",
+        "C": "Deveria ter escondido as correções, para não alarmar os leitores.",
+        "D": "Deveria ter deixado de usar o Claude depois que o primeiro erro foi achado, e voltado a escrever o relatório à mão."
+      },
+      "explanation_correct": "A repetição indica falta de responsável e de ação corretiva. A Diligência cobre o processo, não só cada peça.",
+      "explanation_wrong": {
+        "B": "Rapidez não evita a repetição.",
+        "C": "Pioraria a transparência.",
+        "D": "Abandonar não mostra o que causou o erro."
+      },
+      "key_concept": "Corrija a saída, a causa e a responsabilidade.",
+      "memory_tip": "Mesmo erro duas vezes: olhe o processo.",
+      "common_trap": "Contentar-se em consertar cada peça."
+    }
+  },
+  {
+    "id": "ccao-d6-031",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An analyst discovers that a colleague uses Claude to write personalized messages pretending to be from a bank, \"just to test the employees' attention\". Nobody authorized it. What is the right attitude?",
+    "options": {
+      "A": "Wait for the result of the test and then decide whether it was adequate.",
+      "B": "Help to improve the messages, so that the test is more realistic.",
+      "C": "Ignore it, since the intention is educational and will help the company.",
+      "D": "Report it through the proper channel, since it is an unauthorized deceptive use."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Security tests exist, but with authorization, scope and control. Without that, it violates policies and trust.",
+    "explanation_wrong": {
+      "A": "Harm may occur in the meantime.",
+      "B": "It takes part in the violation.",
+      "C": "Without authorization, it is phishing against colleagues."
+    },
+    "key_concept": "Good intention does not replace authorization.",
+    "memory_tip": "Who authorized it, with which limits?",
+    "common_trap": "Judging by the stated intention.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "Uma analista descobre que um colega usa o Claude para escrever mensagens personalizadas que fingem ser de um banco, \"só para testar a atenção dos funcionários\". Ninguém autorizou. Qual a atitude correta?",
+      "options": {
+        "A": "Esperar o resultado do teste e então decidir se foi adequado.",
+        "B": "Ajudar a melhorar as mensagens, para o teste ficar mais realista.",
+        "C": "Ignorar, já que a intenção é educativa e vai ajudar a empresa.",
+        "D": "Comunicar pelo canal adequado, já que é um uso enganoso e não autorizado."
+      },
+      "explanation_correct": "Testes de segurança existem, mas com autorização, escopo e controle. Sem isso, viola políticas e a confiança.",
+      "explanation_wrong": {
+        "A": "O dano pode ocorrer nesse meio-tempo.",
+        "B": "Participa da violação.",
+        "C": "Sem autorização, é phishing contra colegas."
+      },
+      "key_concept": "Boa intenção não substitui autorização.",
+      "memory_tip": "Quem autorizou, com quais limites?",
+      "common_trap": "Julgar pela intenção declarada."
+    }
+  },
+  {
+    "id": "ccao-d6-032",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A newspaper used Claude to summarize interviews. One summary attributed to an interviewee a phrase that they did not say, and it was published. Which sequence of actions is the most adequate?",
+    "options": {
+      "A": "Correct the phrase on the website and consider the subject closed.",
+      "B": "Keep the article and add that the summary was generated with the help of AI and reviewed by an editor.",
+      "C": "Correct it publicly, notify the interviewee and add a quote check to the process.",
+      "D": "Delete the article silently and wait to see whether the interviewee notices it."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Diligence involves repairing, informing those affected and preventing. Quotes need to be checked against the recording.",
+    "explanation_wrong": {
+      "A": "It does not inform anyone or prevent a recurrence.",
+      "B": "The false quote would remain.",
+      "D": "It lacks transparency and reparation."
+    },
+    "key_concept": "Repair, notify, prevent.",
+    "memory_tip": "Correct in public what was wrong in public.",
+    "common_trap": "Correcting in silence.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Um jornal usou o Claude para resumir entrevistas. Um resumo atribuiu a um entrevistado uma frase que ele não disse, e ela foi publicada. Qual sequência de ações é a mais adequada?",
+      "options": {
+        "A": "Corrigir a frase no site e considerar o assunto encerrado.",
+        "B": "Manter a matéria e acrescentar que o resumo foi gerado com ajuda de IA e revisado por um editor.",
+        "C": "Corrigir publicamente, avisar o entrevistado e incluir a checagem de citações no processo.",
+        "D": "Apagar a matéria em silêncio e esperar para ver se o entrevistado percebe."
+      },
+      "explanation_correct": "Diligência envolve reparar, informar os afetados e prevenir. Citações precisam ser conferidas com a gravação.",
+      "explanation_wrong": {
+        "A": "Não informa ninguém nem evita a repetição.",
+        "B": "A citação falsa continuaria.",
+        "D": "Falta transparência e reparação."
+      },
+      "key_concept": "Reparar, avisar, prevenir.",
+      "memory_tip": "Corrija em público o que errou em público.",
+      "common_trap": "Corrigir em silêncio."
+    }
+  },
+  {
+    "id": "ccao-d6-033",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A multinational's policy forbids AI in \"any document for clients\". In practice, the teams use it in secret, since the deadlines assume that productivity. What does this situation call for?",
+    "options": {
+      "A": "Ignore the matter, since the work is being delivered on time and with quality and the clients have not complained.",
+      "B": "Extend the deadlines without touching the policy, so that the use disappears by itself.",
+      "C": "Enforce the prohibition with more monitoring, since the rule is written and valid.",
+      "D": "Revise the policy with the teams: permitted uses, required checks and disclosure."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A rule that everybody breaks does not protect. Recognizing the real use allows it to be controlled.",
+    "explanation_wrong": {
+      "A": "Risk and lack of transparency accumulate.",
+      "B": "It does not deal with the real need or with the rule.",
+      "C": "The use would go on hidden, with no control."
+    },
+    "key_concept": "A policy has to be workable to be followed.",
+    "memory_tip": "Hidden use is uncontrolled use.",
+    "common_trap": "Choosing between punishing and pretending not to see.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "A política de uma multinacional proíbe IA em \"qualquer documento para clientes\". Na prática, as equipes usam escondido, já que os prazos supõem essa produtividade. O que a situação pede?",
+      "options": {
+        "A": "Ignorar o assunto, já que o trabalho está sendo entregue no prazo e com qualidade e os clientes não reclamaram.",
+        "B": "Aumentar os prazos sem mexer na política, para que o uso desapareça sozinho.",
+        "C": "Reforçar a proibição com mais monitoramento, já que a regra está escrita e vale.",
+        "D": "Rever a política com as equipes: usos permitidos, checagens exigidas e transparência."
+      },
+      "explanation_correct": "Uma regra que todos descumprem não protege. Reconhecer o uso real permite controlá-lo.",
+      "explanation_wrong": {
+        "A": "Risco e falta de transparência se acumulam.",
+        "B": "Não trata da necessidade real nem da regra.",
+        "C": "O uso continuaria escondido, sem controle."
+      },
+      "key_concept": "Uma política precisa ser viável para ser seguida.",
+      "memory_tip": "Uso escondido é uso sem controle.",
+      "common_trap": "Escolher entre punir e fingir que não vê."
+    }
+  },
+  {
+    "id": "ccao-d6-034",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A student delivers a paper written largely by Claude. The course rules permit AI \"with a declaration of use\". The student wonders whether they need to declare it, since they reviewed everything. What is the right answer?",
+    "options": {
+      "A": "Yes: say where and how it was used, since the rule requires it even with review.",
+      "B": "Yes: but just in case the professor seems to notice the use of AI.",
+      "C": "No: it would be enough to answer honestly if the professor asked about it.",
+      "D": "No: having reviewed everything, the text has become entirely the student's own, and authorship is no longer in question."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Transparency follows the rule of the context. Declaring the use is part of Diligence.",
+    "explanation_wrong": {
+      "B": "Transparency does not depend on being caught.",
+      "C": "The rule asks for a prior declaration.",
+      "D": "Review does not cancel the duty to declare."
+    },
+    "key_concept": "Follow the disclosure rule of the context.",
+    "memory_tip": "Rule says declare: declare.",
+    "common_trap": "Confusing review with authorship.",
+    "references": [
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma estudante entrega um trabalho escrito em grande parte pelo Claude. As regras do curso permitem IA \"com declaração de uso\". A estudante se pergunta se precisa declarar, já que revisou tudo. Qual a resposta certa?",
+      "options": {
+        "A": "Sim: dizer onde e como foi usado, já que a regra exige isso mesmo com revisão.",
+        "B": "Sim: mas só se o professor parecer ter notado o uso de IA.",
+        "C": "Não: bastaria responder com honestidade se o professor perguntasse.",
+        "D": "Não: com a revisão de tudo, o texto passou a ser inteiramente da estudante, e a autoria já não está em questão."
+      },
+      "explanation_correct": "A transparência segue a regra do contexto. Declarar o uso faz parte da Diligência.",
+      "explanation_wrong": {
+        "B": "Transparência não depende de ser descoberto.",
+        "C": "A regra pede declaração prévia.",
+        "D": "Revisar não cancela o dever de declarar."
+      },
+      "key_concept": "Siga a regra de transparência do contexto.",
+      "memory_tip": "A regra manda declarar: declare.",
+      "common_trap": "Confundir revisão com autoria."
+    }
+  },
+  {
+    "id": "ccao-d6-035",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "After an incident with incorrect medical guidance, a health company reviews its use of Claude. Which two measures correct the structure, and not just the case? Choose two.",
+    "options": {
+      "A": "Send an apology to the patient who received the incorrect guidance.",
+      "B": "Require review by a health professional before any guidance is sent.",
+      "C": "Define who owns the process and record reviews and corrections.",
+      "D": "Correct the text of the message that gave rise to the incident.",
+      "E": "Ask employees to take more care when they use artificial intelligence."
+    },
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation_correct": "Structural measures change how the work is done: a mandatory control, an owner and records.",
+    "explanation_wrong": {
+      "A": "It is necessary, but it deals with the case.",
+      "D": "It deals with the case, not with the process.",
+      "E": "It is vague and does not create a control."
+    },
+    "key_concept": "Structural action = control + owner + record.",
+    "memory_tip": "Would it prevent the next one?",
+    "common_trap": "Stopping at the apology.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "Depois de um incidente com orientação médica incorreta, uma empresa de saúde revê o uso do Claude. Quais duas medidas corrigem a estrutura, e não só o caso? Escolha duas.",
+      "options": {
+        "A": "Enviar um pedido de desculpas ao paciente que recebeu a orientação incorreta.",
+        "B": "Exigir revisão de um profissional de saúde antes do envio de qualquer orientação.",
+        "C": "Definir o responsável pelo processo e registrar revisões e correções.",
+        "D": "Corrigir o texto da mensagem que deu origem ao incidente.",
+        "E": "Pedir aos funcionários mais cuidado ao usar inteligência artificial."
+      },
+      "explanation_correct": "Medidas estruturais mudam a forma de trabalhar: controle obrigatório, responsável e registros.",
+      "explanation_wrong": {
+        "A": "É necessário, mas trata do caso.",
+        "D": "Trata do caso, não do processo.",
+        "E": "É vago e não cria um controle."
+      },
+      "key_concept": "Ação estrutural = controle + responsável + registro.",
+      "memory_tip": "Evitaria o próximo?",
+      "common_trap": "Parar no pedido de desculpas."
+    }
+  },
+  {
+    "id": "ccao-d6-036",
+    "cert": "ccao-f",
+    "domain": 6,
+    "topic": "A6.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A department head wants to know if the team is using Claude responsibly. Today, there is no record of the uses, the checks carried out or the errors found. What is the best first measure?",
+    "options": {
+      "A": "Buy a monitoring tool and block Claude until it is in full operation in the department.",
+      "B": "Ask each employee to state in one sentence whether they use Claude in a responsible way.",
+      "C": "Publish a list of principles on ethics in AI on the department's notice board.",
+      "D": "Map current uses and compare them with the policy, noting gaps and who owns each one."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "An audit begins with facts: which uses, which rules, which differences. Then corrective action gets a target and an owner.",
+    "explanation_wrong": {
+      "A": "It interrupts the work before knowing the problem.",
+      "B": "Self-assessment does not reveal uses or gaps.",
+      "C": "Principles do not show what is happening in practice."
+    },
+    "key_concept": "Responsible use is assessed against the policy, with evidence.",
+    "memory_tip": "Map, compare, correct.",
+    "common_trap": "Replacing evidence with statements of intent.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+    ],
+    "pt": {
+      "question": "Uma chefe de departamento quer saber se a equipe usa o Claude com responsabilidade. Hoje não há registro dos usos, das checagens feitas nem dos erros encontrados. Qual a melhor primeira medida?",
+      "options": {
+        "A": "Comprar uma ferramenta de monitoramento e bloquear o Claude até que ela esteja funcionando no setor.",
+        "B": "Pedir a cada pessoa que declare em uma frase se usa o Claude de forma responsável.",
+        "C": "Publicar uma lista de princípios de ética em IA no mural do departamento.",
+        "D": "Mapear os usos atuais e compará-los com a política, anotando lacunas e responsáveis."
+      },
+      "explanation_correct": "Uma auditoria começa por fatos: quais usos, quais regras, quais diferenças. Depois, a ação corretiva ganha alvo e responsável.",
+      "explanation_wrong": {
+        "A": "Interrompe o trabalho antes de conhecer o problema.",
+        "B": "A autoavaliação não revela usos nem lacunas.",
+        "C": "Princípios não mostram o que acontece na prática."
+      },
+      "key_concept": "O uso responsável é avaliado frente à política, com evidências.",
+      "memory_tip": "Mapear, comparar, corrigir.",
+      "common_trap": "Trocar evidência por declarações de intenção."
+    }
+  }
+]

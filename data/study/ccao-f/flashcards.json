@@ -1,0 +1,242 @@
+[
+  {
+    "domain": 1,
+    "front": "What are the five parts of a clear prompt?",
+    "back": "Context, task, sources, constraints and output format."
+  },
+  {
+    "domain": 1,
+    "front": "Why does \"make it more professional\" rarely help?",
+    "back": "It adds emphasis, not information. Say who reads it, what changes and how long it should be."
+  },
+  {
+    "domain": 1,
+    "front": "How do you keep a long document from being confused with your instruction?",
+    "back": "Delimit it with tags and place the request outside them, at the end."
+  },
+  {
+    "domain": 1,
+    "front": "When should you split a task into stages?",
+    "back": "When there are dependencies, when an early error would spread or when the output is long."
+  },
+  {
+    "domain": 1,
+    "front": "Where does the most careful check go in a sequence?",
+    "back": "After the stage that feeds all the others, and before any step that is hard to undo."
+  },
+  {
+    "domain": 1,
+    "front": "Correct but generic text: what was probably missing?",
+    "back": "Context or audience in the request."
+  },
+  {
+    "domain": 1,
+    "front": "How many things should you change per iteration?",
+    "back": "One, so that you know what caused the improvement."
+  },
+  {
+    "domain": 2,
+    "front": "Which question defines a good output?",
+    "back": "\"Does it work for this use?\", measured against criteria set beforehand."
+  },
+  {
+    "domain": 2,
+    "front": "What is sycophancy?",
+    "back": "The tendency to agree with whoever asks. Ask for flaws, not approval."
+  },
+  {
+    "domain": 2,
+    "front": "What are the three checks on a citation?",
+    "back": "Does it exist? Does it say that? Is it valid today?"
+  },
+  {
+    "domain": 2,
+    "front": "Why does \"are you sure?\" not verify anything?",
+    "back": "The answer comes from the same source as the error. Verification has to come from outside."
+  },
+  {
+    "domain": 2,
+    "front": "Which request best reduces made-up facts about a document?",
+    "back": "Literal passage for each answer, and \"not stated\" when there is none."
+  },
+  {
+    "domain": 2,
+    "front": "What determines the depth of a review?",
+    "back": "Who is affected, how serious an error would be and whether it can be undone."
+  },
+  {
+    "domain": 2,
+    "front": "High impact and outside your knowledge: what do you do?",
+    "back": "Escalate to a specialist with context, what was verified and the exact question."
+  },
+  {
+    "domain": 2,
+    "front": "Exact totals: prose or code?",
+    "back": "Code, from the source file, with a control total."
+  },
+  {
+    "domain": 2,
+    "front": "What must survive when you shorten a text?",
+    "back": "Numbers, conditions and caveats that change the decision."
+  },
+  {
+    "domain": 3,
+    "front": "Project, Skill or connector: what does each one give?",
+    "back": "Project: knowledge always available. Skill: a procedure when relevant. Connector: access to data and actions."
+  },
+  {
+    "domain": 3,
+    "front": "Web search or Research?",
+    "back": "Search for a recent fact; Research for investigating many sources with citations."
+  },
+  {
+    "domain": 3,
+    "front": "What is the right model for a task?",
+    "back": "The lightest one that delivers the quality needed, tested with real cases."
+  },
+  {
+    "domain": 3,
+    "front": "What does the effort level control?",
+    "back": "How hard the model thinks before answering. It is separate from the choice of model."
+  },
+  {
+    "domain": 3,
+    "front": "Bad answer: in what order do you investigate?",
+    "back": "Prompt, sources and then the model."
+  },
+  {
+    "domain": 3,
+    "front": "Does deleting a chat delete its memories?",
+    "back": "No. Delete in both places."
+  },
+  {
+    "domain": 3,
+    "front": "Usage limit and length limit: what is the difference?",
+    "back": "Usage: how much your plan lets you consume. Length: how much fits in one chat."
+  },
+  {
+    "domain": 3,
+    "front": "A long chat started to contradict itself. What now?",
+    "back": "New chat with a reviewed summary of goal, decisions, facts and open items."
+  },
+  {
+    "domain": 4,
+    "front": "What is the order of an end-to-end deliverable?",
+    "back": "Requirements, sourced research, calculated analysis, synthesis into actions."
+  },
+  {
+    "domain": 4,
+    "front": "Two reliable sources disagree. What goes in the report?",
+    "back": "Both figures and the reason for the difference. Never a silent average."
+  },
+  {
+    "domain": 4,
+    "front": "What are the three assignments of a step?",
+    "back": "AI-executed, human-reviewed or human-retained."
+  },
+  {
+    "domain": 4,
+    "front": "What makes a step a good candidate for delegation?",
+    "back": "Reversible, low stakes, no empathy needed and easy to check."
+  },
+  {
+    "domain": 4,
+    "front": "Name two signs of over-delegation.",
+    "back": "Nobody reviews any more; nobody can explain the result."
+  },
+  {
+    "domain": 4,
+    "front": "When is a workflow ready?",
+    "back": "When someone else can run and maintain it without its author."
+  },
+  {
+    "domain": 4,
+    "front": "Users get different results from the same workflow. First suspect?",
+    "back": "An open criterion such as \"important\". Define conditions and give examples."
+  },
+  {
+    "domain": 4,
+    "front": "What goes into an honest sentence about a capability?",
+    "back": "The gain, the known limit and the oversight that remains."
+  },
+  {
+    "domain": 5,
+    "front": "Where does \"always answer in three sentences\" go?",
+    "back": "In the instructions: it is behavior."
+  },
+  {
+    "domain": 5,
+    "front": "Where does the price list go?",
+    "back": "In the knowledge, or through a connector if it changes often."
+  },
+  {
+    "domain": 5,
+    "front": "Two competing clients: how many Projects?",
+    "back": "Two. An instruction not to mix them does not isolate anything."
+  },
+  {
+    "domain": 5,
+    "front": "Upload or connector?",
+    "back": "Stable and approved: upload. Changes often: connector."
+  },
+  {
+    "domain": 5,
+    "front": "Does a connector give access to files the user cannot open?",
+    "back": "No. It inherits the permissions of whoever is asking."
+  },
+  {
+    "domain": 5,
+    "front": "Which rule do good persistent instructions always include?",
+    "back": "What to do when the answer is not in the sources."
+  },
+  {
+    "domain": 5,
+    "front": "It worked and got worse. What is the first question?",
+    "back": "What changed on that date, and in which layer?"
+  },
+  {
+    "domain": 5,
+    "front": "What are the five layers to check?",
+    "back": "Instructions, knowledge, Skill, memory and connector."
+  },
+  {
+    "domain": 6,
+    "front": "What are the three classes of use?",
+    "back": "Appropriate, appropriate with safeguards and inappropriate, with the reason on record."
+  },
+  {
+    "domain": 6,
+    "front": "Health, legal, employment, credit: what is required?",
+    "back": "Review by a qualified person and disclosure that AI was used. One does not replace the other."
+  },
+  {
+    "domain": 6,
+    "front": "Are custom connectors verified by Anthropic?",
+    "back": "No. Assess who made it, what it sees and what it does."
+  },
+  {
+    "domain": 6,
+    "front": "When do you anonymize?",
+    "back": "Before the upload. Afterwards, the exposure has happened."
+  },
+  {
+    "domain": 6,
+    "front": "Is an incognito chat anonymization?",
+    "back": "No. It stays out of history and memory, but the data is processed and retained for a time."
+  },
+  {
+    "domain": 6,
+    "front": "Names removed. Is the data anonymous?",
+    "back": "Not necessarily: city, job, age and date together may identify someone."
+  },
+  {
+    "domain": 6,
+    "front": "Clear rule, nobody knew it: which gap?",
+    "back": "Training. If the rule did not exist, it would be a policy gap."
+  },
+  {
+    "domain": 6,
+    "front": "What is the order after a failure?",
+    "back": "Contain, repair and notify, find the cause, prevent."
+  }
+]

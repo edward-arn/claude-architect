@@ -1,6 +1,6 @@
 // Complementary videos (English audio), picked by title and description on 2026-12-04.
 // They are NOT official exam material. Embeds were checked with YouTube oEmbed.
-export type Video = { id: string; title: string; channel: 'Anthropic' | 'Claude' | 'AI Engineer'; min: number; note?: [pt: string, en: string] };
+import type { Video } from './types';
 
 export const videos: Record<string, Video[]> = {
   '1.1': [

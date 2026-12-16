@@ -1,0 +1,418 @@
+[
+  {
+    "id": "ccar-d3-051",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The team lists four needs: (1) use `pnpm`, not `npm`, in any task; (2) conventions for `*.sql` files spread over many folders; (3) a 12-step release checklist used twice a month; (4) block any push to `main`. Which set of mechanisms fits, in this order?",
+    "options": {
+      "A": "Skill, `CLAUDE.md`, hook, rule with `paths`",
+      "B": "Hook, rule with `paths`, `CLAUDE.md`, skill",
+      "C": "`CLAUDE.md`, rule with `paths`, skill, hook",
+      "D": "`CLAUDE.md`, skill, rule with `paths`, hook"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Always valid: `CLAUDE.md`. By file pattern: rule with `paths`. Occasional procedure: skill. Must be guaranteed: hook (or permission).",
+    "explanation_wrong": {
+      "A": "A rule guides; it does not block a push.",
+      "B": "The checklist would load in every session, and blocking cannot depend on a skill.",
+      "D": "The checklist is a procedure, and the conventions depend on the file type."
+    },
+    "key_concept": "Always → CLAUDE.md; by file → rules; on demand → skill; guaranteed → hook/permission.",
+    "memory_tip": "Always, where, when, must.",
+    "common_trap": "Putting everything in CLAUDE.md.",
+    "references": [
+      "https://code.claude.com/docs/en/memory",
+      "https://code.claude.com/docs/en/hooks",
+      "https://code.claude.com/docs/en/skills",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O time lista quatro necessidades: (1) usar `pnpm`, e não `npm`, em qualquer tarefa; (2) convenções para arquivos `*.sql` espalhados por muitas pastas; (3) um checklist de release com 12 passos, usado duas vezes por mês; (4) bloquear qualquer push para a `main`. Que conjunto de mecanismos se encaixa, nesta ordem?",
+      "options": {
+        "A": "Skill, `CLAUDE.md`, hook, regra com `paths`",
+        "B": "Hook, regra com `paths`, `CLAUDE.md`, skill",
+        "C": "`CLAUDE.md`, regra com `paths`, skill, hook",
+        "D": "`CLAUDE.md`, skill, regra com `paths`, hook"
+      },
+      "explanation_correct": "Vale sempre: `CLAUDE.md`. Por padrão de arquivo: regra com `paths`. Procedimento ocasional: skill. Precisa ser garantido: hook (ou permissão).",
+      "explanation_wrong": {
+        "A": "Uma regra orienta; não bloqueia um push.",
+        "B": "O checklist carregaria em toda sessão, e o bloqueio não pode depender de uma skill.",
+        "D": "O checklist é um procedimento, e as convenções dependem do tipo de arquivo."
+      },
+      "key_concept": "Sempre → CLAUDE.md; por arquivo → rules; sob demanda → skill; garantido → hook/permissão.",
+      "memory_tip": "Sempre, onde, quando, obrigatório.",
+      "common_trap": "Pôr tudo no CLAUDE.md."
+    }
+  },
+  {
+    "id": "ccar-d3-052",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "ci",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The root `CLAUDE.md` says “never read files in `secrets/`”. In one CI run, Claude read `secrets/prod.env` while investigating a deploy failure. The team asks how to make sure that this does not happen again. What do you recommend?",
+    "options": {
+      "A": "A skill named `protect-secrets` that Claude consults before it reads sensitive files.",
+      "B": "The same sentence in the `CLAUDE.md` of the `secrets/` folder, closer to the files.",
+      "C": "The same sentence in a file in `.claude/rules/` with `paths: [\"secrets/**\"]`.",
+      "D": "A `deny` permission rule in the versioned project settings, blocking reads of that folder in any session."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "`CLAUDE.md`, rules and skills are context that guides the model. Permissions and hooks are applied by the program.",
+    "explanation_wrong": {
+      "A": "It depends on the model invoking it.",
+      "B": "It remains an instruction, and it loads after access to the folder.",
+      "C": "A rule also guides without blocking."
+    },
+    "key_concept": "Guidance is context; enforcement is permission or hook.",
+    "memory_tip": "Cannot happen? Do not just ask.",
+    "common_trap": "Moving the same sentence to another instruction file.",
+    "references": [
+      "https://code.claude.com/docs/en/memory",
+      "https://code.claude.com/docs/en/hooks",
+      "https://code.claude.com/docs/en/permission-modes",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O `CLAUDE.md` da raiz diz “nunca leia arquivos em `secrets/`”. Numa execução de CI, o Claude leu `secrets/prod.env` ao investigar uma falha de deploy. O time pergunta como garantir que isso não se repita. O que você recomenda?",
+      "options": {
+        "A": "Uma skill chamada `protect-secrets`, que o Claude consulta antes de ler arquivos sensíveis.",
+        "B": "A mesma frase no `CLAUDE.md` da pasta `secrets/`, mais perto dos arquivos.",
+        "C": "A mesma frase em um arquivo de `.claude/rules/` com `paths: [\"secrets/**\"]`.",
+        "D": "Uma regra de permissão `deny` nas configurações do projeto para a leitura dessa pasta em qualquer sessão."
+      },
+      "explanation_correct": "`CLAUDE.md`, rules e skills são contexto que orienta o modelo. Permissões e hooks são aplicados pelo programa.",
+      "explanation_wrong": {
+        "A": "Depende de o modelo acioná-la.",
+        "B": "Continua sendo instrução, e carrega depois do acesso à pasta.",
+        "C": "Uma regra também orienta sem bloquear."
+      },
+      "key_concept": "Orientação é contexto; garantia é permissão ou hook.",
+      "memory_tip": "Não pode acontecer? Não basta pedir.",
+      "common_trap": "Mover a mesma frase para outro arquivo de instruções."
+    }
+  },
+  {
+    "id": "ccar-d3-053",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The `CLAUDE.md` of a tools repository has 900 lines. About 600 describe three procedures: creating a connector, publishing a package and answering an incident. Each one is used a few times a month. What is the best reorganization?",
+    "options": {
+      "A": "Split the file into four and import them with `@`, to reduce what is loaded at startup.",
+      "B": "Move the procedures to three skills and keep in `CLAUDE.md` the standards that apply to any task.",
+      "C": "Move the procedures to `~/.claude/CLAUDE.md`, so that the repository file gets shorter.",
+      "D": "Ask Claude at the start of each session to ignore the procedures it does not need."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Skills load their content when they are used. The permanent context goes back to what is valid for any task.",
+    "explanation_wrong": {
+      "A": "Imports are also loaded at startup.",
+      "C": "It leaves version control and loads in all projects.",
+      "D": "The content has already taken up the context."
+    },
+    "key_concept": "Occasional procedure: skill. Constant standard: CLAUDE.md.",
+    "memory_tip": "Used sometimes? Not loaded always.",
+    "common_trap": "Believing that `@import` saves context.",
+    "references": [
+      "https://code.claude.com/docs/en/memory",
+      "https://code.claude.com/docs/en/skills",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O `CLAUDE.md` de um repositório de ferramentas tem 900 linhas. Cerca de 600 descrevem três procedimentos: criar um conector, publicar um pacote e responder a um incidente. Cada um é usado poucas vezes por mês. Qual a melhor reorganização?",
+      "options": {
+        "A": "Dividir o arquivo em quatro e importá-los com `@`, para reduzir o que carrega no início.",
+        "B": "Mover os procedimentos para três skills e manter os padrões que valem para qualquer tarefa.",
+        "C": "Mover os procedimentos para `~/.claude/CLAUDE.md`, para o arquivo do repositório encurtar.",
+        "D": "Pedir ao Claude, no início de cada sessão, que ignore os procedimentos de que não precisa."
+      },
+      "explanation_correct": "Skills carregam o conteúdo quando são usadas. O contexto permanente volta a ser o que vale para qualquer tarefa.",
+      "explanation_wrong": {
+        "A": "Imports também são carregados no início.",
+        "C": "Sai do controle de versão e carrega em todos os projetos.",
+        "D": "O conteúdo já ocupou o contexto."
+      },
+      "key_concept": "Procedimento ocasional: skill. Padrão constante: CLAUDE.md.",
+      "memory_tip": "Usa às vezes? Não carregue sempre.",
+      "common_trap": "Achar que `@import` economiza contexto."
+    }
+  },
+  {
+    "id": "ccar-d3-054",
+    "domain": 3,
+    "topic": "3.1",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In the support agent's repository, files must be formatted after each change. `CLAUDE.md` says so, and Claude complies most of the time, but two or three files per week still go unformatted. What is the right mechanism?",
+    "options": {
+      "A": "A `/format` command that each developer runs at the end of the session.",
+      "B": "A clearer sentence in `CLAUDE.md`, with the formatter command and an example.",
+      "C": "A `PostToolUse` hook that runs the formatter after Edit and Write on the file that has just been changed.",
+      "D": "A subagent that reviews the formatting of the files at the end of each task."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "It is a deterministic action tied to an event. A hook runs each time, without depending on the model.",
+    "explanation_wrong": {
+      "A": "It depends on someone remembering.",
+      "B": "It improves the odds without a guarantee.",
+      "D": "It spends tokens on something a program does."
+    },
+    "key_concept": "Deterministic action after a tool: PostToolUse hook.",
+    "memory_tip": "Each time, without fail: hook.",
+    "common_trap": "Using a prompt for mechanical work.",
+    "references": [
+      "https://code.claude.com/docs/en/hooks",
+      "https://code.claude.com/docs/en/memory",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "No repositório do agente de suporte, os arquivos precisam ser formatados após cada alteração. O `CLAUDE.md` diz isso, e o Claude cumpre quase sempre, mas dois ou três arquivos por semana ficam sem formatação. Qual o mecanismo certo?",
+      "options": {
+        "A": "Um comando `/format` que cada desenvolvedor roda no fim da sessão.",
+        "B": "Uma frase mais clara no `CLAUDE.md`, com o comando do formatador e um exemplo.",
+        "C": "Um hook `PostToolUse` que roda o formatador depois de Edit e Write no arquivo que acabou de mudar.",
+        "D": "Um subagente que revisa a formatação dos arquivos no fim de cada tarefa."
+      },
+      "explanation_correct": "É uma ação determinística ligada a um evento. Um hook roda toda vez, sem depender do modelo.",
+      "explanation_wrong": {
+        "A": "Depende de alguém lembrar.",
+        "B": "Melhora as chances sem dar garantia.",
+        "D": "Gasta tokens em algo que um programa faz."
+      },
+      "key_concept": "Ação determinística depois de uma ferramenta: hook PostToolUse.",
+      "memory_tip": "Toda vez, sem falta: hook.",
+      "common_trap": "Usar prompt para trabalho mecânico."
+    }
+  },
+  {
+    "id": "ccar-d3-055",
+    "domain": 3,
+    "topic": "3.3",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In the extraction repository, rules for fixtures apply to `tests/fixtures/**` in nine services; rules for the `invoices` service apply to that folder alone, where a local team maintains them. Which organization serves both?",
+    "options": {
+      "A": "A rule with `paths` for the fixtures and a `CLAUDE.md` in the `invoices` folder.",
+      "B": "Two skills, invoked by whoever works with fixtures or with the `invoices` service.",
+      "C": "Both in the root `CLAUDE.md`, each under a heading with the name of its folder.",
+      "D": "A `CLAUDE.md` in each of the nine fixtures folders and a rule with `paths` for `invoices`."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A pattern that crosses folders calls for `paths`. Rules of a single folder, with a local owner, sit well in its own `CLAUDE.md`.",
+    "explanation_wrong": {
+      "B": "Conventions should apply without being invoked.",
+      "C": "Both would load in any task.",
+      "D": "It creates nine copies of the same text."
+    },
+    "key_concept": "Crosses folders: `paths`. One folder: local CLAUDE.md.",
+    "memory_tip": "Pattern or place?",
+    "common_trap": "Copying CLAUDE.md into each folder.",
+    "references": [
+      "https://code.claude.com/docs/en/memory",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "No repositório de extração, regras de fixtures valem para `tests/fixtures/**` em nove serviços; regras do serviço `invoices` valem só para essa pasta, mantida por um time local. Que organização atende às duas?",
+      "options": {
+        "A": "Uma regra com `paths` para as fixtures e um `CLAUDE.md` na pasta `invoices`.",
+        "B": "Duas skills, acionadas por quem trabalhar com fixtures ou com o serviço `invoices`.",
+        "C": "As duas no `CLAUDE.md` da raiz, cada uma sob um título com o nome da pasta.",
+        "D": "Um `CLAUDE.md` em cada uma das nove pastas de fixtures e uma regra com `paths` para `invoices`."
+      },
+      "explanation_correct": "Um padrão que cruza pastas pede `paths`. Regras de uma única pasta, com dono local, ficam bem no `CLAUDE.md` dela.",
+      "explanation_wrong": {
+        "B": "Convenções devem valer sem serem acionadas.",
+        "C": "Ambas carregariam em qualquer tarefa.",
+        "D": "Cria nove cópias do mesmo texto."
+      },
+      "key_concept": "Cruza pastas: `paths`. Uma pasta: CLAUDE.md local.",
+      "memory_tip": "Padrão ou lugar?",
+      "common_trap": "Copiar o CLAUDE.md em cada pasta."
+    }
+  },
+  {
+    "id": "ccar-d3-056",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "research",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A `/source-audit` skill reads dozens of pages and leaves about 30,000 tokens of notes in the main research session, which then loses its thread. Users just need the final verdict. Which frontmatter setting solves this?",
+    "options": {
+      "A": "`argument-hint: [source]`",
+      "B": "`disable-model-invocation: true`",
+      "C": "`allowed-tools: Read`",
+      "D": "`context: fork`"
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "With `context: fork`, the skill runs in an isolated subagent and returns the result to the main session.",
+    "explanation_wrong": {
+      "A": "It shows which argument to give and does not isolate context.",
+      "B": "It controls who invokes the skill, not where it runs.",
+      "C": "It limits tools; the notes would still stay in the session."
+    },
+    "key_concept": "Verbose skill: `context: fork`.",
+    "memory_tip": "Noisy work in a separate room.",
+    "common_trap": "Confusing tool restriction with context isolation.",
+    "references": [
+      "https://code.claude.com/docs/en/skills",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Uma skill `/source-audit` lê dezenas de páginas e deixa cerca de 30.000 tokens de anotações na sessão principal de pesquisa, que perde o fio. Os usuários só precisam do veredito final. Que configuração de frontmatter resolve?",
+      "options": {
+        "A": "`argument-hint: [source]`",
+        "B": "`disable-model-invocation: true`",
+        "C": "`allowed-tools: Read`",
+        "D": "`context: fork`"
+      },
+      "explanation_correct": "Com `context: fork`, a skill roda em um subagente isolado e devolve o resultado à sessão principal.",
+      "explanation_wrong": {
+        "A": "Mostra qual argumento passar e não isola o contexto.",
+        "B": "Controla quem aciona a skill, não onde ela roda.",
+        "C": "Limita ferramentas; as anotações continuariam na sessão."
+      },
+      "key_concept": "Skill verbosa: `context: fork`.",
+      "memory_tip": "Trabalho barulhento em sala separada.",
+      "common_trap": "Confundir restrição de ferramentas com isolamento de contexto."
+    }
+  },
+  {
+    "id": "ccar-d3-057",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A developer wants a personal variation of the project's `/review` skill, with extra checks, without changing what the CI job and colleagues use. Which approach avoids conflict with the shared version?",
+    "options": {
+      "A": "Create a skill with another name in `~/.claude/skills/`, outside the repository and the CI job.",
+      "B": "Create a skill with the same name in the project, in a subfolder for personal use.",
+      "C": "Add the extra checks to the root `CLAUDE.md`, with a note that they are personal.",
+      "D": "Edit the project skill and leave the change uncommitted on the machine."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Personal skills live in the user's folder, outside the repository. A distinct name makes clear which version is running.",
+    "explanation_wrong": {
+      "B": "It still goes into the repository that everyone clones.",
+      "C": "They would apply to the whole team.",
+      "D": "It gets in the way of updates and may be committed by accident."
+    },
+    "key_concept": "Personal variation: `~/.claude/skills/` with its own name.",
+    "memory_tip": "Mine at home, ours in the repo.",
+    "common_trap": "Keeping personal changes in a shared file.",
+    "references": [
+      "https://code.claude.com/docs/en/skills",
+      "https://code.claude.com/docs/en/memory",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um desenvolvedor quer uma variação pessoal da skill `/review` do projeto, com checagens extras, sem mudar o que o job de CI e os colegas usam. Que abordagem evita conflito com a versão comum?",
+      "options": {
+        "A": "Criar uma skill com outro nome em `~/.claude/skills/`, fora do repositório e do job de CI.",
+        "B": "Criar uma skill de mesmo nome no projeto, em uma subpasta de uso pessoal.",
+        "C": "Acrescentar as checagens extras ao `CLAUDE.md` da raiz, com uma nota de que são pessoais.",
+        "D": "Editar a skill do projeto e deixar a mudança sem commit na máquina."
+      },
+      "explanation_correct": "Skills pessoais ficam na pasta do usuário, fora do repositório. Um nome distinto deixa claro qual versão está rodando.",
+      "explanation_wrong": {
+        "B": "Continua indo para o repositório que todos clonam.",
+        "C": "Valeriam para o time inteiro.",
+        "D": "Atrapalha atualizações e pode ir num commit por engano."
+      },
+      "key_concept": "Variação pessoal: `~/.claude/skills/` com nome próprio.",
+      "memory_tip": "A minha em casa, a nossa no repositório.",
+      "common_trap": "Guardar mudanças pessoais em arquivo comum."
+    }
+  },
+  {
+    "id": "ccar-d3-058",
+    "domain": 3,
+    "topic": "3.2",
+    "scenario": "support",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "The support team writes refund replies by following the same six steps, but just when a refund is requested. Where should these steps be kept so that Claude Code uses them when they are relevant?",
+    "options": {
+      "A": "In the `.mcp.json` file.",
+      "B": "In the root `CLAUDE.md`.",
+      "C": "In a project skill.",
+      "D": "In a `PreToolUse` hook."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A skill packages a procedure that loads when needed, and at project level the team shares it.",
+    "explanation_wrong": {
+      "A": "It configures servers, not procedures.",
+      "B": "They would take up context in all sessions.",
+      "D": "A hook runs code on an event; it does not teach a procedure."
+    },
+    "key_concept": "On-demand procedure: skill.",
+    "memory_tip": "Steps + sometimes = skill.",
+    "common_trap": "Filling CLAUDE.md with occasional procedures.",
+    "references": [
+      "https://code.claude.com/docs/en/skills",
+      "https://code.claude.com/docs/en/memory",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O time de suporte escreve respostas de reembolso seguindo os mesmos seis passos, mas só quando há um pedido de reembolso. Onde guardar esses passos para o Claude Code usá-los quando forem relevantes?",
+      "options": {
+        "A": "No arquivo `.mcp.json`.",
+        "B": "No `CLAUDE.md` da raiz.",
+        "C": "Em uma skill do projeto.",
+        "D": "Em um hook `PreToolUse`."
+      },
+      "explanation_correct": "Uma skill empacota um procedimento que carrega quando necessário e, no nível do projeto, o time a compartilha.",
+      "explanation_wrong": {
+        "A": "Configura servidores, não procedimentos.",
+        "B": "Ocupariam contexto em todas as sessões.",
+        "D": "Um hook roda código em um evento; não ensina um procedimento."
+      },
+      "key_concept": "Procedimento sob demanda: skill.",
+      "memory_tip": "Passos + às vezes = skill.",
+      "common_trap": "Encher o CLAUDE.md com procedimentos ocasionais."
+    }
+  }
+]

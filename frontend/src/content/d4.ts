@@ -25,6 +25,8 @@ const content: DomainContent = {
       { flow: ['Extrair', 'Validar (esquema + regras)', 'Falhou? reenviar documento + saída + erro', 'Passou: seguir'], loop: 'poucas tentativas', title: 'Loop de validação' },
       { tree: [['Erro de formato ou estrutura', 'Retry com a mensagem de erro'], ['Informação não está no documento', 'Não repetir: marcar ausente ou revisão humana'], ['Fonte contraditória', 'Sinalizar `conflict_detected`']], title: 'Vale a pena tentar de novo?' },
       { list: ['`calculated_total` ao lado de `stated_total` revela inconsistências.', '`detected_pattern` em cada achado permite medir o que gera falsos positivos.'] },
+      { table: [['Sinal', 'Causa', 'Correção'], ['`stop_reason: "max_tokens"` e JSON cortado', 'A saída não cabe', 'Dividir a tarefa, unir e conferir a contagem'], ['JSON completo, campo errado', 'Erro de conteúdo', 'Retry com o erro específico'], ['Campo ausente porque a fonte não o traz', 'Não há o que extrair', 'Campo nullable; não repetir'], ['JSON inválido sem corte', 'Formato pedido só em texto', 'Tool use ou structured outputs']] },
+      { trap: 'Saída truncada não se resolve repetindo o mesmo pedido nem fechando os colchetes em código. Confira o `stop_reason` **antes** de mexer no prompt.' },
     ] },
     { id: '4.5', title: 'Processamento em lote (Message Batches)', priority: 'high', summary: 'Metade do preço em troca de resposta assíncrona.', blocks: [
       { table: [['Característica', 'Valor'], ['Desconto', '50%'], ['Janela', 'até 24 h, sem garantia de latência'], ['Correlação', '`custom_id` (a ordem não é garantida)'], ['Resultados', '`succeeded`, `errored`, `canceled`, `expired`'], ['Limitação', 'Sem loop de ferramenta do cliente dentro de uma requisição']] },

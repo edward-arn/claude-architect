@@ -1,0 +1,1581 @@
+[
+  {
+    "id": "ccao-d5-001",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Where should a rule such as \"answer customers in a formal register\" be placed so that it applies to all chats in a Project?",
+    "options": {
+      "A": "In the first chat that is opened.",
+      "B": "In a file about the company history.",
+      "C": "In the Project instructions.",
+      "D": "In the title of the Project."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Project instructions guide behavior in all its chats. Knowledge files hold the content to be consulted.",
+    "explanation_wrong": {
+      "A": "It applies to that chat, not to the others.",
+      "B": "The rule would be lost among reference data.",
+      "D": "The title identifies it; it does not guide behavior."
+    },
+    "key_concept": "Behavior in the instructions, content in the knowledge.",
+    "memory_tip": "How to act: instruction.",
+    "common_trap": "Hiding rules inside documents.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+    ],
+    "pt": {
+      "question": "Onde colocar uma regra como \"responda aos clientes em registro formal\" para que valha em todas as conversas de um Project?",
+      "options": {
+        "A": "Na primeira conversa aberta.",
+        "B": "Em um arquivo da história da empresa.",
+        "C": "Nas instruções do Project.",
+        "D": "No título do Project."
+      },
+      "explanation_correct": "As instruções do Project orientam o comportamento em todas as conversas dele. Os arquivos guardam o conteúdo a consultar.",
+      "explanation_wrong": {
+        "A": "Vale para aquela conversa, não para as outras.",
+        "B": "A regra se perderia entre dados de referência.",
+        "D": "O título identifica; não orienta o comportamento."
+      },
+      "key_concept": "Comportamento nas instruções, conteúdo no conhecimento.",
+      "memory_tip": "Como agir: instrução.",
+      "common_trap": "Esconder regras dentro de documentos."
+    }
+  },
+  {
+    "id": "ccao-d5-002",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A public relations agency uses a single Project for three clients that compete with one another. Last week, a draft for one of them mentioned a campaign by another. What is the right configuration?",
+    "options": {
+      "A": "One Project per client, each with its own instructions, files and memory.",
+      "B": "One Project with a file that lists what cannot be mentioned about each client.",
+      "C": "No Project, with the documents attached to each chat by whoever needs them.",
+      "D": "One Project in which each chat begins with the name of the client in question."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Isolation by Project prevents the information from meeting. With competing clients, this is also a duty of confidentiality.",
+    "explanation_wrong": {
+      "B": "The contexts stay together, and the list is never complete.",
+      "C": "It loses consistency and raises the risk of a wrong attachment.",
+      "D": "A name in the chat does not separate knowledge."
+    },
+    "key_concept": "Unrelated or conflicting work streams get separate Projects.",
+    "memory_tip": "Cannot mix? Separate.",
+    "common_trap": "Trying to isolate with labels.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma agência de relações públicas usa um único Project para três clientes que concorrem entre si. Na semana passada, um rascunho para um deles citou uma campanha de outro. Qual a configuração certa?",
+      "options": {
+        "A": "Um Project por cliente, cada um com suas instruções, arquivos e memória.",
+        "B": "Um Project com um arquivo que liste o que não pode ser citado de cada cliente.",
+        "C": "Nenhum Project, com os documentos anexados por quem precisar em cada conversa.",
+        "D": "Um Project em que cada conversa comece com o nome do cliente em questão."
+      },
+      "explanation_correct": "Isolar por Project impede que as informações se encontrem. Com clientes concorrentes, isso também é dever de sigilo.",
+      "explanation_wrong": {
+        "B": "Os contextos seguem juntos, e a lista nunca fica completa.",
+        "C": "Perde consistência e aumenta o risco de anexo errado.",
+        "D": "O nome na conversa não separa o conhecimento."
+      },
+      "key_concept": "Frentes sem relação ou em conflito ficam em Projects separados.",
+      "memory_tip": "Não pode misturar? Separe.",
+      "common_trap": "Tentar isolar com rótulos."
+    }
+  },
+  {
+    "id": "ccao-d5-003",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A tourism company sets up a Project to answer travelers. It has four items: a friendly tone, the price list, the steps to rebook a trip and the names of the partner hotels. Which item is the best candidate for a Skill?",
+    "options": {
+      "A": "The price list for the season.",
+      "B": "The names of the partner hotels.",
+      "C": "The steps to rebook a trip.",
+      "D": "The friendly tone of the replies."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A procedure with steps, used when the situation arises, is the profile of a Skill.",
+    "explanation_wrong": {
+      "A": "It is reference: knowledge.",
+      "B": "It is reference: knowledge.",
+      "D": "It is behavior: instructions."
+    },
+    "key_concept": "Step-by-step procedure: Skill.",
+    "memory_tip": "Verb + sequence = Skill.",
+    "common_trap": "Classifying by importance and not by nature.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma empresa de turismo monta um Project para responder a viajantes. Há quatro itens: um tom cordial, a tabela de preços, as etapas para remarcar uma viagem e os nomes dos hotéis parceiros. Qual item é o melhor candidato a uma Skill?",
+      "options": {
+        "A": "A tabela de preços da estação.",
+        "B": "Os nomes dos hotéis parceiros.",
+        "C": "As etapas para remarcar uma viagem.",
+        "D": "O tom cordial das respostas."
+      },
+      "explanation_correct": "Um procedimento com etapas, usado quando a situação aparece, é o perfil de uma Skill.",
+      "explanation_wrong": {
+        "A": "É referência: conhecimento.",
+        "B": "É referência: conhecimento.",
+        "D": "É comportamento: instruções."
+      },
+      "key_concept": "Procedimento passo a passo: Skill.",
+      "memory_tip": "Verbo + sequência = Skill.",
+      "common_trap": "Classificar pela importância e não pela natureza."
+    }
+  },
+  {
+    "id": "ccao-d5-004",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A Project has 60 files: current policies, old versions, meeting notes and presentations. Answers are sometimes based on revoked policies. The administrator wants the fix with the greatest effect. What should be done?",
+    "options": {
+      "A": "Keep just the policies in force, with clear names and dates, and archive the rest.",
+      "B": "Add an instruction for Claude to prefer the most recent file in case of doubt, and to mention its date.",
+      "C": "Upload the current policies again, so that they appear twice in the knowledge.",
+      "D": "Divide the 60 files among five chats so that each one deals with fewer documents."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The contradiction is in the source. Removing what is revoked solves the cause; an instruction just tries to work around it.",
+    "explanation_wrong": {
+      "B": "It depends on identifying dates, and the conflict remains.",
+      "C": "It adds volume and keeps the revoked ones.",
+      "D": "Project knowledge is available to all its chats."
+    },
+    "key_concept": "Curate the knowledge: current, relevant, no duplicates.",
+    "memory_tip": "If it is not in force, it does not stay.",
+    "common_trap": "Compensating for bad sources with instructions.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um Project tem 60 arquivos: políticas atuais, versões antigas, notas de reunião e apresentações. As respostas às vezes se baseiam em políticas revogadas. O administrador quer a correção de maior efeito. O que fazer?",
+      "options": {
+        "A": "Manter só as políticas em vigor, com nomes e datas claros, e arquivar o resto.",
+        "B": "Acrescentar uma instrução para o Claude preferir o arquivo mais recente na dúvida, e para citar a data dele.",
+        "C": "Enviar as políticas atuais de novo, para aparecerem duas vezes no conhecimento.",
+        "D": "Dividir os 60 arquivos entre cinco conversas, para cada uma tratar de menos documentos."
+      },
+      "explanation_correct": "A contradição está na fonte. Retirar o que foi revogado resolve a causa; uma instrução só tenta contorná-la.",
+      "explanation_wrong": {
+        "B": "Depende de identificar datas, e o conflito continua.",
+        "C": "Aumenta o volume e mantém as revogadas.",
+        "D": "O conhecimento do Project vale para todas as conversas dele."
+      },
+      "key_concept": "Faça curadoria do conhecimento: atual, relevante, sem duplicatas.",
+      "memory_tip": "Se não está em vigor, não fica.",
+      "common_trap": "Compensar fontes ruins com instruções."
+    }
+  },
+  {
+    "id": "ccao-d5-005",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "In a Project for internal audits, the team wants Claude to remember what happened in previous chats of that Project, but with no interference from chats about other subjects. What should be configured?",
+    "options": {
+      "A": "A file updated by hand with a copy of each of the previous chats.",
+      "B": "An incognito chat for each audit, because it does not mix with any other.",
+      "C": "Memory scoped to the Project, so that what is learned there stays there.",
+      "D": "Account memory, because it gathers everything that the user does in one place, including what was said in other Projects."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Scoped memory keeps continuity within the work and isolation from the rest.",
+    "explanation_wrong": {
+      "A": "It is laborious and brings noise.",
+      "B": "Incognito does not feed memory.",
+      "D": "It is precisely the interference that they want to avoid."
+    },
+    "key_concept": "Memory scope follows the work's boundary.",
+    "memory_tip": "Remember here, not there.",
+    "common_trap": "Choosing between remembering everything and nothing.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Em um Project de auditorias internas, a equipe quer que o Claude lembre o que ocorreu em conversas anteriores daquele Project, mas sem interferência de conversas sobre outros assuntos. O que configurar?",
+      "options": {
+        "A": "Um arquivo atualizado à mão com a cópia de cada conversa anterior.",
+        "B": "Uma conversa incógnita por auditoria, porque não se mistura com as outras.",
+        "C": "Memória restrita ao Project, para que o que se aprende ali fique ali.",
+        "D": "Memória da conta, porque ela reúne num só lugar tudo o que a pessoa faz, inclusive o que foi dito em outros Projects."
+      },
+      "explanation_correct": "A memória com escopo mantém a continuidade dentro do trabalho e o isolamento em relação ao resto.",
+      "explanation_wrong": {
+        "A": "É trabalhoso e traz ruído.",
+        "B": "O modo incógnito não alimenta a memória.",
+        "D": "É justamente a interferência que querem evitar."
+      },
+      "key_concept": "O escopo da memória segue a fronteira do trabalho.",
+      "memory_tip": "Lembrar aqui, não lá.",
+      "common_trap": "Escolher entre lembrar tudo e nada."
+    }
+  },
+  {
+    "id": "ccao-d5-006",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A colleague shows a Project with the instruction \"You are the best assistant in the world. Be excellent, precise and creative\". Results are irregular. What would be the most useful replacement?",
+    "options": {
+      "A": "A longer description of the excellence expected, with examples of famous specialists.",
+      "B": "A list of twenty prohibitions about everything that went wrong in recent months.",
+      "C": "No instruction, so that Claude can adapt freely to each of the requests.",
+      "D": "Who the users are, which tasks they bring, which sources prevail and what the output looks like."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Good instructions define the use case: audience, tasks, sources, format and limits. Adjectives do not configure anything.",
+    "explanation_wrong": {
+      "A": "Praise and fame do not guide decisions.",
+      "B": "It reacts to cases without saying what to do.",
+      "C": "The irregularity would increase."
+    },
+    "key_concept": "Instructions describe the work, not the assistant's virtues.",
+    "memory_tip": "Who, what, with what, in which format.",
+    "common_trap": "Motivating instead of specifying.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma colega mostra um Project com a instrução \"Você é o melhor assistente do mundo. Seja excelente, preciso e criativo\". Os resultados são irregulares. Qual seria a substituição mais útil?",
+      "options": {
+        "A": "Uma descrição mais longa da excelência esperada, com exemplos de especialistas famosos.",
+        "B": "Uma lista de vinte proibições sobre tudo o que deu errado nos últimos meses.",
+        "C": "Nenhuma instrução, para o Claude se adaptar livremente a cada um dos pedidos.",
+        "D": "Quem são os usuários, que tarefas trazem, quais fontes prevalecem e como é a saída."
+      },
+      "explanation_correct": "Boas instruções definem o caso de uso: público, tarefas, fontes, formato e limites. Adjetivos não configuram nada.",
+      "explanation_wrong": {
+        "A": "Elogio e fama não orientam decisões.",
+        "B": "Reage a casos sem dizer o que fazer.",
+        "C": "A irregularidade aumentaria."
+      },
+      "key_concept": "Instruções descrevem o trabalho, não as virtudes do assistente.",
+      "memory_tip": "Quem, o quê, com o quê, em que formato.",
+      "common_trap": "Motivar em vez de especificar."
+    }
+  },
+  {
+    "id": "ccao-d5-007",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A coordinator is going to create a Project for grant proposals. The Project will be used by four writers during the next two months. Which two items belong in its knowledge, and not in the instructions? Choose two.",
+    "options": {
+      "A": "The approved description of the institution, with its history and figures.",
+      "B": "The funder's call, with rules, budget limits and deadlines.",
+      "C": "The rule of not inventing data that is missing from the sources.",
+      "D": "The tone to use and the language in which to answer.",
+      "E": "The order of the sections in which each answer should come."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "Knowledge is what Claude consults; instructions are how it acts.",
+    "explanation_wrong": {
+      "C": "It is behavior: instructions.",
+      "D": "It is behavior: instructions.",
+      "E": "It is an output rule: instructions."
+    },
+    "key_concept": "Reference in the knowledge, rules in the instructions.",
+    "memory_tip": "Do I consult it or obey it?",
+    "common_trap": "Putting everything in the same place.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma coordenadora vai criar um Project para propostas de financiamento. O Project será usado por quatro redatores durante os próximos dois meses. Quais dois itens ficam no conhecimento, e não nas instruções? Escolha duas.",
+      "options": {
+        "A": "A descrição aprovada da instituição, com a história e os números dela.",
+        "B": "O edital do financiador, com regras, limites de orçamento e prazos.",
+        "C": "A regra de não inventar dados que faltem nas fontes.",
+        "D": "O tom a usar e o idioma em que as respostas devem vir.",
+        "E": "A ordem das seções em que cada resposta deve vir."
+      },
+      "explanation_correct": "O conhecimento é o que o Claude consulta; as instruções são como ele age.",
+      "explanation_wrong": {
+        "C": "É comportamento: instruções.",
+        "D": "É comportamento: instruções.",
+        "E": "É regra de saída: instruções."
+      },
+      "key_concept": "Referência no conhecimento, regras nas instruções.",
+      "memory_tip": "Eu consulto ou obedeço?",
+      "common_trap": "Pôr tudo no mesmo lugar."
+    }
+  },
+  {
+    "id": "ccao-d5-008",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team wants to use the same Project for contract review and for ideas for the end-of-year party, \"to save time on configuration\". What is the best recommendation?",
+    "options": {
+      "A": "Separate them by using a different model for each subject in the same Project.",
+      "B": "Separate them, since the rules and sources of one get in the way of the other.",
+      "C": "Keep them together, since a Project with more content gives richer answers.",
+      "D": "Keep them together, provided that the party is dealt with just in December."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The contracts require rigor; the party, free ideas. One configuration cannot serve both well.",
+    "explanation_wrong": {
+      "A": "The model does not isolate instructions and files.",
+      "C": "Content without relation is noise.",
+      "D": "The instructions still clash."
+    },
+    "key_concept": "One Project, one use case.",
+    "memory_tip": "Different rules, different Projects.",
+    "common_trap": "Saving on setup and paying in quality.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe quer usar o mesmo Project para revisar contratos e para ter ideias para a festa de fim de ano, \"para economizar configuração\". Qual a melhor recomendação?",
+      "options": {
+        "A": "Separar usando um modelo diferente para cada assunto no mesmo Project.",
+        "B": "Separar, já que as regras e as fontes de um atrapalham o outro.",
+        "C": "Manter junto, já que um Project com mais conteúdo dá respostas mais ricas.",
+        "D": "Manter junto, desde que a festa seja tratada apenas em dezembro."
+      },
+      "explanation_correct": "Contratos exigem rigor; a festa, ideias livres. Uma só configuração não serve bem aos dois.",
+      "explanation_wrong": {
+        "A": "O modelo não isola instruções e arquivos.",
+        "C": "Conteúdo sem relação é ruído.",
+        "D": "As instruções continuam em choque."
+      },
+      "key_concept": "Um Project, um caso de uso.",
+      "memory_tip": "Regras diferentes, Projects diferentes.",
+      "common_trap": "Economizar na configuração e pagar na qualidade."
+    }
+  },
+  {
+    "id": "ccao-d5-009",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A price sheet in Google Drive changes every week, and Claude needs the latest version. What is the best way to provide it?",
+    "options": {
+      "A": "Connect Google Drive and refer to that file.",
+      "B": "Upload the file once to the Project.",
+      "C": "Ask Claude to remember last week's prices.",
+      "D": "Type the prices into the instructions."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A connector reads from the source, so the content follows the updates.",
+    "explanation_wrong": {
+      "B": "The copy gets outdated the following week.",
+      "C": "Memory is not a source of current prices.",
+      "D": "It requires manual changes and favors errors."
+    },
+    "key_concept": "Content that changes: connector. Stable content: upload.",
+    "memory_tip": "Does it change? Connect.",
+    "common_trap": "Uploading a copy of something that lives.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+    ],
+    "pt": {
+      "question": "Uma planilha de preços no Google Drive muda toda semana, e o Claude precisa da última versão. Qual a melhor forma de fornecê-la?",
+      "options": {
+        "A": "Conectar o Google Drive e indicar esse arquivo.",
+        "B": "Enviar o arquivo uma vez ao Project.",
+        "C": "Pedir ao Claude que lembre os preços anteriores.",
+        "D": "Digitar os preços nas instruções."
+      },
+      "explanation_correct": "Um conector lê da origem, e o conteúdo acompanha as atualizações.",
+      "explanation_wrong": {
+        "B": "A cópia fica desatualizada na semana seguinte.",
+        "C": "Memória não é fonte de preços atuais.",
+        "D": "Exige mudanças manuais e favorece erros."
+      },
+      "key_concept": "Conteúdo que muda: conector. Conteúdo estável: envio.",
+      "memory_tip": "Muda? Conecte.",
+      "common_trap": "Enviar uma cópia de algo que está vivo."
+    }
+  },
+  {
+    "id": "ccao-d5-010",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A legal department has a contract template approved for the year, and access to its Drive folder is restricted to three people. The whole team, which is authorized to see the template, has to consult it in a Project. What is the best option?",
+    "options": {
+      "A": "Paste the contract into each chat that needs to consult it.",
+      "B": "Share the password of one of the three people with access to the folder.",
+      "C": "Upload the approved version to the Project, with its date and the person responsible.",
+      "D": "Connect the folder, since a connector gives the whole team access to its content."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The document is stable and approved: an upload gives everybody the same version, as long as the content may be shared with the team.",
+    "explanation_wrong": {
+      "A": "It is repetitive and favors different versions.",
+      "B": "It violates security and traceability.",
+      "D": "A connector respects each person's permissions."
+    },
+    "key_concept": "Stable, approved and shared: upload. Live: connector.",
+    "memory_tip": "Connector does not expand permissions.",
+    "common_trap": "Assuming that a connector bypasses access.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um departamento jurídico tem um modelo de contrato aprovado para o ano, e o acesso à pasta dele no Drive é restrito a três pessoas. A equipe toda, autorizada a ver o modelo, precisa consultá-lo em um Project. Qual a melhor opção?",
+      "options": {
+        "A": "Colar o contrato em cada conversa que precise consultá-lo.",
+        "B": "Compartilhar a senha de uma das três pessoas que têm acesso à pasta.",
+        "C": "Enviar a versão aprovada ao Project, com a data e a pessoa responsável.",
+        "D": "Conectar a pasta, já que um conector dá à equipe toda acesso ao conteúdo."
+      },
+      "explanation_correct": "O documento é estável e aprovado: um envio dá a todos a mesma versão, desde que o conteúdo possa ser visto pela equipe.",
+      "explanation_wrong": {
+        "A": "É repetitivo e favorece versões diferentes.",
+        "B": "Viola a segurança e a rastreabilidade.",
+        "D": "Um conector respeita as permissões de cada pessoa."
+      },
+      "key_concept": "Estável, aprovado e comum: envio. Vivo: conector.",
+      "memory_tip": "Conector não amplia permissões.",
+      "common_trap": "Supor que um conector contorna o acesso."
+    }
+  },
+  {
+    "id": "ccao-d5-011",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A manager connects the entire company Drive \"so that Claude knows everything\". Answers about vacation rules now cite drafts, personal notes and policies from another branch. What should be changed?",
+    "options": {
+      "A": "Disconnect the Drive and answer vacation questions from memory.",
+      "B": "Convert the drafts into PDF files, so that Claude reads them with greater precision.",
+      "C": "Ask Claude to read more files, so that the official policy weighs more in the answer.",
+      "D": "Limit the sources to the official policy folder and name it in the requests."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Connecting everything lowers the signal. Choosing the official source is part of knowledge management.",
+    "explanation_wrong": {
+      "A": "It swaps noise for lack of a source.",
+      "B": "The format was not the problem.",
+      "C": "More volume brings more noise."
+    },
+    "key_concept": "Relevance beats quantity in connected sources.",
+    "memory_tip": "Official folder, not the whole drive.",
+    "common_trap": "Connecting everything \"just in case\".",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um gerente conecta o Drive inteiro da empresa \"para o Claude saber tudo\". As respostas sobre férias passam a citar rascunhos, notas pessoais e políticas de outra filial. O que mudar?",
+      "options": {
+        "A": "Desconectar o Drive e responder às perguntas sobre férias de memória.",
+        "B": "Converter os rascunhos em PDF, para o Claude lê-los com mais precisão.",
+        "C": "Pedir ao Claude que leia mais arquivos, para a política oficial pesar mais na resposta.",
+        "D": "Limitar as fontes à pasta oficial de políticas e citá-la nos pedidos."
+      },
+      "explanation_correct": "Conectar tudo reduz o sinal. Escolher a fonte oficial faz parte da gestão do conhecimento.",
+      "explanation_wrong": {
+        "A": "Troca o ruído por falta de fonte.",
+        "B": "O formato não era o problema.",
+        "C": "Mais volume traz mais ruído."
+      },
+      "key_concept": "Relevância vale mais que quantidade nas fontes conectadas.",
+      "memory_tip": "Pasta oficial, não o drive todo.",
+      "common_trap": "Conectar tudo \"por garantia\"."
+    }
+  },
+  {
+    "id": "ccao-d5-012",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An assistant with the Gmail connector asks Claude to \"take care of the pending emails\". Some of them are requests for payment from unknown senders, with instructions in the text. What is the safest way to use the connector here?",
+    "options": {
+      "A": "Let Claude answer by itself just to unknown senders, who tend to be less important.",
+      "B": "Let Claude answer by itself, since it recognizes the tone of suspicious messages.",
+      "C": "Ask for a summary and drafts, and approve each message before it is sent.",
+      "D": "Ask Claude to carry out what the emails request and to list it all at the end of the day."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Content from emails is not trustworthy as an instruction. Keeping approval before sending protects against errors and manipulation.",
+    "explanation_wrong": {
+      "A": "They are exactly the riskiest ones.",
+      "B": "It may follow harmful instructions in an email.",
+      "D": "The check would come after the effect."
+    },
+    "key_concept": "Actions through connectors need human approval when there is risk.",
+    "memory_tip": "Read and draft, yes. Send, with approval.",
+    "common_trap": "Treating received content as an order.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma assistente com o conector do Gmail pede ao Claude que \"cuide dos e-mails pendentes\". Alguns são pedidos de pagamento de remetentes desconhecidos, com instruções no texto. Qual a forma mais segura de usar o conector aqui?",
+      "options": {
+        "A": "Deixar o Claude responder sozinho aos desconhecidos, que costumam ser menos importantes.",
+        "B": "Deixar o Claude responder sozinho, já que ele reconhece o tom de mensagens suspeitas.",
+        "C": "Pedir um resumo e rascunhos, e aprovar cada mensagem antes do envio.",
+        "D": "Pedir ao Claude que faça o que os e-mails pedem e liste tudo no fim do dia."
+      },
+      "explanation_correct": "O conteúdo de e-mails não é confiável como instrução. Manter a aprovação antes do envio protege de erros e manipulação.",
+      "explanation_wrong": {
+        "A": "São justamente os mais arriscados.",
+        "B": "Ele pode seguir instruções nocivas de um e-mail.",
+        "D": "A checagem viria depois do efeito."
+      },
+      "key_concept": "Ações por conectores exigem aprovação humana quando há risco.",
+      "memory_tip": "Ler e rascunhar, sim. Enviar, com aprovação.",
+      "common_trap": "Tratar conteúdo recebido como ordem."
+    }
+  },
+  {
+    "id": "ccao-d5-013",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A team uploaded a 300-page manual, its 2022 edition and a slide deck about it to the Project. It just needs the maintenance chapter in the current edition. What curation is the most effective?",
+    "options": {
+      "A": "Keep the maintenance chapter of the current edition and remove the rest.",
+      "B": "Keep the slide deck, since it is shorter and goes straight to the point.",
+      "C": "Keep the three files, since more sources allow Claude to compare the information and choose the best of it.",
+      "D": "Keep the two editions and write in the instructions which one is valid."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Curating is choosing the valid and relevant excerpt. It reduces contradiction and noise.",
+    "explanation_wrong": {
+      "B": "It is a derived and simplified version.",
+      "C": "The old edition may contradict the current one.",
+      "D": "It keeps an invalid source in the knowledge."
+    },
+    "key_concept": "Upload what is needed, in the version that counts.",
+    "memory_tip": "Right excerpt, right edition.",
+    "common_trap": "Accumulating versions of the same content.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe enviou ao Project um manual de 300 páginas, a edição de 2022 dele e uma apresentação sobre o assunto. Ela só precisa do capítulo de manutenção na edição atual. Qual curadoria é a mais eficaz?",
+      "options": {
+        "A": "Manter o capítulo de manutenção da edição atual e retirar o resto.",
+        "B": "Manter a apresentação, já que é mais curta e vai direto ao ponto.",
+        "C": "Manter os três arquivos, já que mais fontes permitem comparar as informações e escolher o melhor delas.",
+        "D": "Manter as duas edições e escrever nas instruções qual delas é válida."
+      },
+      "explanation_correct": "Fazer curadoria é escolher o trecho válido e relevante. Isso reduz contradição e ruído.",
+      "explanation_wrong": {
+        "B": "É uma versão derivada e simplificada.",
+        "C": "A edição antiga pode contradizer a atual.",
+        "D": "Mantém uma fonte inválida no conhecimento."
+      },
+      "key_concept": "Envie o que é necessário, na versão que vale.",
+      "memory_tip": "Trecho certo, edição certa.",
+      "common_trap": "Acumular versões do mesmo conteúdo."
+    }
+  },
+  {
+    "id": "ccao-d5-014",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Two colleagues ask the same question in a shared Project that uses a Drive connector. One gets a complete answer, and the other is told that the file could not be found. What is the most probable explanation?",
+    "options": {
+      "A": "The second one wrote the question with a different choice of words, so Claude did not understand it.",
+      "B": "The second one does not have permission for that file in Drive.",
+      "C": "The Project shows files just to the person who created it.",
+      "D": "The file can be read by one person per day through a connector."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Connectors inherit each user's permissions. The fix is in the access to the file.",
+    "explanation_wrong": {
+      "A": "The message points to access, not to wording.",
+      "C": "The file comes from Drive, with its own permissions.",
+      "D": "There is no reason to assume such a limit."
+    },
+    "key_concept": "A connector sees what the user can see.",
+    "memory_tip": "Different access, different answer.",
+    "common_trap": "Adjusting the prompt when access is missing.",
+    "references": [
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Duas pessoas fazem a mesma pergunta em um Project compartilhado que usa o conector do Drive. Uma recebe a resposta completa, e a outra é informada de que o arquivo não foi encontrado. Qual a explicação mais provável?",
+      "options": {
+        "A": "A segunda pessoa escreveu a pergunta com outras palavras, e o Claude não a entendeu.",
+        "B": "A segunda pessoa não tem permissão para esse arquivo no Drive.",
+        "C": "O Project só mostra arquivos à pessoa que o criou.",
+        "D": "O arquivo só pode ser lido por uma pessoa por dia via conector."
+      },
+      "explanation_correct": "Conectores herdam as permissões de cada usuário. A correção está no acesso ao arquivo.",
+      "explanation_wrong": {
+        "A": "A mensagem aponta para acesso, não para a redação.",
+        "C": "O arquivo vem do Drive, com suas próprias permissões.",
+        "D": "Não há razão para supor esse limite."
+      },
+      "key_concept": "O conector vê o que o usuário pode ver.",
+      "memory_tip": "Acesso diferente, resposta diferente.",
+      "common_trap": "Ajustar o prompt quando falta acesso."
+    }
+  },
+  {
+    "id": "ccao-d5-015",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The knowledge of a help-desk Project works well today, but the owner fears that it will be outdated in six months. Which two practices prevent this? Choose two.",
+    "options": {
+      "A": "Upload all the company's files now, so that nothing is missing later on.",
+      "B": "Wait for a user to complain before reviewing the sources.",
+      "C": "Assign an owner and a review date to each source.",
+      "D": "Use connectors for what changes often and uploads for what is stable.",
+      "E": "Forbid changes to the knowledge for six months, to keep it stable."
+    },
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation_correct": "Freshness depends on responsibility and on the right way of supplying each type of content.",
+    "explanation_wrong": {
+      "A": "It increases the volume that will get outdated.",
+      "B": "The error will have reached people already.",
+      "E": "It ensures that it will be outdated."
+    },
+    "key_concept": "Knowledge needs an owner, a date and the right channel.",
+    "memory_tip": "Who updates it, and when?",
+    "common_trap": "Configuring once and forgetting.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "O conhecimento de um Project de help desk funciona bem hoje, mas a responsável teme que esteja desatualizado em seis meses. Quais duas práticas evitam isso? Escolha duas.",
+      "options": {
+        "A": "Enviar agora todos os arquivos da empresa, para nada faltar depois.",
+        "B": "Esperar que um usuário reclame antes de rever as fontes.",
+        "C": "Definir um responsável e uma data de revisão para cada fonte.",
+        "D": "Usar conectores para o que muda muito e envios para o que é estável.",
+        "E": "Proibir mudanças no conhecimento por seis meses, para mantê-lo estável."
+      },
+      "explanation_correct": "A atualização depende de responsabilidade e da forma certa de fornecer cada tipo de conteúdo.",
+      "explanation_wrong": {
+        "A": "Aumenta o volume que vai envelhecer.",
+        "B": "O erro já terá chegado às pessoas.",
+        "E": "Garante que ele ficará desatualizado."
+      },
+      "key_concept": "Conhecimento precisa de responsável, data e canal certo.",
+      "memory_tip": "Quem atualiza, e quando?",
+      "common_trap": "Configurar uma vez e esquecer."
+    }
+  },
+  {
+    "id": "ccao-d5-016",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.3",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "What belongs in a Project's persistent instructions, and not in an individual prompt?",
+    "options": {
+      "A": "The text that has to be translated today and sent to the branch in Chile.",
+      "B": "The rules that apply to all the requests in that Project.",
+      "C": "The deadline of a specific report.",
+      "D": "The name of the customer served this morning, with the reason for the contact."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Permanent rules go into the instructions; the details of the moment go into the prompt.",
+    "explanation_wrong": {
+      "A": "It is the input of one task.",
+      "C": "It changes with each delivery.",
+      "D": "It applies to one request."
+    },
+    "key_concept": "Persistent = always valid; prompt = valid now.",
+    "memory_tip": "Always or today?",
+    "common_trap": "Mixing the permanent and the temporary.",
+    "references": [
+      "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "O que deve ficar nas instruções persistentes de um Project, e não em um prompt individual?",
+      "options": {
+        "A": "O texto que precisa ser traduzido hoje e enviado à filial do Chile.",
+        "B": "As regras que valem para todos os pedidos daquele Project.",
+        "C": "O prazo de um relatório específico.",
+        "D": "O nome do cliente atendido hoje de manhã, com o motivo do contato."
+      },
+      "explanation_correct": "Regras permanentes ficam nas instruções; os detalhes do momento, no prompt.",
+      "explanation_wrong": {
+        "A": "É a entrada de uma tarefa.",
+        "C": "Muda a cada entrega.",
+        "D": "Vale para um pedido."
+      },
+      "key_concept": "Persistente = vale sempre; prompt = vale agora.",
+      "memory_tip": "Sempre ou hoje?",
+      "common_trap": "Misturar o permanente com o temporário."
+    }
+  },
+  {
+    "id": "ccao-d5-017",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In the Project instructions, a team left \"Today's client is Aurora and the deadline is Friday\". A month later, replies to other clients mention Aurora. What is the appropriate correction?",
+    "options": {
+      "A": "Create a list with all the clients and deadlines in the instructions.",
+      "B": "Add \"ignore the previous client\" to the end of the instructions.",
+      "C": "Remove the sentence from the instructions and give client and deadline in each prompt.",
+      "D": "Change the sentence to the name of the current client and update it each morning."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The data was temporary and was put in a permanent place. The correction is to move it.",
+    "explanation_wrong": {
+      "A": "It increases the chance of mixing.",
+      "B": "It stacks one instruction on top of a wrong one.",
+      "D": "It keeps temporary data in a permanent place."
+    },
+    "key_concept": "Temporary details do not belong in persistent instructions.",
+    "memory_tip": "It expires? Prompt.",
+    "common_trap": "Correcting an instruction with another one.",
+    "references": [
+      "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Nas instruções do Project, uma equipe deixou \"O cliente de hoje é a Aurora e o prazo é sexta\". Um mês depois, respostas a outros clientes citam a Aurora. Qual a correção adequada?",
+      "options": {
+        "A": "Criar nas instruções uma lista com todos os clientes e prazos.",
+        "B": "Acrescentar \"ignore o cliente anterior\" no fim das instruções.",
+        "C": "Tirar a frase das instruções e informar cliente e prazo em cada prompt.",
+        "D": "Trocar a frase pelo nome do cliente atual e atualizá-la a cada manhã."
+      },
+      "explanation_correct": "O dado era temporário e foi posto em lugar permanente. A correção é movê-lo.",
+      "explanation_wrong": {
+        "A": "Aumenta a chance de mistura.",
+        "B": "Empilha uma instrução sobre outra errada.",
+        "D": "Mantém um dado temporário em lugar permanente."
+      },
+      "key_concept": "Detalhes temporários não ficam em instruções persistentes.",
+      "memory_tip": "Tem validade? Prompt.",
+      "common_trap": "Corrigir uma instrução com outra."
+    }
+  },
+  {
+    "id": "ccao-d5-018",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A user's account instructions say \"always answer in three short bullets\". In the Project for technical opinions, which requires full reasoning, the answers come out too short. What is the best way to handle it?",
+    "options": {
+      "A": "State the full format in the Project instructions and make the account rule more general.",
+      "B": "Move the technical opinions out of the Project, where the account rule does not apply.",
+      "C": "Choose a more capable model, which can tell when the account rule should be ignored.",
+      "D": "Ask for complete answers in each message and leave the two sets of instructions as they are."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Account preferences apply to everything; specific needs go to the Project. The conflict is resolved at the source.",
+    "explanation_wrong": {
+      "B": "The account rule applies outside the Project too.",
+      "C": "It leaves the resolution of the conflict to chance.",
+      "D": "It fixes one message at a time and keeps the conflict."
+    },
+    "key_concept": "General preferences in the account, specific rules in the Project.",
+    "memory_tip": "Broad up there, specific down here.",
+    "common_trap": "Putting a rigid format in the account.",
+    "references": [
+      "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "As instruções da conta de um usuário dizem \"responda em três tópicos curtos\". No Project de pareceres técnicos, que exige raciocínio completo, as respostas saem curtas demais. Qual a melhor forma de resolver?",
+      "options": {
+        "A": "Definir o formato completo nas instruções do Project e deixar a regra da conta mais geral.",
+        "B": "Tirar os pareceres do Project, já que fora dele a regra da conta não se aplica.",
+        "C": "Escolher um modelo mais capaz, que perceba quando a regra da conta deve ser ignorada.",
+        "D": "Pedir respostas completas em cada mensagem e deixar os dois conjuntos de instruções como estão."
+      },
+      "explanation_correct": "Preferências da conta valem para tudo; necessidades específicas ficam no Project. O conflito se resolve na origem.",
+      "explanation_wrong": {
+        "B": "A regra da conta também vale fora do Project.",
+        "C": "Deixa a solução do conflito ao acaso.",
+        "D": "Corrige uma mensagem por vez e mantém o conflito."
+      },
+      "key_concept": "Preferências gerais na conta, regras específicas no Project.",
+      "memory_tip": "Amplo em cima, específico embaixo.",
+      "common_trap": "Pôr um formato rígido na conta."
+    }
+  },
+  {
+    "id": "ccao-d5-019",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A Project answers questions from franchise owners. The instructions cover tone and format, but do not say what to do when the answer is not in the manual. Claude sometimes fills the gap. Which instruction should be added?",
+    "options": {
+      "A": "\"Use general knowledge about franchises whenever the manual has no answer and to sound like a specialist.\"",
+      "B": "\"Read the manual with the utmost attention before you answer each question.\"",
+      "C": "\"Answer in a confident way so that franchise owners feel safe with the guidance.\"",
+      "D": "\"If it is not in the manual, say so and refer the person to the support team.\""
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Good persistent instructions anticipate foreseeable cases, such as the absence of an answer, and define the way out.",
+    "explanation_wrong": {
+      "A": "It may contradict the network's rules.",
+      "B": "It does not say what to do when the answer is missing.",
+      "C": "It makes the invention more convincing."
+    },
+    "key_concept": "Anticipate what to do when the source is silent.",
+    "memory_tip": "No answer? Defined route.",
+    "common_trap": "Writing instructions just for the ideal case.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um Project responde a perguntas de franqueados. As instruções tratam de tom e formato, mas não dizem o que fazer quando a resposta não está no manual. O Claude às vezes preenche a lacuna. Que instrução acrescentar?",
+      "options": {
+        "A": "\"Use conhecimento geral sobre franquias quando o manual não tiver a resposta e parecer um especialista.\"",
+        "B": "\"Leia o manual com a máxima atenção antes de responder a cada pergunta feita.\"",
+        "C": "\"Responda com segurança, para os franqueados se sentirem seguros com a orientação.\"",
+        "D": "\"Se não estiver no manual, diga isso e encaminhe a pessoa à equipe de suporte.\""
+      },
+      "explanation_correct": "Boas instruções persistentes antecipam casos previsíveis, como a falta de resposta, e definem a saída.",
+      "explanation_wrong": {
+        "A": "Pode contradizer as regras da rede.",
+        "B": "Não diz o que fazer quando a resposta falta.",
+        "C": "Torna a invenção mais convincente."
+      },
+      "key_concept": "Antecipe o que fazer quando a fonte não responde.",
+      "memory_tip": "Sem resposta? Caminho definido.",
+      "common_trap": "Escrever instruções só para o caso ideal."
+    }
+  },
+  {
+    "id": "ccao-d5-020",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After each complaint, a team added a sentence to the Project instructions. There are now 70 sentences, some of them contradictory, and Claude follows some and ignores others. What is the best action?",
+    "options": {
+      "A": "Rewrite them as a short set, by priority, removing conflicts and repetitions.",
+      "B": "Number the 70 sentences so that Claude can follow them in the right order from the first to the last one.",
+      "C": "Add a 71st sentence asking Claude to obey the previous ones without exception.",
+      "D": "Write the most ignored sentences in capital letters so that they stand out."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Instructions need maintenance, as any document does. Fewer and coherent rules are followed better.",
+    "explanation_wrong": {
+      "B": "Numbering does not resolve contradictions.",
+      "C": "It is impossible to obey contradictory orders.",
+      "D": "It raises the tone without fixing the conflict."
+    },
+    "key_concept": "Short, coherent and prioritized instructions.",
+    "memory_tip": "Review, do not pile up.",
+    "common_trap": "Adding a rule after each error.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "A cada reclamação, uma equipe acrescentou uma frase às instruções do Project. Agora há 70 frases, algumas contraditórias, e o Claude segue umas e ignora outras. Qual a melhor ação?",
+      "options": {
+        "A": "Reescrevê-las como um conjunto curto, por prioridade, sem conflitos nem repetições.",
+        "B": "Numerar as 70 frases, para o Claude conseguir segui-las na ordem certa da primeira à última.",
+        "C": "Acrescentar a frase 71, pedindo ao Claude que obedeça às anteriores sem exceção.",
+        "D": "Escrever as frases mais ignoradas em maiúsculas, para se destacarem no texto."
+      },
+      "explanation_correct": "Instruções precisam de manutenção, como qualquer documento. Regras em menor número e coerentes são mais bem seguidas.",
+      "explanation_wrong": {
+        "B": "Numerar não resolve contradições.",
+        "C": "É impossível obedecer a ordens contraditórias.",
+        "D": "Sobe o tom sem corrigir o conflito."
+      },
+      "key_concept": "Instruções curtas, coerentes e priorizadas.",
+      "memory_tip": "Revise, não empilhe.",
+      "common_trap": "Acrescentar uma regra a cada erro."
+    }
+  },
+  {
+    "id": "ccao-d5-021",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Ten people use a Project to write job descriptions. The instructions are good, but each one asks in a different way, and the results vary in level of detail. Which solution keeps uniformity with little effort from users?",
+    "options": {
+      "A": "Train the ten people to write the complete structure in each of their requests.",
+      "B": "Put the output structure in the instructions and offer a short request template.",
+      "C": "Accept the variation, since the job descriptions are for different positions.",
+      "D": "Choose one person to make the requests on behalf of the other nine."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "What is constant stays in the instructions; the template collects what varies, such as position and level. That is the division of labor.",
+    "explanation_wrong": {
+      "A": "It transfers to the prompt what should be persistent.",
+      "C": "The level of detail should not vary by requester.",
+      "D": "It creates a bottleneck without fixing the configuration."
+    },
+    "key_concept": "Constants in the instruction, variables in the prompt.",
+    "memory_tip": "Fixed structure + variable fields.",
+    "common_trap": "Demanding discipline where configuration would solve it.",
+    "references": [
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Dez pessoas usam um Project para escrever descrições de vagas. As instruções são boas, mas cada uma pede de um jeito, e os resultados variam no nível de detalhe. Que solução mantém a uniformidade com pouco esforço dos usuários?",
+      "options": {
+        "A": "Treinar as dez pessoas para escrever a estrutura completa em cada pedido.",
+        "B": "Pôr a estrutura da saída nas instruções e oferecer um modelo curto de pedido.",
+        "C": "Aceitar a variação, já que as descrições são de vagas diferentes.",
+        "D": "Escolher uma pessoa para fazer os pedidos em nome das outras nove."
+      },
+      "explanation_correct": "O que é constante fica nas instruções; o modelo recolhe o que varia, como cargo e nível. Essa é a divisão de trabalho.",
+      "explanation_wrong": {
+        "A": "Passa para o prompt o que deveria ser persistente.",
+        "C": "O nível de detalhe não deveria variar conforme quem pede.",
+        "D": "Cria um gargalo sem corrigir a configuração."
+      },
+      "key_concept": "Constantes na instrução, variáveis no prompt.",
+      "memory_tip": "Estrutura fixa + campos variáveis.",
+      "common_trap": "Exigir disciplina onde a configuração resolveria."
+    }
+  },
+  {
+    "id": "ccao-d5-022",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A manager writes in the account instructions: \"I work in operations, I prefer direct answers and I use metric units.\" A colleague had suggested repeating this in every Project. Why is this a good use of that space?",
+    "options": {
+      "A": "They are confidential data that should not appear in a Project, for reasons of privacy.",
+      "B": "They are temporary details that will change next week.",
+      "C": "They are steps of a procedure that Claude has to carry out in each new conversation.",
+      "D": "They are stable preferences that are useful in practically any conversation."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Account instructions apply to everything. General and lasting preferences are suited to that scope.",
+    "explanation_wrong": {
+      "A": "They are not confidential, nor is that the criterion.",
+      "B": "They are stable, which is why they fit there.",
+      "C": "There is no procedure there."
+    },
+    "key_concept": "Account scope: general and stable.",
+    "memory_tip": "True in any chat? Account.",
+    "common_trap": "Putting project rules in the account.",
+    "references": [
+      "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma gerente escreve nas instruções da conta: \"Trabalho em operações, prefiro respostas diretas e uso unidades métricas.\" Uma colega tinha sugerido repetir isso em cada Project. Por que esse é um bom uso desse espaço?",
+      "options": {
+        "A": "São dados confidenciais que não deveriam aparecer em um Project, por motivo de privacidade.",
+        "B": "São detalhes temporários que vão mudar na semana que vem.",
+        "C": "São etapas de um procedimento que o Claude precisa executar a cada nova conversa.",
+        "D": "São preferências estáveis, úteis em praticamente qualquer conversa."
+      },
+      "explanation_correct": "As instruções da conta valem para tudo. Preferências gerais e duradouras combinam com esse escopo.",
+      "explanation_wrong": {
+        "A": "Não são confidenciais, nem esse é o critério.",
+        "B": "São estáveis, e por isso cabem ali.",
+        "C": "Não há procedimento ali."
+      },
+      "key_concept": "Escopo da conta: geral e estável.",
+      "memory_tip": "Vale em qualquer conversa? Conta.",
+      "common_trap": "Pôr regras de projeto na conta."
+    }
+  },
+  {
+    "id": "ccao-d5-023",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A Project that always worked well started giving wrong information after a company policy changed. What should be checked first?",
+    "options": {
+      "A": "Whether the policy file in the knowledge is the new version.",
+      "B": "Whether the Project's name still reflects its purpose.",
+      "C": "Whether the users are writing with correct spelling.",
+      "D": "Whether the most capable model has been selected for this kind of question."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The problem coincides with the change in the policy, so the first suspect is the outdated source.",
+    "explanation_wrong": {
+      "B": "The name does not affect the facts cited.",
+      "C": "It does not explain wrong facts.",
+      "D": "It would cite the same outdated file."
+    },
+    "key_concept": "When quality shifts, look for what has changed.",
+    "memory_tip": "What changed outside, and not in here?",
+    "common_trap": "Changing the model by reflex.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "Um Project que sempre funcionou bem passou a dar informações erradas depois que uma política da empresa mudou. O que conferir primeiro?",
+      "options": {
+        "A": "Se o arquivo da política no conhecimento é a versão nova.",
+        "B": "Se o nome do Project ainda reflete o propósito dele.",
+        "C": "Se os usuários estão escrevendo com ortografia correta.",
+        "D": "Se o modelo mais capaz está selecionado para esse tipo de pergunta."
+      },
+      "explanation_correct": "O problema coincide com a mudança da política, e o primeiro suspeito é a fonte desatualizada.",
+      "explanation_wrong": {
+        "B": "O nome não afeta os fatos citados.",
+        "C": "Não explica fatos errados.",
+        "D": "Ele citaria o mesmo arquivo desatualizado."
+      },
+      "key_concept": "Quando a qualidade muda, procure o que mudou.",
+      "memory_tip": "O que mudou lá fora e não aqui dentro?",
+      "common_trap": "Trocar de modelo por reflexo."
+    }
+  },
+  {
+    "id": "ccao-d5-024",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Reports from a Project came out in the new format until last Tuesday, when the section order changed. Instructions and files are the same. The quality team updated the report Skill on that very Tuesday. What is the most probable cause, and what is the first action?",
+    "options": {
+      "A": "The memory: delete all of it, since it accumulates old formats over time.",
+      "B": "The instructions: rewrite them, describing the section order in greater detail.",
+      "C": "The new version of the Skill: compare it with the previous one and correct the order.",
+      "D": "The knowledge: upload the files again, in case they have been corrupted."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The date of the change points to the layer. Comparing versions confirms the cause before anything else is touched.",
+    "explanation_wrong": {
+      "A": "Nothing connects memory to the date of the change.",
+      "B": "They did not change; a conflict with the Skill would arise.",
+      "D": "Files with data do not define the order of the sections."
+    },
+    "key_concept": "Attribute the failure to the layer that changed.",
+    "memory_tip": "Same date, main suspect.",
+    "common_trap": "Touching layers that did not change.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+    ],
+    "pt": {
+      "question": "Os relatórios de um Project saíam no formato novo até a última terça, quando a ordem das seções mudou. Instruções e arquivos são os mesmos. A equipe de qualidade atualizou a Skill de relatórios naquela terça. Qual a causa mais provável e a primeira ação?",
+      "options": {
+        "A": "A memória: apagá-la por inteiro, já que acumula formatos antigos com o tempo.",
+        "B": "As instruções: reescrevê-las, descrevendo a ordem das seções com mais detalhes.",
+        "C": "A nova versão da Skill: compará-la com a anterior e corrigir a ordem.",
+        "D": "O conhecimento: enviar os arquivos de novo, caso tenham sido corrompidos."
+      },
+      "explanation_correct": "A data da mudança aponta para a camada. Comparar versões confirma a causa antes de mexer no resto.",
+      "explanation_wrong": {
+        "A": "Nada liga a memória à data da mudança.",
+        "B": "Elas não mudaram; surgiria um conflito com a Skill.",
+        "D": "Arquivos com dados não definem a ordem das seções."
+      },
+      "key_concept": "Atribua a falha à camada que mudou.",
+      "memory_tip": "Mesma data, principal suspeita.",
+      "common_trap": "Mexer em camadas que não mudaram."
+    }
+  },
+  {
+    "id": "ccao-d5-025",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In a customer Project, replies started to use an informal nickname and a product that was discontinued. Both had been mentioned in old chats. The files and the instructions are up to date. Which layer is responsible?",
+    "options": {
+      "A": "Knowledge, which should include a list of the discontinued products.",
+      "B": "Model, which should be replaced by one that does not use nicknames.",
+      "C": "Instructions, which should forbid nicknames and discontinued products in any kind of reply.",
+      "D": "Accumulated memory, which needs to be reviewed and cleaned of those items."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Details that exist just in previous conversations indicate memory. Cleaning the items solves the cause.",
+    "explanation_wrong": {
+      "A": "The files are up to date.",
+      "B": "The content comes from old chats, not from the model.",
+      "C": "It would work around items that are stored elsewhere."
+    },
+    "key_concept": "Trace of old chats: memory.",
+    "memory_tip": "Where would it have read this?",
+    "common_trap": "Forbidding by instruction what should be deleted.",
+    "references": [
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Em um Project de clientes, as respostas passaram a usar um apelido informal e um produto descontinuado. Ambos tinham sido citados em conversas antigas. Os arquivos e as instruções estão atualizados. Que camada é a responsável?",
+      "options": {
+        "A": "O conhecimento, que deveria incluir uma lista dos descontinuados.",
+        "B": "O modelo, que deveria ser trocado por um que não use apelidos.",
+        "C": "As instruções, que deveriam proibir apelidos e produtos descontinuados em qualquer tipo de resposta.",
+        "D": "A memória acumulada, que precisa ser revista e limpa desses itens."
+      },
+      "explanation_correct": "Detalhes que só existem em conversas anteriores indicam a memória. Limpar os itens resolve a causa.",
+      "explanation_wrong": {
+        "A": "Os arquivos estão atualizados.",
+        "B": "O conteúdo vem de conversas antigas, não do modelo.",
+        "C": "Contornaria itens guardados em outro lugar."
+      },
+      "key_concept": "Rastro de conversas antigas: memória.",
+      "memory_tip": "Onde ele teria lido isso?",
+      "common_trap": "Proibir por instrução o que deveria ser apagado."
+    }
+  },
+  {
+    "id": "ccao-d5-026",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A Project's quality dropped, and three people acted at once: one rewrote the instructions, another replaced files and the third changed the model. The quality has improved, but nobody knows why. What is the main problem with this approach?",
+    "options": {
+      "A": "The cause remains unknown, so it may come back and cannot be prevented.",
+      "B": "The improvement is not real, since simultaneous changes cancel one another out.",
+      "C": "The model should have been the first thing to be changed, and the only one.",
+      "D": "Three people may not edit the same Project in the same week without the approval of the person who created it."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Without isolating the layer, there is no learning. Changing one at a time and testing with the same cases shows what solved it.",
+    "explanation_wrong": {
+      "B": "It may be real; it just cannot be explained.",
+      "C": "There was no evidence against the model.",
+      "D": "The number of people is not the point."
+    },
+    "key_concept": "Diagnose by layer, one change at a time.",
+    "memory_tip": "Fixed without knowing = not fixed.",
+    "common_trap": "Changing everything at once under pressure.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "A qualidade de um Project caiu, e três pessoas agiram ao mesmo tempo: uma reescreveu as instruções, outra trocou arquivos e a terceira mudou o modelo. A qualidade melhorou, mas ninguém sabe por quê. Qual o principal problema dessa abordagem?",
+      "options": {
+        "A": "A causa continua desconhecida, e ela pode voltar sem que se consiga evitar.",
+        "B": "A melhora não é real, já que mudanças simultâneas se anulam entre si.",
+        "C": "O modelo deveria ter sido a primeira coisa a mudar, e a única.",
+        "D": "Três pessoas não podem editar o mesmo Project na mesma semana sem a aprovação de quem o criou."
+      },
+      "explanation_correct": "Sem isolar a camada, não há aprendizado. Mudar uma por vez e testar com os mesmos casos mostra o que resolveu.",
+      "explanation_wrong": {
+        "B": "Pode ser real; só não pode ser explicada.",
+        "C": "Não havia evidência contra o modelo.",
+        "D": "O número de pessoas não é a questão."
+      },
+      "key_concept": "Diagnostique por camada, uma mudança por vez.",
+      "memory_tip": "Consertou sem saber = não consertou.",
+      "common_trap": "Mudar tudo de uma vez sob pressão."
+    }
+  },
+  {
+    "id": "ccao-d5-027",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The owner of a Project used by 50 people has been surprised twice by drops in quality. What routine helps to notice the degradation of the configuration before users complain?",
+    "options": {
+      "A": "Ask Claude weekly whether the Project is still working as expected.",
+      "B": "Raise the effort level from time to time so that quality does not fall.",
+      "C": "Rewrite the instructions at the beginning of each month as a preventive measure.",
+      "D": "Run the same set of test cases from time to time and compare the results."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Fixed cases with known answers reveal changes and show when they began.",
+    "explanation_wrong": {
+      "A": "It has no reference with which to compare.",
+      "B": "It does not deal with sources, Skills or memory.",
+      "C": "It changes what works without any evidence."
+    },
+    "key_concept": "Monitor with stable test cases.",
+    "memory_tip": "Same cases, compared results.",
+    "common_trap": "Depending on complaints as an alarm.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma responsável cuida de um Project usado por 50 pessoas e já foi surpreendida duas vezes por quedas de qualidade. Que rotina ajuda a perceber a degradação da configuração antes que os usuários reclamem?",
+      "options": {
+        "A": "Perguntar toda semana ao Claude se o Project continua funcionando bem.",
+        "B": "Aumentar o nível de esforço de vez em quando, para a qualidade não cair.",
+        "C": "Reescrever as instruções no começo de cada mês, como medida preventiva.",
+        "D": "Rodar de tempos em tempos o mesmo conjunto de casos de teste e comparar."
+      },
+      "explanation_correct": "Casos fixos com respostas conhecidas revelam mudanças e mostram quando começaram.",
+      "explanation_wrong": {
+        "A": "Ele não tem referência com que comparar.",
+        "B": "Não trata de fontes, Skills nem memória.",
+        "C": "Muda o que funciona sem nenhuma evidência."
+      },
+      "key_concept": "Monitore com casos de teste estáveis.",
+      "memory_tip": "Mesmos casos, resultados comparados.",
+      "common_trap": "Depender de reclamações como alarme."
+    }
+  },
+  {
+    "id": "ccao-d5-028",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A procurement Project reads a supplier folder through a connector. Since Monday, answers have said that several suppliers \"were not found\". Instructions, Skills and memory have not changed. The folder was reorganized over the weekend. What should be done first?",
+    "options": {
+      "A": "Check whether the connector still points to the files and has access to them.",
+      "B": "Delete the Project's memory, which must be holding the old supplier names.",
+      "C": "Rewrite the instructions, asking Claude to search with more attention.",
+      "D": "Switch to uploads and abandon the connector for good as the number of users grows."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The event that coincides is the reorganization of the source. Path and permission are the first hypothesis.",
+    "explanation_wrong": {
+      "B": "Nothing indicates memory as the cause.",
+      "C": "It cannot find what it cannot reach.",
+      "D": "It gives up current data because of a fixable cause."
+    },
+    "key_concept": "Connected sources change without notice: check access and location.",
+    "memory_tip": "Has the source moved?",
+    "common_trap": "Correcting the prompt when the source has moved.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "Um Project de compras lê uma pasta de fornecedores por um conector. Desde segunda, as respostas dizem que vários fornecedores \"não foram encontrados\". Instruções, Skills e memória não mudaram. A pasta foi reorganizada no fim de semana. O que fazer primeiro?",
+      "options": {
+        "A": "Conferir se o conector ainda aponta para os arquivos e tem acesso a eles.",
+        "B": "Apagar a memória do Project, que deve guardar nomes antigos de fornecedores.",
+        "C": "Reescrever as instruções, pedindo ao Claude que procure com mais atenção.",
+        "D": "Passar a usar envios de arquivo e abandonar o conector de vez conforme o número de usuários crescer."
+      },
+      "explanation_correct": "O evento que coincide é a reorganização da fonte. Caminho e permissão são a primeira hipótese.",
+      "explanation_wrong": {
+        "B": "Nada indica a memória como causa.",
+        "C": "Ele não encontra o que não alcança.",
+        "D": "Abre mão de dados atuais por uma causa corrigível."
+      },
+      "key_concept": "Fontes conectadas mudam sem aviso: confira acesso e local.",
+      "memory_tip": "A fonte mudou de lugar?",
+      "common_trap": "Corrigir o prompt quando a fonte mudou de lugar."
+    }
+  },
+  {
+    "id": "ccao-d5-029",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A training Project began to show two symptoms: it cites a course that no longer exists and uses the tone of another department. The course list was last updated a year ago, and the two departments share the account memory. Which two actions deal with the causes? Choose two.",
+    "options": {
+      "A": "Update the course list in the Project's knowledge.",
+      "B": "Remove the other department's memories and restrict the memory to the Project.",
+      "C": "Rewrite the tone instructions with more adjectives and examples.",
+      "D": "Raise the effort level so that Claude notices outdated courses.",
+      "E": "Create a new Project and copy into it the files and the memory of the current one."
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation_correct": "Two symptoms, two layers: stale knowledge and contaminated memory. Each one has its own correction.",
+    "explanation_wrong": {
+      "C": "The instructions were not the source of the change.",
+      "D": "It has no way to know that the list is outdated.",
+      "E": "It copies the two causes."
+    },
+    "key_concept": "Different symptoms may come from different layers.",
+    "memory_tip": "One symptom, one layer, one fix.",
+    "common_trap": "Looking for a single cause for everything.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+    ],
+    "pt": {
+      "question": "Um Project de treinamento passou a ter dois sintomas: cita um curso que não existe mais e usa o tom de outro departamento. A lista de cursos foi atualizada há um ano, e os dois departamentos usam a mesma memória da conta. Quais duas ações tratam das causas? Escolha duas.",
+      "options": {
+        "A": "Atualizar a lista de cursos no conhecimento do Project.",
+        "B": "Retirar as memórias do outro departamento e restringir a memória ao Project.",
+        "C": "Reescrever as instruções de tom com mais adjetivos e exemplos.",
+        "D": "Aumentar o nível de esforço, para o Claude notar cursos desatualizados.",
+        "E": "Criar outro Project e copiar para ele os arquivos e a memória do atual."
+      },
+      "explanation_correct": "Dois sintomas, duas camadas: conhecimento desatualizado e memória contaminada. Cada um tem sua correção.",
+      "explanation_wrong": {
+        "C": "As instruções não foram a origem da mudança.",
+        "D": "Ele não tem como saber que a lista está velha.",
+        "E": "Copia as duas causas."
+      },
+      "key_concept": "Sintomas diferentes podem vir de camadas diferentes.",
+      "memory_tip": "Um sintoma, uma camada, uma correção.",
+      "common_trap": "Procurar uma causa única para tudo."
+    }
+  },
+  {
+    "id": "ccao-d5-030",
+    "cert": "ccao-f",
+    "domain": 5,
+    "topic": "A5.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "After correcting an outdated file that led to wrong answers for two weeks, the administrator wants to confirm that the Project has recovered. What is the best way?",
+    "options": {
+      "A": "Repeat the questions that had failed and others that worked before.",
+      "B": "Compare the size of the new file with that of the old one.",
+      "C": "Ask Claude whether the new file was received and understood in its entirety.",
+      "D": "Wait a week and see whether the number of complaints goes down."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Testing the failed cases shows that the cause has been corrected; testing the others shows that nothing was broken.",
+    "explanation_wrong": {
+      "B": "Size does not show correct use.",
+      "C": "Its confirmation does not show the quality of the answers.",
+      "D": "It leaves users as testers."
+    },
+    "key_concept": "Validate the fix and check for side effects.",
+    "memory_tip": "What failed + what worked.",
+    "common_trap": "Closing the case without testing.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/9517075-what-are-projects"
+    ],
+    "pt": {
+      "question": "Depois de corrigir um arquivo desatualizado, que levou a respostas erradas por duas semanas, o administrador quer confirmar que o Project se recuperou. Qual a melhor forma?",
+      "options": {
+        "A": "Repetir as perguntas que tinham falhado e outras que já funcionavam.",
+        "B": "Comparar o tamanho do arquivo novo com o do arquivo antigo.",
+        "C": "Perguntar ao Claude se o arquivo novo foi recebido e entendido por inteiro.",
+        "D": "Esperar uma semana e ver se o número de reclamações diminui."
+      },
+      "explanation_correct": "Testar os casos que falharam mostra que a causa foi corrigida; testar os outros mostra que nada quebrou.",
+      "explanation_wrong": {
+        "B": "Tamanho não mostra uso correto.",
+        "C": "A confirmação dele não mostra a qualidade das respostas.",
+        "D": "Deixa os usuários como testadores."
+      },
+      "key_concept": "Valide a correção e procure efeitos colaterais.",
+      "memory_tip": "O que falhou + o que funcionava.",
+      "common_trap": "Encerrar o caso sem testar."
+    }
+  }
+]

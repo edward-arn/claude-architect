@@ -1,0 +1,411 @@
+[
+  {
+    "id": "ccar-d2-046",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The support MCP server exposes the returns policy through a tool, `get_returns_policy`, which takes no parameters and has no side effects. The application wants to load the policy at the start of every conversation, without depending on the model to call it. What is the better MCP design?",
+    "options": {
+      "A": "Keep the tool and write in its description that it must be called at the start of each conversation.",
+      "B": "Expose the policy as a prompt, so that the customer can choose it from a menu.",
+      "C": "Expose the policy as a resource that the application reads and adds to the context.",
+      "D": "Copy the policy into the description of each tool that deals with returns."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Resources are data controlled by the application; tools are actions decided by the model. Read-only reference that the app wants to load fits a resource.",
+    "explanation_wrong": {
+      "A": "It still depends on the model's decision.",
+      "B": "Prompts are templates triggered by the user, not reference data.",
+      "D": "It inflates the descriptions and creates copies to maintain."
+    },
+    "key_concept": "Resource = data the app loads; tool = action the model calls.",
+    "memory_tip": "Who decides: app or model?",
+    "common_trap": "Making everything a tool.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/resources",
+      "https://code.claude.com/docs/en/mcp",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O servidor MCP de suporte expõe a política de devolução por uma ferramenta, `get_returns_policy`, sem parâmetros nem efeitos colaterais. A aplicação quer carregar a política no início de toda conversa, sem depender de o modelo chamá-la. Qual o melhor design MCP?",
+      "options": {
+        "A": "Manter a ferramenta e escrever na descrição que ela deve ser chamada no início de cada conversa.",
+        "B": "Expor a política como um prompt, para o cliente poder escolhê-la em um menu.",
+        "C": "Expor a política como um resource que a aplicação lê e põe no contexto.",
+        "D": "Copiar a política para a descrição de cada ferramenta que trate de devoluções."
+      },
+      "explanation_correct": "Resources são dados controlados pela aplicação; tools são ações decididas pelo modelo. Referência só de leitura que o app quer carregar cabe em um resource.",
+      "explanation_wrong": {
+        "A": "Continua dependendo da decisão do modelo.",
+        "B": "Prompts são modelos acionados pelo usuário, não dados de referência.",
+        "D": "Incha as descrições e cria cópias a manter."
+      },
+      "key_concept": "Resource = dado que o app carrega; tool = ação que o modelo chama.",
+      "memory_tip": "Quem decide: o app ou o modelo?",
+      "common_trap": "Transformar tudo em ferramenta."
+    }
+  },
+  {
+    "id": "ccar-d2-047",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "extraction",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An extraction MCP server must offer: (1) the catalog of 80 document schemas, (2) the submission of an extraction for approval, and (3) a search over 2 million past records with filters chosen by the model. Which mapping to MCP primitives is the most suitable?",
+    "options": {
+      "A": "(1) as resources, (2) and (3) as tools.",
+      "B": "(1), (2) and (3) as tools.",
+      "C": "(1) as a tool, (2) and (3) as resources.",
+      "D": "(1) and (3) as resources, (2) as a tool."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A catalog is content to be read. Submission has an effect, and the search takes parameters from the model: both are tools.",
+    "explanation_wrong": {
+      "B": "The catalog is reference data that can be listed and read without an action.",
+      "C": "Submission has a side effect, so it cannot be a resource.",
+      "D": "The search needs parameters that the model decides at run time."
+    },
+    "key_concept": "Catalog: resource. Side effect or model-chosen parameters: tool.",
+    "memory_tip": "Read it, do it, query it.",
+    "common_trap": "Classifying by read/write alone.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/resources",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Um servidor MCP de extração precisa oferecer: (1) o catálogo de 80 schemas de documentos, (2) o envio de uma extração para aprovação e (3) uma busca em 2 milhões de registros antigos com filtros escolhidos pelo modelo. Qual mapeamento para primitivas do MCP é o mais adequado?",
+      "options": {
+        "A": "(1) como resources, (2) e (3) como tools.",
+        "B": "(1), (2) e (3) como tools.",
+        "C": "(1) como tool, (2) e (3) como resources.",
+        "D": "(1) e (3) como resources, (2) como tool."
+      },
+      "explanation_correct": "Um catálogo é conteúdo para ler. O envio tem efeito, e a busca recebe parâmetros do modelo: ambos são tools.",
+      "explanation_wrong": {
+        "B": "O catálogo é dado de referência que pode ser listado e lido sem uma ação.",
+        "C": "O envio tem efeito colateral e não pode ser um resource.",
+        "D": "A busca precisa de parâmetros que o modelo decide durante a execução."
+      },
+      "key_concept": "Catálogo: resource. Efeito ou parâmetros do modelo: tool.",
+      "memory_tip": "Ler, fazer, consultar.",
+      "common_trap": "Classificar só por leitura ou escrita."
+    }
+  },
+  {
+    "id": "ccar-d2-048",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "ci",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The team's `.mcp.json` has `\"Authorization\": \"Bearer ${TRACKER_TOKEN}\"`. It works on the developers' machines, but in the CI job the server fails to authenticate. The file is the same in both places. What should be done?",
+    "options": {
+      "A": "Move the server to the user scope of the person who maintains the CI pipeline.",
+      "B": "Create a second `.mcp.json` for CI, with the token of a service account written in it.",
+      "C": "Replace the variable with the token in `.mcp.json`, since the repository is private.",
+      "D": "Define `TRACKER_TOKEN` as a secret in the CI job's environment."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The expansion takes the value from the environment where Claude Code runs. Each environment supplies its own secret, and the file stays the same.",
+    "explanation_wrong": {
+      "A": "The job does not run with that person's configuration.",
+      "B": "It also commits a secret, in another file.",
+      "C": "The secret would be exposed in the history."
+    },
+    "key_concept": "`${VAR}` is resolved in the environment that runs it.",
+    "memory_tip": "Same file, secret per environment.",
+    "common_trap": "Committing the token to “fix” CI.",
+    "references": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "O `.mcp.json` do time tem `\"Authorization\": \"Bearer ${TRACKER_TOKEN}\"`. Funciona nas máquinas dos desenvolvedores, mas no job de CI o servidor falha na autenticação. O arquivo é o mesmo nos dois lugares. O que fazer?",
+      "options": {
+        "A": "Mover o servidor para o escopo de usuário de quem mantém o pipeline de CI.",
+        "B": "Criar um segundo `.mcp.json` para o CI, com o token de uma conta de serviço escrito nele.",
+        "C": "Trocar a variável pelo token no `.mcp.json`, já que o repositório é privado.",
+        "D": "Definir `TRACKER_TOKEN` como segredo no ambiente do job de CI."
+      },
+      "explanation_correct": "A expansão usa o valor do ambiente em que o Claude Code roda. Cada ambiente fornece o próprio segredo, e o arquivo continua igual.",
+      "explanation_wrong": {
+        "A": "O job não roda com a configuração dessa pessoa.",
+        "B": "Também versiona um segredo, em outro arquivo.",
+        "C": "O segredo ficaria exposto no histórico."
+      },
+      "key_concept": "`${VAR}` é resolvido no ambiente que executa.",
+      "memory_tip": "Mesmo arquivo, segredo por ambiente.",
+      "common_trap": "Versionar o token para “consertar” o CI."
+    }
+  },
+  {
+    "id": "ccar-d2-049",
+    "domain": 2,
+    "topic": "2.4",
+    "scenario": "codegen",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In the monorepo, the agent makes about six exploratory calls (`list_tables`, `describe_table`...) before writing each query. The database has 40 tables, and the schema changes once a month. Queries themselves must continue to be run by the model. What reduces the exploration with the least loss?",
+    "options": {
+      "A": "Publish the schema as an MCP resource and keep `run_query` as a tool.",
+      "B": "Limit the agent to two exploratory calls per query, to force it to be more direct.",
+      "C": "Put the schema in the system prompt of the application and update it by hand each month.",
+      "D": "Join the exploratory tools into `run_query`, with a parameter that selects the mode."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "A resource gives the model a view of the available data without exploratory calls, and it comes from the server, so it stays current.",
+    "explanation_wrong": {
+      "B": "It would write queries without knowing the schema.",
+      "C": "It creates a manual copy that will get outdated.",
+      "D": "It mixes purposes and does not remove the calls."
+    },
+    "key_concept": "Resources as content catalogs reduce exploratory calls.",
+    "memory_tip": "Show the map, keep the tool.",
+    "common_trap": "Limiting calls instead of supplying context.",
+    "references": [
+      "https://modelcontextprotocol.io/specification/latest/server/resources",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "No monorepo, o agente faz cerca de seis chamadas exploratórias (`list_tables`, `describe_table`...) antes de escrever cada consulta. O banco tem 40 tabelas, e o schema muda uma vez por mês. As consultas em si devem continuar sendo feitas pelo modelo. O que reduz a exploração com a menor perda?",
+      "options": {
+        "A": "Publicar o schema como resource MCP e manter `run_query` como tool.",
+        "B": "Limitar o agente a duas chamadas exploratórias por consulta, para ser mais direto.",
+        "C": "Pôr o schema no prompt de sistema da aplicação e atualizá-lo à mão todo mês.",
+        "D": "Juntar as ferramentas exploratórias em `run_query`, com um parâmetro que escolhe o modo."
+      },
+      "explanation_correct": "Um resource mostra ao modelo os dados disponíveis sem chamadas exploratórias e, por vir do servidor, continua atual.",
+      "explanation_wrong": {
+        "B": "Ele escreveria consultas sem conhecer o schema.",
+        "C": "Cria uma cópia manual que ficará desatualizada.",
+        "D": "Mistura propósitos e não elimina as chamadas."
+      },
+      "key_concept": "Resources como catálogos de conteúdo reduzem chamadas exploratórias.",
+      "memory_tip": "Mostre o mapa, mantenha a ferramenta.",
+      "common_trap": "Limitar chamadas em vez de fornecer contexto."
+    }
+  },
+  {
+    "id": "ccar-d2-050",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "research",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Your synthesis subagent often needs to confirm a single date or name. Each time, it returns to the coordinator, which calls the search subagent; this adds three round trips per report. About 85% of these checks are simple. What is the best distribution of tools?",
+    "options": {
+      "A": "Have the search subagent gather in advance any fact that synthesis might need.",
+      "B": "Give synthesis the full set of web search tools, so that it depends on nobody.",
+      "C": "Give synthesis a narrow `verify_fact` tool and keep complex checks with the search subagent.",
+      "D": "Have synthesis collect all its doubts and send them together when the report is ready."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "A scoped tool covers the frequent case without breaking the separation of roles; the rare case keeps the usual route.",
+    "explanation_wrong": {
+      "A": "It is speculative and fills the context.",
+      "B": "It goes beyond its role and starts doing research.",
+      "D": "Later sections may depend on the facts still in doubt."
+    },
+    "key_concept": "Scoped cross-role tool for the frequent need.",
+    "memory_tip": "Small tool, common case.",
+    "common_trap": "Choosing between giving everything and giving nothing.",
+    "references": [
+      "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Seu subagente de síntese muitas vezes precisa confirmar uma data ou um nome. A cada vez ele volta ao coordenador, que chama o subagente de busca; isso soma três idas e voltas por relatório. Cerca de 85% dessas checagens são simples. Qual a melhor distribuição de ferramentas?",
+      "options": {
+        "A": "Fazer o subagente de busca reunir antes qualquer fato de que a síntese possa precisar.",
+        "B": "Dar à síntese o conjunto completo de ferramentas de busca, para não depender de ninguém.",
+        "C": "Dar à síntese uma ferramenta restrita `verify_fact` e manter as checagens complexas com a busca.",
+        "D": "Fazer a síntese juntar todas as dúvidas e enviá-las de uma vez quando o relatório estiver pronto."
+      },
+      "explanation_correct": "Uma ferramenta restrita cobre o caso frequente sem quebrar a separação de papéis; o caso raro mantém o caminho normal.",
+      "explanation_wrong": {
+        "A": "É especulativo e enche o contexto.",
+        "B": "Sai do papel dela e passa a pesquisar.",
+        "D": "Seções seguintes podem depender dos fatos em dúvida."
+      },
+      "key_concept": "Ferramenta restrita entre papéis para a necessidade frequente.",
+      "memory_tip": "Ferramenta pequena, caso comum.",
+      "common_trap": "Escolher entre dar tudo e não dar nada."
+    }
+  },
+  {
+    "id": "ccar-d2-051",
+    "domain": 2,
+    "topic": "2.3",
+    "scenario": "support",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "The support agent has grown to 19 tools, including marketing reports and inventory adjustments that it never needs. Lately it has been choosing the wrong tool in simple order questions. The descriptions are clear and distinct. What is the most effective change?",
+    "options": {
+      "A": "Write longer descriptions for the 19 tools, with several examples of use in each one.",
+      "B": "Use `tool_choice: \"any\"` so that it makes a decision in each of its turns.",
+      "C": "Number the tools by order of importance and cite the numbers in the system prompt.",
+      "D": "Leave it with the few tools of its role and move the others to the agents that use them."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Too many tools make selection harder. A small set aligned with the role improves reliability.",
+    "explanation_wrong": {
+      "A": "They are already clear; the excess of options remains.",
+      "B": "It forces a call, without improving the choice.",
+      "C": "It does not remove the irrelevant options."
+    },
+    "key_concept": "Few tools per role: about 4–5, not 18.",
+    "memory_tip": "Less choice, better choice.",
+    "common_trap": "Compensating for excess with text.",
+    "references": [
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "https://code.claude.com/docs/en/tools-reference"
+    ],
+    "pt": {
+      "question": "O agente de suporte chegou a 19 ferramentas, inclusive relatórios de marketing e ajustes de estoque de que nunca precisa. Ultimamente tem escolhido a ferramenta errada em perguntas simples sobre pedidos. As descrições são claras e distintas. Qual a mudança mais eficaz?",
+      "options": {
+        "A": "Escrever descrições mais longas para as 19 ferramentas, com vários exemplos de uso em cada uma.",
+        "B": "Usar `tool_choice: \"any\"` para ele tomar uma decisão em cada um dos turnos.",
+        "C": "Numerar as ferramentas por ordem de importância e citar os números no prompt de sistema.",
+        "D": "Deixá-lo com as poucas ferramentas do papel dele e mover as outras para os agentes que as usam."
+      },
+      "explanation_correct": "Ferramentas demais dificultam a seleção. Um conjunto pequeno e alinhado ao papel melhora a confiabilidade.",
+      "explanation_wrong": {
+        "A": "Elas já são claras; o excesso de opções continua.",
+        "B": "Força uma chamada, sem melhorar a escolha.",
+        "C": "Não retira as opções irrelevantes."
+      },
+      "key_concept": "Poucas ferramentas por papel: cerca de 4–5, não 18.",
+      "memory_tip": "Menos opções, escolha melhor.",
+      "common_trap": "Compensar o excesso com texto."
+    }
+  },
+  {
+    "id": "ccar-d2-052",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "devprod",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "You need to change a timeout in `config.ts`, but `Edit` fails because the text `timeout: 30` appears four times in the file. You want to change just the one in the payments block. What is the most direct solution?",
+    "options": {
+      "A": "Use a longer `old_string` that includes neighboring lines of the payments block.",
+      "B": "Use `replace_all`, which solves the failure caused by the repeated text.",
+      "C": "Use Grep to locate the block and let it make the replacement there.",
+      "D": "Use Bash with `sed` to replace the first occurrence found in the file."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Edit needs a unique match. Including surrounding lines makes it unique. If there is no unique anchor, Read followed by Write is the alternative.",
+    "explanation_wrong": {
+      "B": "It would change the four occurrences.",
+      "C": "Grep searches; it does not edit.",
+      "D": "The first one may not be in the payments block."
+    },
+    "key_concept": "Edit: unique text; add context when it is repeated.",
+    "memory_tip": "Repeated? Widen the snippet.",
+    "common_trap": "Using `replace_all` to escape the error.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "Você precisa mudar um timeout em `config.ts`, mas o `Edit` falha porque o texto `timeout: 30` aparece quatro vezes no arquivo. Você quer mudar apenas o do bloco de pagamentos. Qual a solução mais direta?",
+      "options": {
+        "A": "Usar um `old_string` maior, que inclua linhas vizinhas do bloco de pagamentos.",
+        "B": "Usar `replace_all`, que resolve a falha causada pelo texto repetido.",
+        "C": "Usar o Grep para localizar o bloco e deixar que ele faça a troca ali.",
+        "D": "Usar o Bash com `sed` para trocar a primeira ocorrência encontrada no arquivo."
+      },
+      "explanation_correct": "O Edit precisa de um trecho único. Incluir linhas em volta o torna único. Se não houver âncora única, Read seguido de Write é a alternativa.",
+      "explanation_wrong": {
+        "B": "Mudaria as quatro ocorrências.",
+        "C": "O Grep busca; não edita.",
+        "D": "A primeira pode não ser a do bloco de pagamentos."
+      },
+      "key_concept": "Edit: texto único; acrescente contexto quando se repete.",
+      "memory_tip": "Repetiu? Aumente o trecho.",
+      "common_trap": "Usar `replace_all` para fugir do erro."
+    }
+  },
+  {
+    "id": "ccar-d2-053",
+    "domain": 2,
+    "topic": "2.5",
+    "scenario": "codegen",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "In the monorepo, you want to list all the files that end in `.test.tsx`, regardless of their content. Which built-in tool is made for this?",
+    "options": {
+      "A": "Edit",
+      "B": "Grep",
+      "C": "Glob",
+      "D": "Read"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Glob finds files by name or path pattern; Grep finds text inside them.",
+    "explanation_wrong": {
+      "A": "It changes text in a file.",
+      "B": "It searches inside the content of files.",
+      "D": "It opens a file whose path is known."
+    },
+    "key_concept": "Glob = names; Grep = content.",
+    "memory_tip": "Name: Glob. Text: Grep.",
+    "common_trap": "Mixing up Glob and Grep.",
+    "references": [
+      "https://code.claude.com/docs/en/tools-reference",
+      "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+    ],
+    "pt": {
+      "question": "No monorepo, você quer listar todos os arquivos que terminam em `.test.tsx`, seja qual for o conteúdo. Que ferramenta nativa foi feita para isso?",
+      "options": {
+        "A": "Edit",
+        "B": "Grep",
+        "C": "Glob",
+        "D": "Read"
+      },
+      "explanation_correct": "O Glob encontra arquivos por padrão de nome ou caminho; o Grep encontra texto dentro deles.",
+      "explanation_wrong": {
+        "A": "Altera texto em um arquivo.",
+        "B": "Busca dentro do conteúdo dos arquivos.",
+        "D": "Abre um arquivo de caminho conhecido."
+      },
+      "key_concept": "Glob = nomes; Grep = conteúdo.",
+      "memory_tip": "Nome: Glob. Texto: Grep.",
+      "common_trap": "Confundir Glob e Grep."
+    }
+  }
+]

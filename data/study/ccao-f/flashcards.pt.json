@@ -1,0 +1,242 @@
+[
+  {
+    "domain": 1,
+    "front": "Quais são as cinco partes de um prompt claro?",
+    "back": "Contexto, tarefa, fontes, limites e formato da saída."
+  },
+  {
+    "domain": 1,
+    "front": "Por que \"deixe mais profissional\" raramente ajuda?",
+    "back": "Acrescenta ênfase, não informação. Diga quem lê, o que muda e o tamanho."
+  },
+  {
+    "domain": 1,
+    "front": "Como evitar que um documento longo se misture à sua instrução?",
+    "back": "Delimite com marcas e ponha o pedido fora delas, no final."
+  },
+  {
+    "domain": 1,
+    "front": "Quando dividir uma tarefa em etapas?",
+    "back": "Quando há dependências, quando um erro inicial se espalharia ou quando a saída é longa."
+  },
+  {
+    "domain": 1,
+    "front": "Onde fica a checagem mais cuidadosa em uma sequência?",
+    "back": "Depois da etapa que alimenta as outras e antes de um passo difícil de desfazer."
+  },
+  {
+    "domain": 1,
+    "front": "Texto correto, mas genérico: o que provavelmente faltou?",
+    "back": "Contexto ou público no pedido."
+  },
+  {
+    "domain": 1,
+    "front": "Quantas coisas mudar por iteração?",
+    "back": "Uma, para saber o que causou a melhora."
+  },
+  {
+    "domain": 2,
+    "front": "Que pergunta define uma boa saída?",
+    "back": "\"Serve para este uso?\", medida por critérios definidos antes."
+  },
+  {
+    "domain": 2,
+    "front": "O que é bajulação (sycophancy)?",
+    "back": "A tendência de concordar com quem pergunta. Peça falhas, não aprovação."
+  },
+  {
+    "domain": 2,
+    "front": "Quais são as três checagens de uma citação?",
+    "back": "Existe? Diz isso? Vale hoje?"
+  },
+  {
+    "domain": 2,
+    "front": "Por que \"tem certeza?\" não verifica nada?",
+    "back": "A resposta vem da mesma origem do erro. A verificação precisa vir de fora."
+  },
+  {
+    "domain": 2,
+    "front": "Que pedido mais reduz fatos inventados sobre um documento?",
+    "back": "Trecho literal para cada resposta e \"não consta\" quando não houver."
+  },
+  {
+    "domain": 2,
+    "front": "O que determina a profundidade da revisão?",
+    "back": "Quem é afetado, a gravidade do erro e se dá para desfazer."
+  },
+  {
+    "domain": 2,
+    "front": "Alto impacto e fora do seu conhecimento: o que fazer?",
+    "back": "Escalar a um especialista com o contexto, o que foi verificado e a dúvida exata."
+  },
+  {
+    "domain": 2,
+    "front": "Totais exatos: texto ou código?",
+    "back": "Código, a partir do arquivo de origem, com total de controle."
+  },
+  {
+    "domain": 2,
+    "front": "O que precisa sobreviver quando você encurta um texto?",
+    "back": "Números, condições e ressalvas que mudam a decisão."
+  },
+  {
+    "domain": 3,
+    "front": "Project, Skill ou conector: o que cada um dá?",
+    "back": "Project: conhecimento sempre disponível. Skill: procedimento quando relevante. Conector: acesso a dados e ações."
+  },
+  {
+    "domain": 3,
+    "front": "Busca na web ou Pesquisa?",
+    "back": "Busca para um fato recente; Pesquisa para investigar muitas fontes com citações."
+  },
+  {
+    "domain": 3,
+    "front": "Qual é o modelo certo para uma tarefa?",
+    "back": "O mais leve que entrega a qualidade necessária, testado com casos reais."
+  },
+  {
+    "domain": 3,
+    "front": "O que o nível de esforço controla?",
+    "back": "Quanto o modelo pensa antes de responder. É separado da escolha do modelo."
+  },
+  {
+    "domain": 3,
+    "front": "Resposta ruim: em que ordem investigar?",
+    "back": "Prompt, fontes e só depois o modelo."
+  },
+  {
+    "domain": 3,
+    "front": "Apagar uma conversa apaga as memórias dela?",
+    "back": "Não. Apague nos dois lugares."
+  },
+  {
+    "domain": 3,
+    "front": "Limite de uso e limite de tamanho: qual a diferença?",
+    "back": "Uso: quanto o plano permite consumir. Tamanho: quanto cabe em uma conversa."
+  },
+  {
+    "domain": 3,
+    "front": "Uma conversa longa começou a se contradizer. E agora?",
+    "back": "Conversa nova com um resumo conferido de objetivo, decisões, fatos e pendências."
+  },
+  {
+    "domain": 4,
+    "front": "Qual é a ordem de uma entrega de ponta a ponta?",
+    "back": "Requisitos, pesquisa com fontes, análise com cálculo, síntese em ações."
+  },
+  {
+    "domain": 4,
+    "front": "Duas fontes confiáveis discordam. O que vai no relatório?",
+    "back": "Os dois números e o motivo da diferença. Nunca uma média silenciosa."
+  },
+  {
+    "domain": 4,
+    "front": "Quais são os três destinos de uma etapa?",
+    "back": "Executada pela IA, revisada por uma pessoa ou mantida com pessoas."
+  },
+  {
+    "domain": 4,
+    "front": "O que torna uma etapa boa candidata à delegação?",
+    "back": "Reversível, de baixo risco, sem exigir empatia e fácil de conferir."
+  },
+  {
+    "domain": 4,
+    "front": "Cite dois sinais de delegação excessiva.",
+    "back": "Ninguém mais revisa; ninguém sabe explicar o resultado."
+  },
+  {
+    "domain": 4,
+    "front": "Quando um fluxo está pronto?",
+    "back": "Quando outra pessoa consegue rodá-lo e mantê-lo sem quem o criou."
+  },
+  {
+    "domain": 4,
+    "front": "Usuários obtêm resultados diferentes no mesmo fluxo. Primeira suspeita?",
+    "back": "Um critério aberto, como \"importante\". Defina condições e dê exemplos."
+  },
+  {
+    "domain": 4,
+    "front": "O que entra em uma frase honesta sobre uma capacidade?",
+    "back": "O ganho, o limite conhecido e a supervisão mantida."
+  },
+  {
+    "domain": 5,
+    "front": "Onde fica \"responda sempre em três frases\"?",
+    "back": "Nas instruções: é comportamento."
+  },
+  {
+    "domain": 5,
+    "front": "Onde fica a tabela de preços?",
+    "back": "No conhecimento, ou por conector se mudar muito."
+  },
+  {
+    "domain": 5,
+    "front": "Dois clientes concorrentes: quantos Projects?",
+    "back": "Dois. Uma instrução para não misturar não isola nada."
+  },
+  {
+    "domain": 5,
+    "front": "Envio ou conector?",
+    "back": "Estável e aprovado: envio. Muda muito: conector."
+  },
+  {
+    "domain": 5,
+    "front": "Um conector dá acesso a arquivos que a pessoa não pode abrir?",
+    "back": "Não. Ele herda as permissões de quem pergunta."
+  },
+  {
+    "domain": 5,
+    "front": "Que regra boas instruções persistentes sempre incluem?",
+    "back": "O que fazer quando a resposta não está nas fontes."
+  },
+  {
+    "domain": 5,
+    "front": "Funcionava e piorou. Qual a primeira pergunta?",
+    "back": "O que mudou nessa data, e em qual camada?"
+  },
+  {
+    "domain": 5,
+    "front": "Quais são as cinco camadas a conferir?",
+    "back": "Instruções, conhecimento, Skill, memória e conector."
+  },
+  {
+    "domain": 6,
+    "front": "Quais são as três classes de uso?",
+    "back": "Adequado, adequado com salvaguardas e inadequado, com o motivo registrado."
+  },
+  {
+    "domain": 6,
+    "front": "Saúde, jurídico, emprego, crédito: o que é exigido?",
+    "back": "Revisão de pessoa qualificada e aviso de que houve IA. Um não substitui o outro."
+  },
+  {
+    "domain": 6,
+    "front": "Conectores personalizados são verificados pela Anthropic?",
+    "back": "Não. Avalie quem fez, o que enxerga e o que executa."
+  },
+  {
+    "domain": 6,
+    "front": "Quando anonimizar?",
+    "back": "Antes do envio. Depois, a exposição já ocorreu."
+  },
+  {
+    "domain": 6,
+    "front": "Conversa incógnita é anonimização?",
+    "back": "Não. Fica fora do histórico e da memória, mas os dados são processados e retidos por um tempo."
+  },
+  {
+    "domain": 6,
+    "front": "Nomes retirados. O dado está anônimo?",
+    "back": "Não necessariamente: cidade, cargo, idade e data juntos podem identificar alguém."
+  },
+  {
+    "domain": 6,
+    "front": "Regra clara, ninguém conhecia: que lacuna?",
+    "back": "Treinamento. Se a regra não existisse, seria lacuna de política."
+  },
+  {
+    "domain": 6,
+    "front": "Qual a ordem depois de uma falha?",
+    "back": "Conter, reparar e avisar, achar a causa, prevenir."
+  }
+]

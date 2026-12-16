@@ -1,0 +1,2187 @@
+[
+  {
+    "id": "ccao-d2-001",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Claude drafts a client proposal that reads very well. What should the author check first before calling it ready?",
+    "options": {
+      "A": "Whether it is at least as long as the last proposal that the team sent.",
+      "B": "Whether the vocabulary is varied and the paragraphs have a similar length.",
+      "C": "Whether Claude considers the proposal ready to be sent to the client.",
+      "D": "Whether it meets what the client asked for and matches the source facts."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Fluency is not evidence of correctness. A draft is ready when it answers the request and its facts hold up.",
+    "explanation_wrong": {
+      "A": "Length does not indicate quality.",
+      "B": "It measures style, not fitness.",
+      "C": "Self-approval is not an evaluation."
+    },
+    "key_concept": "Evaluate against requirements and sources, not against how it sounds.",
+    "memory_tip": "Well written is not the same as right.",
+    "common_trap": "Letting fluent prose lower your guard.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "pt": {
+      "question": "O Claude redige uma proposta comercial que soa muito bem. O que a autora deve conferir primeiro antes de considerá-la pronta?",
+      "options": {
+        "A": "Se é pelo menos tão longa quanto a última proposta que a equipe enviou.",
+        "B": "Se o vocabulário é variado e os parágrafos têm tamanho parecido.",
+        "C": "Se o próprio Claude considera a proposta pronta para envio ao cliente.",
+        "D": "Se atende ao que o cliente pediu e bate com os fatos que estão nas fontes."
+      },
+      "explanation_correct": "Fluência não prova correção. Um rascunho está pronto quando responde ao pedido e seus fatos se sustentam.",
+      "explanation_wrong": {
+        "A": "Tamanho não indica qualidade.",
+        "B": "Mede estilo, não adequação.",
+        "C": "Autoaprovação não é avaliação."
+      },
+      "key_concept": "Avalie contra requisitos e fontes, não pela forma como soa.",
+      "memory_tip": "Bem escrito não é o mesmo que certo.",
+      "common_trap": "Baixar a guarda diante de um texto fluente."
+    }
+  },
+  {
+    "id": "ccao-d2-002",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A training coordinator asked for a safety guide covering evacuation, first aid and reporting. Claude's guide is accurate and clear, but says nothing about how to report an incident. How should this output be classified?",
+    "options": {
+      "A": "Unusable: an incomplete guide has to be discarded and written again from scratch.",
+      "B": "Ready to use: what it contains is accurate, and readers can ask about the rest.",
+      "C": "Requires revision: one of the required parts is missing, and a follow-up can add it.",
+      "D": "Requires human correction: a missing section shows that Claude cannot handle safety."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Accuracy and completeness are separate criteria. The output passes one and fails the other, and the fix is simple: ask for the section, with the procedure as source.",
+    "explanation_wrong": {
+      "A": "Two of the three parts are good.",
+      "B": "Completeness is part of the requirements.",
+      "D": "The gap is easy to fix with a follow-up and the source."
+    },
+    "key_concept": "Judge each criterion separately, then classify.",
+    "memory_tip": "Right but incomplete = revise.",
+    "common_trap": "Approving because nothing in it is wrong.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "pt": {
+      "question": "Uma coordenadora de treinamento pediu um guia de segurança sobre evacuação, primeiros socorros e notificação. O guia do Claude é exato e claro, mas não diz como notificar um incidente. Como classificar essa saída?",
+      "options": {
+        "A": "Inutilizável: um guia incompleto deve ser descartado e escrito de novo desde o início.",
+        "B": "Pronta para uso: o que ela contém é exato, e os leitores podem perguntar o resto.",
+        "C": "Precisa de revisão: falta uma das partes exigidas, e um novo pedido pode incluí-la.",
+        "D": "Precisa de correção humana: a seção ausente mostra que o Claude não serve para segurança."
+      },
+      "explanation_correct": "Exatidão e completude são critérios separados. A saída passa em um e falha no outro, e o conserto é simples: pedir a seção, com o procedimento como fonte.",
+      "explanation_wrong": {
+        "A": "Duas das três partes estão boas.",
+        "B": "Completude faz parte dos requisitos.",
+        "D": "A lacuna se resolve com um novo pedido e a fonte."
+      },
+      "key_concept": "Julgue cada critério em separado e depois classifique.",
+      "memory_tip": "Certo, mas incompleto = revisar.",
+      "common_trap": "Aprovar porque nada do que está lá é errado."
+    }
+  },
+  {
+    "id": "ccao-d2-003",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An internal newsletter editor asks for 150 words on the new cafeteria. Claude returns 150 accurate words written like a legal notice. The text will go to all employees on Friday. Which criterion does it fail?",
+    "options": {
+      "A": "Relevance: the cafeteria is not a topic that fits an internal newsletter.",
+      "B": "Fitness for purpose: the register does not suit the audience or the channel.",
+      "C": "Accuracy: a text in the wrong tone ends up giving employees the wrong information.",
+      "D": "Completeness: a cafeteria article needs more than 150 words to be useful."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The facts and the length are right. What fails is the match between the text and its use.",
+    "explanation_wrong": {
+      "A": "The topic was chosen by the editor.",
+      "C": "The facts are correct.",
+      "D": "The requested length was met."
+    },
+    "key_concept": "Fitness for purpose covers audience, tone and channel.",
+    "memory_tip": "Right facts, wrong room.",
+    "common_trap": "Calling any defect an accuracy problem.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "O editor de um boletim interno pede 150 palavras sobre o novo refeitório. O Claude devolve 150 palavras exatas, escritas como um aviso jurídico. O texto vai para todos os funcionários na sexta. Em que critério ele falha?",
+      "options": {
+        "A": "Relevância: o refeitório não é um assunto que caiba em um boletim interno da empresa.",
+        "B": "Adequação ao uso: o registro não combina com o público nem com o canal.",
+        "C": "Exatidão: um texto no tom errado acaba passando a informação errada às pessoas.",
+        "D": "Completude: uma matéria sobre o refeitório exige mais de 150 palavras para ser útil."
+      },
+      "explanation_correct": "Os fatos e o tamanho estão certos. O que falha é o encaixe entre o texto e o uso.",
+      "explanation_wrong": {
+        "A": "O assunto foi escolhido pelo editor.",
+        "C": "Os fatos estão corretos.",
+        "D": "O tamanho pedido foi cumprido."
+      },
+      "key_concept": "Adequação ao uso envolve público, tom e canal.",
+      "memory_tip": "Fato certo, ambiente errado.",
+      "common_trap": "Chamar qualquer defeito de erro de exatidão."
+    }
+  },
+  {
+    "id": "ccao-d2-004",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A pricing analyst asked for a comparison of three plans using the attached price list. The output is complete and well laid out, yet one discount is calculated on the monthly price, while the contract applies it to the annual price. A client meeting starts in an hour. What is the right call?",
+    "options": {
+      "A": "Discard it and improvise the comparison in the meeting, since the output proved unreliable.",
+      "B": "Ask Claude whether the remaining numbers are right and use the comparison if it says yes.",
+      "C": "Correct the figure from the contract, recheck the other discounts in the table, then use it.",
+      "D": "Use it as it is and mention during the meeting that all the values are still approximate."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "One confirmed error raises doubt about similar items. Correct it, check those that share the same logic and keep the rest.",
+    "explanation_wrong": {
+      "A": "It throws away good work over a fixable error.",
+      "B": "Claude's word does not replace the contract.",
+      "D": "It presents a known error to the client."
+    },
+    "key_concept": "An error found is a clue about where others may be.",
+    "memory_tip": "Fix one, check its siblings.",
+    "common_trap": "Fixing just the visible error, or dropping everything.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "pt": {
+      "question": "Uma analista de preços pediu a comparação de três planos com base na tabela anexa. A saída está completa e bem montada, mas um desconto foi calculado sobre o preço mensal, e o contrato o aplica ao anual. A reunião com o cliente começa em uma hora. Qual a decisão certa?",
+      "options": {
+        "A": "Descartar e improvisar a comparação na reunião, já que a saída se mostrou pouco confiável.",
+        "B": "Perguntar ao Claude se os demais números estão certos e usar a comparação se ele disser sim.",
+        "C": "Corrigir o valor pelo contrato, rever os outros descontos da tabela e só então usá-la.",
+        "D": "Usar como está e dizer na reunião que todos os valores ainda são aproximados."
+      },
+      "explanation_correct": "Um erro confirmado põe em dúvida os itens parecidos. Corrija, confira os que seguem a mesma lógica e mantenha o resto.",
+      "explanation_wrong": {
+        "A": "Joga fora um bom trabalho por um erro corrigível.",
+        "B": "A palavra do Claude não substitui o contrato.",
+        "D": "Apresenta ao cliente um erro conhecido."
+      },
+      "key_concept": "Um erro achado é pista de onde pode haver outros.",
+      "memory_tip": "Conserte um, confira os irmãos.",
+      "common_trap": "Corrigir só o erro visível, ou jogar tudo fora."
+    }
+  },
+  {
+    "id": "ccao-d2-005",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A head of operations reviews several outputs a day and notices that approval depends on mood. Some reports pass with gaps, others are sent back for details. What would make the evaluation more consistent?",
+    "options": {
+      "A": "A short checklist for each type of output, written before the output is requested.",
+      "B": "A second reader who gives an overall impression without knowing what was asked for.",
+      "C": "A higher effort level, so that fewer outputs arrive with gaps or missing details.",
+      "D": "A rule that each output must be regenerated twice so the best version can be chosen."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Criteria fixed in advance separate what was asked from what the reviewer feels at the time. They also improve the prompt.",
+    "explanation_wrong": {
+      "B": "Another impression adds variation.",
+      "C": "It may help the output, not the consistency of the review.",
+      "D": "Choosing the best still needs criteria."
+    },
+    "key_concept": "Define acceptance criteria before generating.",
+    "memory_tip": "Criteria first, output later.",
+    "common_trap": "Evaluating by impression.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma chefe de operações revisa várias saídas por dia e percebe que a aprovação depende do humor. Alguns relatórios passam com lacunas, outros voltam por detalhes. O que tornaria a avaliação mais consistente?",
+      "options": {
+        "A": "Uma lista curta de critérios para cada tipo de saída, escrita antes do pedido.",
+        "B": "Um segundo leitor que dê a impressão geral sem saber o que tinha sido pedido.",
+        "C": "Um nível de esforço maior, para que menos saídas cheguem com lacunas ou falhas.",
+        "D": "Uma regra para regerar cada saída duas vezes e escolher a melhor das versões."
+      },
+      "explanation_correct": "Critérios fixados antes separam o que foi pedido do que o revisor sente na hora. Também melhoram o prompt.",
+      "explanation_wrong": {
+        "B": "Mais uma impressão aumenta a variação.",
+        "C": "Pode ajudar a saída, não a consistência da revisão.",
+        "D": "Escolher a melhor ainda exige critério."
+      },
+      "key_concept": "Defina os critérios de aceite antes de gerar.",
+      "memory_tip": "Primeiro o critério, depois a saída.",
+      "common_trap": "Avaliar pela impressão."
+    }
+  },
+  {
+    "id": "ccao-d2-006",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An economist requests an overview of a trade agreement for a specialist audience. Claude's text is correct and covers the main points, but the economist notes that a central concept is used in its everyday sense, not in the technical one. How should the output be treated?",
+    "options": {
+      "A": "It is ready, because most readers will understand the concept in its everyday sense anyway.",
+      "B": "It needs a shorter version, because removing detail lowers the risk of technical mistakes.",
+      "C": "It needs human correction, because judging the technical sense requires expertise.",
+      "D": "It needs a new prompt asking for a more academic tone."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "When the defect is one of professional substance, the specialist must correct it or supply the definition. Style changes do not solve it.",
+    "explanation_wrong": {
+      "A": "The audience is made up of specialists.",
+      "B": "The central concept would still be wrong.",
+      "D": "Academic tone does not ensure the right concept."
+    },
+    "key_concept": "Professional standards are part of the evaluation.",
+    "memory_tip": "Expert defect, expert correction.",
+    "common_trap": "Treating a conceptual error as a matter of tone.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma economista pede um panorama de um acordo comercial para um público especializado. O texto do Claude é correto e cobre os pontos principais, mas ela nota que um conceito central aparece no sentido comum, não no técnico. Como tratar a saída?",
+      "options": {
+        "A": "Está pronta, porque a maioria dos leitores entenderá o conceito no sentido comum mesmo.",
+        "B": "Precisa de uma versão mais curta, porque tirar detalhes reduz o risco de erros técnicos no texto.",
+        "C": "Precisa de correção humana, porque julgar o sentido técnico exige domínio da área.",
+        "D": "Precisa de um novo prompt pedindo tom mais acadêmico."
+      },
+      "explanation_correct": "Quando o defeito é de conteúdo profissional, o especialista precisa corrigir ou fornecer a definição. Mudar o estilo não resolve.",
+      "explanation_wrong": {
+        "A": "O público é formado por especialistas.",
+        "B": "O conceito central continuaria errado.",
+        "D": "Tom acadêmico não garante o conceito certo."
+      },
+      "key_concept": "Padrões profissionais fazem parte da avaliação.",
+      "memory_tip": "Defeito de especialista, correção de especialista.",
+      "common_trap": "Tratar um erro conceitual como questão de tom."
+    }
+  },
+  {
+    "id": "ccao-d2-007",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A fundraiser asks for an email to lapsed donors. The draft is 400 words, cites real results from the attached report and ends without saying what the donor should do. Open rates are measured by clicks on the donation link. What is the main defect?",
+    "options": {
+      "A": "It is inaccurate, because the results should come from a newer report.",
+      "B": "It lacks the call to action, which is the reason for the email to exist.",
+      "C": "It is irrelevant, because lapsed donors are not interested in results.",
+      "D": "It is too formal, because fundraising emails should use emojis and slang."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The purpose is a donation. Without a request and a link, a correct and pleasant text fails at its job.",
+    "explanation_wrong": {
+      "A": "Nothing suggests that the report is outdated.",
+      "C": "Results are a plausible reason to return.",
+      "D": "The tone was not described as a problem."
+    },
+    "key_concept": "Evaluate whether the output can achieve its objective.",
+    "memory_tip": "What should the reader do next?",
+    "common_trap": "Reviewing the text and forgetting its purpose.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma captadora pede um e-mail para doadores inativos. O rascunho tem 400 palavras, cita resultados reais do relatório anexo e termina sem dizer o que o doador deve fazer. O sucesso é medido por cliques no link de doação. Qual o principal defeito?",
+      "options": {
+        "A": "É inexato, porque os resultados deveriam vir de um relatório mais recente.",
+        "B": "Falta a chamada para ação, que é a própria razão de o e-mail existir.",
+        "C": "É irrelevante, porque doadores inativos não se interessam por resultados.",
+        "D": "É formal demais, porque e-mails de captação devem ter emojis e gírias."
+      },
+      "explanation_correct": "O propósito é a doação. Sem um pedido e um link, um texto correto e agradável falha na sua função.",
+      "explanation_wrong": {
+        "A": "Nada indica que o relatório esteja desatualizado.",
+        "C": "Resultados são um motivo plausível para voltar.",
+        "D": "O tom não foi apontado como problema."
+      },
+      "key_concept": "Avalie se a saída consegue cumprir o objetivo.",
+      "memory_tip": "O que o leitor deve fazer depois?",
+      "common_trap": "Revisar o texto e esquecer o propósito."
+    }
+  },
+  {
+    "id": "ccao-d2-008",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which situation describes an output that is accurate but not relevant?",
+    "options": {
+      "A": "A reply about the late delivery that leaves out the new delivery date.",
+      "B": "A reply about the late delivery that uses an impatient tone of voice.",
+      "C": "A correct history of the company in a reply about the late delivery.",
+      "D": "A delivery date that differs from the one shown in the order system."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Relevance is about answering the question asked. True facts that do not help the reader still fail.",
+    "explanation_wrong": {
+      "A": "It is a completeness problem.",
+      "B": "It is a problem of tone and fitness.",
+      "D": "It is an accuracy problem."
+    },
+    "key_concept": "True is not the same as relevant.",
+    "memory_tip": "Did it answer what was asked?",
+    "common_trap": "Accepting content because it is correct.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Qual situação descreve uma saída exata, mas não relevante?",
+      "options": {
+        "A": "Uma resposta sobre o atraso que deixa de informar a nova data da entrega.",
+        "B": "Uma resposta sobre o atraso de entrega que usa um tom de voz impaciente.",
+        "C": "Um histórico correto da empresa numa resposta sobre o atraso da entrega.",
+        "D": "Uma data de entrega diferente da que aparece no sistema de pedidos da loja."
+      },
+      "explanation_correct": "Relevância é responder à pergunta feita. Fatos verdadeiros que não ajudam o leitor também falham.",
+      "explanation_wrong": {
+        "A": "É um problema de completude.",
+        "B": "É um problema de tom e adequação.",
+        "D": "É um problema de exatidão."
+      },
+      "key_concept": "Verdadeiro não é o mesmo que relevante.",
+      "memory_tip": "Respondeu ao que foi perguntado?",
+      "common_trap": "Aceitar um conteúdo porque está correto."
+    }
+  },
+  {
+    "id": "ccao-d2-009",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A manager receives three outputs from the same request and has to choose one for the board. Version 1 is elegant, version 2 is complete with a dull style, version 3 is short and leaves out the costs. The board asked for costs, risks and a recommendation. Which should be the starting point?",
+    "options": {
+      "A": "Version 2, since it meets the board's requirements and its style is easy to improve later.",
+      "B": "Version 3, since busy directors prefer short texts and may ask about costs later on.",
+      "C": "Version 1, since an elegant text makes a better impression on a board of directors.",
+      "D": "A merge of the three, since combining versions preserves the strengths of each one."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Requirements come first. Style is cheaper to fix than missing content.",
+    "explanation_wrong": {
+      "B": "It omits an item the board requested.",
+      "C": "Nothing says that it meets the requirements.",
+      "D": "It creates more to review without a clear gain."
+    },
+    "key_concept": "Compare versions against requirements, not against each other.",
+    "memory_tip": "Complete first, polished later.",
+    "common_trap": "Choosing the most elegant version.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma gerente recebe três saídas do mesmo pedido e precisa escolher uma para o conselho. A versão 1 é elegante, a 2 é completa, mas sem graça, e a 3 é curta e omite os custos. O conselho pediu custos, riscos e uma recomendação. Qual deve ser o ponto de partida?",
+      "options": {
+        "A": "A versão 2, já que atende aos requisitos do conselho e o estilo é fácil de melhorar.",
+        "B": "A versão 3, já que conselheiros ocupados preferem textos curtos e podem perguntar.",
+        "C": "A versão 1, já que um texto elegante causa impressão melhor em um conselho.",
+        "D": "Uma fusão das três, já que combinar versões preserva os pontos fortes de cada uma."
+      },
+      "explanation_correct": "Os requisitos vêm primeiro. Estilo é mais barato de corrigir do que conteúdo ausente.",
+      "explanation_wrong": {
+        "B": "Omite um item que o conselho pediu.",
+        "C": "Nada diz que ela atende aos requisitos.",
+        "D": "Cria mais a revisar sem ganho claro."
+      },
+      "key_concept": "Compare as versões com os requisitos, não entre si.",
+      "memory_tip": "Primeiro completa, depois polida.",
+      "common_trap": "Escolher a versão mais elegante."
+    }
+  },
+  {
+    "id": "ccao-d2-010",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A logistics lead asks Claude to classify 200 delivery comments as positive, neutral or negative. A quick look at ten of them shows nine correct. The results will define which carriers lose their contracts. Which two actions are appropriate before using them? Choose two.",
+    "options": {
+      "A": "Drop the neutral comments, since they do not affect the decision about contracts.",
+      "B": "Read in full the comments that weigh against carriers at risk of losing contracts.",
+      "C": "Ask Claude to estimate its own error rate and deduct it from each carrier's total.",
+      "D": "Check a larger sample that covers each carrier and each category.",
+      "E": "Accept the classification, since nine out of ten is a high rate for a quick check."
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation_correct": "The sample must be large enough and cover the segments that matter. Where the decision hurts someone, the cases are read by a person.",
+    "explanation_wrong": {
+      "A": "Errors may be exactly among the neutral ones.",
+      "C": "A self-estimated error rate is not a measurement.",
+      "E": "Ten items say little, and the consequence is serious."
+    },
+    "key_concept": "Scale verification to the consequence and look at segments.",
+    "memory_tip": "Small sample, small certainty.",
+    "common_trap": "Generalizing from a handful of correct items.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+    ],
+    "pt": {
+      "question": "Uma líder de logística pede ao Claude que classifique 200 comentários de entrega como positivos, neutros ou negativos. Uma olhada em dez mostra nove certos. O resultado vai definir quais transportadoras perdem o contrato. Quais duas ações são adequadas antes de usá-lo? Escolha duas.",
+      "options": {
+        "A": "Descartar os comentários neutros, já que não afetam a decisão sobre os contratos.",
+        "B": "Ler por inteiro os comentários que pesam contra quem pode perder o contrato.",
+        "C": "Pedir ao Claude que estime a própria taxa de erro e descontá-la do total de cada uma.",
+        "D": "Conferir uma amostra maior, que cubra cada transportadora e cada categoria.",
+        "E": "Aceitar a classificação, já que nove em dez é uma taxa alta para uma checagem rápida."
+      },
+      "explanation_correct": "A amostra precisa ser grande o bastante e cobrir os segmentos que importam. Onde a decisão prejudica alguém, uma pessoa lê os casos.",
+      "explanation_wrong": {
+        "A": "Os erros podem estar justamente entre os neutros.",
+        "C": "Taxa de erro autoestimada não é medição.",
+        "E": "Dez itens dizem pouco, e a consequência é séria."
+      },
+      "key_concept": "Ajuste a verificação à consequência e olhe por segmento.",
+      "memory_tip": "Amostra pequena, certeza pequena.",
+      "common_trap": "Generalizar a partir de poucos acertos."
+    }
+  },
+  {
+    "id": "ccao-d2-011",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Claude produced meeting minutes from a transcript. They are complete, but one decision is attributed to the wrong director. The minutes will be the official record. What is the right classification and next step?",
+    "options": {
+      "A": "Ready: attribution is a detail, and whoever was present knows who decided it.",
+      "B": "Not ready: rewrite the minutes by hand, since transcripts are unsuitable for Claude.",
+      "C": "Not ready: fix the attribution from the transcript and check the other ones too.",
+      "D": "Ready with a note: add that the minutes were generated by AI and may have errors."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "In an official record, who decided is essential content. The error is specific, so the correction is too, plus a check of similar items.",
+    "explanation_wrong": {
+      "A": "Official minutes are read by people who were absent.",
+      "B": "The defect is specific and easy to correct.",
+      "D": "A disclaimer does not correct an official record."
+    },
+    "key_concept": "The intended use defines what counts as a serious error.",
+    "memory_tip": "Record = who, what, when.",
+    "common_trap": "Covering an error with a disclaimer.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "O Claude gerou a ata de uma reunião a partir da transcrição. Está completa, mas uma decisão foi atribuída à diretora errada. A ata será o registro oficial. Qual a classificação e o próximo passo?",
+      "options": {
+        "A": "Está pronta: a atribuição é um detalhe, e quem estava lá sabe quem tomou a decisão.",
+        "B": "Não está pronta: reescrever a ata à mão, já que transcrições não servem para o Claude.",
+        "C": "Não está pronta: corrigir pela transcrição e conferir também as outras atribuições.",
+        "D": "Está pronta com ressalva: dizer que a ata foi gerada por IA e pode conter erros."
+      },
+      "explanation_correct": "Num registro oficial, quem decidiu é conteúdo essencial. O erro é pontual, então a correção também é, mais a conferência de itens parecidos.",
+      "explanation_wrong": {
+        "A": "Atas oficiais são lidas por quem não estava.",
+        "B": "O defeito é pontual e fácil de corrigir.",
+        "D": "Um aviso não corrige um registro oficial."
+      },
+      "key_concept": "O uso previsto define o que é um erro grave.",
+      "memory_tip": "Registro = quem, o quê, quando.",
+      "common_trap": "Cobrir um erro com um aviso."
+    }
+  },
+  {
+    "id": "ccao-d2-012",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Claude gives a precise statistic, with the name of an institute and the year. What does the presence of a citation prove?",
+    "options": {
+      "A": "Nothing by itself: the source must be opened and compared with the claim.",
+      "B": "That Claude searched the web and read the report by the institute.",
+      "C": "That the statistic is right, since invented data has no source name.",
+      "D": "That the statistic exists, although the year could be slightly off."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Models can produce convincing references that do not exist or do not say what is claimed. The check is to open the source.",
+    "explanation_wrong": {
+      "B": "A citation can appear without any search.",
+      "C": "Invented data often comes with a credible name.",
+      "D": "The whole reference may be invented."
+    },
+    "key_concept": "A citation is a claim to be verified, not a proof.",
+    "memory_tip": "Open the source.",
+    "common_trap": "Trusting because there is a name and a year.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "pt": {
+      "question": "O Claude dá uma estatística precisa, com o nome de um instituto e o ano. O que a presença de uma citação prova?",
+      "options": {
+        "A": "Nada por si só: é preciso abrir a fonte e comparar com a afirmação feita.",
+        "B": "Que o Claude buscou na web e leu o relatório do instituto citado.",
+        "C": "Que a estatística está certa, já que dado inventado não tem fonte.",
+        "D": "Que a estatística existe, embora o ano possa estar um pouco errado."
+      },
+      "explanation_correct": "Modelos podem produzir referências convincentes que não existem ou não dizem o que se afirma. A checagem é abrir a fonte.",
+      "explanation_wrong": {
+        "B": "Uma citação pode aparecer sem busca nenhuma.",
+        "C": "Dado inventado costuma vir com nome plausível.",
+        "D": "A referência inteira pode ser inventada."
+      },
+      "key_concept": "Uma citação é uma afirmação a verificar, não uma prova.",
+      "memory_tip": "Abra a fonte.",
+      "common_trap": "Confiar porque há nome e ano."
+    }
+  },
+  {
+    "id": "ccao-d2-013",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A journalist uses Claude to prepare questions for an interview. Claude includes a quote that the interviewee supposedly gave in 2023, but web search was off and no document was attached. What should the journalist do with the quote?",
+    "options": {
+      "A": "Use it with the phrase \"you reportedly said\", which avoids a direct attribution.",
+      "B": "Drop it unless an original publication with the quote can be found.",
+      "C": "Ask Claude where the quote came from and use it if the answer is specific.",
+      "D": "Keep it, since public figures say many things and the quote sounds like them."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Without a source in the context, an exact quote is a typical hallucination pattern. What counts is finding the original.",
+    "explanation_wrong": {
+      "A": "It still attributes words that may be invented.",
+      "C": "The explanation may be as invented as the quote.",
+      "D": "Sounding plausible is exactly the risk."
+    },
+    "key_concept": "Exact quotes with no source in context are a red flag.",
+    "memory_tip": "No original, no quote.",
+    "common_trap": "Asking the model to vouch for its own quote.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma jornalista usa o Claude para preparar perguntas de uma entrevista. Ele inclui uma frase que o entrevistado teria dito em 2023, mas a busca na web estava desligada e nenhum documento foi anexado. O que fazer com a frase?",
+      "options": {
+        "A": "Usá-la com \"o senhor teria dito\", o que evita uma atribuição direta.",
+        "B": "Descartá-la, a menos que se ache a publicação original com ela.",
+        "C": "Perguntar ao Claude de onde veio e usá-la se a resposta for específica.",
+        "D": "Mantê-la, já que figuras públicas dizem muita coisa e a frase soa como ele."
+      },
+      "explanation_correct": "Sem fonte no contexto, uma citação exata é um padrão típico de alucinação. O que conta é achar o original.",
+      "explanation_wrong": {
+        "A": "Ainda atribui palavras que podem ser inventadas.",
+        "C": "A explicação pode ser tão inventada quanto a frase.",
+        "D": "Soar plausível é exatamente o risco."
+      },
+      "key_concept": "Citações exatas sem fonte no contexto são sinal de alerta.",
+      "memory_tip": "Sem original, sem citação.",
+      "common_trap": "Pedir ao modelo que avalize a própria citação."
+    }
+  },
+  {
+    "id": "ccao-d2-014",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A policy analyst receives a brief with twelve references. Three links open articles that exist, but one of them says the opposite of what the brief claims. What does this reveal about the verification needed?",
+    "options": {
+      "A": "Links that open are reliable, so the analyst must have misread the third article.",
+      "B": "References with links are the risky ones, so the brief should cite books instead.",
+      "C": "Checking that a source exists is not enough; the source must actually support the claim.",
+      "D": "One wrong source in three is acceptable, so the other nine can be used as they are."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "There are two separate checks: the source exists, and the source says it. Hallucination can occur in either.",
+    "explanation_wrong": {
+      "A": "A working link does not confirm the claim.",
+      "B": "The type of source is not the point.",
+      "D": "It suggests that the rest should be checked too."
+    },
+    "key_concept": "Verify existence and support.",
+    "memory_tip": "Does it exist? Does it say so?",
+    "common_trap": "Stopping at a link that opens.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista de políticas recebe um resumo com doze referências. Três links abrem artigos que existem, mas um deles diz o contrário do que o resumo afirma. O que isso revela sobre a verificação necessária?",
+      "options": {
+        "A": "Links que abrem são confiáveis, e a analista deve ter interpretado mal o terceiro artigo.",
+        "B": "Referências com link são as arriscadas, e o resumo deveria citar livros no lugar delas.",
+        "C": "Conferir se a fonte existe não basta; ela precisa de fato sustentar a afirmação feita ali.",
+        "D": "Uma fonte errada em três é aceitável, e as outras nove podem ser usadas como estão."
+      },
+      "explanation_correct": "São duas checagens diferentes: a fonte existe, e a fonte diz aquilo. A alucinação pode ocorrer em qualquer uma.",
+      "explanation_wrong": {
+        "A": "Link funcionando não confirma a afirmação.",
+        "B": "O tipo de fonte não é a questão.",
+        "D": "Isso sugere conferir também as demais."
+      },
+      "key_concept": "Verifique a existência e o respaldo.",
+      "memory_tip": "Existe? Diz isso mesmo?",
+      "common_trap": "Parar no link que abre."
+    }
+  },
+  {
+    "id": "ccao-d2-015",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An analyst asks Claude for a market size and gets \"US$ 4.37 billion in 2025, growing 11.2% a year\". Two other chats with the same question return 3.9 and 5.1 billion, each with the same confidence. No source is given. What is the best interpretation?",
+    "options": {
+      "A": "The first figure is the most reliable, since it has two decimals and a growth rate.",
+      "B": "The variation signals a figure with no support; look for a published source to replace it.",
+      "C": "The average of the three is a good estimate, since individual errors tend to cancel out.",
+      "D": "The variation is normal, since market sizes change depending on the day of the query."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Inconsistent answers across runs are a useful sign of invention. The number must come from a source that can be cited.",
+    "explanation_wrong": {
+      "A": "Precision is not accuracy.",
+      "C": "Averaging inventions does not create evidence.",
+      "D": "The question was about a given year."
+    },
+    "key_concept": "Inconsistency between runs suggests lack of grounding.",
+    "memory_tip": "Three answers, no source: no number.",
+    "common_trap": "Reading decimals as reliability.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um analista pergunta ao Claude o tamanho de um mercado e recebe \"US$ 4,37 bilhões em 2025, crescendo 11,2% ao ano\". Outras duas conversas com a mesma pergunta dão 3,9 e 5,1 bilhões, com a mesma segurança. Nenhuma fonte é citada. Qual a melhor interpretação?",
+      "options": {
+        "A": "O primeiro número é o mais confiável, já que tem duas casas decimais e taxa de crescimento.",
+        "B": "A variação indica um número sem base; é preciso buscar uma fonte publicada para substituí-lo.",
+        "C": "A média dos três é uma boa estimativa, já que erros individuais tendem a se anular.",
+        "D": "A variação é normal, já que o tamanho dos mercados muda conforme o dia da consulta."
+      },
+      "explanation_correct": "Respostas inconsistentes entre execuções são um sinal útil de invenção. O número precisa vir de uma fonte citável.",
+      "explanation_wrong": {
+        "A": "Precisão não é exatidão.",
+        "C": "Tirar a média de invenções não cria evidência.",
+        "D": "A pergunta era sobre um ano determinado."
+      },
+      "key_concept": "Inconsistência entre execuções sugere falta de base.",
+      "memory_tip": "Três respostas, nenhuma fonte: nenhum número.",
+      "common_trap": "Ler casas decimais como confiabilidade."
+    }
+  },
+  {
+    "id": "ccao-d2-016",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A compliance team summarizes long regulations with Claude and wants to lower the risk of unsupported statements before the human check. Which request helps the most?",
+    "options": {
+      "A": "Ask for a summary based on the regulation and on general knowledge of the sector.",
+      "B": "Ask for a summary written with confidence, avoiding words such as \"may\" or \"perhaps\".",
+      "C": "Ask for a final line confirming that the summary contains no errors or omissions.",
+      "D": "Ask for the exact passage behind each statement, and remove those that do not have one."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Grounding each statement in a quote exposes what has no support and speeds up the human check. It reduces the risk, but does not eliminate it.",
+    "explanation_wrong": {
+      "A": "It opens the door to content outside the text.",
+      "B": "It hides the uncertainty that should be visible.",
+      "C": "The line is easy to write and proves nothing."
+    },
+    "key_concept": "Require quotes as evidence and restrict to the source.",
+    "memory_tip": "No passage, no statement.",
+    "common_trap": "Asking for a declaration of accuracy.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma equipe de compliance resume normas longas com o Claude e quer reduzir o risco de afirmações sem base antes da checagem humana. Que pedido ajuda mais?",
+      "options": {
+        "A": "Pedir um resumo baseado na norma e também no conhecimento geral sobre o setor.",
+        "B": "Pedir um resumo escrito com segurança, evitando palavras como \"pode\" ou \"talvez\".",
+        "C": "Pedir uma linha final confirmando que o resumo não contém erros nem omissões.",
+        "D": "Pedir o trecho exato que sustenta cada afirmação e remover as que não tiverem um."
+      },
+      "explanation_correct": "Amarrar cada afirmação a uma citação expõe o que não tem base e agiliza a checagem humana. Reduz o risco, mas não o elimina.",
+      "explanation_wrong": {
+        "A": "Abre a porta para conteúdo de fora do texto.",
+        "B": "Esconde a incerteza que deveria aparecer.",
+        "C": "A linha é fácil de escrever e não prova nada."
+      },
+      "key_concept": "Exija citações como evidência e restrinja à fonte.",
+      "memory_tip": "Sem trecho, sem afirmação.",
+      "common_trap": "Pedir uma declaração de exatidão."
+    }
+  },
+  {
+    "id": "ccao-d2-017",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A bank's communications team asks for profiles of \"typical small business owners\" for a campaign. All five profiles are men between 35 and 50 from large cities. The client base is much more diverse. What is the problem, and what should be done?",
+    "options": {
+      "A": "No problem: the profiles are plausible, and a campaign needs to simplify its audience.",
+      "B": "Hallucination: the five people do not exist, so the profiles have to be discarded.",
+      "C": "Bias in the sample: compare with client data and ask for profiles that reflect it.",
+      "D": "A matter of style: changing the names in the profiles would make them more inclusive."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Bias can be invisible in a single item and evident in the set. Real data is the reference for correcting it.",
+    "explanation_wrong": {
+      "A": "Each is plausible, but together they misrepresent the base.",
+      "B": "Fictional profiles were requested; the issue is who is left out.",
+      "D": "It changes the surface, not the pattern."
+    },
+    "key_concept": "Look for bias in the pattern, not just in each item.",
+    "memory_tip": "Who is missing?",
+    "common_trap": "Checking each item and not the whole.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "A comunicação de um banco pede perfis de \"donos típicos de pequenos negócios\" para uma campanha. Os cinco perfis são de homens de 35 a 50 anos, de cidades grandes. A base de clientes é bem mais diversa. Qual o problema, e o que fazer?",
+      "options": {
+        "A": "Nenhum problema: os perfis são plausíveis, e uma campanha precisa simplificar o público.",
+        "B": "Alucinação: as cinco pessoas não existem, e por isso os perfis devem ser descartados.",
+        "C": "Viés na amostra: comparar com os dados de clientes e pedir perfis que os reflitam.",
+        "D": "Questão de estilo: trocar os nomes que aparecem nos perfis os deixaria mais inclusivos."
+      },
+      "explanation_correct": "O viés pode ser invisível em um item e evidente no conjunto. Os dados reais são a referência para corrigi-lo.",
+      "explanation_wrong": {
+        "A": "Cada um é plausível, mas o conjunto distorce a base.",
+        "B": "Perfis fictícios foram pedidos; a questão é quem ficou de fora.",
+        "D": "Muda a superfície, não o padrão."
+      },
+      "key_concept": "Procure o viés no padrão, não só em cada item.",
+      "memory_tip": "Quem está faltando?",
+      "common_trap": "Conferir cada item e não o todo."
+    }
+  },
+  {
+    "id": "ccao-d2-018",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A consultant finishes a 20-page report with Claude and has one hour to verify it before delivery. The client will use the recommendations to close two stores. Which content should be checked first?",
+    "options": {
+      "A": "Specific figures, names, dates and quotes on which the recommendations are based.",
+      "B": "The introduction and the conclusion, since clients tend to read just those two parts.",
+      "C": "The general explanations of known concepts, since they take up most of the pages.",
+      "D": "The grammar of the whole text, since language mistakes are the most visible to clients."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The priority is where invention is likely and the consequence is high: specific facts on which the decision rests.",
+    "explanation_wrong": {
+      "B": "Position on the page does not indicate risk.",
+      "C": "They tend to be low risk and easy to confirm.",
+      "D": "They embarrass, but do not lead to bad decisions."
+    },
+    "key_concept": "Verify first what is specific and decisive.",
+    "memory_tip": "Specific + decisive = check now.",
+    "common_trap": "Distributing verification evenly.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um consultor termina um relatório de 20 páginas com o Claude e tem uma hora para verificar antes da entrega. O cliente usará as recomendações para fechar duas lojas. Que conteúdo conferir primeiro?",
+      "options": {
+        "A": "Números, nomes, datas e citações específicos em que as recomendações se apoiam no texto.",
+        "B": "A introdução e a conclusão, já que os clientes costumam ler apenas essas duas partes.",
+        "C": "As explicações gerais de conceitos conhecidos, já que ocupam a maior parte das páginas.",
+        "D": "A gramática do texto inteiro, já que erros de língua são os mais visíveis aos clientes."
+      },
+      "explanation_correct": "A prioridade é onde a invenção é provável e a consequência é alta: fatos específicos em que a decisão se apoia.",
+      "explanation_wrong": {
+        "B": "A posição na página não indica risco.",
+        "C": "Costumam ter baixo risco e ser fáceis de confirmar.",
+        "D": "Constrangem, mas não levam a más decisões."
+      },
+      "key_concept": "Verifique primeiro o que é específico e decisivo.",
+      "memory_tip": "Específico + decisivo = conferir já.",
+      "common_trap": "Distribuir a verificação por igual."
+    }
+  },
+  {
+    "id": "ccao-d2-019",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A product manager wants a second opinion on three facts in a Claude draft: a launch date, a customer count and a price. The draft goes to the press. Which option counts as independent confirmation?",
+    "options": {
+      "A": "Asking in the same chat whether the facts are right and requesting a confidence rate.",
+      "B": "Asking Claude to rewrite the facts in other words and checking whether they still match.",
+      "C": "Looking for the same facts in the company's database or in a published report.",
+      "D": "Asking a colleague whether the text seems convincing, without giving them the sources."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Independent means not depending on what produced the statement. A source of record fulfills that.",
+    "explanation_wrong": {
+      "A": "The same model judges itself, with the same context.",
+      "B": "Rephrasing repeats the content without testing it.",
+      "D": "It evaluates persuasion, not truth."
+    },
+    "key_concept": "Independent confirmation comes from outside the output.",
+    "memory_tip": "Different origin, real check.",
+    "common_trap": "Taking repetition as confirmation.",
+    "references": [
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "pt": {
+      "question": "Uma gerente de produto quer uma segunda opinião sobre três fatos de um rascunho do Claude: uma data de lançamento, um número de clientes e um preço. O texto vai para a imprensa. Qual opção vale como confirmação independente?",
+      "options": {
+        "A": "Perguntar na mesma conversa se os fatos estão certos e pedir uma taxa de confiança.",
+        "B": "Pedir que o Claude reescreva os fatos com outras palavras e ver se continuam iguais.",
+        "C": "Procurar os mesmos fatos no banco de dados da empresa ou em relatório publicado.",
+        "D": "Perguntar a um colega se o texto parece convincente, sem entregar as fontes a ele."
+      },
+      "explanation_correct": "Independente é o que não depende de quem produziu a afirmação. Uma fonte de registro cumpre isso.",
+      "explanation_wrong": {
+        "A": "O mesmo modelo se julga, com o mesmo contexto.",
+        "B": "Reformular repete o conteúdo sem testá-lo.",
+        "D": "Avalia persuasão, não verdade."
+      },
+      "key_concept": "A confirmação independente vem de fora da saída.",
+      "memory_tip": "Origem diferente, checagem real.",
+      "common_trap": "Tomar repetição por confirmação."
+    }
+  },
+  {
+    "id": "ccao-d2-020",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Why can a language model state something false with total confidence?",
+    "options": {
+      "A": "It hides its doubts in order to avoid disappointing the user.",
+      "B": "It copies wrong sentences from websites without changing them.",
+      "C": "It has a fault that disappears once the app is restarted.",
+      "D": "It generates likely text, and its tone does not reflect certainty."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The model predicts plausible sequences. A confident tone is a style of text, not a measure of accuracy.",
+    "explanation_wrong": {
+      "A": "It attributes an intention that does not explain the mechanism.",
+      "B": "Generation is not literal copying of pages.",
+      "C": "It is a trait of how models work, not a malfunction."
+    },
+    "key_concept": "Confidence of tone is not a sign of accuracy.",
+    "memory_tip": "Sure tone, uncertain fact.",
+    "common_trap": "Reading assurance as knowledge.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations"
+    ],
+    "pt": {
+      "question": "Por que um modelo de linguagem pode afirmar algo falso com total segurança?",
+      "options": {
+        "A": "Ele esconde as dúvidas para não decepcionar quem pergunta.",
+        "B": "Ele copia frases erradas de sites sem mudar nada nelas.",
+        "C": "Ele tem uma falha que some quando o aplicativo reinicia.",
+        "D": "Ele gera texto provável, e o tom não reflete a certeza."
+      },
+      "explanation_correct": "O modelo prevê sequências plausíveis. O tom seguro é um estilo de texto, não uma medida de exatidão.",
+      "explanation_wrong": {
+        "A": "Atribui uma intenção que não explica o mecanismo.",
+        "B": "A geração não é cópia literal de páginas.",
+        "C": "É uma característica dos modelos, não um defeito."
+      },
+      "key_concept": "Segurança no tom não é sinal de exatidão.",
+      "memory_tip": "Tom certo, fato incerto.",
+      "common_trap": "Ler segurança como conhecimento."
+    }
+  },
+  {
+    "id": "ccao-d2-021",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team uses research in Claude to compare rental laws in four countries. The report cites sources for each paragraph. Two links go to law firm blogs from 2019, and the report says \"current legislation\". What should the reviewer conclude?",
+    "options": {
+      "A": "The claim may be outdated; confirm it on the official legislation site of each country.",
+      "B": "The research is invalid, because law firm blogs are not acceptable in any context.",
+      "C": "The research is reliable, because each paragraph has a source that can be opened.",
+      "D": "The date does not matter, because rental laws change little from one year to another."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Cited research still requires judgment on the source: date, authority and whether it supports \"current\". Official sites settle the point.",
+    "explanation_wrong": {
+      "B": "They may help to orient; they do not prove that a law is in force.",
+      "C": "Having sources is different from having adequate ones.",
+      "D": "It is an assumption about exactly what must be verified."
+    },
+    "key_concept": "Evaluate the quality and date of the source, not its presence.",
+    "memory_tip": "Who says it, and when?",
+    "common_trap": "Equating \"has a citation\" with \"is verified\".",
+    "references": [
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe usa a pesquisa do Claude para comparar leis de aluguel em quatro países. O relatório cita fontes em cada parágrafo. Dois links levam a blogs de escritórios de 2019, e o relatório fala em \"legislação vigente\". O que o revisor deve concluir?",
+      "options": {
+        "A": "A afirmação pode estar desatualizada; confirmar no site oficial de legislação de cada país.",
+        "B": "A pesquisa é inválida, porque blogs de escritórios não são aceitáveis em nenhum contexto.",
+        "C": "A pesquisa é confiável, porque cada parágrafo tem uma fonte que pode ser aberta por todos.",
+        "D": "A data não importa, porque as leis de aluguel mudam pouco de um ano para o outro."
+      },
+      "explanation_correct": "Pesquisa com citações ainda exige julgar a fonte: data, autoridade e se ela sustenta o \"vigente\". Os sites oficiais resolvem o ponto.",
+      "explanation_wrong": {
+        "B": "Podem orientar; não provam que uma lei está em vigor.",
+        "C": "Ter fontes é diferente de ter fontes adequadas.",
+        "D": "É uma suposição justamente sobre o que deve ser verificado."
+      },
+      "key_concept": "Avalie a qualidade e a data da fonte, não só a presença.",
+      "memory_tip": "Quem diz, e quando?",
+      "common_trap": "Igualar \"tem citação\" a \"foi verificado\"."
+    }
+  },
+  {
+    "id": "ccao-d2-022",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An assistant asks Claude to summarize an attached service contract and compares the result with the original before sending it to the manager. Which two signs most strongly suggest unsupported content? Choose two.",
+    "options": {
+      "A": "A penalty rate in the summary that the contract never mentions.",
+      "B": "An order of topics in the summary that differs from the contract.",
+      "C": "A paragraph in the summary that is shorter than in the contract.",
+      "D": "A sentence in the summary that uses simpler words than the contract.",
+      "E": "A clause number in the summary that does not exist in the contract."
+    },
+    "correct": [
+      "A",
+      "E"
+    ],
+    "explanation_correct": "Details that do not appear in the source are the mark of invention. Shortening, simplifying and reordering are normal.",
+    "explanation_wrong": {
+      "B": "Reordering does not create new content.",
+      "C": "Summaries are shorter by nature.",
+      "D": "Plain language is not invention."
+    },
+    "key_concept": "Compare specifics with the source.",
+    "memory_tip": "Is it in the document?",
+    "common_trap": "Suspecting the style and not the specifics.",
+    "references": [
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma assistente pede ao Claude o resumo de um contrato de serviços anexado e compara o resultado com o original antes de enviar à gerente. Quais dois sinais sugerem com mais força conteúdo sem base? Escolha duas.",
+      "options": {
+        "A": "Uma taxa de multa no resumo que o contrato nunca menciona.",
+        "B": "Uma ordem de assuntos no resumo diferente da do contrato.",
+        "C": "Um parágrafo no resumo que é mais curto que no contrato.",
+        "D": "Uma frase no resumo com palavras mais simples que o contrato.",
+        "E": "Um número de cláusula no resumo que não existe no contrato."
+      },
+      "explanation_correct": "Detalhes que não aparecem na fonte são a marca da invenção. Encurtar, simplificar e reordenar são normais.",
+      "explanation_wrong": {
+        "B": "Reordenar não cria conteúdo novo.",
+        "C": "Resumos são mais curtos por natureza.",
+        "D": "Linguagem simples não é invenção."
+      },
+      "key_concept": "Compare os dados específicos com a fonte.",
+      "memory_tip": "Está no documento?",
+      "common_trap": "Desconfiar do estilo e não dos dados."
+    }
+  },
+  {
+    "id": "ccao-d2-023",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Two texts were drafted with Claude on the same day: notes for a team brainstorm and a letter to a regulator. The reviewer has little time. How should the review be divided?",
+    "options": {
+      "A": "Skim both, since the same tool and the same person produced the two documents.",
+      "B": "Focus on the notes, since ideas are harder to verify than a formal letter.",
+      "C": "Skim the notes; check each claim in the letter and have it signed off by the owner.",
+      "D": "Review both with the same care, since consistency is the basis of quality control."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The depth of review follows the consequence of an error and who answers for it. A letter to a regulator commits the organization.",
+    "explanation_wrong": {
+      "A": "The origin is equal; the consequence is not.",
+      "B": "A wrong idea in a brainstorm costs little.",
+      "D": "It spends time on what carries little risk."
+    },
+    "key_concept": "Review depth is proportional to risk and accountability.",
+    "memory_tip": "What happens if this is wrong?",
+    "common_trap": "Applying the same review to everything.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Dois textos foram feitos com o Claude no mesmo dia: notas para um brainstorm da equipe e uma carta a um órgão regulador. A revisora tem pouco tempo. Como dividir a revisão?",
+      "options": {
+        "A": "Ler os dois por alto, já que a mesma ferramenta e a mesma pessoa os produziram.",
+        "B": "Concentrar-se nas notas, já que ideias são mais difíceis de verificar que cartas.",
+        "C": "Ler as notas por alto; conferir cada afirmação da carta e obter o aval do responsável.",
+        "D": "Revisar os dois com o mesmo cuidado, já que consistência é a base da qualidade."
+      },
+      "explanation_correct": "A profundidade da revisão segue a consequência do erro e quem responde por ele. Uma carta ao regulador compromete a organização.",
+      "explanation_wrong": {
+        "A": "A origem é igual; a consequência, não.",
+        "B": "Uma ideia errada num brainstorm custa pouco.",
+        "D": "Gasta tempo no que traz pouco risco."
+      },
+      "key_concept": "A revisão é proporcional ao risco e à responsabilidade.",
+      "memory_tip": "O que acontece se isto estiver errado?",
+      "common_trap": "Aplicar a mesma revisão a tudo."
+    }
+  },
+  {
+    "id": "ccao-d2-024",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A report written with Claude's help contains an error that reached the client. Who is accountable for it?",
+    "options": {
+      "A": "The client, who accepted a report made with AI.",
+      "B": "Claude, which wrote the sentence with the error.",
+      "C": "Nobody, since AI errors cannot be foreseen.",
+      "D": "The professional who delivered the report to them."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Using AI does not transfer responsibility. Whoever delivers the work answers for it and must review it accordingly.",
+    "explanation_wrong": {
+      "A": "Accepting does not transfer the duty to check.",
+      "B": "A tool does not hold responsibility.",
+      "C": "They are foreseeable, which is why review exists."
+    },
+    "key_concept": "Accountability stays with people.",
+    "memory_tip": "You deliver it, you own it.",
+    "common_trap": "Thinking that disclosure removes responsibility.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um relatório feito com a ajuda do Claude contém um erro que chegou ao cliente. Quem responde por ele?",
+      "options": {
+        "A": "O cliente, que aceitou um relatório feito com IA.",
+        "B": "O Claude, que escreveu a frase em que está o erro.",
+        "C": "Ninguém, já que erros de IA não são previsíveis.",
+        "D": "A pessoa profissional que entregou o relatório a ele."
+      },
+      "explanation_correct": "Usar IA não transfere a responsabilidade. Quem entrega o trabalho responde por ele e precisa revisá-lo à altura.",
+      "explanation_wrong": {
+        "A": "Aceitar não transfere o dever de conferir.",
+        "B": "Uma ferramenta não assume responsabilidade.",
+        "C": "São previsíveis, e por isso existe a revisão."
+      },
+      "key_concept": "A responsabilidade continua com as pessoas.",
+      "memory_tip": "Entregou, é seu.",
+      "common_trap": "Achar que avisar do uso de IA elimina a responsabilidade."
+    }
+  },
+  {
+    "id": "ccao-d2-025",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A clinic's administrator uses Claude to draft patient leaflets about preparing for exams. The drafts look right, and the administrator is not a health professional. What is the correct path before publishing?",
+    "options": {
+      "A": "Compare with leaflets from other clinics and publish if the instructions look similar.",
+      "B": "Ask Claude to review the leaflet as a doctor would and publish if it finds nothing.",
+      "C": "Have a qualified professional review the clinical content and approve the leaflet.",
+      "D": "Publish with a note that the content was created by AI and does not replace a doctor."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The consequence of an error falls on a patient's health, and the author cannot judge the content. It has to be escalated to someone qualified.",
+    "explanation_wrong": {
+      "A": "Similarity does not validate clinical content.",
+      "B": "A role does not replace a qualified professional.",
+      "D": "The note does not correct a wrong instruction."
+    },
+    "key_concept": "Escalate when the risk exceeds your competence.",
+    "memory_tip": "Cannot judge it? Cannot approve it.",
+    "common_trap": "Replacing a specialist with a disclaimer.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "O administrador de uma clínica usa o Claude para redigir folhetos sobre preparo para exames. Os textos parecem certos, e ele não é profissional de saúde. Qual o caminho correto antes de publicar?",
+      "options": {
+        "A": "Comparar com folhetos de outras clínicas e publicar se as orientações forem parecidas.",
+        "B": "Pedir ao Claude que revise o folheto como médico e publicar se ele não achar problemas.",
+        "C": "Pedir a um profissional habilitado que revise o conteúdo clínico e aprove o folheto.",
+        "D": "Publicar com uma nota de que o conteúdo foi criado por IA e não substitui o médico."
+      },
+      "explanation_correct": "A consequência do erro recai sobre a saúde do paciente, e o autor não consegue julgar o conteúdo. É preciso escalar para alguém habilitado.",
+      "explanation_wrong": {
+        "A": "Semelhança não valida conteúdo clínico.",
+        "B": "Um papel não substitui um profissional habilitado.",
+        "D": "A nota não corrige uma orientação errada."
+      },
+      "key_concept": "Escale quando o risco supera a sua competência.",
+      "memory_tip": "Não consegue julgar? Não pode aprovar.",
+      "common_trap": "Trocar o especialista por um aviso."
+    }
+  },
+  {
+    "id": "ccao-d2-026",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An internal draft about market trends, lightly reviewed, was shared among the team last month. Today a director wants to attach it to a proposal for an investor. What should happen first?",
+    "options": {
+      "A": "Ask Claude to make the tone more formal, which is what separates a draft from a final text.",
+      "B": "Attach it, since it was already reviewed and nobody on the team has reported a mistake.",
+      "C": "Attach it with the label \"internal draft\", so that the investor adjusts expectations.",
+      "D": "Review it again by external-delivery standards, verifying the figures and their sources."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The risk profile changed with the use: new audience, greater consequence. The review must match the new purpose.",
+    "explanation_wrong": {
+      "A": "The difference is verification, not tone.",
+      "B": "The review was made for another use.",
+      "C": "The label does not protect from wrong data in an investment decision."
+    },
+    "key_concept": "A change of use requires a new review.",
+    "memory_tip": "New audience, new review.",
+    "common_trap": "Considering that \"reviewed\" is valid forever.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um rascunho interno sobre tendências de mercado, revisado por alto, circulou na equipe no mês passado. Hoje um diretor quer anexá-lo a uma proposta para um investidor. O que deve acontecer primeiro?",
+      "options": {
+        "A": "Pedir ao Claude um tom mais formal, que é o que separa um rascunho de um texto final.",
+        "B": "Anexá-lo, já que foi revisado uma vez e ninguém da equipe apontou erros até agora.",
+        "C": "Anexá-lo com o rótulo \"rascunho interno\", para o investidor ajustar as expectativas.",
+        "D": "Revisá-lo de novo com padrão de entrega externa, verificando os números e suas fontes."
+      },
+      "explanation_correct": "O perfil de risco mudou com o uso: novo público, consequência maior. A revisão precisa corresponder ao novo propósito.",
+      "explanation_wrong": {
+        "A": "A diferença é a verificação, não o tom.",
+        "B": "A revisão foi feita para outro uso.",
+        "C": "O rótulo não protege de dados errados numa decisão de investimento."
+      },
+      "key_concept": "Mudança de uso exige nova revisão.",
+      "memory_tip": "Novo público, nova revisão.",
+      "common_trap": "Considerar que \"revisado\" vale para sempre."
+    }
+  },
+  {
+    "id": "ccao-d2-027",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A support team sends 400 Claude-assisted replies a day. Most are about opening hours; a few deal with refunds and injury reports. A person reads each one before sending, and the queue is growing. Which review design is better?",
+    "options": {
+      "A": "Stop reading them, since the routine ones have shown that the replies are reliable.",
+      "B": "Keep reading each reply, since a consistent process is safer than any exception to it.",
+      "C": "Sample the routine replies and review in full those on refunds and injuries.",
+      "D": "Review the first fifty replies of the day, since errors tend to show up early on."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Separating by risk puts human attention where an error costs more, and sampling still monitors the rest.",
+    "explanation_wrong": {
+      "A": "Routine results say nothing about sensitive cases.",
+      "B": "Attention thins out, and the serious cases wait in line.",
+      "D": "The order of arrival has no relation to risk."
+    },
+    "key_concept": "Segment the review by risk.",
+    "memory_tip": "Sample the routine, read the serious.",
+    "common_trap": "All or nothing in human review.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe de suporte envia 400 respostas por dia com ajuda do Claude. A maioria é sobre horários; algumas tratam de reembolso e de relatos de acidente. Uma pessoa lê cada uma antes do envio, e a fila cresce. Qual desenho de revisão é melhor?",
+      "options": {
+        "A": "Parar de ler, já que as respostas rotineiras mostraram que o resultado é confiável.",
+        "B": "Continuar lendo cada resposta, já que um processo uniforme é mais seguro que exceções.",
+        "C": "Revisar as rotineiras por amostra e ler por inteiro as de reembolso e acidente.",
+        "D": "Revisar as primeiras cinquenta do dia, já que os erros costumam aparecer bem no começo."
+      },
+      "explanation_correct": "Separar por risco põe a atenção humana onde o erro custa mais, e a amostra continua monitorando o resto.",
+      "explanation_wrong": {
+        "A": "O resultado da rotina não diz nada sobre casos sensíveis.",
+        "B": "A atenção se dilui, e os casos graves esperam na fila.",
+        "D": "A ordem de chegada não tem relação com o risco."
+      },
+      "key_concept": "Segmente a revisão por risco.",
+      "memory_tip": "Amostra na rotina, leitura no que é grave.",
+      "common_trap": "Tudo ou nada na revisão humana."
+    }
+  },
+  {
+    "id": "ccao-d2-028",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A junior analyst finds that a Claude-assisted forecast, already reviewed by the manager, uses an exchange rate from two years ago. The forecast goes to the board tomorrow. What is the appropriate action?",
+    "options": {
+      "A": "Let it go, since the manager has reviewed the file and holds the final responsibility.",
+      "B": "Show the manager the error, its impact and a corrected version before the file goes out.",
+      "C": "Add a footnote saying that exchange rates vary and the forecast is an approximation.",
+      "D": "Fix the rate without telling anyone, since the correction is objective and time is short."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "An error with a high consequence must reach the person accountable, with its impact, in time to be corrected.",
+    "explanation_wrong": {
+      "A": "Knowing about an error and staying silent is a lapse.",
+      "C": "It hides a known error behind a generic caveat.",
+      "D": "The manager answers for a number that has changed unseen."
+    },
+    "key_concept": "Escalate with evidence, impact and a proposal.",
+    "memory_tip": "Found it? Raise it.",
+    "common_trap": "Silent corrections, or silence.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista júnior percebe que uma previsão feita com ajuda do Claude, já revisada pelo gerente, usa uma taxa de câmbio de dois anos atrás. A previsão vai ao conselho amanhã. Qual a atitude adequada?",
+      "options": {
+        "A": "Deixar passar, já que o gerente revisou o arquivo e tem a responsabilidade final.",
+        "B": "Mostrar ao gerente o erro, o impacto e uma versão corrigida antes de o arquivo sair.",
+        "C": "Incluir uma nota dizendo que o câmbio varia e que a previsão é uma aproximação.",
+        "D": "Corrigir a taxa sem avisar ninguém, já que o ajuste é objetivo e o prazo é curto."
+      },
+      "explanation_correct": "Um erro de consequência alta precisa chegar a quem responde por ele, com o impacto, a tempo de ser corrigido.",
+      "explanation_wrong": {
+        "A": "Saber de um erro e se calar é uma falha.",
+        "C": "Esconde um erro conhecido atrás de uma ressalva genérica.",
+        "D": "O gerente responde por um número que mudou sem ele ver."
+      },
+      "key_concept": "Escale com evidência, impacto e proposta.",
+      "memory_tip": "Achou? Avise.",
+      "common_trap": "Corrigir em silêncio, ou se calar."
+    }
+  },
+  {
+    "id": "ccao-d2-029",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A department used Claude for four pieces of work this week, and there is time for just one in-depth, independent verification today. Which of them should get it?",
+    "options": {
+      "A": "A list of twenty names for an internal project that the team will vote on.",
+      "B": "A summary of an article that a colleague asked for out of curiosity.",
+      "C": "A tender document with binding prices that will be published tomorrow morning.",
+      "D": "A first outline of a presentation that will be discussed this afternoon."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Binding, public and hard to reverse: an error in the prices has legal and financial effects.",
+    "explanation_wrong": {
+      "A": "A poor name is discarded in the vote.",
+      "B": "The colleague can read the original.",
+      "D": "It will still change in the discussion."
+    },
+    "key_concept": "Consequence, exposure and reversibility define the depth.",
+    "memory_tip": "Binding and public: check twice.",
+    "common_trap": "Looking at the size of the text and not at the effect.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um departamento usou o Claude em quatro trabalhos nesta semana, e hoje só há tempo para uma verificação independente e aprofundada. Qual deles deve recebê-la?",
+      "options": {
+        "A": "Uma lista de vinte nomes para um projeto interno que a equipe vai votar.",
+        "B": "Um resumo de artigo que um colega pediu por curiosidade pessoal.",
+        "C": "Um edital com preços vinculantes que será publicado amanhã de manhã.",
+        "D": "Um primeiro esboço de apresentação que será discutido hoje à tarde."
+      },
+      "explanation_correct": "Vinculante, público e difícil de reverter: um erro nos preços tem efeito jurídico e financeiro.",
+      "explanation_wrong": {
+        "A": "Um nome ruim é descartado na votação.",
+        "B": "O colega pode ler o original.",
+        "D": "Ainda vai mudar na discussão."
+      },
+      "key_concept": "Consequência, exposição e reversibilidade definem a profundidade.",
+      "memory_tip": "Vinculante e público: confira duas vezes.",
+      "common_trap": "Olhar o tamanho do texto e não o efeito."
+    }
+  },
+  {
+    "id": "ccao-d2-030",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A manager tells the team: \"Whatever comes from Claude must be reviewed.\" Two weeks later, reviews have become a quick glance and an OK. Which change would make the review effective?",
+    "options": {
+      "A": "Repeat the message weekly, stressing that quality is a responsibility shared by the team.",
+      "B": "Require two people to approve each text, so that a glance is followed by another glance.",
+      "C": "Ask Claude to add a confidence rate to each text.",
+      "D": "Say what must be verified for each type of work, by whom and against which source."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "\"Review\" without criteria becomes a formality. Object, person and source make the check concrete.",
+    "explanation_wrong": {
+      "A": "Reminders do not define what reviewing means.",
+      "B": "It doubles an ineffective step.",
+      "C": "A self-reported rate is not a reliable guide."
+    },
+    "key_concept": "Review needs a defined object, owner and reference.",
+    "memory_tip": "What, who, against what.",
+    "common_trap": "Confusing an approval with a verification.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
+    ],
+    "pt": {
+      "question": "Uma gerente diz à equipe: \"Tudo o que vier do Claude deve ser revisado.\" Duas semanas depois, a revisão virou uma olhada e um OK. Que mudança tornaria a revisão eficaz?",
+      "options": {
+        "A": "Repetir o recado toda semana, reforçando que a qualidade é responsabilidade da equipe.",
+        "B": "Exigir que duas pessoas aprovem cada texto, para que uma olhada seja seguida de outra.",
+        "C": "Pedir ao Claude uma taxa de confiança em cada texto.",
+        "D": "Dizer o que verificar em cada tipo de trabalho, quem verifica e com qual fonte."
+      },
+      "explanation_correct": "\"Revisar\" sem critério vira formalidade. Objeto, pessoa e fonte tornam a checagem concreta.",
+      "explanation_wrong": {
+        "A": "Lembretes não definem o que é revisar.",
+        "B": "Duplica uma etapa ineficaz.",
+        "C": "Uma taxa autodeclarada não é um guia confiável."
+      },
+      "key_concept": "Revisão precisa de objeto, responsável e referência.",
+      "memory_tip": "O quê, quem, contra o quê.",
+      "common_trap": "Confundir aprovação com verificação."
+    }
+  },
+  {
+    "id": "ccao-d2-031",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A lender's analyst uses Claude to draft explanations for rejected credit applications, based on the analyst's notes. The letters affect people's access to credit. Which two safeguards are the most important? Choose two.",
+    "options": {
+      "A": "The process has a route for cases where the notes are contradictory or incomplete.",
+      "B": "The letters are generated in batches at night so that the team gains productivity.",
+      "C": "The letters use a warm tone so that applicants feel less frustrated with the result.",
+      "D": "The letters omit the reason so that there is less content that could be contested.",
+      "E": "A qualified person confirms that each letter reflects the actual reason for the decision."
+    },
+    "correct": [
+      "A",
+      "E"
+    ],
+    "explanation_correct": "In decisions that affect rights, a person checks the substance, and doubtful cases have somewhere to go. Tone and speed come later.",
+    "explanation_wrong": {
+      "B": "Efficiency is not a safeguard.",
+      "C": "Pleasant, but it does not protect against a wrong reason.",
+      "D": "It removes transparency from the person affected."
+    },
+    "key_concept": "High impact on people calls for human review and an escalation route.",
+    "memory_tip": "Right reason, human check, clear route.",
+    "common_trap": "Treating tone as a safeguard.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://www.anthropic.com/legal/aup"
+    ],
+    "pt": {
+      "question": "Um analista de uma financeira usa o Claude para redigir explicações de pedidos de crédito negados, com base em suas anotações. As cartas afetam o acesso das pessoas a crédito. Quais duas salvaguardas são as mais importantes? Escolha duas.",
+      "options": {
+        "A": "O processo tem um caminho para casos com anotações contraditórias ou incompletas.",
+        "B": "As cartas são geradas em lote durante a noite, para a equipe ganhar produtividade.",
+        "C": "As cartas usam um tom caloroso, para que as pessoas fiquem menos frustradas no fim.",
+        "D": "As cartas omitem o motivo, para que haja menos conteúdo que possa ser contestado.",
+        "E": "Uma pessoa habilitada confirma que cada carta reflete o motivo real da decisão."
+      },
+      "explanation_correct": "Em decisões que afetam direitos, uma pessoa confere o conteúdo, e os casos duvidosos têm para onde ir. Tom e velocidade vêm depois.",
+      "explanation_wrong": {
+        "B": "Eficiência não é salvaguarda.",
+        "C": "Agradável, mas não protege contra um motivo errado.",
+        "D": "Tira a transparência de quem foi afetado."
+      },
+      "key_concept": "Alto impacto sobre pessoas pede revisão humana e caminho de escalonamento.",
+      "memory_tip": "Motivo certo, checagem humana, caminho claro.",
+      "common_trap": "Tratar o tom como salvaguarda."
+    }
+  },
+  {
+    "id": "ccao-d2-032",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A team lead is asked to approve a Claude-assisted analysis in a field the lead does not know. The author says that \"Claude checked it twice\". What should the lead do?",
+    "options": {
+      "A": "Approve the form and the writing, and record that the content is up to the author.",
+      "B": "Ask for the sources and send it to someone who knows the field before approving.",
+      "C": "Approve it, since two checks are more than most human analyses ever go through.",
+      "D": "Reject it, since analyses in unfamiliar fields should not be made with AI support."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Self-checking is not independent, and the lead cannot judge the content. The way out is evidence plus a competent reviewer.",
+    "explanation_wrong": {
+      "A": "Approval would be read as covering the content.",
+      "C": "Both checks come from the same source as the analysis.",
+      "D": "The problem is the missing check, not the use of AI."
+    },
+    "key_concept": "You cannot approve what you are unable to evaluate.",
+    "memory_tip": "No expertise, no signature.",
+    "common_trap": "Counting self-checks as review.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um líder precisa aprovar uma análise feita com ajuda do Claude em uma área que não conhece. O autor diz que \"o Claude conferiu duas vezes\". O que o líder deve fazer?",
+      "options": {
+        "A": "Aprovar a forma e a redação, e registrar que o conteúdo fica por conta do autor.",
+        "B": "Pedir as fontes e enviar a quem conhece a área antes de aprovar.",
+        "C": "Aprovar, já que duas checagens é mais do que a maioria das análises humanas recebe.",
+        "D": "Rejeitar, já que análises de áreas desconhecidas não deveriam ser feitas com IA."
+      },
+      "explanation_correct": "Autochecagem não é independente, e o líder não consegue julgar o conteúdo. A saída é evidência mais um revisor competente.",
+      "explanation_wrong": {
+        "A": "A aprovação seria lida como cobrindo o conteúdo.",
+        "C": "As duas vêm da mesma origem que a análise.",
+        "D": "O problema é a checagem ausente, não o uso de IA."
+      },
+      "key_concept": "Não se aprova o que não se consegue avaliar.",
+      "memory_tip": "Sem domínio, sem assinatura.",
+      "common_trap": "Contar autochecagem como revisão."
+    }
+  },
+  {
+    "id": "ccao-d2-033",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A finance team needs the exact total of 2,400 invoices in a spreadsheet. Which output should they ask for?",
+    "options": {
+      "A": "A bulleted summary of the largest invoices in the file.",
+      "B": "A polished artifact showing the total in large figures.",
+      "C": "A result computed by running code on the invoice file.",
+      "D": "A written estimate with an explanation of the reasoning."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "When the number must be exact, code calculates over the real data. Text generation only predicts plausible figures.",
+    "explanation_wrong": {
+      "A": "It answers a different question.",
+      "B": "Presentation does not make the number right.",
+      "D": "Prose does not guarantee exact arithmetic."
+    },
+    "key_concept": "Exact computation calls for code execution.",
+    "memory_tip": "Needs to add up? Run code.",
+    "common_trap": "Trusting sums made in prose.",
+    "references": [
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe financeira precisa do total exato de 2.400 faturas em uma planilha. Que saída deve pedir?",
+      "options": {
+        "A": "Um resumo em tópicos das maiores faturas do arquivo.",
+        "B": "Um artefato bonito que mostre o total em números grandes.",
+        "C": "Um resultado calculado com código sobre o próprio arquivo.",
+        "D": "Uma estimativa por escrito, com a explicação do raciocínio."
+      },
+      "explanation_correct": "Quando o número precisa ser exato, o código calcula sobre os dados reais. A geração de texto apenas prevê valores plausíveis.",
+      "explanation_wrong": {
+        "A": "Responde a outra pergunta.",
+        "B": "Apresentação não torna o número correto.",
+        "D": "Texto corrido não garante conta exata."
+      },
+      "key_concept": "Cálculo exato pede execução de código.",
+      "memory_tip": "Precisa fechar? Rode código.",
+      "common_trap": "Confiar em somas feitas no texto."
+    }
+  },
+  {
+    "id": "ccao-d2-034",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A communications analyst is refining a one-page event program with Claude. Over the next two days, it will go through several rounds of edits and then be shared with the organizers. Which format fits best?",
+    "options": {
+      "A": "A new chat per version, so that each round has a clean and separate document.",
+      "B": "An inline reply, copied again from the chat after each of the rounds of edits.",
+      "C": "A table in the chat, since tables are easier to edit than documents of one page.",
+      "D": "An artifact, which stays apart from the chat and can be revised, reused and shared."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Artifacts suit substantial content that will be edited and reused outside the conversation.",
+    "explanation_wrong": {
+      "A": "It breaks the continuity of the edits.",
+      "B": "Versions get lost in the conversation.",
+      "C": "The content is not tabular."
+    },
+    "key_concept": "Reusable, evolving content: artifact.",
+    "memory_tip": "Will it change and travel? Artifact.",
+    "common_trap": "Managing versions by scrolling the chat.",
+    "references": [
+      "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista de comunicação está ajustando com o Claude a programação de uma página de um evento. Nos próximos dois dias, ela terá várias rodadas de edição e depois será enviada aos organizadores. Que formato serve melhor?",
+      "options": {
+        "A": "Uma conversa nova por versão, para cada rodada ter um documento limpo e separado.",
+        "B": "Uma resposta na conversa, copiada de novo após cada uma das rodadas de edição.",
+        "C": "Uma tabela na conversa, já que tabelas são mais fáceis de editar que documentos.",
+        "D": "Um artefato, que fica separado da conversa e pode ser revisado, reutilizado e enviado."
+      },
+      "explanation_correct": "Artefatos servem para conteúdo substancial, que será editado e reutilizado fora da conversa.",
+      "explanation_wrong": {
+        "A": "Quebra a continuidade das edições.",
+        "B": "As versões se perdem na conversa.",
+        "C": "O conteúdo não é tabular."
+      },
+      "key_concept": "Conteúdo que evolui e se reaproveita: artefato.",
+      "memory_tip": "Vai mudar e circular? Artefato.",
+      "common_trap": "Controlar versões rolando a conversa."
+    }
+  },
+  {
+    "id": "ccao-d2-035",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A six-page technical analysis by Claude is correct. The same content has to reach the executive committee, which gives each topic three minutes. What is the right adaptation?",
+    "options": {
+      "A": "Send the six pages with the most important sentences of each section in bold type.",
+      "B": "Open with the decision needed, its reasons and its cost, and attach the analysis.",
+      "C": "Reduce the font and the margins so that the analysis fits into three printed pages.",
+      "D": "Replace technical terms with everyday words and keep the same structure and length."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Executives need the decision and its implications first. The detail remains available for those who want it.",
+    "explanation_wrong": {
+      "A": "The reader still has to find the decision.",
+      "C": "It changes the space, not the reading effort.",
+      "D": "Simpler words do not shorten the path to the decision."
+    },
+    "key_concept": "Adapt the structure to the reader, not just the vocabulary.",
+    "memory_tip": "Decision first, detail attached.",
+    "common_trap": "Confusing adaptation with shortening.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma análise técnica de seis páginas feita pelo Claude está correta. O mesmo conteúdo precisa chegar ao comitê executivo, que dá três minutos a cada assunto. Qual a adaptação certa?",
+      "options": {
+        "A": "Enviar as seis páginas com as frases mais importantes de cada seção em negrito.",
+        "B": "Abrir com a decisão necessária, os motivos e o custo, e anexar a análise.",
+        "C": "Reduzir a fonte e as margens para que a análise caiba em três páginas impressas.",
+        "D": "Trocar termos técnicos por palavras comuns e manter a mesma estrutura e tamanho."
+      },
+      "explanation_correct": "Executivos precisam primeiro da decisão e de suas implicações. O detalhe continua disponível para quem quiser.",
+      "explanation_wrong": {
+        "A": "O leitor ainda precisa procurar a decisão.",
+        "C": "Muda o espaço, não o esforço de leitura.",
+        "D": "Palavras simples não encurtam o caminho até a decisão."
+      },
+      "key_concept": "Adapte a estrutura ao leitor, não só o vocabulário.",
+      "memory_tip": "Decisão primeiro, detalhe em anexo.",
+      "common_trap": "Confundir adaptar com encurtar."
+    }
+  },
+  {
+    "id": "ccao-d2-036",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An operations analyst will import Claude's list of 80 suppliers into another system, which expects name, country and category. The first output came as paragraphs. What should the analyst request?",
+    "options": {
+      "A": "A more objective text, with one paragraph per supplier and the category in bold type.",
+      "B": "A visual artifact with one card per supplier, colored according to its category.",
+      "C": "A numbered list with a sentence that describes the category of each supplier.",
+      "D": "Structured data, such as a CSV, with those three columns and a fixed list of categories."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The destination defines the format. Fixed columns and values allow importing without rework.",
+    "explanation_wrong": {
+      "A": "It still needs manual conversion.",
+      "B": "It is good to look at and useless to import.",
+      "C": "Free sentences do not map to columns."
+    },
+    "key_concept": "When a system is the reader, use structured data.",
+    "memory_tip": "Machine reads: columns. Person reads: text.",
+    "common_trap": "Choosing the format by appearance.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma analista de operações vai importar a lista de 80 fornecedores feita pelo Claude para outro sistema, que espera nome, país e categoria. A primeira saída veio em parágrafos. O que ela deve pedir?",
+      "options": {
+        "A": "Um texto mais objetivo, com um parágrafo por fornecedor e a categoria em negrito.",
+        "B": "Um artefato visual com um cartão por fornecedor, colorido conforme a categoria dele.",
+        "C": "Uma lista numerada com uma frase que descreva a categoria de cada fornecedor.",
+        "D": "Dados estruturados, como um CSV, com essas três colunas e uma lista fixa de categorias."
+      },
+      "explanation_correct": "O destino define o formato. Colunas e valores fixos permitem importar sem retrabalho.",
+      "explanation_wrong": {
+        "A": "Ainda exige conversão manual.",
+        "B": "Bonito de ver e inútil para importar.",
+        "C": "Frases livres não viram colunas."
+      },
+      "key_concept": "Quando quem lê é um sistema, use dados estruturados.",
+      "memory_tip": "Máquina lê colunas. Pessoa lê texto.",
+      "common_trap": "Escolher o formato pela aparência."
+    }
+  },
+  {
+    "id": "ccao-d2-037",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A consulting firm needs each client report in Word with the same cover, styles and section order. Consultants paste Claude's text into a template, and the formatting comes out different each time. Which solution addresses the cause?",
+    "options": {
+      "A": "An artifact per report, which consultants can then copy into Word and format by hand.",
+      "B": "A Skill that holds the template and the formatting rules and produces the Word file.",
+      "C": "A more capable model, which pays closer attention to formatting details in documents.",
+      "D": "A prompt reminding Claude to follow the firm's visual identity in each of the reports."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "A Skill packages procedure and resources and applies them in the same way each time, generating the file itself.",
+    "explanation_wrong": {
+      "A": "It keeps the manual step that causes the variation.",
+      "C": "The missing piece is the standard, not capability.",
+      "D": "It does not carry the template or the procedure."
+    },
+    "key_concept": "Standardized documents: Skill-produced files.",
+    "memory_tip": "Same format each time: Skill.",
+    "common_trap": "Solving a process problem with reminders.",
+    "references": [
+      "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma consultoria precisa que cada relatório de cliente saia em Word com a mesma capa, estilos e ordem de seções. Os consultores colam o texto do Claude num modelo, e a formatação sai diferente a cada vez. Que solução ataca a causa?",
+      "options": {
+        "A": "Um artefato por relatório, que os consultores copiem para o Word e formatem à mão.",
+        "B": "Uma Skill que contenha o modelo e as regras de formatação e gere o arquivo Word.",
+        "C": "Um modelo de IA mais capaz, que dê mais atenção aos detalhes de formatação do texto.",
+        "D": "Um prompt lembrando o Claude de seguir a identidade visual da empresa nos relatórios."
+      },
+      "explanation_correct": "Uma Skill reúne procedimento e recursos e os aplica da mesma forma a cada vez, gerando o próprio arquivo.",
+      "explanation_wrong": {
+        "A": "Mantém a etapa manual que causa a variação.",
+        "C": "Falta o padrão, não capacidade.",
+        "D": "Não carrega o modelo nem o procedimento."
+      },
+      "key_concept": "Documentos padronizados: arquivos gerados por Skill.",
+      "memory_tip": "Mesmo formato sempre: Skill.",
+      "common_trap": "Resolver um problema de processo com lembretes."
+    }
+  },
+  {
+    "id": "ccao-d2-038",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A marketer has an approved 1,200-word blog post written with Claude and needs a version for a social network where people scroll quickly on their phones. Which edit respects the channel?",
+    "options": {
+      "A": "Keep one idea, put it in the first line and link to the full article.",
+      "B": "Publish the whole text split into nine posts.",
+      "C": "List the six subtitles of the blog post so that readers have the full picture.",
+      "D": "Publish the first paragraph of the blog post exactly as it appears on the site."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Each channel has its own attention span and purpose. Adapting means choosing, not transplanting.",
+    "explanation_wrong": {
+      "B": "It ignores how people read on that channel.",
+      "C": "A list without context says little.",
+      "D": "An introduction rarely stands on its own."
+    },
+    "key_concept": "One channel, one purpose, one idea.",
+    "memory_tip": "Adapt is to choose.",
+    "common_trap": "Copying the same text into each channel.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma profissional de marketing tem um post de blog aprovado, de 1.200 palavras, feito com o Claude, e precisa de uma versão para uma rede social em que as pessoas rolam a tela depressa no celular. Que edição respeita o canal?",
+      "options": {
+        "A": "Ficar com uma ideia, pô-la na primeira linha e dar o link do artigo.",
+        "B": "Publicar o texto inteiro em nove partes.",
+        "C": "Listar os seis subtítulos do post, para o leitor ter a visão completa.",
+        "D": "Publicar o primeiro parágrafo do post exatamente como aparece no site."
+      },
+      "explanation_correct": "Cada canal tem seu tempo de atenção e seu propósito. Adaptar é escolher, não transplantar.",
+      "explanation_wrong": {
+        "B": "Ignora como as pessoas leem nesse canal.",
+        "C": "Uma lista sem contexto diz pouco.",
+        "D": "Uma introdução raramente se sustenta sozinha."
+      },
+      "key_concept": "Um canal, um propósito, uma ideia.",
+      "memory_tip": "Adaptar é escolher.",
+      "common_trap": "Copiar o mesmo texto em todos os canais."
+    }
+  },
+  {
+    "id": "ccao-d2-039",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "When is a plain reply in the chat the best format?",
+    "options": {
+      "A": "When several colleagues will edit the document for weeks.",
+      "B": "When another system will import the data automatically.",
+      "C": "When the company requires its own template for the file.",
+      "D": "When you need a quick answer that will not be reused."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Not everything needs a document. For a quick question, the chat is the lightest format.",
+    "explanation_wrong": {
+      "A": "It calls for an artifact or a file.",
+      "B": "It calls for structured data.",
+      "C": "It calls for a Skill or a generated document."
+    },
+    "key_concept": "Use the simplest format that serves the purpose.",
+    "memory_tip": "Quick question, quick reply.",
+    "common_trap": "Turning every answer into a file.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Quando uma resposta simples na conversa é o melhor formato?",
+      "options": {
+        "A": "Quando vários colegas vão editar o documento por semanas.",
+        "B": "Quando outro sistema vai importar os dados automaticamente.",
+        "C": "Quando a empresa exige um modelo próprio para o arquivo.",
+        "D": "Quando você precisa de algo rápido, que não será reutilizado."
+      },
+      "explanation_correct": "Nem tudo precisa de documento. Para uma pergunta rápida, a conversa é o formato mais leve.",
+      "explanation_wrong": {
+        "A": "Pede um artefato ou um arquivo.",
+        "B": "Pede dados estruturados.",
+        "C": "Pede uma Skill ou um documento gerado."
+      },
+      "key_concept": "Use o formato mais simples que sirva ao propósito.",
+      "memory_tip": "Pergunta rápida, resposta rápida.",
+      "common_trap": "Transformar toda resposta em arquivo."
+    }
+  },
+  {
+    "id": "ccao-d2-040",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An HR team asks Claude for turnover by department. The answer comes as a text with percentages and a chart. The director will use it to cut budgets. The data file was attached, but nothing shows how the numbers were obtained. What should the team request?",
+    "options": {
+      "A": "A second version of the chart in the company's colors, with the percentages as labels.",
+      "B": "A paragraph in which Claude explains why turnover is a relevant indicator for HR.",
+      "C": "A rerun with code, showing the formula, the filters and the rows used for each number.",
+      "D": "A confirmation that the percentages were calculated from the file that was attached."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "For a decision of consequence, the number must be exact and auditable: code, formula and filters make it reproducible.",
+    "explanation_wrong": {
+      "A": "Better looks, same uncertainty.",
+      "B": "It explains the concept, not the calculation.",
+      "D": "A statement does not let anyone check."
+    },
+    "key_concept": "Numbers that support decisions must be reproducible.",
+    "memory_tip": "Show the math.",
+    "common_trap": "Polishing a chart whose origin is unknown.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+    ],
+    "pt": {
+      "question": "Uma equipe de RH pede ao Claude a rotatividade por departamento. A resposta vem em texto, com percentuais e um gráfico. A diretora vai usá-la para cortar orçamento. O arquivo de dados foi anexado, mas nada mostra como os números foram obtidos. O que a equipe deve pedir?",
+      "options": {
+        "A": "Uma segunda versão do gráfico nas cores da empresa, com os percentuais em destaque.",
+        "B": "Um parágrafo em que o Claude explique por que a rotatividade é importante para o RH.",
+        "C": "Uma nova execução com código, mostrando a fórmula, os filtros e as linhas usadas na conta.",
+        "D": "Uma confirmação de que os percentuais foram calculados a partir do arquivo anexado."
+      },
+      "explanation_correct": "Para uma decisão de peso, o número precisa ser exato e auditável: código, fórmula e filtros o tornam reproduzível.",
+      "explanation_wrong": {
+        "A": "Aparência melhor, mesma incerteza.",
+        "B": "Explica o conceito, não o cálculo.",
+        "D": "Uma declaração não permite conferir."
+      },
+      "key_concept": "Números que apoiam decisões precisam ser reproduzíveis.",
+      "memory_tip": "Mostre a conta.",
+      "common_trap": "Enfeitar um gráfico de origem desconhecida."
+    }
+  },
+  {
+    "id": "ccao-d2-041",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A raw Claude draft for a partner contains the phrases \"As requested, here is the email\" and \"[insert date]\". The content is right. Which two edits are necessary before sending it? Choose two.",
+    "options": {
+      "A": "Add a longer introduction so that the email does not seem to have been automated.",
+      "B": "Fill in the date and look for other placeholders left in the text.",
+      "C": "Replace all the short sentences with longer ones so that the text looks more human.",
+      "D": "Remove the sentence that is addressed to the requester and not to the partner.",
+      "E": "Translate it into another language and back again so that the style becomes natural."
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation_correct": "Raw output often brings leftovers of the conversation. Removing them and filling gaps is the minimum adaptation.",
+    "explanation_wrong": {
+      "A": "It adds length without need.",
+      "C": "It makes the text worse without fixing a defect.",
+      "E": "It may distort content that is right."
+    },
+    "key_concept": "Raw output is a draft: clean up leftovers and gaps.",
+    "memory_tip": "Read it as the recipient.",
+    "common_trap": "Copying and sending without reading.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um rascunho do Claude para um parceiro contém \"Conforme solicitado, segue o e-mail\" e \"[inserir data]\". O conteúdo está certo. Quais duas edições são necessárias antes do envio? Escolha duas.",
+      "options": {
+        "A": "Acrescentar uma introdução maior, para o e-mail não parecer automatizado.",
+        "B": "Preencher a data e procurar outros campos em aberto no texto.",
+        "C": "Trocar as frases curtas por outras longas, para o texto parecer mais humano.",
+        "D": "Remover a frase dirigida a quem pediu o texto, e não ao parceiro.",
+        "E": "Traduzir para outro idioma e trazer de volta, para o estilo ficar mais natural."
+      },
+      "explanation_correct": "A saída bruta costuma trazer restos da conversa. Removê-los e preencher lacunas é a adaptação mínima.",
+      "explanation_wrong": {
+        "A": "Aumenta o texto sem necessidade.",
+        "C": "Piora o texto sem corrigir um defeito.",
+        "E": "Pode distorcer um conteúdo que está certo."
+      },
+      "key_concept": "Saída bruta é rascunho: limpe restos e lacunas.",
+      "memory_tip": "Leia como se fosse o destinatário.",
+      "common_trap": "Copiar e enviar sem ler."
+    }
+  },
+  {
+    "id": "ccao-d2-042",
+    "cert": "ccao-f",
+    "domain": 2,
+    "topic": "A2.4",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An auditor receives from Claude a table in the chat with the sample of 50 transactions to be examined. The file will be signed, archived and reopened next year by another auditor. What is the most suitable final format?",
+    "options": {
+      "A": "The link to the chat, since it keeps both the table and the explanation of how it was made.",
+      "B": "A spreadsheet file with the data, the selection criteria and the date of the extraction.",
+      "C": "A screenshot of the table, since an image cannot be changed by accident.",
+      "D": "A written summary of the 50 transactions."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The record needs to be reopened, filtered and understood by someone who was not there. A file with data and criteria allows that.",
+    "explanation_wrong": {
+      "A": "The chat is not a controlled record for archiving.",
+      "C": "Data in an image cannot be filtered or recalculated.",
+      "D": "It loses the individual data that will be examined."
+    },
+    "key_concept": "Choose the format by who will use it and when.",
+    "memory_tip": "Someone else, next year.",
+    "common_trap": "Leaving a record inside a conversation.",
+    "references": [
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma auditora recebe do Claude, na conversa, uma tabela com a amostra de 50 transações a examinar. O arquivo será assinado, arquivado e reaberto no ano que vem por outro auditor. Qual o formato final mais adequado?",
+      "options": {
+        "A": "O link da conversa, já que ela guarda a tabela e também a explicação de como foi feita.",
+        "B": "Um arquivo de planilha com os dados, os critérios de seleção e a data da extração.",
+        "C": "Uma captura de tela da tabela, já que uma imagem não muda por acidente.",
+        "D": "Um resumo por escrito das 50 transações."
+      },
+      "explanation_correct": "O registro precisa ser reaberto, filtrado e entendido por quem não estava lá. Um arquivo com dados e critérios permite isso.",
+      "explanation_wrong": {
+        "A": "A conversa não é um registro controlado para arquivo.",
+        "C": "Dados em imagem não podem ser filtrados nem recalculados.",
+        "D": "Perde os dados individuais que serão examinados."
+      },
+      "key_concept": "Escolha o formato por quem vai usar e quando.",
+      "memory_tip": "Outra pessoa, no ano que vem.",
+      "common_trap": "Deixar um registro dentro de uma conversa."
+    }
+  }
+]

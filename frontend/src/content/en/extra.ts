@@ -3,7 +3,7 @@ import type { Block } from '../types';
 export const overview: { title: string; blocks: Block[] }[] = [
   { title: 'The exam on one page', blocks: [
     { table: [['Item', 'Detail'], ['Code', 'CCAR-F'], ['Questions', '60 (multiple choice and multiple response)'], ['Time', '120 minutes (about 2 min per question)'], ['Scenarios', '4 drawn from 6'], ['Passing', '720 on a 100–1000 scale'], ['Validity', '12 months'], ['Fee', 'US$ 125'], ['Delivery', 'Proctored, via Pearson VUE']] },
-    { note: 'Data from exam guide v1.0 (July 2026) obtained through a third-party link; confirm it in your Anthropic Partner Academy account.' },
+    { note: 'Checked against exam guide v1.1 (November 2026): domains, weights, scenarios and sample questions are the same as in v1.0. Logistics changed: registration through the Partner Academy, which leads to Pearson; reschedule or cancel up to 1 hour before (online) or 48 hours before (test center); the name in your profile can be corrected just once; smart glasses are prohibited. Confirm in your account before booking.' },
   ] },
   { title: 'How to answer: 7 golden rules', blocks: [
     { list: ['**Mandatory guarantee** (money, security) → hook or code gate, not a prompt.', '**"First step"** → the proportionate, cheap fix (description, explicit criterion), not new infrastructure.', 'Attack the **root cause** shown by the logs in the question.', 'Distrust **sentiment** and **self-confidence** as criteria.', 'A **bigger window** does not fix diluted attention.', 'Failures must be **visible and structured**.', 'Options with odd flags or variables are usually **invented**.'] },

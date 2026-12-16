@@ -1,0 +1,1567 @@
+[
+  {
+    "id": "ccao-d1-001",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A project manager types \"Write an update about the migration\" and gets a generic text. Which addition would improve the first response the most?",
+    "options": {
+      "A": "A sentence telling Claude that it is an expert in communication.",
+      "B": "A request for a professional, polished and engaging tone of voice.",
+      "C": "The audience, the decision the text supports, and the status notes.",
+      "D": "A request for three different versions to pick from afterwards."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Claude does not know the audience, the purpose or the facts unless you provide them. Those close the gap between a generic and a usable text.",
+    "explanation_wrong": {
+      "A": "A role helps style, but the content gap remains.",
+      "B": "Tone does not supply missing facts or purpose.",
+      "D": "Three versions of the same gap are still generic."
+    },
+    "key_concept": "A good prompt supplies the context Claude does not have by default.",
+    "memory_tip": "Who reads it, what for, based on what.",
+    "common_trap": "Asking for \"better\" writing when information is missing.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma gerente de projeto digita \"Escreva uma atualização sobre a migração\" e recebe um texto genérico. Que acréscimo mais melhoraria a primeira resposta?",
+      "options": {
+        "A": "Uma frase dizendo que o Claude é especialista em comunicação.",
+        "B": "Um pedido de tom profissional, polido e envolvente no texto.",
+        "C": "O público, a decisão que o texto apoia e as notas de status.",
+        "D": "Um pedido de três versões diferentes para escolher depois."
+      },
+      "explanation_correct": "O Claude não conhece o público, o propósito nem os fatos se você não disser. São eles que separam um texto genérico de um utilizável.",
+      "explanation_wrong": {
+        "A": "O papel ajuda no estilo, mas a falta de conteúdo continua.",
+        "B": "Tom não fornece fatos nem propósito que faltam.",
+        "D": "Três versões da mesma lacuna continuam genéricas."
+      },
+      "key_concept": "Um bom prompt fornece o contexto que o Claude não tem por padrão.",
+      "memory_tip": "Quem lê, para quê, com base em quê.",
+      "common_trap": "Pedir um texto \"melhor\" quando falta informação."
+    }
+  },
+  {
+    "id": "ccao-d1-002",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An HR analyst needs a one-page summary of a new leave policy for warehouse staff, many of whom read it on their phones during breaks. The analyst has the 14-page legal text. Which prompt is most likely to be fit for purpose on the first try?",
+    "options": {
+      "A": "Attach the policy and ask for one page in plain language for warehouse staff, with eligibility, steps and deadlines.",
+      "B": "Attach the policy and ask for a clear, concise and complete summary that keeps the legal terminology used in the document.",
+      "C": "Describe the policy from memory and ask for one friendly page that warehouse staff can read quickly on their phones.",
+      "D": "Attach the policy and ask Claude to act as a senior HR lawyer and explain the most important points of the text."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "It combines source, audience, format and the content that must appear. Each of the others leaves one of these out.",
+    "explanation_wrong": {
+      "B": "It ignores the reader: legal wording does not suit staff on a phone.",
+      "C": "Without the source, details can be wrong or invented.",
+      "D": "The role pushes toward legal depth, not toward the reader."
+    },
+    "key_concept": "Objective, audience, constraints and source belong in the same prompt.",
+    "memory_tip": "Source + reader + format + must-haves.",
+    "common_trap": "Fixing style while omitting the source or the reader.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista de RH precisa de um resumo de uma página da nova política de licenças para o pessoal do depósito, que costuma ler no celular durante o intervalo. Ela tem o texto jurídico de 14 páginas. Qual prompt tem mais chance de servir já na primeira tentativa?",
+      "options": {
+        "A": "Anexar a política e pedir uma página em linguagem simples para o depósito, com direito, pedido e prazos.",
+        "B": "Anexar a política e pedir um resumo claro, conciso e completo que mantenha a terminologia jurídica usada no documento.",
+        "C": "Descrever a política de memória e pedir uma página simpática que o pessoal do depósito leia rápido no celular.",
+        "D": "Anexar a política e pedir que o Claude atue como advogado trabalhista e explique os pontos mais importantes do texto."
+      },
+      "explanation_correct": "Combina fonte, público, formato e o conteúdo que não pode faltar. Cada uma das outras deixa um desses de fora.",
+      "explanation_wrong": {
+        "B": "Ignora o leitor: linguagem jurídica não serve para quem lê no celular.",
+        "C": "Sem a fonte, detalhes podem sair errados ou inventados.",
+        "D": "O papel puxa para a profundidade jurídica, não para o leitor."
+      },
+      "key_concept": "Objetivo, público, restrições e fonte ficam no mesmo prompt.",
+      "memory_tip": "Fonte + leitor + formato + o que não pode faltar.",
+      "common_trap": "Arrumar o estilo e esquecer a fonte ou o leitor."
+    }
+  },
+  {
+    "id": "ccao-d1-003",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A marketing coordinator wants product descriptions in the brand's voice. The prompt says \"use our brand voice: fresh, human, bold\", and the results sound like any other company. What should the coordinator add first?",
+    "options": {
+      "A": "A request to rate how well each description matches the brand voice from 1 to 10.",
+      "B": "A longer list of adjectives, such as warm, daring, honest, vibrant and contemporary.",
+      "C": "Three to five approved descriptions, with a short note on why each one works.",
+      "D": "An instruction to study the brand deeply before writing each product description."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Real examples show length, rhythm and vocabulary that adjectives cannot define. Anthropic recommends 3 to 5 relevant, varied examples.",
+    "explanation_wrong": {
+      "A": "Self-rating has no reference to compare with.",
+      "B": "More adjectives stay open to interpretation.",
+      "D": "Claude has nothing to study unless material is provided."
+    },
+    "key_concept": "Examples communicate style better than adjectives.",
+    "memory_tip": "Show, do not describe.",
+    "common_trap": "Believing \"bold\" means the same thing to everyone.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma coordenadora de marketing quer descrições de produto com a voz da marca. O prompt diz \"use a voz da nossa marca: leve, humana, ousada\", e os resultados soam como os de qualquer empresa. O que acrescentar primeiro?",
+      "options": {
+        "A": "Um pedido de nota de 1 a 10 sobre o quanto cada descrição combina com a voz da marca.",
+        "B": "Uma lista maior de adjetivos, como calorosa, corajosa, honesta, vibrante e contemporânea.",
+        "C": "De três a cinco descrições aprovadas, com uma nota do que funciona em cada uma.",
+        "D": "Uma instrução para estudar a marca a fundo antes de escrever cada descrição de produto."
+      },
+      "explanation_correct": "Exemplos reais mostram tamanho, ritmo e vocabulário que adjetivos não definem. A Anthropic recomenda de 3 a 5 exemplos relevantes e variados.",
+      "explanation_wrong": {
+        "A": "A autoavaliação não tem referência de comparação.",
+        "B": "Mais adjetivos continuam abertos a interpretação.",
+        "D": "O Claude não tem o que estudar se nada for fornecido."
+      },
+      "key_concept": "Exemplos comunicam estilo melhor que adjetivos.",
+      "memory_tip": "Mostre, não descreva.",
+      "common_trap": "Achar que \"ousada\" significa o mesmo para todos."
+    }
+  },
+  {
+    "id": "ccao-d1-004",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A buyer asks Claude to compare three supplier proposals and adds: \"Do not include delivery risks.\" The output leaves the section out but also drops useful remarks about payment terms. The buyer wanted delivery handled in another document. What is the best rewrite?",
+    "options": {
+      "A": "\"Compare the proposals. IMPORTANT: do not include delivery risks\"",
+      "B": "\"Compare price, payment terms and support. Delivery risks are in another document, so skip them.\"",
+      "C": "\"Compare the proposals as a procurement expert who knows which risks matter at this stage of the process.\"",
+      "D": "\"Compare the proposals thoroughly and do not include delivery risks or anything else that is not relevant to us.\""
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Saying what to cover and why something is out lets Claude draw the boundary correctly. A bare prohibition makes it guess.",
+    "explanation_wrong": {
+      "A": "It repeats prohibitions without saying what to compare.",
+      "C": "A role does not state the scope or the reason.",
+      "D": "\"Not relevant\" leaves the boundary even more vague."
+    },
+    "key_concept": "State what to do and the reason, not just what to avoid.",
+    "memory_tip": "Positive scope + the why.",
+    "common_trap": "Stacking prohibitions in capital letters.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Um comprador pede ao Claude que compare três propostas de fornecedores e acrescenta: \"Não inclua riscos de entrega.\" A saída omite a seção, mas também corta observações úteis sobre condições de pagamento. Ele queria tratar a entrega em outro documento. Qual a melhor reescrita?",
+      "options": {
+        "A": "\"Compare as propostas. IMPORTANTE: não inclua riscos de entrega\"",
+        "B": "\"Compare preço, condições de pagamento e suporte. Os riscos de entrega já estão em outro documento.\"",
+        "C": "\"Compare as propostas como especialista em compras que sabe quais riscos importam nesta etapa do processo.\"",
+        "D": "\"Compare as propostas a fundo e não inclua riscos de entrega nem outra coisa que não seja relevante para nós.\""
+      },
+      "explanation_correct": "Dizer o que cobrir e por que algo ficou de fora permite traçar o limite certo. Uma proibição solta obriga o modelo a adivinhar.",
+      "explanation_wrong": {
+        "A": "Repete proibições sem dizer o que comparar.",
+        "C": "Um papel não informa o escopo nem o motivo.",
+        "D": "\"Não relevante\" deixa o limite ainda mais vago."
+      },
+      "key_concept": "Diga o que fazer e o motivo, não só o que evitar.",
+      "memory_tip": "Escopo positivo + o porquê.",
+      "common_trap": "Empilhar proibições em letras maiúsculas."
+    }
+  },
+  {
+    "id": "ccao-d1-005",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A consultant uploads a 60-page market report and asks: \"Give me insights for the client.\" The answer is accurate but useless to the client, a regional bakery chain deciding whether to open on Sundays. The consultant has two minutes to rewrite the prompt. Which version is strongest?",
+    "options": {
+      "A": "\"Give me deeper and more strategic insights from this report for a regional bakery chain, with bullet points and an executive tone.\"",
+      "B": "\"Summarize each chapter of this report in two lines, then list the ten most relevant insights for companies in the food sector.\"",
+      "C": "\"Act as a retail strategist with twenty years of experience and tell the bakery chain what it should do about Sundays.\"",
+      "D": "\"From this report, give the evidence for and against a regional bakery chain opening on Sundays. Half a page, with page numbers.\""
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "The decision is the filter that turns information into insight. The strongest version names the decision, the client, the evidence required and the length.",
+    "explanation_wrong": {
+      "A": "The decision is missing, so the insights stay generic.",
+      "B": "It covers the report, not the client's question.",
+      "C": "It invites opinion and drops the report as evidence."
+    },
+    "key_concept": "Anchor the prompt in the decision the output will support.",
+    "memory_tip": "No decision, no insight.",
+    "common_trap": "Asking for \"strategic insights\" without saying for what.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um consultor envia um relatório de mercado de 60 páginas e pede: \"Dê insights para o cliente.\" A resposta é correta, mas inútil para o cliente, uma rede regional de padarias que decide se abre aos domingos. Ele tem dois minutos para reescrever o prompt. Qual versão é a mais forte?",
+      "options": {
+        "A": "\"Dê insights mais profundos e estratégicos deste relatório para uma rede regional de padarias, com tópicos e tom executivo.\"",
+        "B": "\"Resuma cada capítulo deste relatório em duas linhas e liste os dez insights mais relevantes para empresas do setor de alimentos.\"",
+        "C": "\"Atue como estrategista de varejo com vinte anos de experiência e diga à rede de padarias o que fazer sobre os domingos.\"",
+        "D": "\"Com base neste relatório, dê evidências a favor e contra uma rede de padarias abrir aos domingos. Meia página, com as fontes.\""
+      },
+      "explanation_correct": "A decisão é o filtro que transforma informação em insight. A versão mais forte cita a decisão, o cliente, a evidência exigida e o tamanho.",
+      "explanation_wrong": {
+        "A": "Falta a decisão, então os insights continuam genéricos.",
+        "B": "Cobre o relatório, não a pergunta do cliente.",
+        "C": "Convida à opinião e abandona o relatório como evidência."
+      },
+      "key_concept": "Ancore o prompt na decisão que a saída vai apoiar.",
+      "memory_tip": "Sem decisão, sem insight.",
+      "common_trap": "Pedir \"insights estratégicos\" sem dizer para quê."
+    }
+  },
+  {
+    "id": "ccao-d1-006",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "An operations lead pastes a 20-page process manual and, above it, the question \"Which steps can be removed?\". Answers are vague. The lead will run the same question on other long manuals. Which prompt layout should be tried first?",
+    "options": {
+      "A": "Repeat the question in capital letters before and after each chapter of the manual.",
+      "B": "Paste the manual in several messages and ask for an opinion on each separate part.",
+      "C": "Put the manual first, inside clear tags, and the question with its criteria last.",
+      "D": "Put the question in the middle of the manual, close to the section about process steps."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "With long documents, placing the material first and the question at the end tends to improve answers, and tags separate content from instructions.",
+    "explanation_wrong": {
+      "A": "Repetition adds noise without adding criteria.",
+      "B": "It loses the view of the whole process.",
+      "D": "Burying the question makes it harder to follow."
+    },
+    "key_concept": "Long material first, question last, with clear delimiters.",
+    "memory_tip": "Read first, ask last.",
+    "common_trap": "Mixing instructions and document text.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma líder de operações cola um manual de 20 páginas e, acima dele, a pergunta \"Quais etapas podem ser removidas?\". As respostas são vagas. Ela vai repetir a pergunta em outros manuais longos. Que disposição do prompt testar primeiro?",
+      "options": {
+        "A": "Repetir a pergunta em letras maiúsculas antes e depois de cada capítulo do manual.",
+        "B": "Colar o manual em várias mensagens e pedir uma opinião sobre cada parte separada.",
+        "C": "Pôr o manual primeiro, entre marcadores claros, e a pergunta com critérios no fim.",
+        "D": "Pôr a pergunta no meio do manual, perto da seção que trata das etapas do processo."
+      },
+      "explanation_correct": "Em documentos longos, pôr o material antes e a pergunta no fim tende a melhorar a resposta, e os marcadores separam conteúdo de instrução.",
+      "explanation_wrong": {
+        "A": "Repetir gera ruído sem acrescentar critério.",
+        "B": "Perde-se a visão do processo inteiro.",
+        "D": "Enterrar a pergunta dificulta segui-la."
+      },
+      "key_concept": "Material longo primeiro, pergunta por último, com delimitadores claros.",
+      "memory_tip": "Primeiro ler, depois perguntar.",
+      "common_trap": "Misturar instruções com o texto do documento."
+    }
+  },
+  {
+    "id": "ccao-d1-007",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "Which test best shows whether a prompt is clear enough before you send it?",
+    "options": {
+      "A": "It uses the technical vocabulary that specialists would recognize.",
+      "B": "It contains a role, a greeting and a thank-you note at the end.",
+      "C": "It is longer than the answer you are expecting to receive back.",
+      "D": "A colleague without the background could follow it and do the task."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "If a person without context would be confused, Claude probably will be too. It is the check that Anthropic suggests.",
+    "explanation_wrong": {
+      "A": "Jargon can hide missing context.",
+      "B": "Courtesy and role do not measure clarity.",
+      "C": "Length says nothing about clarity."
+    },
+    "key_concept": "Write for a capable colleague who has no context.",
+    "memory_tip": "Would a newcomer get it?",
+    "common_trap": "Assuming Claude knows what your team knows.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Qual teste mostra melhor se um prompt está claro o bastante antes de enviar?",
+      "options": {
+        "A": "Ele usa o vocabulário técnico que especialistas reconheceriam.",
+        "B": "Ele contém um papel, uma saudação e um agradecimento no final.",
+        "C": "Ele é mais longo do que a resposta que você espera receber.",
+        "D": "Um colega sem contexto conseguiria segui-lo e fazer a tarefa."
+      },
+      "explanation_correct": "Se uma pessoa sem contexto ficaria confusa, o Claude provavelmente também ficará. É a verificação sugerida pela Anthropic.",
+      "explanation_wrong": {
+        "A": "Jargão pode esconder a falta de contexto.",
+        "B": "Cortesia e papel não medem clareza.",
+        "C": "Tamanho não diz nada sobre clareza."
+      },
+      "key_concept": "Escreva para um colega capaz que não tem contexto.",
+      "memory_tip": "Alguém novo entenderia?",
+      "common_trap": "Supor que o Claude sabe o que sua equipe sabe."
+    }
+  },
+  {
+    "id": "ccao-d1-008",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A grants officer must fill a funder's form from an annual report. Two required fields, \"number of beneficiaries under 18\" and \"audited overhead rate\", may not be in the report. Claude's last attempt filled both with plausible values. Which instruction best prevents this while keeping the form useful?",
+    "options": {
+      "A": "\"Use the attached report. Quote the passage behind each field; if there is none, write NOT FOUND.\"",
+      "B": "\"Use the attached report and, for numbers that are missing, give your best estimate based on similar organizations.\"",
+      "C": "\"Use the attached report and leave out the fields that look difficult so that the form contains no mistakes.\"",
+      "D": "\"Use the attached report and be extremely careful: accuracy is critical\""
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Permission to say \"not found\" plus a required quote removes the pressure to invent and makes each value checkable.",
+    "explanation_wrong": {
+      "B": "It asks for the invention that caused the problem.",
+      "C": "Silent gaps hide what still has to be found.",
+      "D": "It raises the stakes but gives no way to handle gaps."
+    },
+    "key_concept": "Give Claude an explicit way out when the source is silent.",
+    "memory_tip": "No source, say so.",
+    "common_trap": "Thinking that \"be careful\" prevents invention.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    ],
+    "pt": {
+      "question": "Uma responsável por captação precisa preencher o formulário de um financiador a partir do relatório anual. Dois campos obrigatórios, \"beneficiários menores de 18\" e \"taxa de overhead auditada\", podem não estar no relatório. Na última tentativa, o Claude preencheu ambos com valores plausíveis. Que instrução evita isso melhor, mantendo o formulário útil?",
+      "options": {
+        "A": "\"Use o relatório anexo. Cite o trecho que sustenta cada campo; se não houver, escreva NÃO ENCONTRADO.\"",
+        "B": "\"Use o relatório anexo e, para os números que faltarem, dê sua melhor estimativa com base em organizações parecidas.\"",
+        "C": "\"Use o relatório anexo e deixe de fora os campos que parecerem difíceis, para o formulário não conter erros.\"",
+        "D": "\"Use o relatório anexo e tenha extremo cuidado: a exatidão é crítica\""
+      },
+      "explanation_correct": "A permissão para dizer \"não encontrado\", somada à citação exigida, tira a pressão de inventar e torna cada valor verificável.",
+      "explanation_wrong": {
+        "B": "Pede justamente a invenção que causou o problema.",
+        "C": "Lacunas silenciosas escondem o que ainda falta buscar.",
+        "D": "Aumenta a pressão, mas não diz o que fazer com lacunas."
+      },
+      "key_concept": "Dê ao Claude uma saída explícita quando a fonte não traz o dado.",
+      "memory_tip": "Sem fonte, diga que não há.",
+      "common_trap": "Achar que \"tenha cuidado\" evita invenção."
+    }
+  },
+  {
+    "id": "ccao-d1-009",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A communications manager needs a press statement about a product recall. Legal approved three facts that may be stated, and the company must not speculate about the cause. Which two elements matter most in the prompt? Choose two.",
+    "options": {
+      "A": "A request for five headline options with different levels of urgency in them.",
+      "B": "A request for an empathetic statement that will calm customers down quickly.",
+      "C": "The three approved facts, marked as the sole factual basis for the text.",
+      "D": "A description of how long the company has been a leader in product safety.",
+      "E": "The constraint that the cause is under investigation and must not be suggested."
+    },
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation_correct": "In a sensitive statement, the prompt must fix what may be said and what must not be implied. Style can be adjusted afterwards.",
+    "explanation_wrong": {
+      "A": "Variety does not address facts or limits.",
+      "B": "Tone helps, but it does not control the legal risk.",
+      "D": "It is off topic and may sound defensive."
+    },
+    "key_concept": "Source and constraints come before style in high-stakes texts.",
+    "memory_tip": "What I can say, what I cannot.",
+    "common_trap": "Spending the prompt on tone.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma gerente de comunicação precisa de uma nota à imprensa sobre o recall de um produto. O jurídico aprovou três fatos que podem ser ditos, e a empresa não pode especular sobre a causa. Quais dois elementos mais importam no prompt? Escolha duas.",
+      "options": {
+        "A": "Um pedido de cinco opções de título com níveis diferentes de urgência.",
+        "B": "Um pedido de nota empática que acalme os clientes o mais rápido possível.",
+        "C": "Os três fatos aprovados, marcados como a única base factual do texto.",
+        "D": "Uma descrição de há quanto tempo a empresa é líder em segurança de produto.",
+        "E": "A restrição de que a causa está em apuração e não pode ser sugerida."
+      },
+      "explanation_correct": "Numa nota sensível, o prompt precisa fixar o que pode ser dito e o que não pode ser insinuado. O estilo se ajusta depois.",
+      "explanation_wrong": {
+        "A": "Variedade não trata de fatos nem de limites.",
+        "B": "O tom ajuda, mas não controla o risco jurídico.",
+        "D": "Foge do assunto e pode soar defensivo."
+      },
+      "key_concept": "Fonte e restrições vêm antes do estilo em textos de alto risco.",
+      "memory_tip": "O que posso dizer, o que não posso.",
+      "common_trap": "Gastar o prompt com o tom."
+    }
+  },
+  {
+    "id": "ccao-d1-010",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.1",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "high",
+    "high_yield": true,
+    "status": "ok",
+    "question": "A regional director asks Claude for \"a plan to reduce customer churn\". The draft proposes a loyalty app, a discount program and a new CRM. The director has no budget this quarter and a team of two. The ideas are sound in general. What was the main flaw in the request?",
+    "options": {
+      "A": "The request was too short, since detailed plans call for prompts of a page or more.",
+      "B": "The request did not name a framework, so the ideas came out in no clear order.",
+      "C": "The operating limits were not given, so Claude planned for some generic company.",
+      "D": "The request asked for a plan, which is a task better suited to a human specialist."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Budget, team and deadline decide which ideas are viable. Claude cannot infer them, so it fills the gap with common practice.",
+    "explanation_wrong": {
+      "A": "Length does not matter; the missing constraints do.",
+      "B": "Structure was not the problem; feasibility was.",
+      "D": "Claude can draft plans when it knows the limits."
+    },
+    "key_concept": "Unstated constraints become generic assumptions.",
+    "memory_tip": "Say what you do not have.",
+    "common_trap": "Blaming the model for ignoring limits that were never mentioned.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Um diretor regional pede ao Claude \"um plano para reduzir a perda de clientes\". O rascunho propõe um aplicativo de fidelidade, um programa de descontos e um CRM novo. Ele não tem orçamento neste trimestre e conta com uma equipe de duas pessoas. As ideias são boas em geral. Qual foi a principal falha do pedido?",
+      "options": {
+        "A": "O pedido foi curto demais, já que planos detalhados exigem prompts de uma página.",
+        "B": "O pedido não citou um framework, e as ideias saíram sem uma ordem muito clara.",
+        "C": "Os limites de operação não foram ditos, e o plano saiu para uma empresa genérica.",
+        "D": "O pedido era de um plano, tarefa mais adequada a um especialista humano da área."
+      },
+      "explanation_correct": "Orçamento, equipe e prazo decidem quais ideias são viáveis. O Claude não os deduz, então preenche a lacuna com a prática comum.",
+      "explanation_wrong": {
+        "A": "O tamanho não importa; as restrições que faltaram, sim.",
+        "B": "A estrutura não era o problema; a viabilidade era.",
+        "D": "O Claude pode rascunhar planos quando conhece os limites."
+      },
+      "key_concept": "Restrição não dita vira suposição genérica.",
+      "memory_tip": "Diga o que você não tem.",
+      "common_trap": "Culpar o modelo por ignorar limites que nunca foram mencionados."
+    }
+  },
+  {
+    "id": "ccao-d1-011",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A team needs a 30-page employee handbook. What is the most reliable way to start with Claude?",
+    "options": {
+      "A": "Agree on the outline first, then draft and review it section by section.",
+      "B": "Open thirty separate chats, one per page.",
+      "C": "Ask for the longest possible answer and repeat until it has thirty pages.",
+      "D": "Ask for the complete handbook in one prompt and fix the result later."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Large deliverables work better in stages: a wrong outline costs minutes to fix, a wrong 30-page draft costs days.",
+    "explanation_wrong": {
+      "B": "Without shared context, the pages contradict each other.",
+      "C": "Length is not a quality goal.",
+      "D": "Errors spread through the whole text and are hard to fix."
+    },
+    "key_concept": "Split large deliverables and validate between stages.",
+    "memory_tip": "Outline, section, check.",
+    "common_trap": "Equating a long answer with a complete one.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe precisa de um manual do colaborador de 30 páginas. Qual a forma mais confiável de começar com o Claude?",
+      "options": {
+        "A": "Combinar primeiro a estrutura e depois redigir e revisar seção por seção.",
+        "B": "Abrir trinta conversas separadas, uma por página.",
+        "C": "Pedir a resposta mais longa possível e repetir até chegar a trinta páginas.",
+        "D": "Pedir o manual completo em um único prompt e corrigir o resultado depois."
+      },
+      "explanation_correct": "Entregas grandes funcionam melhor em etapas: corrigir uma estrutura errada custa minutos; um rascunho de 30 páginas, dias.",
+      "explanation_wrong": {
+        "B": "Sem contexto comum, as páginas se contradizem.",
+        "C": "Tamanho não é meta de qualidade.",
+        "D": "Os erros se espalham pelo texto e ficam difíceis de corrigir."
+      },
+      "key_concept": "Divida entregas grandes e valide entre as etapas.",
+      "memory_tip": "Estrutura, seção, conferência.",
+      "common_trap": "Confundir resposta longa com resposta completa."
+    }
+  },
+  {
+    "id": "ccao-d1-012",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An analyst uses Claude to turn 40 interview transcripts into a findings deck. The plan is: extract themes, choose the main ones, write the slides. Last time, a misread theme reached the final slides and the whole deck was redone. Where does a checkpoint pay off the most?",
+    "options": {
+      "A": "After writing the slides, with a full read-through by the analyst and a colleague.",
+      "B": "After each slide, by asking Claude whether it still agrees with the theme used.",
+      "C": "After extracting the themes, by comparing a sample of them with the transcripts.",
+      "D": "Before uploading the transcripts, by correcting their spelling and punctuation."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Later steps inherit the errors of the first. Checking the themes against the transcripts stops the error where it starts.",
+    "explanation_wrong": {
+      "A": "That is where the error was found last time: too late.",
+      "B": "Self-agreement does not compare with the source.",
+      "D": "Typos did not cause the misread theme."
+    },
+    "key_concept": "Put checkpoints where an error would contaminate what follows.",
+    "memory_tip": "Check before you build on it.",
+    "common_trap": "Reviewing at the end only.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista usa o Claude para transformar 40 transcrições de entrevistas em uma apresentação. O plano é: extrair temas, escolher os principais, escrever os slides. Da última vez, um tema mal interpretado chegou aos slides finais, e tudo foi refeito. Onde um ponto de verificação compensa mais?",
+      "options": {
+        "A": "Depois de escrever os slides, com uma leitura completa da analista e de um colega.",
+        "B": "Depois de cada slide, perguntando ao Claude se ele ainda concorda com o tema usado.",
+        "C": "Depois de extrair os temas, comparando uma amostra deles com as transcrições lidas.",
+        "D": "Antes de enviar as transcrições, corrigindo a ortografia e a pontuação de cada uma."
+      },
+      "explanation_correct": "As etapas seguintes herdam os erros da primeira. Conferir os temas com as transcrições barra o erro onde ele nasce.",
+      "explanation_wrong": {
+        "A": "Foi ali que o erro apareceu da última vez: tarde demais.",
+        "B": "Concordar consigo mesmo não é comparar com a fonte.",
+        "D": "Erros de digitação não causaram a má interpretação."
+      },
+      "key_concept": "Ponha verificações onde um erro contaminaria o que vem depois.",
+      "memory_tip": "Confira antes de construir em cima.",
+      "common_trap": "Revisar só no final."
+    }
+  },
+  {
+    "id": "ccao-d1-013",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A finance manager asks in one prompt: \"Read these 12 contracts, extract the renewal dates, rank the risks, write to each supplier and prepare a board memo.\" The letters are fine, but two renewal dates are wrong and the memo repeats them. What is the best redesign?",
+    "options": {
+      "A": "Keep the single prompt but move the board memo to the beginning.",
+      "B": "Keep the single prompt and add that the renewal dates must be extracted with special attention and care.",
+      "C": "Split it into twelve prompts, one per contract, each producing its own dates, letter and board memo.",
+      "D": "Extract the dates into a table, check it against the contracts, then build the rest from it."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A verified table becomes the common base for everything else. The dates are checked once, before anything depends on them.",
+    "explanation_wrong": {
+      "A": "The memo would depend on data not yet extracted.",
+      "B": "Emphasis does not create a chance to catch errors.",
+      "C": "It multiplies outputs and still has no verification."
+    },
+    "key_concept": "Verify the shared data first, then generate from it.",
+    "memory_tip": "One checked table feeds everything.",
+    "common_trap": "Adding emphasis instead of a checkpoint.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Um gerente financeiro pede num só prompt: \"Leia estes 12 contratos, extraia as datas de renovação, classifique os riscos, escreva a cada fornecedor e prepare um memorando para o conselho.\" As cartas ficam boas, mas duas datas estão erradas, e o memorando as repete. Qual o melhor redesenho?",
+      "options": {
+        "A": "Manter o prompt único, mas levar o memorando para o começo.",
+        "B": "Manter o prompt único e acrescentar que as datas devem ser extraídas com atenção e cuidado especiais.",
+        "C": "Dividir em doze prompts, um por contrato, cada um com suas datas, sua carta e seu memorando.",
+        "D": "Extrair as datas em uma tabela, conferi-la com os contratos e gerar o resto a partir dela."
+      },
+      "explanation_correct": "Uma tabela conferida vira a base comum de todo o resto. As datas são checadas uma vez, antes que algo dependa delas.",
+      "explanation_wrong": {
+        "A": "O memorando dependeria de dados ainda não extraídos.",
+        "B": "Ênfase não cria uma chance de pegar erros.",
+        "C": "Multiplica as saídas e continua sem verificação."
+      },
+      "key_concept": "Verifique primeiro os dados comuns e gere a partir deles.",
+      "memory_tip": "Uma tabela conferida alimenta tudo.",
+      "common_trap": "Pôr ênfase no lugar de uma verificação."
+    }
+  },
+  {
+    "id": "ccao-d1-014",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A brand team is naming a new service. In the same week they also need to classify 300 support tickets into eight fixed categories. They use the same approach for both: a strict template with one example. The ticket results are good, but the names are dull. What should change?",
+    "options": {
+      "A": "For naming, keep the template and switch to a faster model.",
+      "B": "For naming, apply the template with more rules, since the strict approach has already worked on tickets.",
+      "C": "For naming, explore many directions and then narrow down; keep the template for tickets.",
+      "D": "For both, replace the template with an open conversation so that Claude has more creative freedom."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "Creative tasks gain from exploring before selecting; classification gains from fixed criteria. The strategy follows the type of task.",
+    "explanation_wrong": {
+      "A": "More of the same dull pattern is no gain.",
+      "B": "More constraints reduce variety in a creative task.",
+      "D": "Classification would lose its consistency."
+    },
+    "key_concept": "Match the prompting strategy to the task type.",
+    "memory_tip": "Create: open, then narrow. Classify: fix the rules.",
+    "common_trap": "Reusing a successful template on a different kind of task.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe de marca está batizando um novo serviço. Na mesma semana, precisa classificar 300 chamados em oito categorias fixas. Usa a mesma abordagem nos dois casos: um modelo rígido com um exemplo. A classificação ficou boa, mas os nomes são sem graça. O que deve mudar?",
+      "options": {
+        "A": "Nos nomes, manter o modelo e usar um modelo de IA mais rápido.",
+        "B": "Nos nomes, aplicar o modelo com mais regras, já que a abordagem rígida funcionou nos chamados.",
+        "C": "Nos nomes, pedir muitas direções variadas e depois afunilar; nos chamados, manter o modelo rígido.",
+        "D": "Nos dois, trocar o modelo por uma conversa aberta, para que o Claude tenha mais liberdade criativa."
+      },
+      "explanation_correct": "Tarefas criativas ganham ao explorar antes de escolher; classificação ganha com critérios fixos. A estratégia segue o tipo de tarefa.",
+      "explanation_wrong": {
+        "A": "Mais do mesmo padrão sem graça não ajuda.",
+        "B": "Mais restrições reduzem a variedade numa tarefa criativa.",
+        "D": "A classificação perderia a consistência."
+      },
+      "key_concept": "Adapte a estratégia de prompt ao tipo de tarefa.",
+      "memory_tip": "Criar: abrir e afunilar. Classificar: fixar regras.",
+      "common_trap": "Reaproveitar um modelo de sucesso em outro tipo de tarefa."
+    }
+  },
+  {
+    "id": "ccao-d1-015",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A policy team writes a quarterly impact report over three weeks, with five people contributing. They work in one long chat that someone shares. By the second week, decisions are lost and sections use different definitions. Which setup best addresses the cause?",
+    "options": {
+      "A": "A Project with the approved outline and definitions, one chat per section and a sign-off at each stage.",
+      "B": "A single chat with a daily message restating the whole history of decisions made by the five contributors so far.",
+      "C": "Five personal chats, one per contributor, merged at the end by asking Claude to harmonize the definitions used.",
+      "D": "A more capable model in the same chat, so that it keeps track of the decisions taken over the three weeks."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Shared references belong in the Project, where each chat can use them. Separate chats keep the focus, and sign-offs stop unstable sections from moving on.",
+    "explanation_wrong": {
+      "B": "The chat keeps growing and the decisions stay buried.",
+      "C": "Harmonizing at the end hides conflicts created early.",
+      "D": "The issue is where decisions live, not capability."
+    },
+    "key_concept": "Long shared work needs a stable base outside the chat.",
+    "memory_tip": "Decisions in the Project, work in the chats.",
+    "common_trap": "Using one endless chat as the team's memory.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma equipe de políticas públicas escreve um relatório trimestral ao longo de três semanas, com cinco pessoas. Trabalham numa única conversa longa, que alguém compartilha. Na segunda semana, decisões se perdem e as seções usam definições diferentes. Que organização ataca melhor a causa?",
+      "options": {
+        "A": "Um Project com estrutura e definições aprovadas, uma conversa por seção e um aval em cada etapa.",
+        "B": "Uma única conversa, com uma mensagem diária que repita todo o histórico de decisões das cinco pessoas.",
+        "C": "Cinco conversas pessoais, uma por pessoa, unidas no final pedindo ao Claude que harmonize as definições.",
+        "D": "Um modelo mais capaz na mesma conversa, para acompanhar as decisões tomadas ao longo das três semanas."
+      },
+      "explanation_correct": "As referências comuns ficam no Project, onde toda conversa as usa. Conversas separadas mantêm o foco, e o aval impede que seções instáveis avancem.",
+      "explanation_wrong": {
+        "B": "A conversa continua crescendo e as decisões seguem enterradas.",
+        "C": "Harmonizar no fim esconde conflitos criados no começo.",
+        "D": "O problema é onde ficam as decisões, não a capacidade."
+      },
+      "key_concept": "Trabalho longo e compartilhado precisa de uma base estável fora da conversa.",
+      "memory_tip": "Decisões no Project, trabalho nas conversas.",
+      "common_trap": "Usar uma conversa sem fim como memória da equipe."
+    }
+  },
+  {
+    "id": "ccao-d1-016",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A trainer asks for a workshop on negotiation: objectives, agenda, exercises and slides. Claude returns it all at once; the exercises do not match the objectives. Which follow-up sequence is most efficient?",
+    "options": {
+      "A": "Ask for the complete workshop again, saying that the exercises should match the objectives better.",
+      "B": "Fix the slides first, since they are visible, and then adjust the objectives to what they show.",
+      "C": "Edit the exercises by hand and ask Claude to rewrite the objectives so that they fit the exercises.",
+      "D": "Fix the objectives, then the agenda, the exercises for each objective and the slides."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Each part depends on the previous one. Working in that order lets you validate the base before producing what derives from it.",
+    "explanation_wrong": {
+      "A": "Regenerating it all may create new mismatches.",
+      "B": "It inverts the dependency: objectives come first.",
+      "C": "It bends the goals to fit the activities."
+    },
+    "key_concept": "Sequence the stages by dependency.",
+    "memory_tip": "Goal, plan, practice, slides.",
+    "common_trap": "Starting with what is most visible.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma instrutora pede uma oficina de negociação: objetivos, agenda, exercícios e slides. O Claude devolve tudo de uma vez, e os exercícios não combinam com os objetivos. Que sequência de continuação é mais eficiente?",
+      "options": {
+        "A": "Pedir a oficina completa de novo, dizendo que os exercícios devem combinar melhor com os objetivos.",
+        "B": "Acertar primeiro os slides, que são a parte visível, e ajustar os objetivos ao que eles mostram.",
+        "C": "Editar os exercícios à mão e pedir que o Claude reescreva os objetivos para caberem neles.",
+        "D": "Acertar os objetivos, depois a agenda, os exercícios de cada objetivo e os slides."
+      },
+      "explanation_correct": "Cada parte depende da anterior. Seguir essa ordem permite validar a base antes de produzir o que deriva dela.",
+      "explanation_wrong": {
+        "A": "Regerar tudo pode criar novos desencontros.",
+        "B": "Inverte a dependência: os objetivos vêm antes.",
+        "C": "Dobra as metas para caberem nas atividades."
+      },
+      "key_concept": "Ordene as etapas pela dependência.",
+      "memory_tip": "Meta, plano, prática, slides.",
+      "common_trap": "Começar pelo que é mais visível."
+    }
+  },
+  {
+    "id": "ccao-d1-017",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A procurement analyst splits a vendor evaluation into six prompts. Each step works, yet the final recommendation ignores a deal-breaker found in step two: the vendor cannot host data in the country. The steps ran in separate chats, and the analyst pasted the previous summary each time. What most likely failed?",
+    "options": {
+      "A": "The model: a higher tier would have recalled the finding from the earlier chats.",
+      "B": "The last prompt: it should have asked for a more decisive and better argued text.",
+      "C": "The handoff: the summaries dropped a critical finding that later steps needed.",
+      "D": "The number of steps: six stages are too many for a vendor evaluation of this kind."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "When work moves between chats, what is not carried over does not exist for the next step. Critical findings need a fixed place in each handoff.",
+    "explanation_wrong": {
+      "A": "Separate chats do not share what was not passed on.",
+      "B": "Tone does not bring back the lost fact.",
+      "D": "The count is not the flaw; what passed between them is."
+    },
+    "key_concept": "Decomposition requires explicit handoffs of what cannot be lost.",
+    "memory_tip": "Not passed on, not known.",
+    "common_trap": "Assuming that a summary keeps the deal-breakers.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um analista de compras divide a avaliação de um fornecedor em seis prompts. Cada etapa funciona, mas a recomendação final ignora um impedimento achado na etapa dois: o fornecedor não pode hospedar dados no país. As etapas rodaram em conversas separadas, e ele colava o resumo anterior a cada vez. O que provavelmente falhou?",
+      "options": {
+        "A": "O modelo: um nível acima teria lembrado o achado das conversas que vieram antes.",
+        "B": "O último prompt: deveria ter pedido um texto mais decidido e mais bem argumentado.",
+        "C": "A passagem: os resumos perderam um achado crítico para as etapas seguintes.",
+        "D": "A quantidade: seis etapas são demais para avaliar um fornecedor deste tipo com segurança."
+      },
+      "explanation_correct": "Quando o trabalho muda de conversa, o que não é levado não existe para a etapa seguinte. Achados críticos precisam de lugar fixo em cada passagem.",
+      "explanation_wrong": {
+        "A": "Conversas separadas não sabem o que não foi repassado.",
+        "B": "O tom não traz de volta o fato perdido.",
+        "D": "O número não é a falha; o que passou entre elas é."
+      },
+      "key_concept": "Dividir exige passar adiante, de forma explícita, o que não pode se perder.",
+      "memory_tip": "Não passou, não existe.",
+      "common_trap": "Supor que um resumo preserva os impedimentos."
+    }
+  },
+  {
+    "id": "ccao-d1-018",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Which task benefits least from being split into stages?",
+    "options": {
+      "A": "Comparing ten vendors to recommend one to the board.",
+      "B": "Turning a year of survey data into a strategy.",
+      "C": "Building a training program for three job levels.",
+      "D": "Rewriting a four-line email in a friendlier tone."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "A short, simple task fits in one request. Splitting it adds effort without adding quality.",
+    "explanation_wrong": {
+      "A": "Extraction and judgment should be separate.",
+      "B": "It mixes analysis, synthesis and planning.",
+      "C": "It has dependent parts and needs checkpoints."
+    },
+    "key_concept": "Decompose when there is size, dependency or risk.",
+    "memory_tip": "Small task, single prompt.",
+    "common_trap": "Turning everything into a process.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Qual tarefa ganha menos ao ser dividida em etapas?",
+      "options": {
+        "A": "Comparar dez fornecedores e recomendar um ao conselho.",
+        "B": "Transformar um ano de pesquisas em uma estratégia.",
+        "C": "Montar um programa de treinamento para três níveis de cargo.",
+        "D": "Reescrever um e-mail de quatro linhas em tom mais cordial."
+      },
+      "explanation_correct": "Uma tarefa curta e simples cabe em um pedido. Dividi-la acrescenta esforço, não qualidade.",
+      "explanation_wrong": {
+        "A": "Extração e julgamento devem ficar separados.",
+        "B": "Mistura análise, síntese e planejamento.",
+        "C": "Tem partes dependentes e pede verificações."
+      },
+      "key_concept": "Divida quando houver tamanho, dependência ou risco.",
+      "memory_tip": "Tarefa pequena, um prompt só.",
+      "common_trap": "Transformar tudo em processo."
+    }
+  },
+  {
+    "id": "ccao-d1-019",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A nonprofit wants an annual plan based on donation data, interviews with partners and a strategy paper. The director asks how to stage the work. Which two choices make the result most reliable? Choose two.",
+    "options": {
+      "A": "Analyze the donation data with code and confirm the totals before interpreting them.",
+      "B": "Combine the three sources in one prompt so that the plan comes out in one pass.",
+      "C": "Approve a one-page synthesis of the evidence before any of the plan is written.",
+      "D": "Skip the interviews, because qualitative data cannot be analyzed by an AI model.",
+      "E": "Write the plan first and look for evidence that supports each of its proposals."
+    },
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation_correct": "Confirmed numbers and an approved synthesis are the two bases of the plan. Errors are cheap to fix at those points.",
+    "explanation_wrong": {
+      "B": "No stage can be checked before the next one.",
+      "D": "Claude can analyze interviews, with human review.",
+      "E": "It reverses the logic and favors confirmation."
+    },
+    "key_concept": "Evidence, approved synthesis, then plan.",
+    "memory_tip": "Number checked, synthesis approved, plan written.",
+    "common_trap": "Writing the conclusion and then looking for support.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma ONG quer um plano anual baseado em dados de doações, entrevistas com parceiros e um documento de estratégia. A diretora pergunta como dividir o trabalho. Quais duas escolhas tornam o resultado mais confiável? Escolha duas.",
+      "options": {
+        "A": "Analisar os dados de doações com código e confirmar os totais antes de interpretá-los.",
+        "B": "Juntar as três fontes em um prompt, para que o plano saia de uma vez só.",
+        "C": "Aprovar uma síntese das evidências de uma página antes de escrever o plano.",
+        "D": "Pular as entrevistas, porque dados qualitativos não podem ser analisados por IA.",
+        "E": "Escrever o plano primeiro e procurar evidências que apoiem cada uma das propostas."
+      },
+      "explanation_correct": "Números confirmados e uma síntese aprovada são as duas bases do plano. Nesses pontos, corrigir um erro custa pouco.",
+      "explanation_wrong": {
+        "B": "Nenhuma etapa pode ser conferida antes da seguinte.",
+        "D": "O Claude pode analisar entrevistas, com revisão humana.",
+        "E": "Inverte a lógica e favorece a confirmação."
+      },
+      "key_concept": "Evidência, síntese aprovada e só então o plano.",
+      "memory_tip": "Número conferido, síntese aprovada, plano escrito.",
+      "common_trap": "Escrever a conclusão e depois buscar apoio."
+    }
+  },
+  {
+    "id": "ccao-d1-020",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.2",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "medium",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A team lead wants Claude to help with a reorganization: map current roles, spot overlaps, propose a new structure and draft the announcement. The proposal will go through two directors, who may change it a lot. How should the announcement be handled?",
+    "options": {
+      "A": "Draft it after the directors approve the structure, using the approved version as the source.",
+      "B": "Draft it together with the role map, since both describe the people who are affected by the change.",
+      "C": "Draft it at the beginning, so that the directors can already see how the change would be communicated.",
+      "D": "Draft it in several versions, one for each structure that the directors could possibly end up choosing."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "The announcement depends on a decision that is not stable yet. Waiting for approval avoids rework and the risk of leaking a wrong version.",
+    "explanation_wrong": {
+      "B": "The map describes the present, not the approved decision.",
+      "C": "It is written on a structure that may still change a lot.",
+      "D": "It spends effort on options that will be discarded."
+    },
+    "key_concept": "Do not build a stage on a decision that is still open.",
+    "memory_tip": "Decide, then announce.",
+    "common_trap": "Parallelizing steps that depend on each other.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma líder quer ajuda do Claude em uma reorganização: mapear os papéis atuais, achar sobreposições, propor uma estrutura e redigir o comunicado. A proposta passará por dois diretores, que podem mudá-la bastante. Como tratar o comunicado?",
+      "options": {
+        "A": "Redigi-lo depois que os diretores aprovarem a estrutura, usando a versão aprovada como fonte.",
+        "B": "Redigi-lo junto com o mapa de papéis, já que ambos descrevem as pessoas afetadas por essa mudança.",
+        "C": "Redigi-lo no começo, para que os diretores já vejam como a mudança seria comunicada às equipes da área.",
+        "D": "Redigi-lo em várias versões, uma para cada estrutura que os diretores possam acabar escolhendo no fim."
+      },
+      "explanation_correct": "O comunicado depende de uma decisão que ainda não está estável. Esperar a aprovação evita retrabalho e o risco de vazar uma versão errada.",
+      "explanation_wrong": {
+        "B": "O mapa descreve o presente, não a decisão aprovada.",
+        "C": "É escrito sobre uma estrutura que ainda pode mudar bastante.",
+        "D": "Gasta esforço com opções que serão descartadas."
+      },
+      "key_concept": "Não construa uma etapa sobre uma decisão em aberto.",
+      "memory_tip": "Primeiro decidir, depois anunciar.",
+      "common_trap": "Fazer em paralelo etapas que dependem uma da outra."
+    }
+  },
+  {
+    "id": "ccao-d1-021",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "easy",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "Claude's summary of a meeting is correct but far too long for the executive who will read it. What is the best next step?",
+    "options": {
+      "A": "Switch to a more capable model and send the same request one more time.",
+      "B": "Start a new chat and paste the meeting notes again with the same request.",
+      "C": "Ask for a revision, giving the reader, the length and what must stay.",
+      "D": "Cut the text at the desired length and send the first half to the executive."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The content is right; what was missing is a length and a reader. A precise follow-up fixes it at once.",
+    "explanation_wrong": {
+      "A": "The gap is the specification, not capability.",
+      "B": "The same prompt tends to give the same result.",
+      "D": "It may drop the decisions at the end."
+    },
+    "key_concept": "Name the gap and iterate on it.",
+    "memory_tip": "Say what to change and what to keep.",
+    "common_trap": "Retrying the same prompt and hoping for luck.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "O resumo que o Claude fez de uma reunião está correto, mas longo demais para a executiva que vai ler. Qual o melhor próximo passo?",
+      "options": {
+        "A": "Trocar para um modelo mais capaz e enviar o mesmo pedido mais uma vez.",
+        "B": "Abrir uma conversa nova e colar as notas da reunião com o mesmo pedido.",
+        "C": "Pedir uma revisão, dizendo quem lê, o tamanho e o que deve ficar.",
+        "D": "Cortar o texto no tamanho desejado e enviar a primeira metade à executiva."
+      },
+      "explanation_correct": "O conteúdo está certo; faltaram tamanho e leitor. Um ajuste preciso resolve de imediato.",
+      "explanation_wrong": {
+        "A": "A lacuna é de especificação, não de capacidade.",
+        "B": "O mesmo prompt tende a dar o mesmo resultado.",
+        "D": "Pode eliminar as decisões que estão no fim."
+      },
+      "key_concept": "Dê nome à lacuna e itere sobre ela.",
+      "memory_tip": "Diga o que mudar e o que manter.",
+      "common_trap": "Repetir o mesmo prompt e contar com a sorte."
+    }
+  },
+  {
+    "id": "ccao-d1-022",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A recruiter asks Claude to \"screen these CV summaries for strong candidates\". Two runs on the same file give different shortlists. The job requirements exist in a separate document that was not shared. What is the most likely cause?",
+    "options": {
+      "A": "The file was too long, so Claude skipped different candidates on each run.",
+      "B": "\"Strong\" was never defined, so each run used different implicit criteria.",
+      "C": "The model is random by nature, so shortlists cannot be made consistent.",
+      "D": "The chat memory from the first run influenced how the second was done."
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "Without criteria, the model fills in what \"strong\" means. Sharing the requirements and how to weigh them gives both runs the same basis, and the decision stays with people.",
+    "explanation_wrong": {
+      "A": "Nothing points to length; the criterion is missing.",
+      "C": "Clear criteria reduce the variation a lot.",
+      "D": "The instability comes from the vague criterion."
+    },
+    "key_concept": "Inconsistent output often signals an undefined criterion.",
+    "memory_tip": "If it varies, look for the vague word.",
+    "common_trap": "Blaming randomness for a vague instruction.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um recrutador pede ao Claude que \"selecione os candidatos fortes nestes resumos de currículo\". Duas execuções com o mesmo arquivo geram listas diferentes. Os requisitos da vaga estão em outro documento, que não foi enviado. Qual a causa mais provável?",
+      "options": {
+        "A": "O arquivo era longo demais, e o Claude pulou candidatos diferentes a cada vez.",
+        "B": "\"Forte\" nunca foi definido, e cada execução usou critérios próprios.",
+        "C": "O modelo é aleatório por natureza, e as listas não podem ficar consistentes.",
+        "D": "A memória da primeira execução influenciou a forma como a segunda foi feita."
+      },
+      "explanation_correct": "Sem critério, o modelo decide o que é \"forte\". Enviar os requisitos e o peso de cada um dá a mesma base às duas execuções, e a decisão fica com pessoas.",
+      "explanation_wrong": {
+        "A": "Nada aponta para o tamanho; falta o critério.",
+        "C": "Critérios claros reduzem bastante a variação.",
+        "D": "A instabilidade vem do critério vago."
+      },
+      "key_concept": "Saída inconsistente costuma indicar critério indefinido.",
+      "memory_tip": "Se varia, procure a palavra vaga.",
+      "common_trap": "Culpar o acaso por uma instrução vaga."
+    }
+  },
+  {
+    "id": "ccao-d1-023",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A planner has exchanged 45 messages with Claude about an event. After several changes of venue and date, Claude keeps returning to the first venue, even when corrected. The planner has the final decisions in mind. What is the best move?",
+    "options": {
+      "A": "Correct it once more in the same chat, now with capital letters and more detail.",
+      "B": "Ask Claude to forget the previous venues and to confirm that it has done so.",
+      "C": "Start a new chat with a short brief of the final decisions and go on from it.",
+      "D": "Raise the effort level in the same chat so that Claude thinks harder about it."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The conversation holds contradictory versions. A clean brief removes the noise and costs less than fighting it.",
+    "explanation_wrong": {
+      "A": "The old versions remain in the context and keep competing.",
+      "B": "Earlier messages stay in the conversation.",
+      "D": "More effort works on the same polluted context."
+    },
+    "key_concept": "Restart when the context is contaminated; iterate when it is healthy.",
+    "memory_tip": "Polluted chat: brief and restart.",
+    "common_trap": "Insisting on corrections in a worn-out chat.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma organizadora trocou 45 mensagens com o Claude sobre um evento. Após várias mudanças de local e data, o Claude volta sempre ao primeiro local, mesmo corrigido. Ela tem as decisões finais claras. Qual a melhor atitude?",
+      "options": {
+        "A": "Corrigir mais uma vez na mesma conversa, agora em maiúsculas e com mais detalhes.",
+        "B": "Pedir ao Claude que esqueça os locais anteriores e confirme que os esqueceu.",
+        "C": "Abrir uma conversa nova com um resumo das decisões finais e seguir dali.",
+        "D": "Aumentar o nível de esforço na mesma conversa, para o Claude pensar melhor."
+      },
+      "explanation_correct": "A conversa guarda versões contraditórias. Um resumo limpo elimina o ruído e custa menos do que lutar contra ele.",
+      "explanation_wrong": {
+        "A": "As versões antigas seguem no contexto e continuam competindo.",
+        "B": "As mensagens anteriores continuam na conversa.",
+        "D": "Mais esforço atua sobre o mesmo contexto contaminado."
+      },
+      "key_concept": "Recomece quando o contexto está contaminado; itere quando está saudável.",
+      "memory_tip": "Conversa poluída: resumo e recomeço.",
+      "common_trap": "Insistir em correções numa conversa desgastada."
+    }
+  },
+  {
+    "id": "ccao-d1-024",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "An accountant asks Claude to reconcile two expense lists of 900 lines pasted as text. The totals differ slightly in each attempt, even after the prompt is rewritten three times with clearer rules. What does this pattern suggest?",
+    "options": {
+      "A": "The prompt still needs work: a fourth version with examples should stabilize the totals.",
+      "B": "The context is too large: the lists should be pasted in blocks of one hundred lines.",
+      "C": "The data is at fault: the lists should be cleaned by hand before Claude reads them.",
+      "D": "The strategy is wrong for this task: exact reconciliation should run as code on files."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "When clear instructions keep failing on exact computation, the approach has to change. Code-executed analysis calculates instead of predicting.",
+    "explanation_wrong": {
+      "A": "Three clear versions failed; wording is not the limit.",
+      "B": "Smaller blocks still estimate instead of computing.",
+      "C": "Nothing indicates dirty data; the totals vary per run."
+    },
+    "key_concept": "Know when to change approach instead of rewording.",
+    "memory_tip": "Exact math: code, not prose.",
+    "common_trap": "Rewriting a prompt for a task that needs computation.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma contadora pede ao Claude que concilie duas listas de despesas de 900 linhas coladas como texto. Os totais mudam um pouco a cada tentativa, mesmo depois de três reescritas do prompt com regras mais claras. O que esse padrão sugere?",
+      "options": {
+        "A": "O prompt ainda precisa melhorar: uma quarta versão com exemplos deve estabilizar os totais.",
+        "B": "O contexto está grande demais: as listas devem ser coladas em blocos de cem linhas.",
+        "C": "Os dados são o problema: as listas devem ser limpas à mão antes que o Claude as leia.",
+        "D": "A estratégia não serve à tarefa: conciliação exata deve rodar como código nos arquivos."
+      },
+      "explanation_correct": "Quando instruções claras falham em cálculo exato, é preciso mudar a abordagem. A análise com execução de código calcula em vez de prever.",
+      "explanation_wrong": {
+        "A": "Três versões claras falharam; o limite não é a redação.",
+        "B": "Blocos menores continuam estimando, não calculando.",
+        "C": "Nada indica dados sujos; os totais variam a cada execução."
+      },
+      "key_concept": "Saiba quando mudar de abordagem em vez de reescrever.",
+      "memory_tip": "Conta exata: código, não prosa.",
+      "common_trap": "Reescrever o prompt de uma tarefa que exige cálculo."
+    }
+  },
+  {
+    "id": "ccao-d1-025",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A customer success lead gets replies to complaints that are polite but promise refunds the company does not offer. The prompt reads: \"Answer this complaint in a helpful and empathetic way.\" What is the precise diagnosis?",
+    "options": {
+      "A": "An absent constraint: the refund policy and its limits were never provided.",
+      "B": "An ambiguous instruction: \"empathetic\" may be read in too many different ways.",
+      "C": "A missing example: Claude needs to see how a polite reply is usually written.",
+      "D": "A wrong strategy: complaints should be answered with a chain of several prompts."
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation_correct": "Claude cannot respect a limit it does not know. Adding the policy and what may be offered solves the specific defect.",
+    "explanation_wrong": {
+      "B": "Empathy came out fine; the promise is the problem.",
+      "C": "The tone is already adequate.",
+      "D": "One prompt is enough once the rule is there."
+    },
+    "key_concept": "Match the defect to its gap: context, instruction, constraint or strategy.",
+    "memory_tip": "Wrong promise: missing limit.",
+    "common_trap": "Adjusting the tone when a rule is missing.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma líder de atendimento recebe respostas a reclamações educadas, mas que prometem reembolsos que a empresa não oferece. O prompt diz: \"Responda a esta reclamação de forma prestativa e empática.\" Qual o diagnóstico preciso?",
+      "options": {
+        "A": "Restrição ausente: a política de reembolso e seus limites nunca foram informados.",
+        "B": "Instrução ambígua: \"empática\" pode ser entendida de muitas formas diferentes.",
+        "C": "Exemplo ausente: o Claude precisa ver como se escreve uma resposta educada.",
+        "D": "Estratégia errada: reclamações devem ser respondidas com vários prompts em série."
+      },
+      "explanation_correct": "O Claude não respeita um limite que desconhece. Incluir a política e o que pode ser oferecido resolve o defeito específico.",
+      "explanation_wrong": {
+        "B": "A empatia saiu bem; o problema é a promessa.",
+        "C": "O tom já está adequado.",
+        "D": "Um prompt basta quando a regra está nele."
+      },
+      "key_concept": "Ligue o defeito à lacuna: contexto, instrução, restrição ou estratégia.",
+      "memory_tip": "Promessa errada: faltou o limite.",
+      "common_trap": "Mexer no tom quando falta uma regra."
+    }
+  },
+  {
+    "id": "ccao-d1-026",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A researcher asks for \"recent articles on remote work and productivity\" in a chat with web search turned off. Claude gives general statements and says that it cannot confirm recent publications. The researcher rewrites the request twice. What should happen instead?",
+    "options": {
+      "A": "Rewrite it once more, stating that the articles must be from this year.",
+      "B": "Ask Claude to list the titles it remembers and treat them as a bibliography.",
+      "C": "Turn on web search or use research, since the request needs current sources.",
+      "D": "Accept the general statements, since they are probably still up to date."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The gap is access to information, not wording. The right capability solves what no rewrite can.",
+    "explanation_wrong": {
+      "A": "Wording does not give access to current sources.",
+      "B": "Titles from memory may be invented or outdated.",
+      "D": "The need was for recent, citable sources."
+    },
+    "key_concept": "Some failures come from the capability, not from the prompt.",
+    "memory_tip": "Needs today's facts? Turn on search.",
+    "common_trap": "Rewording a request that lacks access to data.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "Uma pesquisadora pede \"artigos recentes sobre trabalho remoto e produtividade\" numa conversa com a busca na web desligada. O Claude faz afirmações gerais e diz que não consegue confirmar publicações recentes. Ela reescreve o pedido duas vezes. O que deveria fazer?",
+      "options": {
+        "A": "Reescrever mais uma vez, dizendo que os artigos precisam ser deste ano.",
+        "B": "Pedir ao Claude os títulos de que se lembra e usá-los como bibliografia.",
+        "C": "Ligar a busca na web ou usar a pesquisa para obter fontes atuais.",
+        "D": "Aceitar as afirmações gerais, já que provavelmente continuam atualizadas."
+      },
+      "explanation_correct": "A lacuna é de acesso à informação, não de redação. O recurso certo resolve o que nenhuma reescrita resolve.",
+      "explanation_wrong": {
+        "A": "A redação não dá acesso a fontes atuais.",
+        "B": "Títulos de memória podem ser inventados ou antigos.",
+        "D": "A necessidade era de fontes recentes e citáveis."
+      },
+      "key_concept": "Algumas falhas vêm do recurso, não do prompt.",
+      "memory_tip": "Precisa do fato de hoje? Ligue a busca.",
+      "common_trap": "Reescrever um pedido que não tem acesso aos dados."
+    }
+  },
+  {
+    "id": "ccao-d1-027",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A product owner improves a prompt by changing the role, the examples, the length and the format at once. The new output is better on tone but worse on accuracy, and nobody can tell why. How should the next iteration be run?",
+    "options": {
+      "A": "Ask Claude which of the four changes caused the loss and follow what it says.",
+      "B": "Merge both versions into one longer prompt that has the best parts of each one.",
+      "C": "Keep the new version and add an instruction asking for a more accurate output.",
+      "D": "Return to the earlier version and change one element at a time, with the same inputs."
+    },
+    "correct": [
+      "D"
+    ],
+    "explanation_correct": "Changing one thing at a time, with the same inputs, links each effect to its cause. Otherwise, iteration becomes guesswork.",
+    "explanation_wrong": {
+      "A": "It can suggest, but it has not tested anything.",
+      "B": "Nobody knows yet which parts are the best.",
+      "C": "It stacks a fix on an unknown cause."
+    },
+    "key_concept": "Controlled iteration: one change, same inputs, compare.",
+    "memory_tip": "One change per test.",
+    "common_trap": "Changing everything and evaluating by impression.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Um product owner melhora um prompt mudando ao mesmo tempo o papel, os exemplos, o tamanho e o formato. A nova saída melhora no tom e piora na exatidão, e ninguém sabe por quê. Como conduzir a próxima iteração?",
+      "options": {
+        "A": "Perguntar ao Claude qual das quatro mudanças causou a perda e seguir a resposta.",
+        "B": "Unir as duas versões em um prompt maior, com as melhores partes de cada uma.",
+        "C": "Manter a versão nova e acrescentar uma instrução pedindo uma saída mais exata.",
+        "D": "Voltar à versão anterior e mudar um elemento por vez, com as mesmas entradas de teste."
+      },
+      "explanation_correct": "Mudar uma coisa por vez, com as mesmas entradas, liga cada efeito à sua causa. Do contrário, iterar vira adivinhação.",
+      "explanation_wrong": {
+        "A": "Ele pode sugerir, mas não testou nada.",
+        "B": "Ninguém sabe ainda quais são as melhores partes.",
+        "C": "Empilha um conserto sobre uma causa desconhecida."
+      },
+      "key_concept": "Iteração controlada: uma mudança, mesmas entradas, comparação.",
+      "memory_tip": "Uma mudança por teste.",
+      "common_trap": "Mudar tudo e avaliar pela impressão."
+    }
+  },
+  {
+    "id": "ccao-d1-028",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A sales analyst asks for a \"quick comparison\" of two plans and receives 900 words of prose. The analyst wanted a table with five criteria for a slide. Which reply is the most effective?",
+    "options": {
+      "A": "\"This is too long and not what I asked for. Please try again and make it quick this time.\"",
+      "B": "\"Turn it into a five-row table: price, users, storage, support, contract.\"",
+      "C": "\"Summarize the comparison in 450 words and highlight in bold the most relevant differences.\"",
+      "D": "\"Make it more visual and more concise, in the style that executives usually expect to see.\""
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation_correct": "The answer missed the format because the format was never stated. Naming rows, columns and cell size leaves no room for doubt.",
+    "explanation_wrong": {
+      "A": "It complains without specifying the form.",
+      "C": "It halves the prose but still gives no table.",
+      "D": "\"Visual\" and \"concise\" remain open."
+    },
+    "key_concept": "Specify the shape of the output, not just the topic.",
+    "memory_tip": "Describe the cell, not the feeling.",
+    "common_trap": "Giving feedback about frustration instead of form.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma analista de vendas pede uma \"comparação rápida\" de dois planos e recebe 900 palavras de texto corrido. Ela queria uma tabela com cinco critérios para um slide. Qual resposta é mais eficaz?",
+      "options": {
+        "A": "\"Está longo demais e não foi o que eu pedi. Por favor, tente de novo e seja rápido desta vez.\"",
+        "B": "\"Transforme em uma tabela de cinco linhas: preço, usuários, espaço, suporte, contrato.\"",
+        "C": "\"Resuma a comparação em 450 palavras e destaque em negrito as diferenças mais relevantes entre eles.\"",
+        "D": "\"Deixe mais visual e mais conciso, no estilo que executivos normalmente esperam ver em reuniões.\""
+      },
+      "explanation_correct": "A resposta errou o formato porque ele nunca foi dito. Nomear linhas, colunas e tamanho da célula não deixa dúvida.",
+      "explanation_wrong": {
+        "A": "Reclama sem especificar a forma.",
+        "C": "Corta o texto pela metade, mas não vira tabela.",
+        "D": "\"Visual\" e \"conciso\" continuam em aberto."
+      },
+      "key_concept": "Especifique a forma da saída, não só o assunto.",
+      "memory_tip": "Descreva a célula, não a sensação.",
+      "common_trap": "Dar retorno sobre a frustração, e não sobre a forma."
+    }
+  },
+  {
+    "id": "ccao-d1-029",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "hard",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A legal assistant asks Claude whether a clause is enforceable. It answers \"yes\", with reasons. The assistant writes \"Are you sure? I think it is not\", and Claude now argues the opposite. The assistant needs a reliable input for the lawyer. Which two steps help most? Choose two.",
+    "options": {
+      "A": "Keep the second answer, because the challenge made Claude reconsider the first one more carefully.",
+      "B": "Tell Claude that it is a senior judge, so that it holds its position when the user challenges it.",
+      "C": "Ask neutrally for the strongest arguments on both sides, with the passages that support each one.",
+      "D": "Give the jurisdiction and the full clause, and mark the points that the lawyer has to decide.",
+      "E": "Ask \"are you sure?\" several more times and keep the answer that shows up most often in the replies."
+    },
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation_correct": "Leading challenges invite agreement. Neutral framing, missing context and a human decision produce a useful input.",
+    "explanation_wrong": {
+      "A": "It may have simply followed the user's opinion.",
+      "B": "A persona does not supply law or context.",
+      "E": "Pressure measures agreement, not correctness."
+    },
+    "key_concept": "Leading questions distort answers; ask neutrally and supply context.",
+    "memory_tip": "Doubt is not evidence.",
+    "common_trap": "Treating a change of opinion as a correction.",
+    "references": [
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    ],
+    "pt": {
+      "question": "Uma assistente jurídica pergunta ao Claude se uma cláusula é válida. Ele responde \"sim\", com razões. Ela escreve \"Tem certeza? Acho que não\", e o Claude passa a defender o contrário. Ela precisa de um insumo confiável para o advogado. Quais dois passos ajudam mais? Escolha duas.",
+      "options": {
+        "A": "Ficar com a segunda resposta, porque o questionamento fez o Claude repensar a primeira com mais cuidado.",
+        "B": "Dizer ao Claude que ele é um juiz experiente, para que mantenha a posição quando for questionado.",
+        "C": "Pedir de forma neutra os argumentos mais fortes dos dois lados, com os trechos que sustentam cada um.",
+        "D": "Informar a jurisdição e a cláusula completa, e marcar os pontos que cabem ao advogado decidir.",
+        "E": "Perguntar \"tem certeza?\" várias outras vezes e ficar com a resposta que aparecer mais vezes no total."
+      },
+      "explanation_correct": "Questionar já sugerindo a resposta convida à concordância. Pergunta neutra, contexto completo e decisão humana geram um insumo útil.",
+      "explanation_wrong": {
+        "A": "Ele pode ter apenas seguido a opinião da usuária.",
+        "B": "Uma persona não fornece lei nem contexto.",
+        "E": "Pressão mede concordância, não correção."
+      },
+      "key_concept": "Perguntas que sugerem a resposta distorcem; pergunte de forma neutra e dê contexto.",
+      "memory_tip": "Dúvida não é evidência.",
+      "common_trap": "Tratar mudança de opinião como correção."
+    }
+  },
+  {
+    "id": "ccao-d1-030",
+    "cert": "ccao-f",
+    "domain": 1,
+    "topic": "A1.3",
+    "scenario": "",
+    "difficulty": "medium",
+    "priority": "low",
+    "high_yield": false,
+    "status": "ok",
+    "question": "A team's prompt for weekly news digests works for most weeks. This week's digest included an article from a competitor's blog, which the team does not accept as a source. The rest is good. What is the proportionate fix?",
+    "options": {
+      "A": "Move the digest to another tool, since source rules are too subtle for a prompt.",
+      "B": "Rewrite the whole prompt, since an error shows that the structure has stopped working.",
+      "C": "Add the rule about accepted sources, with the reason, and rerun this week's digest.",
+      "D": "Delete the article by hand and leave the prompt as it is for the coming weeks."
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation_correct": "The failure exposed one unstated rule. Adding it fixes the cause and preserves what already works.",
+    "explanation_wrong": {
+      "A": "A clear source rule fits well in a prompt.",
+      "B": "One gap does not justify discarding what works.",
+      "D": "The same error may return next week."
+    },
+    "key_concept": "Make the smallest change that removes the cause.",
+    "memory_tip": "One gap, one rule.",
+    "common_trap": "Rewriting everything, or fixing only the output.",
+    "references": [
+      "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    ],
+    "pt": {
+      "question": "O prompt de uma equipe para resumos semanais de notícias funciona na maioria das semanas. O desta semana incluiu um artigo do blog de um concorrente, fonte que a equipe não aceita. O resto está bom. Qual a correção proporcional?",
+      "options": {
+        "A": "Levar o resumo para outra ferramenta, já que regras de fonte são sutis para um prompt.",
+        "B": "Reescrever o prompt inteiro, já que um erro mostra que a estrutura deixou de funcionar.",
+        "C": "Incluir a regra sobre fontes aceitas, com o motivo, e refazer o resumo desta semana.",
+        "D": "Apagar o artigo à mão e deixar o prompt como está para as próximas semanas."
+      },
+      "explanation_correct": "A falha revelou uma regra que não estava escrita. Incluí-la corrige a causa e preserva o que já funciona.",
+      "explanation_wrong": {
+        "A": "Uma regra clara de fontes cabe bem num prompt.",
+        "B": "Uma lacuna não justifica descartar o que funciona.",
+        "D": "O mesmo erro pode voltar na semana que vem."
+      },
+      "key_concept": "Faça a menor mudança que elimina a causa.",
+      "memory_tip": "Uma lacuna, uma regra.",
+      "common_trap": "Reescrever tudo, ou corrigir só a saída."
+    }
+  }
+]

@@ -201,3 +201,11 @@
 .check summary{cursor:pointer;font-weight:700}
 .check p{margin:8px 0 0}
 .see{margin-top:14px}
+.landing.certs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.official form{margin-top:14px}
+.official h3{margin:18px 0 6px}
+.official .percent{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 0;border-bottom:1px solid var(--border)}
+.official input{border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:10px;min-height:44px;font:inherit;font-size:16px;color:var(--text);background:var(--bg)}
+.official .percent input{width:84px;flex:none}
+.official details{margin:14px 0}
+@media(max-width:850px){.landing.certs{grid-template-columns:1fr}}

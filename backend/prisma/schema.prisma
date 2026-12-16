@@ -13,7 +13,9 @@ model User {
   createdAt DateTime @default(now())
   attempts Attempt[]
   studied StudiedTopic[]
+  officialResults OfficialResult[]
 }
+// Topic ids are unique across certifications: '1.1' is Architect, 'A1.1' is Associate.
 model StudiedTopic {
   userId Int
   topic String
@@ -24,6 +26,7 @@ model StudiedTopic {
 // Source of truth for the questions. data/bank/*.json only adds ids that are not here yet.
 model Question {
   id String @id
+  certification String @default("ccar-f")
   domain Int
   topic String
   scenario String
@@ -51,6 +54,7 @@ model Attempt {
   // Null only for sessions recorded before users existed; nobody sees those.
   userId Int?
   user User? @relation(fields:[userId],references:[id],onDelete:Cascade)
+  certification String @default("ccar-f")
   mode String
   questionIds Json
   scenarios Json
@@ -60,6 +64,19 @@ model Attempt {
   result Json?
   answers AttemptAnswer[]
   @@index([userId])
+}
+// Score report of a real exam, typed in by the user. Percentages by domain id and by topic id.
+model OfficialResult {
+  id Int @id @default(autoincrement())
+  userId Int
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  certification String
+  takenAt DateTime
+  score Int
+  domains Json
+  topics Json
+  createdAt DateTime @default(now())
+  @@index([userId,certification])
 }
 // One row per question answered in a session. No foreign key to Question, so that older
 // databases can be upgraded before the questions are loaded.

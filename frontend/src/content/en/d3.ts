@@ -10,6 +10,9 @@ const content: DomainContent = {
       { code: 'proj/\n├── CLAUDE.md              # loads at start\n├── .claude/\n│   └── rules/\n│       ├── testing.md\n│       └── api-conventions.md\n└── packages/billing/\n    └── CLAUDE.md          # loads on demand', title: 'A project layout' },
       { code: '# CLAUDE.md\nSee @README.md for the overview.\n@docs/testing-standards.md\n@docs/security.md', title: 'Importing with @' },
       { list: ['`@import` **organizes** but saves no context: the content is loaded.', 'Large file: split it into `.claude/rules/`.', '`/memory` shows which files were loaded: use it to diagnose.'] },
+      { table: [['The need is…', 'Mechanism', 'Loads when'], ['To apply to any task in the project', '`CLAUDE.md`', 'Always, at startup'], ['To apply to a file type across folders', '`.claude/rules/` with `paths`', 'Working with matching files'], ['To apply to one folder, with a local owner', 'The folder\'s `CLAUDE.md`', 'Reading files in it'], ['To follow a step-by-step now and then', 'Skill', 'When relevant or invoked'], ['To run something each time an event occurs', 'Hook', 'On the event, by code'], ['To block an action', '`deny` permission or `PreToolUse` hook', 'Before the action']] },
+      { key: '**Always, where, when, must.** Always → `CLAUDE.md`. Where → rules. When → skill. Must → hook or permission.' },
+      { trap: '`CLAUDE.md`, rules and skills are **context**: they guide, but the model may slip. If the question says "guarantee", "prevent" or "must never", the answer is a hook or a permission. And splitting the file with `@import` organizes it but does not save context.' },
     ] },
     { id: '3.2', title: 'Commands and skills', priority: 'high', summary: 'Reusable workflows, invoked when needed.', blocks: [
       { table: [['Location', 'Reach'], ['`.claude/commands/` and `.claude/skills/`', 'Project (shared through git)'], ['`~/.claude/commands/` and `~/.claude/skills/`', 'Personal']] },

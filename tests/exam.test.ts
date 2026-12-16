@@ -1,13 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { buildExam, buildPractice, grade, groupCases, isCorrect, scaledScore, usable } from '../backend/src/exam.ts';
+import { buildExam, buildFocused, buildPlainExam, buildPractice, grade, groupCases, isCorrect, scaledScore, usable } from '../backend/src/exam.ts';
 import { report } from '../scripts/quality.mjs';
 
 const data = new URL('../data/', import.meta.url);
 const read = (f: string) => JSON.parse(readFileSync(new URL(f, data), 'utf8'));
-const meta = read('meta.json');
-const bank = readdirSync(new URL('bank/', data)).flatMap(f => read('bank/' + f));
+const certification = (id: string) => read('meta.json').certifications.find((c: any) => c.id === id);
+const everything = readdirSync(new URL('bank/', data)).flatMap(f => read('bank/' + f));
+// The original tests cover the Architect; the Associate has its own at the end.
+const meta = certification('ccar-f');
+const bank = everything.filter((q: any) => !q.cert);
+const associate = certification('ccao-f');
+const associateBank = everything.filter((q: any) => q.cert === 'ccao-f');
 const ids = meta.scenarios.map((s: any) => s.id);
 
 test('exam has 60 unique questions from 4 scenarios following domain weights', () => {
@@ -25,8 +30,11 @@ test('exam has 60 unique questions from 4 scenarios following domain weights', (
 test('scaled score goes from 100 to 1000 with a 720 cut', () => {
   assert.equal(scaledScore(0, 60), 100);
   assert.equal(scaledScore(60, 60), 1000);
-  assert.equal(scaledScore(41, 60), 715);
-  assert.equal(scaledScore(42, 60), 730);
+  // The estimate is a little stricter than a straight line: the cut is at 44 of 60 and 51 of 70.
+  assert.ok(scaledScore(43, 60) < 720 && scaledScore(44, 60) >= 720);
+  assert.ok(scaledScore(50, 70) < 720 && scaledScore(51, 70) >= 720);
+  for (let n = 1; n <= 60; n++) assert.ok(scaledScore(n, 60) > scaledScore(n - 1, 60), 'always increasing');
+  assert.equal(scaledScore(0, 0), 100);
 });
 
 test('multiple response is all or nothing', () => {
@@ -38,11 +46,11 @@ test('multiple response is all or nothing', () => {
 
 test('grade counts unanswered as wrong and groups by domain and scenario', () => {
   const { questions } = buildExam(bank, meta.domains, ids);
-  const answers = Object.fromEntries(questions.slice(0, 42).map(q => [q.id, q.correct]));
+  const answers = Object.fromEntries(questions.slice(0, 44).map(q => [q.id, q.correct]));
   const result = grade(questions, answers);
-  assert.deepEqual([result.correct, result.total, result.score, result.passed], [42, 60, 730, true]);
+  assert.deepEqual([result.correct, result.total, result.score, result.passed], [44, 60, scaledScore(44, 60), true]);
   assert.equal(Object.values(result.byDomain).reduce((n, g) => n + g.total, 0), 60);
-  assert.equal(Object.values(result.byScenario).reduce((n, g) => n + g.correct, 0), 42);
+  assert.equal(Object.values(result.byScenario).reduce((n, g) => n + g.correct, 0), 44);
   assert.equal(grade(questions, {}).passed, false);
 });
 
@@ -95,7 +103,7 @@ test('grade groups by topic', () => {
 });
 
 test('options do not give the answer away by their form', () => {
-  assert.deepEqual(report(bank).failures, []);
+  for (const list of [bank, associateBank]) assert.deepEqual(report(list).failures, []);
 });
 
 test('questions of a case share a scenario', () => {
@@ -103,4 +111,41 @@ test('questions of a case share a scenario', () => {
   for (const q of bank.filter((q: any) => q.case)) cases.set(q.case, (cases.get(q.case) ?? new Set()).add(q.scenario));
   assert.ok(cases.size > 0);
   for (const [id, scenarios] of cases) assert.equal(scenarios.size, 1, id);
+});
+
+test('associate exam has 70 unique questions following domain weights, with no scenario', () => {
+  for (let run = 0; run < 100; run++) {
+    const { scenarios, questions } = buildPlainExam(usable(associateBank), associate.domains);
+    assert.deepEqual(scenarios, []);
+    assert.equal(new Set(questions.map(q => q.id)).size, 70);
+    assert.equal(associate.exam.questions, 70);
+    for (const d of associate.domains) assert.equal(questions.filter(q => q.domain === d.id).length, d.examQuestions);
+    assert.deepEqual(grade(questions, {}).byScenario, {});
+  }
+});
+
+test('associate exam prefers questions not answered yet', () => {
+  const ready = usable(associateBank);
+  const first = buildPlainExam(ready, associate.domains).questions.map(q => q.id);
+  const second = buildPlainExam(ready, associate.domains, Math.random, new Set(first)).questions.map(q => q.id);
+  assert.equal(second.filter(id => first.includes(id)).length, 0);
+});
+
+test('certifications do not share ids, topics or questions', () => {
+  assert.equal(new Set(everything.map((q: any) => q.id)).size, everything.length);
+  assert.ok(associateBank.length >= 210 && associateBank.every((q: any) => /^A[1-6]\.\d$/.test(q.topic)));
+  assert.ok(bank.every((q: any) => /^[1-5]\.\d$/.test(q.topic)));
+});
+
+test('buildFocused draws only from the given topics, round-robin, unseen first', () => {
+  const ready = usable(everything.filter((q: any) => !q.cert));
+  const topics = ['5.1', '2.4'];
+  const seen = new Set(ready.filter((q: any) => q.topic === '5.1').slice(0, 3).map((q: any) => q.id));
+  const list = buildFocused(ready, topics, 6, Math.random, seen);
+  assert.equal(list.length, 6);
+  assert.ok(list.every(q => topics.includes(q.topic)));
+  assert.equal(list.filter(q => q.topic === '5.1').length, 3);
+  assert.ok(list.filter(q => q.topic === '5.1').every(q => !seen.has(q.id)));
+  assert.equal(new Set(list.map(q => q.id)).size, list.length);
+  assert.deepEqual(buildFocused(ready, [], 6), []);
 });

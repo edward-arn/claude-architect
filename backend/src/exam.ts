@@ -6,6 +6,8 @@ export type Question = {
   explanation_wrong: Record<string, string>; key_concept: string; memory_tip: string; common_trap: string; references: string[];
   /** Questions about the same case share this id and are shown one after the other. */
   case?: string;
+  /** Certification id. Absent means 'ccar-f'. */
+  cert?: string;
 };
 export type Domain = { id: number; name: string; weight: number; examQuestions: number };
 
@@ -31,6 +33,12 @@ export function groupCases(items: Question[]) {
     out.push(...(q.case ? items.filter(x => x.case === q.case).sort((a, b) => a.id.localeCompare(b.id)) : [q]));
   }
   return out;
+}
+
+/** Exam without scenarios: each domain quota, unseen questions first, in random order. */
+export function buildPlainExam(bank: Question[], domains: Domain[], random: () => number = Math.random, seen = new Set<string>()) {
+  const picked = domains.flatMap(d => unseenFirst(bank.filter(q => q.domain === d.id), seen, random).slice(0, d.examQuestions));
+  return { scenarios: [] as string[], questions: groupCases(shuffle(picked, random)) };
 }
 
 /** Draws `scenarioCount` scenarios, then fills each domain quota spreading the picks evenly across them, unseen questions first. */
@@ -62,14 +70,30 @@ export function buildPractice(bank: Question[], domains: Domain[], size: number,
   return shuffle([...picked, ...rest].slice(0, size), random);
 }
 
+/** Questions of the given topics, most urgent topic first: picks go round-robin across the topics, unseen questions first. */
+export function buildFocused(bank: Question[], topics: string[], size: number, random: () => number = Math.random, seen = new Set<string>()) {
+  const pools = topics.map(topic => unseenFirst(bank.filter(q => q.topic === topic), seen, random));
+  const picked: Question[] = [];
+  while (picked.length < size && pools.some(p => p.length)) for (const pool of pools) if (pool.length && picked.length < size) picked.push(pool.shift()!);
+  return groupCases(shuffle(picked, random));
+}
+
 /** All-or-nothing: multiple-response items need exactly the right set. */
 export function isCorrect(question: Question, selected: string[]) {
   return selected.length === question.correct.length && question.correct.every(letter => selected.includes(letter));
 }
 
-/** Linear approximation of the 100-1000 scale. Anthropic does not publish its real scaling. */
-export function scaledScore(correct: number, total: number) {
-  return total ? Math.round(100 + 900 * correct / total) : 100;
+/**
+ * Share of right answers assumed to match the passing score. Anthropic does not publish its scaling.
+ * A straight 100-1000 line would put it at 68.9%; the app stays a little stricter on purpose.
+ */
+export const PASS_RATE = 0.725;
+
+/** Estimated score on the 100-1000 scale: two straight lines that meet at the passing score. */
+export function scaledScore(correct: number, total: number, passingScore = 720) {
+  if (!total) return 100;
+  const rate = correct / total;
+  return Math.round(rate < PASS_RATE ? 100 + (passingScore - 100) * rate / PASS_RATE : passingScore + (1000 - passingScore) * (rate - PASS_RATE) / (1 - PASS_RATE));
 }
 
 export function grade(questions: Question[], answers: Record<string, string[]>, passingScore = 720) {
@@ -83,6 +107,6 @@ export function grade(questions: Question[], answers: Record<string, string[]>, 
     return out;
   };
   const correct = questions.filter(q => isCorrect(q, answers[q.id] || [])).length;
-  const score = scaledScore(correct, questions.length);
-  return { correct, total: questions.length, score, passed: score >= passingScore, byDomain: group(q => String(q.domain)), byScenario: group(q => q.scenario), byTopic: group(q => q.topic) };
+  const score = scaledScore(correct, questions.length, passingScore);
+  return { correct, total: questions.length, score, passed: score >= passingScore, byDomain: group(q => String(q.domain)), byScenario: questions.some(q => q.scenario) ? group(q => q.scenario) : {}, byTopic: group(q => q.topic) };
 }

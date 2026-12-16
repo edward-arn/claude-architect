@@ -29,3 +29,15 @@ export type Block =
   | { see: string[] };
 export type Topic = { id: string; title: string; priority: 'high' | 'medium' | 'low'; summary: string; blocks: Block[] };
 export type DomainContent = { domain: number; intro: string; mantra: string; topics: Topic[] };
+export type Concepts = Record<string, [string, string, string]>;
+/** Complementary video. `pt` marks audio in Portuguese; the others are in English. */
+export type Video = { id: string; title: string; channel: string; min: number; pt?: true; note?: [pt: string, en: string] };
+export type Section = { title: string; blocks: Block[] };
+export type Guide = {
+  code: string; items: number; weights: number[]; names: string[];
+  domains: DomainContent[]; concepts: Concepts; practice: Record<string, Block[]>; videos: Record<string, Video[]>;
+  overview: Section[]; scenarios: { name: string; story: string; tools: string; domains: number[]; focus: string[] }[]; glossary: [string, string][];
+  tips: { note: string; items: { title: string; text: string; sources: string[] }[]; links: [string, string][] };
+  /** First section is the introduction, the last one is troubleshooting; each one in between is a tab. */
+  lab: { sections: Section[]; names: string[]; storage: string };
+};
